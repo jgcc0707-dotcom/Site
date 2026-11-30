@@ -46,7 +46,7 @@ export function VisitUs() {
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <SectionHeading
-              numeral="V"
+              numeral="VI"
               eyebrow="Onde estamos"
               title={
                 <span id="visit-title">

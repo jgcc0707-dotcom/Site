@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
-import type { Product, ProductSize } from '@/modules/menu/types';
+import { halfPrice } from '@/modules/menu/pricing';
+import type { HalfAndHalfConfig, Product, ProductSize } from '@/modules/menu/types';
 import type { CartItem } from './types';
 
 const STORAGE_KEY = 'tramonti:cart:v1';
@@ -14,13 +15,16 @@ type Action =
   | { type: 'note'; key: string; note: string }
   | { type: 'clear' };
 
-const makeKey = (productId: string, sizeId: string, note: string) =>
-  `${productId}::${sizeId}::${note.trim().toLowerCase()}`;
+const makeKey = (productId: string, sizeId: string, note: string, halfId?: string) => {
+  // ½ A + ½ B é o mesmo item que ½ B + ½ A
+  const flavor = halfId ? [productId, halfId].sort().join('+') : productId;
+  return `${flavor}::${sizeId}::${note.trim().toLowerCase()}`;
+};
 
 /** Recalcula a chave de um item e funde-o com outro idêntico, se houver. */
 function rekey(items: CartItem[], index: number, patch: Partial<CartItem>): CartItem[] {
   const next = { ...items[index], ...patch };
-  next.key = makeKey(next.productId, next.sizeId, next.note);
+  next.key = makeKey(next.productId, next.sizeId, next.note, next.half?.productId);
   const dup = items.findIndex((it, i) => i !== index && it.key === next.key);
   if (dup === -1) return items.map((it, i) => (i === index ? next : it));
   const merged = { ...items[dup], qty: Math.min(MAX_QTY, items[dup].qty + next.qty) };
@@ -70,7 +74,13 @@ interface CartContextValue {
   isOpen: boolean;
   open: () => void;
   close: () => void;
-  add: (product: Product, size: ProductSize, qty?: number, note?: string) => void;
+  add: (
+    product: Product,
+    size: ProductSize,
+    qty?: number,
+    note?: string,
+    half?: { product: Product; pricing: HalfAndHalfConfig['pricing'] },
+  ) => void;
   remove: (key: string) => void;
   setQty: (key: string, qty: number) => void;
   setSize: (key: string, size: ProductSize) => void;
@@ -115,22 +125,30 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, hydrated]);
 
-  const add = useCallback((product: Product, size: ProductSize, qty = 1, note = '') => {
+  const add = useCallback<CartContextValue['add']>((product, size, qty = 1, note = '', half) => {
+    // Meio a meio: os tamanhos válidos são os comuns aos dois sabores, já com o preço da regra.
+    const sizes = half
+      ? product.sizes
+          .filter((s) => half.product.sizes.some((h) => h.id === s.id))
+          .map((s) => ({ ...s, price: halfPrice(product.sizes, half.product.sizes, s.id, half.pricing) }))
+      : product.sizes;
+    const chosen = sizes.find((s) => s.id === size.id) ?? size;
     dispatch({
       type: 'add',
       item: {
-        key: makeKey(product.id, size.id, note),
+        key: makeKey(product.id, size.id, note, half?.product.id),
         productId: product.id,
         name: product.name,
         category: product.category,
         image: product.image,
-        sizeId: size.id,
-        sizeLabel: size.label,
-        sizeDetail: size.detail,
-        unitPrice: size.price,
-        sizes: product.sizes,
+        sizeId: chosen.id,
+        sizeLabel: chosen.label,
+        sizeDetail: chosen.detail,
+        unitPrice: chosen.price,
+        sizes,
         qty: Math.max(1, Math.min(MAX_QTY, qty)),
         note: note.trim().slice(0, 200),
+        half: half ? { productId: half.product.id, name: half.product.name, image: half.product.image } : undefined,
       },
     });
   }, []);

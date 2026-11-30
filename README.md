@@ -5,7 +5,18 @@ filtros e busca, carrinho completo e envio do pedido formatado para o WhatsApp d
 
 - **Stack:** React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · React Router · lucide-react
 - **Tipografia:** Bodoni Moda (títulos) + Manrope (textos), servidas localmente (sem Google Fonts)
-- **Páginas:** `/` · `/cardapio` · `/a-casa` · `/galeria` · `/contato` (+ 404)
+- **Páginas:** `/` · `/cardapio` · `/a-casa` · `/galeria` · `/contato` (+ 404) · `/admin` (painel do cardápio)
+
+## Destaques
+
+- **Identidade visual da Tramonti**: paleta e logotipo vetorizados a partir da marca oficial
+  (painel vermelho, moldura verde, forno de tijolos e chama), filetes tricolores.
+- **Pizza meio a meio** com regra de preço configurável (sabor mais caro ou média) e foto dividida.
+- **Repetir último pedido** com um toque.
+- **Painel do cardápio** (`/admin`): edita categorias, produtos, preços, fotos, destaques e meio a
+  meio no navegador, com prévia ao vivo, revisão de erros e exportação do `cardapio.json`.
+- **Brasas animadas** no hero (canvas leve, pausa fora da tela, respeita "reduzir movimento").
+- FAQ com Schema.org `FAQPage`, faixa do Instagram, transições entre páginas.
 
 ## Comandos
 
@@ -66,9 +77,26 @@ Preço `null` = "Sob consulta" (o carrinho aceita e avisa "a confirmar"). Itens 
 são ignorados (e listados no console em modo dev) — um erro de digitação não derruba o site.
 Categorias sem produtos não aparecem.
 
-### 2. Dados da casa e horários — `src/config/site.ts`
+### 1b. Painel do cardápio — `/admin`
 
-Endereço, telefone, WhatsApp (`551832227172`), Instagram, links de mapa e **horários**.
+Acesse `seusite.com.br/admin` (fica fora do menu e bloqueado para buscadores). Edite tudo em
+formulários; o rascunho fica salvo no aparelho. Ao terminar, **Baixar cardapio.json** e substitua
+o arquivo `public/cardapio.json` na hospedagem. O painel aponta erros antes de exportar.
+
+### 1c. Meio a meio — no `cardapio.json`
+
+```jsonc
+"halfAndHalf": {
+  "enabled": true,
+  "groups": [["tradicionais", "especiais"], ["doces"]], // categorias combináveis entre si
+  "pricing": "maior"                                     // "maior" (sabor mais caro) ou "media"
+}
+```
+
+### 2. Dados da casa, horários e pagamentos — `src/config/site.ts`
+
+Endereço, telefones, WhatsApp que recebe os pedidos (`551832227172`), Instagram, links de mapa,
+**formas de pagamento** (lista `payments`) e **horários**.
 Os horários estão vazios de propósito (não foram informados): enquanto `openingHours` estiver
 vazio, o site mostra "Consulte nossos horários" com links para telefone e WhatsApp. Ao preencher,
 aparecem automaticamente a tabela semanal, o destaque do dia, o selo "Aberto agora / Fechado"

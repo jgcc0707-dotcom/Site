@@ -10,6 +10,7 @@ import { ButtonAnchor, ButtonLink } from '@/components/ui/Button';
 import { WhatsAppIcon } from '@/components/ui/icons';
 import { Picture } from '@/components/ui/Picture';
 import { Emblem, Tricolor } from '@/components/brand/Emblem';
+import { Embers } from '@/components/brand/Embers';
 import { site } from '@/config/site';
 import { whatsappContactUrl } from '@/modules/cart/whatsapp';
 import { asset } from '@/lib/asset';
@@ -72,6 +73,7 @@ export function Hero() {
       {/* Vinhetas para legibilidade e clima cinematográfico */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/30 lg:bg-gradient-to-r lg:from-ink lg:via-ink/70 lg:to-ink/5" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
+      <Embers className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-90 mix-blend-screen" />
 
       {/* Moldura fina */}
       <div aria-hidden className="pointer-events-none absolute inset-3 border border-flame/15 sm:inset-5 lg:inset-7" />

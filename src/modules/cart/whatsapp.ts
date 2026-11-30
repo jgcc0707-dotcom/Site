@@ -1,6 +1,6 @@
 import { site } from '@/config/site';
 import { formatPrice } from '@/lib/format';
-import { paymentLabels, type CartItem, type CustomerDetails } from './types';
+import { itemTitle, paymentAsksChange, paymentLabel, type CartItem, type CustomerDetails } from './types';
 
 export interface ValidationErrors {
   [field: string]: string;
@@ -36,7 +36,7 @@ export function buildOrderMessage(
   items.forEach((item, idx) => {
     const size = item.sizeDetail ? `${item.sizeLabel}, ${item.sizeDetail}` : item.sizeLabel;
     const total = item.unitPrice == null ? 'sob consulta' : formatPrice(item.unitPrice * item.qty);
-    lines.push(`${idx + 1}. ${item.qty}x ${item.name} (${size}) — ${total}`);
+    lines.push(`${idx + 1}. ${item.qty}x ${item.half ? 'Meio a meio: ' : ''}${itemTitle(item)} (${size}) — ${total}`);
     if (item.note) lines.push(`   ↳ Obs.: ${item.note}`);
   });
   lines.push('');
@@ -59,8 +59,8 @@ export function buildOrderMessage(
     lines.push(site.address.full);
   }
   lines.push('');
-  lines.push(`*Pagamento:* ${paymentLabels[customer.payment]}`);
-  if (customer.payment === 'dinheiro' && customer.changeFor.trim()) {
+  lines.push(`*Pagamento:* ${paymentLabel(customer.payment)}`);
+  if (paymentAsksChange(customer.payment) && customer.changeFor.trim()) {
     lines.push(`Troco para: ${customer.changeFor.trim()}`);
   }
   if (customer.notes.trim()) {

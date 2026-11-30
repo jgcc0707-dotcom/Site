@@ -79,6 +79,16 @@ export const site = {
   /** Mensagem exibida junto aos horários (ex.: feriados). Deixe vazio para ocultar. */
   hoursNote: '',
 
+  /**
+   * FORMAS DE PAGAMENTO (na entrega ou retirada) — confirme com a casa.
+   * `askChange: true` exibe o campo "Troco para".
+   */
+  payments: [
+    { id: 'pix', label: 'Pix' },
+    { id: 'cartao', label: 'Cartão', detail: 'na entrega/retirada' },
+    { id: 'dinheiro', label: 'Dinheiro', askChange: true },
+  ] as { id: string; label: string; detail?: string; askChange?: boolean }[],
+
   /** Diferenciais divulgados pela casa. */
   highlights: ['Forno a lenha', 'Massa de longa fermentação', 'Molho de tomate artesanal'],
 

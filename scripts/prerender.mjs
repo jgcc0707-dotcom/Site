@@ -98,5 +98,5 @@ ${ROUTES.map((r) => `  <url>\n    <loc>${SITE_URL}${r.path === '/' ? '/' : r.pat
 </urlset>
 `;
 await writeFile(join(DIST, 'sitemap.xml'), sitemap);
-await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log('✓ sitemap.xml e robots.txt');

@@ -14,10 +14,18 @@ export interface CartItem {
   sizes: { id: string; label: string; detail?: string; price: number | null }[];
   qty: number;
   note: string;
+  /** Segunda metade, quando a pizza é meio a meio. */
+  half?: { productId: string; name: string; image?: string };
 }
 
+/** Nome exibido do item: "½ Margherita + ½ Calabresa" para meio a meio. */
+export const itemTitle = (item: Pick<CartItem, 'name' | 'half'>) =>
+  item.half ? `½ ${item.name} + ½ ${item.half.name}` : item.name;
+
 export type FulfillmentType = 'entrega' | 'retirada';
-export type PaymentMethod = 'pix' | 'cartao' | 'dinheiro';
+import { site } from '@/config/site';
+
+export type PaymentMethod = string;
 
 export interface CustomerDetails {
   name: string;
@@ -42,13 +50,13 @@ export const emptyCustomer: CustomerDetails = {
   neighborhood: '',
   complement: '',
   reference: '',
-  payment: 'pix',
+  payment: site.payments[0]?.id ?? '',
   changeFor: '',
   notes: '',
 };
 
-export const paymentLabels: Record<PaymentMethod, string> = {
-  pix: 'Pix',
-  cartao: 'Cartão (na entrega/retirada)',
-  dinheiro: 'Dinheiro',
+export const paymentLabel = (id: string) => {
+  const p = site.payments.find((x) => x.id === id);
+  return p ? (p.detail ? `${p.label} (${p.detail})` : p.label) : id;
 };
+export const paymentAsksChange = (id: string) => !!site.payments.find((x) => x.id === id)?.askChange;

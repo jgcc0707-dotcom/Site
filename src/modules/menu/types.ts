@@ -32,8 +32,17 @@ export interface Product {
   available?: boolean;
 }
 
+export interface HalfAndHalfConfig {
+  enabled: boolean;
+  /** Grupos de categorias que podem ser combinadas entre si (ex.: [["tradicionais","especiais"],["doces"]]). */
+  groups: string[][];
+  /** "maior": cobra o sabor mais caro · "media": média dos dois sabores. */
+  pricing: 'maior' | 'media';
+}
+
 export interface Menu {
   status: MenuStatus;
+  halfAndHalf?: HalfAndHalfConfig;
   updatedAt?: string;
   notice?: string;
   categories: MenuCategory[];

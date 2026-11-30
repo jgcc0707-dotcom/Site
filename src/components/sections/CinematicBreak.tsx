@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Picture } from '@/components/ui/Picture';
+import { Embers } from '@/components/brand/Embers';
 import { Ornament } from '@/components/ui/Section';
 
 /** Pausa cinematográfica de tela cheia, com leve parallax. */
@@ -25,6 +26,7 @@ export function CinematicBreak({
       </motion.div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-ink/40" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(17,17,17,0.85)_75%)]" />
+      <Embers density={0.6} className="pointer-events-none absolute inset-0 -z-10 h-full w-full mix-blend-screen" />
       <div className="mx-auto max-w-4xl px-6 text-center">
         <Ornament />
         <motion.blockquote

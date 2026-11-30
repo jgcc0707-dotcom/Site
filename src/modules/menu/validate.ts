@@ -58,8 +58,24 @@ export function parseMenu(raw: unknown): Menu {
     });
   }
 
+  const h = data.halfAndHalf as Record<string, unknown> | undefined;
+  const halfAndHalf =
+    h && typeof h === 'object'
+      ? {
+          enabled: h.enabled === true,
+          groups: Array.isArray(h.groups)
+            ? (h.groups as unknown[])
+                .filter(Array.isArray)
+                .map((g) => (g as unknown[]).filter((c): c is string => typeof c === 'string' && catIds.has(c)))
+                .filter((g) => g.length)
+            : [],
+          pricing: (h.pricing === 'media' ? 'media' : 'maior') as 'maior' | 'media',
+        }
+      : undefined;
+
   return {
     status: data.status === 'oficial' ? 'oficial' : 'exemplo',
+    halfAndHalf,
     updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
     notice: typeof data.notice === 'string' ? data.notice : undefined,
     categories: categories.filter((c) => products.some((p) => p.category === c.id)),

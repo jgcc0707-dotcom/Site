@@ -104,7 +104,12 @@ export function Footer() {
         <Ornament className="mt-20" />
         <div className="mt-8 flex flex-col items-center justify-between gap-3 text-center text-xs text-cream/60 sm:flex-row sm:text-left">
           <p>© {year} {site.name}. Todos os direitos reservados.</p>
-          <p>Pedidos confirmados pelo estabelecimento via WhatsApp.</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span>Pedidos confirmados pelo estabelecimento via WhatsApp.</span>
+            <Link to="/admin" className="underline-offset-4 hover:text-flame hover:underline">
+              Painel do cardápio
+            </Link>
+          </p>
         </div>
       </Container>
     </footer>

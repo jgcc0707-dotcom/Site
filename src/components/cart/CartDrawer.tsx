@@ -11,10 +11,12 @@ import { useToast } from '@/components/ui/Toast';
 import { site } from '@/config/site';
 import { formatTotal, maskPhone, plural } from '@/lib/format';
 import { useCart } from '@/modules/cart/CartContext';
-import { emptyCustomer, type CartItem, type CustomerDetails } from '@/modules/cart/types';
+import { emptyCustomer, itemTitle, paymentAsksChange, type CartItem, type CustomerDetails } from '@/modules/cart/types';
 import { buildOrderMessage, validateCustomer, whatsappUrl, type ValidationErrors } from '@/modules/cart/whatsapp';
 import { useMenu } from '@/modules/menu/useMenu';
 import { CartItemRow } from './CartItemRow';
+import { RepeatOrder } from './RepeatOrder';
+import { saveLastOrder } from '@/modules/cart/lastOrder';
 
 type Step = 'itens' | 'dados' | 'enviado';
 const CUSTOMER_KEY = 'tramonti:cliente:v1';
@@ -22,7 +24,9 @@ const CUSTOMER_KEY = 'tramonti:cliente:v1';
 function loadCustomer(): CustomerDetails {
   try {
     const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || 'null');
-    return saved ? { ...emptyCustomer, ...saved, notes: '', changeFor: '' } : emptyCustomer;
+    if (!saved) return emptyCustomer;
+    const payment = site.payments.some((p) => p.id === saved.payment) ? saved.payment : emptyCustomer.payment;
+    return { ...emptyCustomer, ...saved, payment, notes: '', changeFor: '' };
   } catch {
     return emptyCustomer;
   }
@@ -72,7 +76,7 @@ export function CartDrawer() {
     cart.remove(item.key);
     toast({
       tone: 'info',
-      title: `${item.name} removido`,
+      title: `${itemTitle(item)} removido`,
       action: { label: 'Desfazer', onClick: () => cart.restore(snapshot) },
     });
   };
@@ -100,6 +104,7 @@ export function CartDrawer() {
     } catch {
       /* sem persistência disponível */
     }
+    saveLastOrder(items);
     const message = buildOrderMessage(items, customer, {
       subtotal,
       hasUnpricedItems,
@@ -220,7 +225,8 @@ export function CartDrawer() {
                 <ShoppingBag className="absolute -bottom-1 -right-1 h-8 w-8 text-flame" strokeWidth={1.3} />
               </div>
               <p className="mt-8 font-display text-3xl text-cream">Seu pedido está vazio</p>
-              <p className="mt-3 max-w-xs text-cream/60">Escolha suas pizzas no cardápio — elas aparecem aqui para revisão antes do envio.</p>
+              <p className="mt-3 max-w-xs text-cream/60">Escolha suas pizzas no cardápio. Elas aparecem aqui para revisão antes do envio.</p>
+              <RepeatOrder className="mt-8 max-w-sm" />
               <Button
                 className="mt-9"
                 onClick={() => {
@@ -335,13 +341,9 @@ export function CartDrawer() {
                 name="payment"
                 value={customer.payment}
                 onChange={(v) => update('payment', v)}
-                options={[
-                  { value: 'pix', label: 'Pix' },
-                  { value: 'cartao', label: 'Cartão' },
-                  { value: 'dinheiro', label: 'Dinheiro' },
-                ]}
+                options={site.payments.map((p) => ({ value: p.id, label: p.label }))}
               />
-              {customer.payment === 'dinheiro' && (
+              {paymentAsksChange(customer.payment) && (
                 <TextField label="Troco para" optional inputMode="decimal" placeholder="Ex.: R$ 100,00" value={customer.changeFor} onChange={(e) => update('changeFor', e.target.value)} />
               )}
 

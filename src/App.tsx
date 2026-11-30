@@ -8,6 +8,7 @@ const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const GalleryPage = lazy(() => import('@/pages/GalleryPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+const AdminPage = lazy(() => import('@/pages/AdminPage'));
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="a-casa" element={<AboutPage />} />
         <Route path="galeria" element={<GalleryPage />} />
         <Route path="contato" element={<ContactPage />} />
+        <Route path="admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

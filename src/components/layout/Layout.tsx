@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Outlet, useLocation } from 'react-router-dom';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { FloatingCartBar } from '@/components/cart/FloatingCartBar';
@@ -34,6 +35,21 @@ function PageFallback() {
   );
 }
 
+/** Transição suave entre páginas (não roda na primeira carga, para não atrasar o LCP). */
+function PageTransition() {
+  const { pathname } = useLocation();
+  const first = useRef(true);
+  const initial = first.current ? false : { opacity: 0, y: 14 };
+  useEffect(() => {
+    first.current = false;
+  }, []);
+  return (
+    <motion.div key={pathname} initial={initial} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+      <Outlet />
+    </motion.div>
+  );
+}
+
 export function Layout() {
   return (
     <>
@@ -47,7 +63,7 @@ export function Layout() {
       <Header />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Suspense fallback={<PageFallback />}>
-          <Outlet />
+          <PageTransition />
         </Suspense>
       </main>
       <Footer />

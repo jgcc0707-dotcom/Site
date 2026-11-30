@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
 import { ProductCard, ProductCardSkeleton } from '@/components/menu/ProductCard';
 import { ProductDialog } from '@/components/menu/ProductDialog';
+import { RepeatOrder } from '@/components/cart/RepeatOrder';
 import { PageHeader } from '@/components/sections/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Section';
@@ -156,6 +157,8 @@ export default function MenuPage() {
               {menu.notice}
             </p>
           )}
+
+          <RepeatOrder className="mb-10 max-w-xl" />
 
           <p aria-live="polite" className="sr-only">
             {status === 'ready' && `${plural(filtered.length, 'produto encontrado', 'produtos encontrados')}`}
