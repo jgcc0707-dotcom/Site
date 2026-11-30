@@ -1,0 +1,106 @@
+/* Fontes de fallback com métricas ajustadas: evitam deslocamento de layout (CLS)
+   quando as fontes da marca terminam de carregar. */
+@font-face {
+  font-family: 'Bodoni Fallback';
+  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 112.8%;
+}
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 101.4%;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-h: 4.5rem;
+  }
+  html {
+    @apply bg-ink text-cream antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply min-h-screen bg-ink font-sans text-[0.97rem] leading-normal text-cream;
+  }
+  ::selection {
+    @apply bg-gold text-ink;
+  }
+  em {
+    font-style: italic;
+  }
+  /* Foco visível consistente para quem navega pelo teclado */
+  :focus-visible {
+    outline-color: theme('colors.gold.DEFAULT');
+  }
+  img {
+    color: transparent; /* evita o texto alt aparecer durante o carregamento */
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden bg-graphite-2;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-cream/[0.06] to-transparent;
+  }
+  /* Textura de grão — acabamento fotográfico sutil */
+  .grain {
+    position: relative;
+  }
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Barra de rolagem discreta em desktop */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border: 2px solid #111;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8f7449;
+  }
+}

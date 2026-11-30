@@ -1,0 +1,311 @@
+{
+  "ambiente-noturno": {
+    "width": 1325,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1325
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoYACQAPu1eqE2ppKOiNVgIATAdiWMAxkBFbX0pFgF8YR+nG8R8hk3iDY4WB//mBhQAAP74SfrtSOk359mOnfbvtP9LR8oagLy2ITI2DLSMbj7Gzyauz/P2mmj5OM8I6pksBxGXuUPaC2whbsSjyKsZ1YmT2uGRNS1k4vWactSXWboX8THEgVawAAA="
+  },
+  "ambiente-salao": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoYABAAPu1krU6ppaSiMAgBMB2JQBWADSrtaveeniBevIAA/v4U00uqishM4/mtQB+XmPfshflk8NrMXyIgOhNQg9EAIVfN8hmrWdABNKhc5i+MqoAAAA=="
+  },
+  "azeite": {
+    "width": 1441,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1441
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBQCdASoYACEAPuFeok2opSMiNVgMARAcCWIAwzQXJUDE/fZV8/47uSGMWEkSnksSOGDWk2mgAP7oZBDzZ5vbmqPhbFlcGov0b3oKs9oPFP8RC0kWE1Wa6D5wJ9Z6YLaZe+kGVfb47oz8BhvJw6yf5/JEz3eEd9ZxuAikA2mtxjb6QGigAA=="
+  },
+  "bebida-agua": {
+    "width": 1336,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1336
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBQCdASoYACQAPt1apU2opSOiOrZoARAbiWcAyngWbk4TneXMOY5+3RusGdkJzJuTDxAA/snCybE3P7DugUo7yKuxin5aFTMEwJ4G/c8rQb3wmiiU3KIWoeFxtuYrhFoY2hy2nu2+te7IZUtGMvmsmqsKlZQA"
+  },
+  "bebida-refrigerante": {
+    "width": 1600,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoYAB4APuViqE2pJiQiMAwBIByJZgDKAFfwBTS7lf6STxSWvFpd1kTyoEUwAP76W2Yr8QsUqUcPBWdbeUH3lzVkxLHIcq9KYfJmotQRFNa/+j2Y7SaNHCdyxv0q8GEgEdgAAA=="
+  },
+  "bebida-soda-limao": {
+    "width": 1333,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1333
+    ],
+    "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoYACQAPuVipk2pJaOiNVQMASAciWcAwoA5X8OCoa1Oy2em4ckAFNeqIUwAAP70GbkV1K+bL3Uk8dYutOE0hchmIGgl4bdydf/vthavS9deaH5R6PaolSs1JUFwvKAEQ8haD3WhTNM32X7pHeGjXlvvYgKaVkAA"
+  },
+  "bebida-suco": {
+    "width": 1333,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1333
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBgCdASoYACQAPu1oqU+ppaOiKqoBMB2JaAC364CB+RiGVTZ1BeqXaWou5sjTdVIypms+G0a2oV1WgjlqjwAA/u6hlqSx1+mFnn6OTrJPhELVO+/dQy1YUyaktbE8hAXIdJb6jPZ+b/QJVcQjFq6c9TDtrV+8gmRGLWxkykRrBCl8eQ5w9JkA2okIxJwl9q3BD1ehzA+mo5CIMyfV3OG6nSX4AAAA"
+  },
+  "chocolate": {
+    "width": 1333,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1333
+    ],
+    "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBgCdASoYACQAPu1kq04ppaQiKqwBMB2JYwDLaEXtSGE+JMlpr5wZynBdmF+9jUSvxRW6z+RUJi/E+eAA/vhNZTynIHNNY+q+69hlBxBC6RFfQ+mXiEglMoo/mt8FZXl3eiwG1EK8/d0FVhwiP1UfNiC4Pjx/vNp9hWqgAAA="
+  },
+  "fatia-mao": {
+    "width": 1333,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1333
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBQCdASoYACQAPuVeqE2pJSQiMAqpIByJYwC3uAksDHBiOQGbBxfjIH6SchET/S2ALobHAADNMpzm2j63BW+RwKp1ML+LZpMU2Gex2cL+pPMZcA+cuLBuN64FsJecNWqkRraWetBQq0nSObW7fKXyW7E3EwI72f/oTKCyNeni7GT3xlTSyg0NyP602uYsaLozOZtuAAA="
+  },
+  "fatia-vapor": {
+    "width": 1125,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBQCdASoYACsAPtFYpU2oJaOiNUwBABoJQBlAArKkMUDZtJPRpfBm1ZZqXBn3LxAIhCxtQAD88jScDEXKSWQkdSL8cWF13rCLTII2yjRNOqd2j716sOKwrJTsqCFeZO0zj0p3J6/qCR/tstGKn5mXKFFpLxrzT4ZeVzHjP1jIHowW9FEtL2EL+6udmOQ2T6iAAA=="
+  },
+  "gorgonzola": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoYABAAPu1mqk2ppaQiMAgBMB2JYwDA3GlheELX5Eka1lYAAP74tOfpJ5DAJ6u/TXnGdN1mPb19TXReuveAAAAA"
+  },
+  "hero-forno-a-lenha": {
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JYgCdMoMljDfuO5pbiM4la4VQAP70MlasJXTDuaH2XD82Vh/NvGENUXqPfmjT+Fbur4IHHEtmk26MLDG2bW3F7EoxmJLkt6RdRwlgAAA="
+  },
+  "margherita-detalhe": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoYABIAPuVepU2pJSOiMAwBIByJZgCxHxyBSCxdzjxtCof8Y2bkRAAA/ZtX7GC4yALU00qqOVJhpQplK6tGIgG+qNnpjvtouDMtwbGT0MoOEqKOZgR8uxHZXvvtuFXgbXB4TsBmatePfyhNL4bUjjRlMAA="
+  },
+  "margherita-farinha": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JYgCw7BonC8IPe20ZiU23IbQwAP7o8ENm2u2wd9oTSAUMKbdOb1+Ca+2L0vQHh0zPe+1TIqCo20tI4Pka8Fm/+bW4QRoIAAA="
+  },
+  "margherita-napoletana": {
+    "width": 1600,
+    "height": 1235,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwBACdASoYABIAPu1iqE2ppaOiMBgMATAdiWYAnTMhgX1cPA+oi5nm4LS8BSDQEoQA/kfhsITl3nyNpdQaJApfScr1x430BeaKaKXffufQY0TRrEDbd/xwi1drj1oMmcT8ocXjuTTrTt0gZf/umcEak/1y/ihkAAA="
+  },
+  "massa-bolas": {
+    "width": 1333,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1333
+    ],
+    "placeholder": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAQBgCdASoYACQAPu1mrE4ppaSiKqwBMB2JQBadAsKE5263jvtJvISFyoCyFHTfeaOzQFXcjCZxpwAA/u6dV96WGyWtAlYHE2nVHKWP4Gld4aXa7SyDWVo1F4jM/nnqEXntSX+hAvcht/yfSD/PdP1hO4d7+WPWeCq0ECS9v9HLEq2tOrksG0EF75z7OaCvJW4tGaUZ6lcTZ6Rz2ZyPmZpbh0lCPJtrDNpA0eea8G4WD0CX9Z75oDMgAAA="
+  },
+  "pizza-borda-tostada": {
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwBACdASoYABAAPu1kqU2ppaOiMAgBMB2JaACdMoRwJoK8AAk4eeoWBUGAE6inVgAA/IaK/5hPQe45yOE9IO/Q27AitW4xpUxw7rJwtgj3b/7LLmHb0JZvH4iGQMXbFi27K2bC/wz2nhYLp6wAAA=="
+  },
+  "pizza-cogumelos": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JagCdMoACaFqwN9P9uBYago+AAP65R8gRHHkUpyNaf9sNkp4bxSYpX54QEk8yxYUlIul17yOvMwskSB2KrPcQ9PsMVwAA"
+  },
+  "pizza-colorida": {
+    "width": 1600,
+    "height": 1933,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBQCdASoYAB0APu1mqU2ppaQiMAgBMB2JbACdOUE4AAw90xwpOzo+3ECd1siT2CaosVjh4zcEgAD+2lubpeniBV8XYpSRjnYIxE2Omu8v2NzBJ7Pv810LcdARy1hNU1LLS5H/pnstvgVETgJ5XREc1kEeEQMKe/F8ZxKx5l86dysGO+JCUAAA"
+  },
+  "pizza-fatiada-tabua": {
+    "width": 1600,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBQCdASoYABgAPu1krE4ppaSiKA1RMB2JYgCdMswBOVNiXyumt09h35Z2CvVxtNrhbiugAP7p1Y7F6FILk+Q0NUDQP1U9TXFkipqUKixBKyLHruHS8jMON6wiQRzGVk3cgA8SEVDNQ2GCPx6TToGmRXUFAAAA"
+  },
+  "pizza-folhas-burrata": {
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1500
+    ],
+    "placeholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADQBQCdASoYACAAPu1orU2ppqSiMAgBMB2JYgC7IKnC+QroBZcoHsjB6m5ScdjNPf4uQI4NkNlgAP7pI1X/DKzvmzDd1oZGcXV2vpqxfcc000byjzP37HBL7eduCOYo65ShmTXd/lc9SQ/98RwT5ABZreHAi5gCTv2r1wShPEpdN9Ws0Es6VfHNPBTiiH5r6EdFNsOrzjlJIfeXnJ376mwKoxV5KVFXewdL34M80g4O5gBA7yRlVnOLgoAAAA=="
+  },
+  "pizza-folhas-escura": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoYAA0ALrV2u12jqampiYC0SxgABdo7UEI7Jr0xzIAA/vd9h+J+068XJo896MP4hn4heQZuioA8AAAA"
+  },
+  "pizza-ovo-azeitonas": {
+    "width": 922,
+    "height": 2000,
+    "widths": [
+      480,
+      922
+    ],
+    "placeholder": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAAAwBwCdASoYADQAPslSo02npKOiN+wA8BkJYgDHY3CtQG4AOX9RLACTOYDwrnRi7VzVgH+jmoZUmhUtDR759a6bbgAA/vdyp9HhOisLI2wCxthq0iU+DvhoeEfdpwy8fm04sG2TgUy25PsfU0BIHoHrpRD4x6VIP1No0V8Qv3CrhL17nHiXB6qsKHjwK/3BnQ59aWt9cM/zeTuTZswAkfddQpP1VCCobliftlA5eqkrW4KzpBtLgQGqLdVdCFepl/Hl5kc4/4ZfeAJcf5gGIPgvl4K1mVnYX8BKMge825RH+PNThAAAAA=="
+  },
+  "pizza-pepperoni": {
+    "width": 1600,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwBACdASoYABgAPu1oq08ppiOiKA1RMB2JbACxHoR+AA7nICQ/KYoQ6eXfLMPtHYAA/RxqIKRcFgv12JWjP9ey+1wJlXuhtR5XmYtlnQFNHYXHvcUINCZRDfSoLEP6XH+GhFivNzunp8fH+SLwDa68XABAAA=="
+  },
+  "pizza-queijos": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JbACdABEXpSc5CSh3nKQAAP6NHwGMgzHgLn3sejWDU319yN4BDPI53pUqvQoqvQ6VIuPptcvEmhLQn+WAWky56Y/0KQnCAAA="
+  },
+  "pizza-rucula": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JbACdL1yFLTTU1jbAAAD8pTYqzB9aoykzhBjeALmyPZcQidbhAAPJtkAu2k2teL2Fg/hMy94rFp2K/85V3XYz/lZmTXX4szV/pyYwAAA="
+  },
+  "pizza-tomates-rusticos": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdACPwQP+y0ZJ75AAA/s1PL8kZKf4AWSAH8pBjFhu77muns0eDUbQYXAiFLyJfK/ZaWj8hGuTeKbmQAA=="
+  },
+  "queijo-curado": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYABAAPu1kq04ppaQiMAgBMB2JYwDDNCHXa1SYj0X+LauQEagA/vNx3UFhPajtU9lkl9PPHjSgJaH522eTs3C+Phc5Y50+c5L4D+s9h/TFxL5kFBm+z+kryvgAAA=="
+  },
+  "queijo-derretendo": {
+    "width": 1335,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1335
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASoYACQAPt1apE2opSOiOrZoARAbiWQAxyb2x+P2PcMzJSl+iuXlKV2o7kruQxGZAAD++b2eCeqmRnXZaxnqxyJLUWz+LyKkJRmy/FAoNaOKdxxW9eULl3comDKhvghkqyl7OzUflWEQ/9pKN+LnwSG1cJQ0SOl6cp1q9OXhqO/cP3tedAxRgBln4m9k+R1KfVVGy68A20w23x2ND6AAAA=="
+  },
+  "tomates": {
+    "width": 1390,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1390
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBgCdASoYACMAPtVYn02oJSKiNUwBABqJZgBV0AoqyFxN3qR97u2YnP5HEBeKaipUqLnUMhDsSS3AAP72gx/2xeYE6ctE8911jFL91TY83jsq7HZ3Og9LMqXe/ISASbOLWGBGVab/xVLq//Uo4hyAZSCkkV7L0i3jqASm+SXqNjePb7+BHRTldurFv1ap5sxyj+dkeP7fZjR+gAA="
+  },
+  "trigo-pao": {
+    "width": 1600,
+    "height": 1065,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPu1yrU+pp6QiMAgBMB2JQBOgBA2G90I9hvJ6NE7AAP7s15+iUoj9KM37neLaXCr0RfRkYxB+FuZ0VFyom+1PmZHpw6sx6HYJKgRXX5oAAAA="
+  }
+}

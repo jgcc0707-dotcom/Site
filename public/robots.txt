@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.tramontipizzadelivery.com.br/sitemap.xml

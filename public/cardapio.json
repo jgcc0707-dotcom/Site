@@ -1,0 +1,362 @@
+{
+  "status": "exemplo",
+  "updatedAt": "2026-11-30",
+  "notice": "Cardápio de demonstração: produtos, ingredientes e valores são ilustrativos e serão substituídos pelo cardápio oficial da Tramonti.",
+  "categories": [
+    {
+      "id": "tradicionais",
+      "name": "Pizzas Tradicionais",
+      "description": "Os clássicos, assados no forno a lenha."
+    },
+    {
+      "id": "especiais",
+      "name": "Pizzas Especiais",
+      "description": "Combinações da casa."
+    },
+    {
+      "id": "doces",
+      "name": "Pizzas Doces",
+      "description": "Para fechar a noite."
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "description": "Para acompanhar."
+    }
+  ],
+  "products": [
+    {
+      "id": "margherita",
+      "category": "tradicionais",
+      "name": "Margherita",
+      "description": "Exemplo de item: o clássico italiano de molho de tomate, muçarela e manjericão.",
+      "ingredients": [
+        "Molho de tomate",
+        "Muçarela",
+        "Manjericão",
+        "Azeite"
+      ],
+      "image": "margherita-napoletana",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [
+        "vegetariana"
+      ],
+      "featured": true
+    },
+    {
+      "id": "calabresa",
+      "category": "tradicionais",
+      "name": "Calabresa",
+      "description": "Exemplo de item: calabresa fatiada com cebola.",
+      "ingredients": [
+        "Molho de tomate",
+        "Muçarela",
+        "Calabresa",
+        "Cebola"
+      ],
+      "image": "pizza-pepperoni",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
+      "id": "portuguesa",
+      "category": "tradicionais",
+      "name": "Portuguesa",
+      "description": "Exemplo de item: presunto, ovos, cebola e azeitonas.",
+      "ingredients": [
+        "Molho de tomate",
+        "Muçarela",
+        "Presunto",
+        "Ovo",
+        "Cebola",
+        "Azeitona"
+      ],
+      "image": "pizza-ovo-azeitonas",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
+      "id": "quatro-queijos",
+      "category": "tradicionais",
+      "name": "Quatro Queijos",
+      "description": "Exemplo de item: combinação de quatro queijos.",
+      "ingredients": [
+        "Molho de tomate",
+        "Muçarela",
+        "Provolone",
+        "Parmesão",
+        "Gorgonzola"
+      ],
+      "image": "pizza-queijos",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [
+        "vegetariana"
+      ],
+      "featured": false
+    },
+    {
+      "id": "rucula-tomate-seco",
+      "category": "especiais",
+      "name": "Rúcula com Tomate Seco",
+      "description": "Exemplo de item: rúcula fresca finalizada após o forno.",
+      "ingredients": [
+        "Molho de tomate",
+        "Muçarela",
+        "Tomate seco",
+        "Rúcula"
+      ],
+      "image": "pizza-rucula",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [
+        "vegetariana"
+      ],
+      "featured": true
+    },
+    {
+      "id": "burrata",
+      "category": "especiais",
+      "name": "Burrata e Manjericão",
+      "description": "Exemplo de item: burrata adicionada na saída do forno.",
+      "ingredients": [
+        "Molho de tomate",
+        "Burrata",
+        "Manjericão",
+        "Azeite"
+      ],
+      "image": "pizza-folhas-burrata",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [
+        "vegetariana"
+      ],
+      "featured": true
+    },
+    {
+      "id": "funghi",
+      "category": "especiais",
+      "name": "Funghi",
+      "description": "Exemplo de item: cogumelos salteados.",
+      "ingredients": [
+        "Molho de tomate",
+        "Muçarela",
+        "Cogumelos",
+        "Cebola roxa"
+      ],
+      "image": "pizza-cogumelos",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [
+        "vegetariana"
+      ],
+      "featured": false
+    },
+    {
+      "id": "chocolate",
+      "category": "doces",
+      "name": "Chocolate",
+      "description": "Exemplo de item: chocolate ao leite derretido.",
+      "ingredients": [
+        "Chocolate ao leite"
+      ],
+      "image": "chocolate",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [],
+      "featured": true
+    },
+    {
+      "id": "romeu-e-julieta",
+      "category": "doces",
+      "name": "Romeu e Julieta",
+      "description": "Exemplo de item: goiabada com queijo.",
+      "ingredients": [
+        "Muçarela",
+        "Goiabada"
+      ],
+      "image": "queijo-curado",
+      "sizes": [
+        {
+          "id": "media",
+          "label": "Média",
+          "detail": "6 fatias",
+          "price": null
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "detail": "8 fatias",
+          "price": null
+        }
+      ],
+      "tags": [],
+      "featured": false
+    },
+    {
+      "id": "refrigerante-lata",
+      "category": "bebidas",
+      "name": "Refrigerante lata",
+      "description": "Exemplo de item: consulte os sabores disponíveis.",
+      "ingredients": [],
+      "image": "bebida-refrigerante",
+      "sizes": [
+        {
+          "id": "lata",
+          "label": "Lata",
+          "detail": "350 ml",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "refrigerante-2l",
+      "category": "bebidas",
+      "name": "Refrigerante 2 litros",
+      "description": "Exemplo de item: consulte os sabores disponíveis.",
+      "ingredients": [],
+      "image": "bebida-soda-limao",
+      "sizes": [
+        {
+          "id": "2l",
+          "label": "Garrafa",
+          "detail": "2 L",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "suco",
+      "category": "bebidas",
+      "name": "Suco",
+      "description": "Exemplo de item: consulte os sabores disponíveis.",
+      "ingredients": [],
+      "image": "bebida-suco",
+      "sizes": [
+        {
+          "id": "copo",
+          "label": "Copo",
+          "detail": "500 ml",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "agua",
+      "category": "bebidas",
+      "name": "Água mineral",
+      "description": "Exemplo de item: com ou sem gás.",
+      "ingredients": [],
+      "image": "bebida-agua",
+      "sizes": [
+        {
+          "id": "garrafa",
+          "label": "Garrafa",
+          "detail": "500 ml",
+          "price": null
+        }
+      ]
+    }
+  ]
+}
