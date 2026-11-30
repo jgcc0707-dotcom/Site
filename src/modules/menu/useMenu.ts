@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Menu } from './types';
 import { parseMenu } from './validate';
+import { asset } from '@/lib/asset';
 
 /** O cardápio vive em /public/cardapio.json e pode ser atualizado sem recompilar o site. */
-export const MENU_URL = '/cardapio.json';
+export const MENU_URL = asset('cardapio.json');
 
 type State =
   | { status: 'loading'; menu: null; error: null }

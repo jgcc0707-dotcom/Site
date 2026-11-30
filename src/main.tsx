@@ -7,17 +7,20 @@ import { MotionConfig } from 'framer-motion';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { ToastProvider } from '@/components/ui/Toast';
 import { CartProvider } from '@/modules/cart/CartContext';
 
 const root = document.getElementById('root')!;
 
+// VITE_ROUTER=memory: navegação interna sem alterar a URL (prévias embutidas em iframe).
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
+
 const app = (
   <StrictMode>
     <HelmetProvider>
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <MotionConfig reducedMotion="user">
           <ToastProvider>
             <CartProvider>
@@ -25,7 +28,7 @@ const app = (
             </CartProvider>
           </ToastProvider>
         </MotionConfig>
-      </BrowserRouter>
+      </Router>
     </HelmetProvider>
   </StrictMode>
 );

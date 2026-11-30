@@ -38,6 +38,7 @@ export function CartDrawer() {
   const [customer, setCustomer] = useState<CustomerDetails>(emptyCustomer);
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [confirmClear, setConfirmClear] = useState(false);
+  const [popupBlocked, setPopupBlocked] = useState(false);
   const body = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -109,7 +110,8 @@ export function CartDrawer() {
     // daria para detectar bloqueio de pop-up. O opener é anulado manualmente.
     const win = window.open(url, '_blank');
     if (win) win.opener = null;
-    else window.location.href = url; // pop-up bloqueado: segue na mesma aba
+    // Pop-up bloqueado: o cliente continua no site e a próxima tela traz o link direto.
+    setPopupBlocked(!win);
     setStep('enviado');
   };
 
@@ -167,8 +169,9 @@ export function CartDrawer() {
               </span>
               <p className="mt-8 font-display text-3xl text-cream">Quase lá!</p>
               <p className="mt-4 max-w-sm text-cream/70">
-                Abrimos o WhatsApp com o seu pedido já formatado. Toque em <strong className="text-cream">enviar</strong> na conversa —
-                a Tramonti confirma disponibilidade, taxa de entrega e tempo de preparo por lá.
+                {popupBlocked ? 'Seu pedido está pronto. Toque no botão abaixo para abrir o WhatsApp' : 'Abrimos o WhatsApp com o seu pedido já formatado'}{' '}
+                e toque em <strong className="text-cream">enviar</strong> na conversa. A Tramonti confirma disponibilidade, taxa de entrega e
+                tempo de preparo por lá.
               </p>
               <div className="mt-10 flex w-full flex-col gap-3">
                 <a
@@ -177,9 +180,13 @@ export function CartDrawer() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-cream/25 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-cream transition hover:border-gold hover:text-gold"
+                  className={
+                    popupBlocked
+                      ? 'inline-flex h-14 items-center justify-center gap-2 bg-wine text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-cream transition hover:bg-wine-bright'
+                      : 'inline-flex h-12 items-center justify-center gap-2 border border-cream/25 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-cream transition hover:border-gold hover:text-gold'
+                  }
                 >
-                  <WhatsAppIcon className="h-4 w-4" /> Abrir o WhatsApp novamente
+                  <WhatsAppIcon className="h-4 w-4" /> {popupBlocked ? 'Abrir o WhatsApp com o pedido' : 'Abrir o WhatsApp novamente'}
                 </a>
                 <Button
                   onClick={() => {

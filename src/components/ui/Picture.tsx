@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import manifest from '@/data/images.generated.json';
 import { cn } from '@/lib/format';
 import { Emblem } from '@/components/brand/Emblem';
+import { asset } from '@/lib/asset';
 
 type Entry = { width: number; height: number; widths: number[]; placeholder: string };
 const images = manifest as Record<string, Entry>;
@@ -12,7 +13,7 @@ export const imageUrl = (key: string, width = 1200, format: 'webp' | 'avif' = 'w
   const e = images[key];
   if (!e) return key;
   const w = e.widths.reduce((best, cur) => (Math.abs(cur - width) < Math.abs(best - width) ? cur : best));
-  return `/images/${key}-${w}.${format}`;
+  return asset(`images/${key}-${w}.${format}`);
 };
 
 interface PictureProps {
@@ -52,8 +53,8 @@ export function Picture({ src, alt, sizes = '100vw', priority, fill, className, 
     style.backgroundPosition = 'center';
   }
 
-  const srcSet = (fmt: string) => entry?.widths.map((w) => `/images/${src}-${w}.${fmt} ${w}w`).join(', ');
-  const fallbackSrc = entry ? `/images/${src}-${entry.widths[Math.min(1, entry.widths.length - 1)]}.webp` : src;
+  const srcSet = (fmt: string) => entry?.widths.map((w) => `${asset(`images/${src}-${w}.${fmt}`)} ${w}w`).join(', ');
+  const fallbackSrc = entry ? asset(`images/${src}-${entry.widths[Math.min(1, entry.widths.length - 1)]}.webp`) : src;
 
   return (
     <div

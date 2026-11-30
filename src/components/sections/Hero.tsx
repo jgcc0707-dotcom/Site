@@ -11,10 +11,11 @@ import { WhatsAppIcon } from '@/components/ui/icons';
 import { Picture } from '@/components/ui/Picture';
 import { site } from '@/config/site';
 import { whatsappContactUrl } from '@/modules/cart/whatsapp';
+import { asset } from '@/lib/asset';
 
 const HERO = 'hero-forno-a-lenha';
 const heroSrcSet = (manifest as Record<string, { widths: number[] }>)[HERO].widths
-  .map((w) => `/images/${HERO}-${w}.avif ${w}w`)
+  .map((w) => `${asset(`images/${HERO}-${w}.avif`)} ${w}w`)
   .join(', ');
 
 /** Selo circular giratório — elemento gráfico autoral. */

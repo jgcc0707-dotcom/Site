@@ -7,6 +7,7 @@ const BG_SIZES = '(max-width: 767px) 320px, 100vw';
 import { Link } from 'react-router-dom';
 import { Picture } from '@/components/ui/Picture';
 import { Container } from '@/components/ui/Section';
+import { asset } from '@/lib/asset';
 
 /** Cabeçalho editorial das páginas internas, com foto e breadcrumb. */
 export function PageHeader({
@@ -28,7 +29,7 @@ export function PageHeader({
 }) {
   const enter = (d: number) => ({ style: { animationDelay: `${d}s` } });
   const widths = (manifest as Record<string, { widths: number[] }>)[image]?.widths ?? [];
-  const srcset = widths.map((w) => `/images/${image}-${w}.avif ${w}w`).join(', ');
+  const srcset = widths.map((w) => `${asset(`images/${image}-${w}.avif`)} ${w}w`).join(', ');
   return (
     <header className={`relative isolate flex items-end overflow-hidden bg-ink ${compact ? 'min-h-[52svh] lg:min-h-[58vh]' : 'min-h-[68svh] lg:min-h-[76vh]'}`}>
       {srcset && (
