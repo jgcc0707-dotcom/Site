@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Texta
 import { cn } from '@/lib/format';
 
 const control =
-  'w-full border bg-graphite/60 px-4 py-3 text-[0.95rem] text-cream placeholder:text-cream/45 transition duration-300 ease-lux focus:border-gold focus:bg-graphite focus:outline-none focus:ring-1 focus:ring-gold';
+  'w-full border bg-graphite/60 px-4 py-3 text-[0.95rem] text-cream placeholder:text-cream/45 transition duration-300 ease-lux focus:border-flame focus:bg-graphite focus:outline-none focus:ring-1 focus:ring-flame';
 
 interface FieldShellProps {
   label: string;
@@ -104,8 +104,8 @@ export function ChoiceGroup<T extends string>({
             <label
               key={o.value}
               className={cn(
-                'relative flex min-h-11 cursor-pointer items-center gap-2 border px-4 py-2 text-sm transition duration-300 ease-lux has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold',
-                checked ? 'border-gold bg-gold/10 text-gold' : 'border-cream/15 text-cream/75 hover:border-cream/40',
+                'relative flex min-h-11 cursor-pointer items-center gap-2 border px-4 py-2 text-sm transition duration-300 ease-lux has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-flame',
+                checked ? 'border-flame bg-flame/10 text-flame' : 'border-cream/15 text-cream/75 hover:border-cream/40',
               )}
             >
               <input

@@ -39,14 +39,14 @@ export function HoursList({ compact, className }: { compact?: boolean; className
     return (
       <div className={cn('text-cream/75', className)}>
         <p className="flex gap-3">
-          <Clock className="mt-1 h-4 w-4 shrink-0 text-gold" strokeWidth={1.6} />
+          <Clock className="mt-1 h-4 w-4 shrink-0 text-flame" strokeWidth={1.6} />
           <span>
             Consulte nossos horários de atendimento pelo{' '}
-            <a href={site.phone.href} className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+            <a href={site.phone.href} className="text-flame underline decoration-flame/40 underline-offset-4 hover:decoration-flame">
               telefone
             </a>{' '}
             ou{' '}
-            <a href={whatsappContactUrl('Olá! Qual o horário de funcionamento hoje?')} target="_blank" rel="noopener noreferrer" className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+            <a href={whatsappContactUrl('Olá! Qual o horário de funcionamento hoje?')} target="_blank" rel="noopener noreferrer" className="text-flame underline decoration-flame/40 underline-offset-4 hover:decoration-flame">
               WhatsApp
             </a>
             .
@@ -64,7 +64,7 @@ export function HoursList({ compact, className }: { compact?: boolean; className
         {days.map((d) => (
           <div
             key={d.day}
-            className={cn('flex justify-between gap-6 py-2.5', today === d.day ? 'text-gold' : 'text-cream/75')}
+            className={cn('flex justify-between gap-6 py-2.5', today === d.day ? 'text-flame' : 'text-cream/75')}
           >
             <dt>
               {compact ? d.name.replace('-feira', '') : d.name}

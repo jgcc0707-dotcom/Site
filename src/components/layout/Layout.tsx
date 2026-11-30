@@ -29,7 +29,7 @@ function ScrollManager() {
 function PageFallback() {
   return (
     <div className="flex min-h-[100svh] items-center justify-center bg-ink" aria-busy="true" aria-label="Carregando página">
-      <span className="h-10 w-10 animate-spin rounded-full border border-gold/20 border-t-gold" />
+      <span className="h-10 w-10 animate-spin rounded-full border border-flame/20 border-t-flame" />
     </div>
   );
 }
@@ -39,7 +39,7 @@ export function Layout() {
     <>
       <a
         href="#conteudo"
-        className="fixed left-4 top-4 z-[100] -translate-y-24 bg-gold px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-ink transition focus:translate-y-0 focus:outline-none"
+        className="fixed left-4 top-4 z-[100] -translate-y-24 bg-flame px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-ink transition focus:translate-y-0 focus:outline-none"
       >
         Pular para o conteúdo
       </a>

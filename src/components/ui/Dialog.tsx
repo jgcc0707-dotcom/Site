@@ -108,9 +108,9 @@ export function Dialog({ open, onClose, title, variant = 'sheet', children, clas
             className={cn(
               'relative flex flex-col bg-ink text-cream outline-none',
               variant === 'drawer' &&
-                'h-full w-full border-l border-gold/15 shadow-[-30px_0_80px_-20px_rgba(0,0,0,0.8)] sm:max-w-[30rem]',
+                'h-full w-full border-l border-flame/15 shadow-[-30px_0_80px_-20px_rgba(0,0,0,0.8)] sm:max-w-[30rem]',
               variant === 'sheet' &&
-                'max-h-[92dvh] w-full rounded-t-[1.25rem] border-t border-gold/20 md:max-h-[88vh] md:w-[min(58rem,100%)] md:rounded-none md:border',
+                'max-h-[92dvh] w-full rounded-t-[1.25rem] border-t border-flame/20 md:max-h-[88vh] md:w-[min(58rem,100%)] md:rounded-none md:border',
               variant === 'fullscreen' && 'h-full w-full bg-ink/95',
               className,
             )}

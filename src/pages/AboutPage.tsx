@@ -9,8 +9,8 @@ import { breadcrumbSchema } from '@/lib/schema';
 
 /**
  * Página editorial "A Casa".
- * O texto se limita aos diferenciais divulgados pela Tramonti (forno a lenha e
- * massa de longa fermentação) — sem datas, histórias ou certificações não confirmadas.
+ * O texto se limita aos diferenciais divulgados pela Tramonti (forno a lenha,
+ * massa de longa fermentação e molho de tomate artesanal) — sem datas, histórias ou certificações não confirmadas.
  * Quando a casa fornecer sua história oficial, ela pode ser inserida na seção "Manifesto".
  */
 const chapters = [
@@ -40,6 +40,19 @@ const chapters = [
     detail: 'trigo-pao',
     detailAlt: 'Trigo e pão rústico',
   },
+  {
+    numeral: 'III',
+    eyebrow: 'O sabor',
+    title: 'Molho de tomate artesanal',
+    paragraphs: [
+      'Entre a massa e a cobertura existe o molho, e é ele que dá o tom de cada pizza. Na Tramonti, o molho de tomate é artesanal.',
+      'É o tipo de detalhe que não aparece na foto, mas aparece no sabor: o tomate em primeiro plano, equilibrando o queijo e os ingredientes de cima.',
+    ],
+    image: 'tomates',
+    alt: 'Tomates maduros e brilhantes em fundo escuro',
+    detail: 'margherita-detalhe',
+    detailAlt: 'Detalhe de pizza com molho de tomate e manjericão',
+  },
 ];
 
 export default function AboutPage() {
@@ -48,7 +61,7 @@ export default function AboutPage() {
       <Seo
         title="A Casa"
         path="/a-casa"
-        description="Forno a lenha e massa de longa fermentação: conheça os cuidados que definem as pizzas da Tramonti Pizza Delivery, em Presidente Prudente – SP."
+        description="Forno a lenha, massa de longa fermentação e molho de tomate artesanal: os cuidados que definem as pizzas da Tramonti Pizza Delivery, em Presidente Prudente – SP."
         image="massa-bolas"
         jsonLd={breadcrumbSchema([
           { name: 'Início', path: '/' },
@@ -60,10 +73,10 @@ export default function AboutPage() {
         eyebrow="A Tramonti"
         title={
           <>
-            Fogo, massa <em className="text-gold-soft">e tempo.</em>
+            Fogo, massa <em className="text-flame-soft">e molho.</em>
           </>
         }
-        lead="Os dois cuidados que guiam cada pizza que sai da nossa cozinha."
+        lead="Os três cuidados que guiam cada pizza que sai da nossa cozinha."
         image="pizza-folhas-escura"
         imageAlt="Pizza de massa fina com folhas verdes sobre fundo escuro"
       />
@@ -74,8 +87,9 @@ export default function AboutPage() {
           <Reveal className="mx-auto max-w-4xl text-center">
             <Ornament />
             <p className="mt-10 text-balance font-display text-[1.75rem] font-normal leading-[1.25] text-cream sm:text-[2.6rem] sm:leading-[1.2]">
-              Uma boa pizza não tem atalhos. Ela pede <em className="text-gold-soft">fogo de lenha</em> e{' '}
-              <em className="text-gold-soft">massa que descansou o tempo certo</em> — e é assim que a Tramonti faz.
+              Uma boa pizza não tem atalhos. Ela pede <em className="text-flame-soft">fogo de lenha</em>,{' '}
+              <em className="text-flame-soft">massa que descansou o tempo certo</em> e{' '}
+              <em className="text-flame-soft">molho artesanal</em>. É assim que a Tramonti faz.
             </p>
             <Ornament className="mt-10" />
           </Reveal>
@@ -93,7 +107,7 @@ export default function AboutPage() {
                 </div>
               </Reveal>
               <Reveal delay={0.12} className="lg:col-span-5">
-                <span aria-hidden className="font-display text-[7rem] italic leading-none text-gold/25 sm:text-[9rem]">
+                <span aria-hidden className="font-display text-[7rem] italic leading-none text-flame/25 sm:text-[9rem]">
                   {c.numeral}
                 </span>
                 <Eyebrow className="-mt-4">{c.eyebrow}</Eyebrow>
@@ -116,12 +130,12 @@ export default function AboutPage() {
       <section className="bg-cream py-24 text-center text-ink sm:py-32">
         <Container>
           <Reveal>
-            <Eyebrow className="justify-center text-wine">Hora de pedir</Eyebrow>
+            <Eyebrow className="justify-center text-brand">Hora de pedir</Eyebrow>
             <h2 className="mx-auto mt-6 max-w-3xl text-balance font-display text-[2.2rem] font-normal leading-[1.06] sm:text-5xl">
-              Agora que você conhece o processo, <em className="text-wine">prove o resultado.</em>
+              Agora que você conhece o processo, <em className="text-brand">prove o resultado.</em>
             </h2>
             <div className="mt-12 flex justify-center">
-              <ButtonLink to="/cardapio" variant="wine" size="lg" className="focus-visible:ring-offset-cream">
+              <ButtonLink to="/cardapio" variant="green" size="lg" className="focus-visible:ring-offset-cream">
                 Explorar cardápio
               </ButtonLink>
             </div>

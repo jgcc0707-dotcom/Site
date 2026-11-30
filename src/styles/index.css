@@ -35,14 +35,14 @@
     @apply min-h-screen bg-ink font-sans text-[0.97rem] leading-normal text-cream;
   }
   ::selection {
-    @apply bg-gold text-ink;
+    @apply bg-flame text-ink;
   }
   em {
     font-style: italic;
   }
   /* Foco visível consistente para quem navega pelo teclado */
   :focus-visible {
-    outline-color: theme('colors.gold.DEFAULT');
+    outline-color: theme('colors.flame.DEFAULT');
   }
   img {
     color: transparent; /* evita o texto alt aparecer durante o carregamento */
@@ -101,6 +101,6 @@
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #8f7449;
+    background: #9E1B2B;
   }
 }

@@ -15,7 +15,7 @@ export function ProductCard({ product, onSelect }: { product: Product; onSelect:
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col bg-graphite/40 ring-1 ring-cream/[0.06] transition duration-500 ease-lux hover:bg-graphite/80 hover:ring-gold/30',
+        'group relative flex h-full flex-col bg-graphite/40 ring-1 ring-cream/[0.06] transition duration-500 ease-lux hover:bg-graphite/80 hover:ring-flame/30',
         unavailable && 'opacity-60',
       )}
     >
@@ -34,7 +34,7 @@ export function ProductCard({ product, onSelect }: { product: Product; onSelect:
           </span>
         )}
         {unavailable && (
-          <span className="absolute right-4 top-4 bg-wine px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-cream">
+          <span className="absolute right-4 top-4 bg-brand px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-cream">
             Indisponível
           </span>
         )}
@@ -47,7 +47,7 @@ export function ProductCard({ product, onSelect }: { product: Product; onSelect:
             type="button"
             onClick={() => onSelect(product)}
             disabled={unavailable}
-            className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold"
+            className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-flame"
           >
             {product.name}
           </button>
@@ -61,11 +61,11 @@ export function ProductCard({ product, onSelect }: { product: Product; onSelect:
             <p className="text-[0.62rem] uppercase tracking-[0.2em] text-cream/65">
               {product.sizes.length > 1 ? product.sizes.map((s) => s.label).join(' · ') : product.sizes[0]?.label}
             </p>
-            <p className="mt-1 font-semibold text-gold">{priceRange(product)}</p>
+            <p className="mt-1 font-semibold text-flame">{priceRange(product)}</p>
           </div>
           <span
             aria-hidden
-            className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold/50 text-gold transition duration-500 ease-lux group-hover:rotate-90 group-hover:bg-gold group-hover:text-ink"
+            className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-flame/50 text-flame transition duration-500 ease-lux group-hover:rotate-90 group-hover:bg-flame group-hover:text-ink"
           >
             <Plus className="h-5 w-5" strokeWidth={1.6} />
           </span>

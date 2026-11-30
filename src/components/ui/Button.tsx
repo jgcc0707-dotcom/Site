@@ -2,18 +2,18 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
 import { cn } from '@/lib/format';
 
-type Variant = 'primary' | 'outline' | 'ghost' | 'wine';
+type Variant = 'primary' | 'outline' | 'ghost' | 'green';
 type Size = 'md' | 'lg' | 'sm';
 
 const base =
-  'group relative inline-flex select-none items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap font-sans font-semibold uppercase tracking-[0.2em] transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-lux focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45';
+  'group relative inline-flex select-none items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap font-sans font-semibold uppercase tracking-[0.2em] transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-lux focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45';
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-gold text-ink hover:bg-gold-soft shadow-[0_10px_30px_-12px_rgba(198,163,106,0.6)] hover:shadow-[0_16px_40px_-14px_rgba(198,163,106,0.75)]',
-  wine: 'bg-wine text-cream hover:bg-wine-bright shadow-[0_10px_30px_-12px_rgba(121,31,43,0.8)]',
-  outline: 'border border-cream/35 text-cream hover:border-gold hover:text-gold backdrop-blur-sm',
-  ghost: 'text-cream/80 hover:text-gold',
+    'bg-brand text-cream ring-1 ring-inset ring-cream/15 hover:bg-brand-bright shadow-[0_12px_32px_-12px_rgba(158,27,43,0.85)] hover:shadow-[0_18px_44px_-14px_rgba(184,36,58,0.9)]',
+  green: 'bg-basil text-cream ring-1 ring-inset ring-cream/15 hover:bg-basil-light shadow-[0_12px_32px_-12px_rgba(31,74,51,0.9)]',
+  outline: 'border border-cream/35 text-cream hover:border-flame hover:text-flame backdrop-blur-sm',
+  ghost: 'text-cream/80 hover:text-flame',
 };
 
 const sizes: Record<Size, string> = {

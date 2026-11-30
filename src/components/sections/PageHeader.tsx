@@ -39,7 +39,7 @@ export function PageHeader({
       )}
       <Picture src={image} alt={imageAlt} priority fill sizes={BG_SIZES} className="-z-10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/35" />
-      <div aria-hidden className="pointer-events-none absolute inset-3 border border-gold/15 sm:inset-5 lg:inset-7" />
+      <div aria-hidden className="pointer-events-none absolute inset-3 border border-flame/15 sm:inset-5 lg:inset-7" />
       <Container className="pb-14 pt-36 sm:pb-20 lg:pb-24">
         <nav
           aria-label="Você está em"
@@ -47,21 +47,21 @@ export function PageHeader({
         >
           <ol className="flex items-center gap-3">
             <li>
-              <Link to="/" className="transition hover:text-gold">
+              <Link to="/" className="transition hover:text-flame">
                 Início
               </Link>
             </li>
-            <li aria-hidden className="text-gold">/</li>
-            <li aria-current="page" className="text-gold">
+            <li aria-hidden className="text-flame">/</li>
+            <li aria-current="page" className="text-flame">
               {crumb}
             </li>
           </ol>
         </nav>
         <p
           {...enter(0.1)}
-          className="animate-fade-up motion-reduce:animate-none mt-8 flex items-center gap-4 text-eyebrow font-semibold uppercase text-gold"
+          className="animate-fade-up motion-reduce:animate-none mt-8 flex items-center gap-4 text-eyebrow font-semibold uppercase text-flame"
         >
-          <span aria-hidden className="h-px w-10 bg-gold/70" /> {eyebrow}
+          <span aria-hidden className="h-px w-10 bg-flame/70" /> {eyebrow}
         </p>
         <h1
           {...enter(0.2)}

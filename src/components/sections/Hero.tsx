@@ -9,6 +9,7 @@ const BG_SIZES = '(max-width: 767px) 320px, 100vw';
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button';
 import { WhatsAppIcon } from '@/components/ui/icons';
 import { Picture } from '@/components/ui/Picture';
+import { Emblem, Tricolor } from '@/components/brand/Emblem';
 import { site } from '@/config/site';
 import { whatsappContactUrl } from '@/modules/cart/whatsapp';
 import { asset } from '@/lib/asset';
@@ -20,10 +21,10 @@ const heroSrcSet = (manifest as Record<string, { widths: number[] }>)[HERO].widt
 
 /** Selo circular giratório — elemento gráfico autoral. */
 function RotatingSeal() {
-  const text = 'FORNO A LENHA · MASSA DE LONGA FERMENTAÇÃO · PRESIDENTE PRUDENTE · ';
+  const text = 'FORNO A LENHA · LONGA FERMENTAÇÃO · MOLHO ARTESANAL · ';
   return (
     <div aria-hidden className="relative h-36 w-36 lg:h-44 lg:w-44">
-      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-[spin_40s_linear_infinite] text-gold motion-reduce:animate-none">
+      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-[spin_40s_linear_infinite] text-flame motion-reduce:animate-none">
         <defs>
           <path id="seal-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
         </defs>
@@ -33,8 +34,8 @@ function RotatingSeal() {
           </textPath>
         </text>
       </svg>
-      <div className="absolute inset-[30%] grid place-items-center rounded-full border border-gold/50 bg-ink/40 backdrop-blur-sm">
-        <span className="font-display text-3xl italic text-gold lg:text-4xl">T</span>
+      <div className="absolute inset-[28%] grid place-items-center rounded-full border border-flame/50 bg-brand/85 backdrop-blur-sm">
+        <Emblem className="w-[62%] text-flame" />
       </div>
     </div>
   );
@@ -73,15 +74,15 @@ export function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
 
       {/* Moldura fina */}
-      <div aria-hidden className="pointer-events-none absolute inset-3 border border-gold/15 sm:inset-5 lg:inset-7" />
+      <div aria-hidden className="pointer-events-none absolute inset-3 border border-flame/15 sm:inset-5 lg:inset-7" />
 
       <motion.div style={{ opacity: fade }} className="mx-auto w-full max-w-content px-5 pb-16 pt-32 sm:px-8 sm:pb-24 lg:px-12 lg:pb-0 lg:pt-20">
         <div className="max-w-[44rem]">
           <p
             {...enter(0.15)}
-            className="animate-fade-up motion-reduce:animate-none flex items-center gap-4 text-eyebrow font-semibold uppercase !tracking-[0.24em] text-gold sm:!tracking-[0.32em]"
+            className="animate-fade-up motion-reduce:animate-none flex items-center gap-4 text-eyebrow font-semibold uppercase !tracking-[0.24em] text-flame sm:!tracking-[0.32em]"
           >
-            <span aria-hidden className="h-px w-8 bg-gold/70 sm:w-10" />
+            <Tricolor className="h-[3px] w-8 overflow-hidden rounded-full sm:w-10" />
             Pizzaria · {site.city}
           </p>
 
@@ -92,7 +93,7 @@ export function Hero() {
               </span>
             </span>
             <span className="block overflow-hidden pb-[0.08em] text-[2.55rem] min-[400px]:text-[2.85rem] sm:text-[4.1rem] lg:text-[4.9rem] xl:text-[5.4rem]">
-              <span className="block animate-rise italic text-gold-soft motion-reduce:animate-none" {...enter(0.38)}>
+              <span className="block animate-rise italic text-flame-soft motion-reduce:animate-none" {...enter(0.38)}>
                 italiana
               </span>
             </span>
@@ -134,7 +135,7 @@ export function Hero() {
 
       <a
         href="#a-casa"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-cream/65 transition hover:text-gold lg:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-cream/65 transition hover:text-flame lg:flex"
       >
         Role
         <ArrowDown className="h-4 w-4 animate-bounce" strokeWidth={1.4} />

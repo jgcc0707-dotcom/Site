@@ -63,7 +63,7 @@ export function Picture({ src, alt, sizes = '100vw', priority, fill, className, 
     >
       {failed ? (
         <div className="absolute inset-0 grid place-items-center bg-graphite" role="img" aria-label={alt}>
-          <Emblem className="h-14 w-14 text-gold/40" />
+          <Emblem className="h-14 w-14 text-flame/40" />
         </div>
       ) : (
         <picture>

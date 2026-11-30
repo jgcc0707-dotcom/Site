@@ -126,7 +126,7 @@ export function CartDrawer() {
             <button
               type="button"
               onClick={() => setStep('itens')}
-              className="-ml-2 grid h-10 w-10 place-items-center text-cream/70 transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="-ml-2 grid h-10 w-10 place-items-center text-cream/70 transition hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
               aria-label="Voltar para os itens"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -147,7 +147,7 @@ export function CartDrawer() {
         <button
           type="button"
           onClick={close}
-          className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 text-cream/80 transition hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 text-cream/80 transition hover:border-flame hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
           aria-label="Fechar pedido"
         >
           <X className="h-5 w-5" strokeWidth={1.6} />
@@ -164,7 +164,7 @@ export function CartDrawer() {
               exit={{ opacity: 0 }}
               className="flex min-h-full flex-col items-center justify-center py-16 text-center"
             >
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-gold text-ink">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-flame text-ink">
                 <Check className="h-7 w-7" strokeWidth={2.4} />
               </span>
               <p className="mt-8 font-display text-3xl text-cream">Quase lá!</p>
@@ -182,8 +182,8 @@ export function CartDrawer() {
                   rel="noopener noreferrer"
                   className={
                     popupBlocked
-                      ? 'inline-flex h-14 items-center justify-center gap-2 bg-wine text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-cream transition hover:bg-wine-bright'
-                      : 'inline-flex h-12 items-center justify-center gap-2 border border-cream/25 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-cream transition hover:border-gold hover:text-gold'
+                      ? 'inline-flex h-14 items-center justify-center gap-2 bg-brand text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-cream transition hover:bg-brand-bright'
+                      : 'inline-flex h-12 items-center justify-center gap-2 border border-cream/25 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-cream transition hover:border-flame hover:text-flame'
                   }
                 >
                   <WhatsAppIcon className="h-4 w-4" /> {popupBlocked ? 'Abrir o WhatsApp com o pedido' : 'Abrir o WhatsApp novamente'}
@@ -216,8 +216,8 @@ export function CartDrawer() {
               className="flex min-h-full flex-col items-center justify-center py-16 text-center"
             >
               <div className="relative">
-                <Emblem className="h-24 w-24 text-gold/25" />
-                <ShoppingBag className="absolute -bottom-1 -right-1 h-8 w-8 text-gold" strokeWidth={1.3} />
+                <Emblem className="h-24 w-24 text-flame/25" />
+                <ShoppingBag className="absolute -bottom-1 -right-1 h-8 w-8 text-flame" strokeWidth={1.3} />
               </div>
               <p className="mt-8 font-display text-3xl text-cream">Seu pedido está vazio</p>
               <p className="mt-3 max-w-xs text-cream/60">Escolha suas pizzas no cardápio — elas aparecem aqui para revisão antes do envio.</p>
@@ -253,10 +253,10 @@ export function CartDrawer() {
                 {confirmClear ? (
                   <div className="flex flex-wrap items-center gap-3 text-sm" role="group" aria-label="Confirmar limpeza do pedido">
                     <span className="text-cream/70">Remover todos os itens?</span>
-                    <button type="button" onClick={clearAll} className="font-semibold text-[#f0a3ad] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <button type="button" onClick={clearAll} className="font-semibold text-[#f0a3ad] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame">
                       Sim, limpar
                     </button>
-                    <button type="button" autoFocus onClick={() => setConfirmClear(false)} className="text-cream/60 underline-offset-4 hover:text-cream hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <button type="button" autoFocus onClick={() => setConfirmClear(false)} className="text-cream/60 underline-offset-4 hover:text-cream hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame">
                       Cancelar
                     </button>
                   </div>
@@ -264,7 +264,7 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={() => setConfirmClear(true)}
-                    className="text-xs uppercase tracking-[0.2em] text-cream/60 underline-offset-4 transition hover:text-cream hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="text-xs uppercase tracking-[0.2em] text-cream/60 underline-offset-4 transition hover:text-cream hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
                   >
                     Limpar pedido
                   </button>
@@ -324,7 +324,7 @@ export function CartDrawer() {
                     <TextField wrapperClassName="col-span-2" label="Ponto de referência" optional value={customer.reference} onChange={(e) => update('reference', e.target.value)} />
                   </motion.div>
                 ) : (
-                  <motion.p key="pickup" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="border-l-2 border-gold/60 bg-graphite/60 px-4 py-3 text-sm text-cream/75">
+                  <motion.p key="pickup" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="border-l-2 border-flame/60 bg-graphite/60 px-4 py-3 text-sm text-cream/75">
                     Retirada em <strong className="font-semibold text-cream">{site.address.full}</strong>.
                   </motion.p>
                 )}
@@ -357,7 +357,7 @@ export function CartDrawer() {
 
       {/* Resumo + ação */}
       {items.length > 0 && step !== 'enviado' && (
-        <div className="border-t border-gold/15 bg-graphite/70 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 backdrop-blur sm:px-7">
+        <div className="border-t border-flame/15 bg-graphite/70 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 backdrop-blur sm:px-7">
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between text-cream/70">
               <dt>Subtotal ({plural(count, 'item', 'itens')})</dt>
@@ -369,7 +369,7 @@ export function CartDrawer() {
             </div>
             <div className="flex items-baseline justify-between border-t border-cream/10 pt-3">
               <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-cream">Total estimado</dt>
-              <dd className="font-display text-3xl tabular-nums text-gold">
+              <dd className="font-display text-3xl tabular-nums text-flame">
                 {formatTotal(subtotal, hasUnpricedItems)}
                 {hasUnpricedItems && subtotal > 0 && <span className="ml-1 text-sm text-cream/60">+ itens sob consulta</span>}
               </dd>
@@ -380,7 +380,7 @@ export function CartDrawer() {
               Continuar
             </Button>
           ) : (
-            <Button type="submit" form="checkout" size="lg" variant="wine" className="mt-5 w-full">
+            <Button type="submit" form="checkout" size="lg" variant="green" className="mt-5 w-full">
               <WhatsAppIcon className="h-4 w-4" />
               Enviar pedido pelo WhatsApp
             </Button>

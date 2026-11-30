@@ -47,7 +47,7 @@ export function ProductDialog({ product, categoryName, onClose }: { product: Pro
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/70 text-cream backdrop-blur transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/70 text-cream backdrop-blur transition hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
             aria-label="Fechar"
           >
             <X className="h-5 w-5" strokeWidth={1.6} />
@@ -59,7 +59,7 @@ export function ProductDialog({ product, categoryName, onClose }: { product: Pro
             </div>
             <div className="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
               <div className="flex-1 p-6 sm:p-8">
-                {categoryName && <p className="text-eyebrow font-semibold uppercase text-gold">{categoryName}</p>}
+                {categoryName && <p className="text-eyebrow font-semibold uppercase text-flame">{categoryName}</p>}
                 <p aria-hidden className="mt-3 font-display text-[2.1rem] font-normal leading-tight text-cream">
                   {product.name}
                 </p>
@@ -87,21 +87,21 @@ export function ProductDialog({ product, categoryName, onClose }: { product: Pro
                         <label
                           key={s.id}
                           className={cn(
-                            'flex min-h-14 cursor-pointer items-center justify-between gap-4 border px-4 py-3 transition duration-300 ease-lux has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold',
-                            checked ? 'border-gold bg-gold/[0.08]' : 'border-cream/15 hover:border-cream/35',
+                            'flex min-h-14 cursor-pointer items-center justify-between gap-4 border px-4 py-3 transition duration-300 ease-lux has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-flame',
+                            checked ? 'border-flame bg-flame/[0.08]' : 'border-cream/15 hover:border-cream/35',
                           )}
                         >
                           <span className="flex items-center gap-3">
                             <input type="radio" name="size" value={s.id} checked={checked} onChange={() => setSizeId(s.id)} className="sr-only" />
-                            <span aria-hidden className={cn('grid h-4 w-4 place-items-center rounded-full border', checked ? 'border-gold' : 'border-cream/40')}>
-                              {checked && <span className="h-2 w-2 rounded-full bg-gold" />}
+                            <span aria-hidden className={cn('grid h-4 w-4 place-items-center rounded-full border', checked ? 'border-flame' : 'border-cream/40')}>
+                              {checked && <span className="h-2 w-2 rounded-full bg-flame" />}
                             </span>
                             <span>
                               <span className="font-medium text-cream">{s.label}</span>
                               {s.detail && <span className="ml-2 text-sm text-cream/60">{s.detail}</span>}
                             </span>
                           </span>
-                          <span className={cn('text-sm font-semibold tabular-nums', checked ? 'text-gold' : 'text-cream/70')}>{formatPrice(s.price)}</span>
+                          <span className={cn('text-sm font-semibold tabular-nums', checked ? 'text-flame' : 'text-cream/70')}>{formatPrice(s.price)}</span>
                         </label>
                       );
                     })}
@@ -118,7 +118,7 @@ export function ProductDialog({ product, categoryName, onClose }: { product: Pro
                     maxLength={200}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Ex.: sem cebola, bem assada…"
-                    className="mt-3 min-h-[5rem] w-full resize-none border border-cream/15 bg-graphite/60 px-4 py-3 text-sm text-cream placeholder:text-cream/45 transition focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    className="mt-3 min-h-[5rem] w-full resize-none border border-cream/15 bg-graphite/60 px-4 py-3 text-sm text-cream placeholder:text-cream/45 transition focus:border-flame focus:outline-none focus:ring-1 focus:ring-flame"
                   />
                 </div>
               </div>

@@ -30,7 +30,7 @@ export function Lightbox({
   });
 
   const navBtn =
-    'grid h-12 w-12 place-items-center rounded-full border border-cream/20 bg-ink/60 text-cream backdrop-blur transition hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold active:scale-95';
+    'grid h-12 w-12 place-items-center rounded-full border border-cream/20 bg-ink/60 text-cream backdrop-blur transition hover:border-flame hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame active:scale-95';
 
   return (
     <Dialog open={index != null} onClose={onClose} title={item?.alt ?? 'Imagem da galeria'} variant="fullscreen">

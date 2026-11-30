@@ -17,7 +17,7 @@ export function QuantityStepper({
   size?: 'sm' | 'md';
 }) {
   const btn = cn(
-    'grid place-items-center text-cream/80 transition hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold active:scale-90 disabled:opacity-30 disabled:hover:bg-transparent',
+    'grid place-items-center text-cream/80 transition hover:bg-flame/10 hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame active:scale-90 disabled:opacity-30 disabled:hover:bg-transparent',
     size === 'sm' ? 'h-9 w-9' : 'h-11 w-11',
   );
   return (

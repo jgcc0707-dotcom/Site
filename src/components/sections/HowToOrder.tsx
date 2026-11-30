@@ -27,9 +27,9 @@ export function HowToOrder() {
                 {i < steps.length - 1 && (
                   <span aria-hidden className="absolute left-[calc(50%+3.5rem)] top-9 hidden h-px w-[calc(100%-7rem)] bg-ink/15 md:block" />
                 )}
-                <span className="relative mx-auto grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full border border-wine/30 text-wine">
+                <span className="relative mx-auto grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full border border-brand/30 text-brand">
                   <s.icon className="h-7 w-7" strokeWidth={1.3} />
-                  <span className="absolute -right-1 -top-1 grid h-7 w-7 place-items-center rounded-full bg-wine font-display text-sm text-cream">{i + 1}</span>
+                  <span className="absolute -right-1 -top-1 grid h-7 w-7 place-items-center rounded-full bg-brand font-display text-sm text-cream">{i + 1}</span>
                 </span>
                 <h3 className="mt-7 font-display text-[1.75rem] font-normal">{s.title}</h3>
                 <p className="mx-auto mt-3 max-w-xs leading-relaxed text-ink/70">{s.text}</p>
@@ -38,7 +38,7 @@ export function HowToOrder() {
           ))}
         </ol>
         <Reveal className="mt-16 flex justify-center">
-          <ButtonLink to="/cardapio" variant="wine" size="lg" className="focus-visible:ring-offset-cream">
+          <ButtonLink to="/cardapio" variant="green" size="lg" className="focus-visible:ring-offset-cream">
             Começar meu pedido
           </ButtonLink>
         </Reveal>

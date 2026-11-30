@@ -5,11 +5,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#111111',
-        graphite: { DEFAULT: '#202020', 2: '#2a2a2a', 3: '#353535' },
-        wine: { DEFAULT: '#791F2B', deep: '#5c1520', bright: '#9a2a39' },
-        gold: { DEFAULT: '#C6A36A', soft: '#d9bf92', dim: '#8f7449' },
-        cream: { DEFAULT: '#F3EBDD', 2: '#e8ddca', muted: '#b9b1a3' },
+        // Paleta extraída do logotipo da Tramonti
+        ink: '#121110',
+        graphite: { DEFAULT: '#1d1a19', 2: '#282423', 3: '#34302e' },
+        brand: { DEFAULT: '#9E1B2B', deep: '#7A1220', bright: '#B8243A', brick: '#6E0F1B' }, // vermelho do painel
+        basil: { DEFAULT: '#1F4A33', light: '#2E6B4A', bright: '#3F8A5E' }, // verde da moldura
+        flame: { DEFAULT: '#E6C84F', soft: '#F0DA82', dim: '#A88F2C' }, // amarelo da chama
+        cream: { DEFAULT: '#F5EEE2', 2: '#EADFCC', muted: '#b9b1a3' },
       },
       fontFamily: {
         display: ['"Bodoni Moda Variable"', '"Bodoni Fallback"', 'serif'],

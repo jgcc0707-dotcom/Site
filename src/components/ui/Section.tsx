@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/format';
 import { Reveal } from './Reveal';
+import { Tricolor } from '@/components/brand/Emblem';
 
 /** Rótulo editorial: numeral romano + filete dourado + texto em caixa alta. */
 export function Eyebrow({ numeral, children, className }: { numeral?: string; children: ReactNode; className?: string }) {
   return (
-    <p className={cn('flex items-center gap-4 text-eyebrow font-semibold uppercase text-gold', className)}>
-      {numeral && <span className="font-display text-base italic tracking-normal text-gold/80">{numeral}</span>}
-      <span aria-hidden className="h-px w-10 bg-gold/60" />
+    <p className={cn('flex items-center gap-4 text-eyebrow font-semibold uppercase text-flame', className)}>
+      {numeral && <span className="font-display text-base italic tracking-normal text-flame/80">{numeral}</span>}
+      <Tricolor className="h-[3px] w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-ink/10" />
       <span>{children}</span>
     </p>
   );
@@ -27,7 +28,7 @@ interface HeadingProps {
 export function SectionHeading({ numeral, eyebrow, title, lead, align = 'left', as: Tag = 'h2', className, tone = 'dark' }: HeadingProps) {
   return (
     <Reveal className={cn(align === 'center' && 'mx-auto text-center', 'max-w-3xl', className)}>
-      <Eyebrow numeral={numeral} className={cn(align === 'center' && 'justify-center', tone === 'light' && 'text-wine')}>
+      <Eyebrow numeral={numeral} className={cn(align === 'center' && 'justify-center', tone === 'light' && 'text-brand')}>
         {eyebrow}
       </Eyebrow>
       <Tag
@@ -57,7 +58,7 @@ export function SectionHeading({ numeral, eyebrow, title, lead, align = 'left', 
 /** Ornamento divisor: filete — losango — filete. */
 export function Ornament({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn('flex items-center justify-center gap-3 text-gold/70', className)}>
+    <div aria-hidden className={cn('flex items-center justify-center gap-3 text-flame/70', className)}>
       <span className="h-px w-12 bg-current" />
       <svg width="10" height="10" viewBox="0 0 10 10" className="fill-current">
         <path d="M5 0 10 5 5 10 0 5Z" />

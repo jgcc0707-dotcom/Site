@@ -25,14 +25,14 @@ export function GalleryTeaser() {
             eyebrow="Galeria"
             title={
               <span id="gallery-teaser-title">
-                Fogo, farinha <em className="text-gold-soft">e tempo</em>
+                Fogo, farinha <em className="text-flame-soft">e tempo</em>
               </span>
             }
           />
           <Reveal>
             <Link
               to="/galeria"
-              className="group inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="group inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
             >
               Ver galeria completa
               <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-lux group-hover:translate-x-1.5" />
@@ -42,7 +42,7 @@ export function GalleryTeaser() {
         <div className="mt-14 grid auto-rows-[9.5rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:mt-20 lg:auto-rows-[15rem] lg:grid-cols-4">
           {items.map((g, i) => (
             <Reveal key={g.image} delay={i * 0.06} className={layout[i]}>
-              <Link to={`/galeria?foto=${g.image}`} className="group relative block h-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label={`Ampliar: ${g.alt}`}>
+              <Link to={`/galeria?foto=${g.image}`} className="group relative block h-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame" aria-label={`Ampliar: ${g.alt}`}>
                 <Picture
                   src={g.image}
                   alt={g.alt}

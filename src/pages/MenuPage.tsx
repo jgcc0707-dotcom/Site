@@ -80,7 +80,7 @@ export default function MenuPage() {
         eyebrow="Cardápio digital"
         title={
           <>
-            Escolha a sua <em className="text-gold-soft">pizza</em>
+            Escolha a sua <em className="text-flame-soft">pizza</em>
           </>
         }
         lead="Tradicionais, especiais, doces e bebidas. Selecione o tamanho, deixe sua observação e envie o pedido pelo WhatsApp."
@@ -91,7 +91,7 @@ export default function MenuPage() {
       <div ref={listTop} className="scroll-mt-[4.5rem] lg:scroll-mt-20" />
 
       {/* Barra de filtros fixa */}
-      <div className="sticky top-[4.5rem] z-30 border-y border-gold/10 bg-ink/90 backdrop-blur-xl lg:top-20">
+      <div className="sticky top-[4.5rem] z-30 border-y border-flame/10 bg-ink/90 backdrop-blur-xl lg:top-20">
         <Container className="flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-4">
           <div role="group" aria-label="Filtrar por categoria" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
             {tabs.map((t) => {
@@ -104,12 +104,12 @@ export default function MenuPage() {
                   aria-controls="lista-produtos"
                   onClick={() => setCategory(t.id)}
                   className={cn(
-                    'relative h-10 shrink-0 px-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
+                    'relative h-10 shrink-0 px-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame',
                     active ? 'text-ink' : 'text-cream/70 hover:text-cream',
                   )}
                 >
                   {active && (
-                    <motion.span layoutId="menu-tab" className="absolute inset-0 bg-gold" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+                    <motion.span layoutId="menu-tab" className="absolute inset-0 bg-flame" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                   )}
                   <span className="relative">{t.name}</span>
                 </button>
@@ -129,7 +129,7 @@ export default function MenuPage() {
               onChange={(e) => updateQuery(e.target.value)}
               placeholder="Buscar sabor ou ingrediente"
               autoComplete="off"
-              className="h-11 w-full border border-cream/15 bg-graphite/70 pl-10 pr-10 text-sm text-cream placeholder:text-cream/45 transition focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full border border-cream/15 bg-graphite/70 pl-10 pr-10 text-sm text-cream placeholder:text-cream/45 transition focus:border-flame focus:outline-none focus:ring-1 focus:ring-flame [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -138,7 +138,7 @@ export default function MenuPage() {
                   updateQuery('');
                   searchRef.current?.focus();
                 }}
-                className="absolute right-1 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center text-cream/60 transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="absolute right-1 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center text-cream/60 transition hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
                 aria-label="Limpar busca"
               >
                 <X className="h-4 w-4" />
@@ -151,8 +151,8 @@ export default function MenuPage() {
       <section className="min-h-[60vh] bg-ink pb-28 pt-10 sm:pt-14" aria-label="Produtos">
         <Container>
           {menu?.status === 'exemplo' && menu.notice && (
-            <p className="mb-10 flex gap-3 border-l-2 border-gold/70 bg-graphite/60 px-4 py-3 text-sm text-cream/75">
-              <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+            <p className="mb-10 flex gap-3 border-l-2 border-flame/70 bg-graphite/60 px-4 py-3 text-sm text-cream/75">
+              <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
               {menu.notice}
             </p>
           )}
@@ -171,7 +171,7 @@ export default function MenuPage() {
             )}
 
             {status === 'error' && (
-              <div role="alert" className="mx-auto flex max-w-lg flex-col items-center gap-5 border border-wine/50 bg-wine/10 p-10 text-center">
+              <div role="alert" className="mx-auto flex max-w-lg flex-col items-center gap-5 border border-brand/50 bg-brand/10 p-10 text-center">
                 <p className="font-display text-2xl text-cream">Não conseguimos carregar o cardápio</p>
                 <p className="text-sm text-cream/65">{error} Verifique sua conexão e tente novamente.</p>
                 <Button variant="outline" onClick={retry}>
@@ -182,7 +182,7 @@ export default function MenuPage() {
 
             {status === 'ready' && filtered.length === 0 && (
               <div className="mx-auto flex max-w-md flex-col items-center py-16 text-center">
-                <SearchX className="h-12 w-12 text-gold/60" strokeWidth={1.2} />
+                <SearchX className="h-12 w-12 text-flame/60" strokeWidth={1.2} />
                 <p className="mt-6 font-display text-3xl text-cream">Nada encontrado</p>
                 <p className="mt-3 text-cream/60">
                   Nenhum item corresponde a “{deferredQuery}”{activeCategory !== 'todas' && ` em ${categoryName(activeCategory)}`}.

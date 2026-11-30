@@ -34,7 +34,7 @@ export default function ContactPage() {
         eyebrow="Localização e contato"
         title={
           <>
-            Venha nos <em className="text-gold-soft">encontrar</em>
+            Venha nos <em className="text-flame-soft">encontrar</em>
           </>
         }
         lead={site.address.full}
@@ -55,7 +55,7 @@ export default function ContactPage() {
                 <HoursList className="mt-8" />
               </Reveal>
               <Reveal delay={0.12} className="flex flex-col gap-3 min-[460px]:flex-row">
-                <ButtonAnchor href={whatsappContactUrl()} target="_blank" rel="noopener noreferrer">
+                <ButtonAnchor href={whatsappContactUrl()} target="_blank" rel="noopener noreferrer" variant="green">
                   <WhatsAppIcon className="h-4 w-4" /> Pedir pelo WhatsApp
                 </ButtonAnchor>
                 <ButtonAnchor href={site.maps.directions} target="_blank" rel="noopener noreferrer" variant="outline">

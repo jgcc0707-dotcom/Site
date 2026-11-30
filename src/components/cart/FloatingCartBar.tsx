@@ -19,10 +19,10 @@ export function FloatingCartBar() {
           <button
             type="button"
             onClick={open}
-            className="flex w-full items-center justify-between gap-4 bg-gold px-5 py-4 text-ink shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)] transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+            className="flex w-full items-center justify-between gap-4 bg-flame px-5 py-4 text-ink shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)] transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
           >
             <span className="flex items-center gap-3">
-              <span className="grid h-7 min-w-7 place-items-center rounded-full bg-ink px-1.5 text-xs font-bold text-gold">{count}</span>
+              <span className="grid h-7 min-w-7 place-items-center rounded-full bg-ink px-1.5 text-xs font-bold text-flame">{count}</span>
               <span className="text-[0.7rem] font-bold uppercase tracking-[0.2em]">Ver pedido</span>
             </span>
             <span className="flex items-center gap-2 text-sm font-bold">

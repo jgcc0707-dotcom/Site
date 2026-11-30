@@ -17,7 +17,7 @@ export function FeaturedMenu() {
 
   return (
     <section className="relative bg-graphite py-24 sm:py-32 lg:py-40" aria-labelledby="featured-title">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-flame/40 to-transparent" />
       <Container>
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <SectionHeading
@@ -25,7 +25,7 @@ export function FeaturedMenu() {
             eyebrow="Cardápio"
             title={
               <span id="featured-title">
-                Escolhas <em className="text-gold-soft">da casa</em>
+                Escolhas <em className="text-flame-soft">da casa</em>
               </span>
             }
             lead="Uma prévia do cardápio. Escolha o tamanho, deixe sua observação e monte o pedido em poucos toques."
@@ -47,7 +47,7 @@ export function FeaturedMenu() {
             ))}
         </div>
         {status === 'error' && (
-          <div role="alert" className="mt-14 flex flex-col items-center gap-5 border border-wine/50 bg-wine/10 p-10 text-center">
+          <div role="alert" className="mt-14 flex flex-col items-center gap-5 border border-brand/50 bg-brand/10 p-10 text-center">
             <p className="text-cream/80">{error}</p>
             <Button variant="outline" onClick={retry}>
               <RefreshCw className="h-4 w-4" /> Tentar novamente

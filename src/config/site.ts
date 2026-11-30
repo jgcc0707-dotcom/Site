@@ -42,6 +42,13 @@ export const site = {
     e164: '+551832227172',
   },
 
+  /** Segundo número divulgado na bio do Instagram. */
+  mobile: {
+    display: '(18) 3901-1414',
+    href: 'tel:+551839011414',
+    e164: '+551839011414',
+  },
+
   /** Número que recebe os pedidos (somente dígitos, com DDI 55). */
   whatsapp: '551832227172',
 
@@ -73,13 +80,13 @@ export const site = {
   hoursNote: '',
 
   /** Diferenciais divulgados pela casa. */
-  highlights: ['Forno a lenha', 'Massa de longa fermentação'],
+  highlights: ['Forno a lenha', 'Massa de longa fermentação', 'Molho de tomate artesanal'],
 
   seo: {
     defaultTitle: 'Tramonti Pizza Delivery — Pizzaria em Presidente Prudente',
     titleTemplate: '%s · Tramonti Pizza Delivery',
     description:
-      'Pizzas assadas no forno a lenha, com massa de longa fermentação. Monte seu pedido online e envie direto pelo WhatsApp. Tramonti Pizza Delivery, Presidente Prudente – SP.',
+      'Pizzas no forno a lenha, com massa de longa fermentação e molho de tomate artesanal. Monte seu pedido online e envie direto pelo WhatsApp. Tramonti Pizza Delivery, Presidente Prudente – SP.',
     ogImage: '/og-image.jpg',
   },
 } as const;

@@ -50,13 +50,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 exit={{ opacity: 0, y: 12, scale: 0.96 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 role={t.tone === 'error' ? 'alert' : 'status'}
-                className="pointer-events-auto flex w-full max-w-sm items-start gap-3 border border-gold/25 bg-graphite/95 p-4 text-cream shadow-2xl shadow-black/60 backdrop-blur"
+                className="pointer-events-auto flex w-full max-w-sm items-start gap-3 border border-flame/25 bg-graphite/95 p-4 text-cream shadow-2xl shadow-black/60 backdrop-blur"
               >
                 <span
                   className={
                     t.tone === 'error'
-                      ? 'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-wine text-cream'
-                      : 'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold text-ink'
+                      ? 'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-cream'
+                      : 'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-flame text-ink'
                   }
                 >
                   <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -71,7 +71,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                         t.action!.onClick();
                         dismiss(t.id);
                       }}
-                      className="mt-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="mt-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-flame underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
                     >
                       {t.action.label}
                     </button>
@@ -80,7 +80,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   onClick={() => dismiss(t.id)}
-                  className="-m-1 p-1 text-cream/60 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="-m-1 p-1 text-cream/60 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
                   aria-label="Fechar aviso"
                 >
                   <X className="h-4 w-4" />

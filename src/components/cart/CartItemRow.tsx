@@ -21,7 +21,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-3">
           <p className="font-display text-xl leading-tight text-cream">{item.name}</p>
-          <p className="shrink-0 pt-0.5 text-sm font-semibold tabular-nums text-gold">{formatPrice(lineTotal)}</p>
+          <p className="shrink-0 pt-0.5 text-sm font-semibold tabular-nums text-flame">{formatPrice(lineTotal)}</p>
         </div>
 
         {item.sizes.length > 1 ? (
@@ -36,7 +36,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
                 const s = item.sizes.find((x) => x.id === e.target.value);
                 if (s) setSize(item.key, s);
               }}
-              className="w-full max-w-[15rem] cursor-pointer appearance-none border border-cream/15 bg-graphite bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22><path d=%22M0 0l5 6 5-6z%22 fill=%22%23C6A36A%22/></svg>')] bg-[length:10px_6px] bg-[right_0.8rem_center] bg-no-repeat py-2 pl-3 pr-8 text-sm text-cream/85 transition focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="w-full max-w-[15rem] cursor-pointer appearance-none border border-cream/15 bg-graphite bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22><path d=%22M0 0l5 6 5-6z%22 fill=%22%23C6A36A%22/></svg>')] bg-[length:10px_6px] bg-[right_0.8rem_center] bg-no-repeat py-2 pl-3 pr-8 text-sm text-cream/85 transition focus:border-flame focus:outline-none focus:ring-1 focus:ring-flame"
             >
               {item.sizes.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -54,7 +54,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
         )}
 
         {item.note && !editingNote && (
-          <p className="mt-2 border-l border-gold/40 pl-3 text-[0.82rem] italic text-cream/65">{item.note}</p>
+          <p className="mt-2 border-l border-flame/40 pl-3 text-[0.82rem] italic text-cream/65">{item.note}</p>
         )}
 
         {editingNote && (
@@ -69,7 +69,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
               maxLength={200}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Ex.: sem cebola, bem assada…"
-              className="min-h-[4.5rem] w-full resize-none border border-cream/15 bg-graphite px-3 py-2 text-sm text-cream placeholder:text-cream/45 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="min-h-[4.5rem] w-full resize-none border border-cream/15 bg-graphite px-3 py-2 text-sm text-cream placeholder:text-cream/45 focus:border-flame focus:outline-none focus:ring-1 focus:ring-flame"
             />
             <div className="mt-2 flex gap-3">
               <button
@@ -78,7 +78,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
                   setNote(item.key, draft);
                   setEditingNote(false);
                 }}
-                className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-gold hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-flame hover:text-flame-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
               >
                 Salvar
               </button>
@@ -88,7 +88,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
                   setDraft(item.note);
                   setEditingNote(false);
                 }}
-                className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cream/60 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cream/60 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
               >
                 Cancelar
               </button>
@@ -111,7 +111,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
                 setDraft(item.note);
                 setEditingNote(true);
               }}
-              className="inline-flex min-h-9 items-center gap-1.5 text-xs text-cream/60 transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs text-cream/60 transition hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
             >
               <MessageSquarePlus className="h-3.5 w-3.5" />
               {item.note ? 'Editar obs.' : 'Observação'}
@@ -120,7 +120,7 @@ export function CartItemRow({ item, onRemove }: { item: CartItem; onRemove: (ite
           <button
             type="button"
             onClick={() => onRemove(item)}
-            className="ml-auto inline-flex min-h-9 items-center gap-1.5 text-xs text-cream/60 transition hover:text-[#f0a3ad] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="ml-auto inline-flex min-h-9 items-center gap-1.5 text-xs text-cream/60 transition hover:text-[#f0a3ad] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame"
             aria-label={`Remover ${item.name} do pedido`}
           >
             <Trash2 className="h-3.5 w-3.5" />

@@ -43,7 +43,7 @@ export default function GalleryPage() {
         eyebrow="Galeria editorial"
         title={
           <>
-            Do forno, <em className="text-gold-soft">em imagens</em>
+            Do forno, <em className="text-flame-soft">em imagens</em>
           </>
         }
         image="pizza-fatiada-tabua"
@@ -62,8 +62,8 @@ export default function GalleryPage() {
                   aria-pressed={active}
                   onClick={() => update({ tema: c.id === 'todas' ? null : c.id, foto: null })}
                   className={cn(
-                    'h-10 shrink-0 border px-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] transition duration-300 ease-lux focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
-                    active ? 'border-gold bg-gold text-ink' : 'border-cream/15 text-cream/70 hover:border-cream/40 hover:text-cream',
+                    'h-10 shrink-0 border px-4 text-[0.68rem] font-semibold uppercase tracking-[0.2em] transition duration-300 ease-lux focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame',
+                    active ? 'border-flame bg-flame text-ink' : 'border-cream/15 text-cream/70 hover:border-cream/40 hover:text-cream',
                   )}
                 >
                   {c.label}
@@ -87,7 +87,7 @@ export default function GalleryPage() {
                   <button
                     type="button"
                     onClick={() => update({ foto: g.image })}
-                    className="group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                    className="group relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                     aria-label={`Ampliar: ${g.alt}`}
                   >
                     <Picture
@@ -97,7 +97,7 @@ export default function GalleryPage() {
                       imgClassName="transition-transform duration-[1.6s] ease-lux group-hover:scale-[1.05]"
                     />
                     <span aria-hidden className="absolute inset-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/85 via-ink/0 to-transparent p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <span className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-gold">
+                      <span className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-flame">
                         {galleryCategories.find((c) => c.id === g.category)?.label}
                       </span>
                       <Expand className="h-4 w-4 text-cream" />
