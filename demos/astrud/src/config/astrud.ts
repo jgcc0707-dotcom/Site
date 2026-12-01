@@ -18,8 +18,11 @@ export const astrud = {
     href: 'tel:+5518996169070',
   },
 
-  /** Preencha com o número (somente dígitos, com 55) se este telefone atender pelo WhatsApp. */
-  whatsapp: '',
+  /**
+   * WhatsApp que recebe pedidos e reservas (somente dígitos, com 55).
+   * CONFIRMAR com o restaurante se o (18) 99616-9070 atende pelo WhatsApp.
+   */
+  whatsapp: '5518996169070',
 
   address: 'Av. Washington Luiz, 1038',
   city: 'Presidente Prudente',
@@ -32,8 +35,11 @@ export const astrud = {
   instagram: { handle: '@astrudpp', url: 'https://www.instagram.com/astrudpp/' },
   linktree: 'https://linktr.ee/astrudpp',
 
-  /** A preencher — horários não informados. */
+  /** A preencher — horários não informados. Enquanto vazio, o site mostra hoursNote. */
   hours: [] as { days: string; time: string }[],
+  hoursNote: 'Horários a confirmar — consulte pelo telefone.',
+  /** Texto institucional provisório (substituir pela história oficial). */
+  aboutIsPlaceholder: true,
 } as const;
 
 export const telLink = astrud.phone.href;

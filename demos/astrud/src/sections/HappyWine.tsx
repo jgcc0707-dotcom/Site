@@ -1,13 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Diamond } from 'lucide-react';
-import { telLink } from '../config/astrud';
+import { useOpenDish } from '../order/DishModal';
 import { GoldRule, HappyWineBadge, HarlequinBand, Plaque, Reveal } from '../components/Brand';
 import { happyWine } from '../data/menu';
 
 export function HappyWine() {
   const reduce = useReducedMotion();
+  const openDish = useOpenDish();
   return (
-    <section id="happy-wine" className="relative scroll-mt-20 overflow-hidden bg-navy pb-24 text-cream" aria-labelledby="hw-title">
+    <section id="happy-wine" className="relative scroll-mt-16 overflow-hidden bg-navy pb-24 text-cream" aria-labelledby="hw-title">
       <HarlequinBand count={30} className="h-6 w-full sm:h-8" />
       <div className="mx-auto max-w-6xl px-5 pt-20 sm:px-8">
         <Reveal className="text-center">
@@ -93,9 +94,12 @@ export function HappyWine() {
         <p className="mx-auto mt-12 max-w-4xl bg-navy-deep px-6 py-4 text-center text-xs font-semibold uppercase tracking-[0.2em] text-cream ring-1 ring-gold/40 [clip-path:polygon(18px_0,calc(100%-18px)_0,100%_50%,calc(100%-18px)_100%,18px_100%,0_50%)] sm:text-sm">
           {happyWine.summary.join(' • ')}
         </p>
-        <div className="mt-10 text-center">
-          <a href={telLink} className="inline-flex h-14 items-center rounded-full bg-crimson px-9 font-semibold uppercase tracking-[0.12em] text-cream shadow-[0_12px_28px_-10px_rgba(226,40,62,0.9)] transition hover:-translate-y-0.5 hover:bg-crimson-deep">
-            Reserve seu Happy Wine
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <button type="button" onClick={() => openDish('happy-wine')} className="inline-flex h-12 items-center rounded-full bg-crimson px-8 text-sm font-semibold uppercase tracking-[0.12em] text-cream shadow-[0_12px_28px_-10px_rgba(226,40,62,0.9)] transition hover:-translate-y-0.5 hover:bg-crimson-deep">
+            Adicionar ao pedido
+          </button>
+          <a href="#reservas" className="inline-flex h-12 items-center rounded-full border-2 border-cream/50 px-8 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition hover:border-sun hover:text-sun">
+            Reservar mesa
           </a>
         </div>
       </div>

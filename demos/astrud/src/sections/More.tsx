@@ -55,7 +55,7 @@ export function ALaCarte() {
 export function Celebration() {
   const reduce = useReducedMotion();
   return (
-    <section id="celebration" className="relative isolate scroll-mt-20 overflow-hidden bg-forest py-24 text-cream sm:py-32" aria-labelledby="cel-title">
+    <section id="eventos" className="relative isolate scroll-mt-16 overflow-hidden bg-forest py-24 text-cream sm:py-32" aria-labelledby="cel-title">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(247,141,31,0.18),transparent_60%)]" />
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
         <div>
@@ -82,7 +82,7 @@ export function Celebration() {
           </ul>
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-xl font-serif text-xl leading-relaxed text-cream/85">{celebration.text}</p>
-            <a href={telLink} className="mt-8 inline-flex h-14 items-center gap-2 rounded-full bg-tangerine px-8 font-semibold text-forest-deep transition hover:-translate-y-0.5 hover:bg-tangerine-soft">
+            <a href={telLink} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-tangerine px-7 text-sm font-semibold text-forest-deep transition hover:-translate-y-0.5 hover:bg-tangerine-soft">
               <Phone className="h-4 w-4" /> Monte o cardápio do seu evento
             </a>
           </Reveal>
@@ -116,7 +116,7 @@ function Count({ to }: { to: number }) {
 
 export function Space() {
   return (
-    <section id="espaco" className="scroll-mt-20 bg-cream py-24 sm:py-28" aria-labelledby="esp-title">
+    <section className="scroll-mt-16 bg-cream py-24 sm:py-28" aria-labelledby="esp-title">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
         <Reveal className="relative mx-auto w-full max-w-sm">
           <img src={img('seu-niver-aqui.webp')} alt="Mesa posta para aniversário no salão do Astrud" width={220} height={220} loading="lazy" className="aspect-square w-full rounded-full border-8 border-tangerine object-cover shadow-[0_30px_60px_-25px_rgba(11,42,30,0.7)]" />
@@ -138,8 +138,8 @@ export function Space() {
           <p className="mt-3 flex items-center gap-2 font-serif text-xl text-forest/85">
             <Check className="h-5 w-5 text-tangerine-deep" /> {space.extra}
           </p>
-          <a href={telLink} className="mt-8 inline-flex h-14 items-center gap-2 rounded-full bg-forest px-8 font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-forest-light">
-            <Phone className="h-4 w-4" /> Reserve nosso espaço
+          <a href="#reservas" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-forest px-7 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-forest-light">
+            Reserve nosso espaço
           </a>
         </Reveal>
       </div>
@@ -149,7 +149,7 @@ export function Space() {
 
 export function Tpm() {
   return (
-    <section id="tpm" className="scroll-mt-20 bg-cream-2 py-24 sm:py-32" aria-labelledby="tpm-title">
+    <section className="scroll-mt-16 bg-cream-2 py-24 sm:py-32" aria-labelledby="tpm-title">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-sm bg-gradient-to-br from-gold-soft via-gold to-gold-soft p-[3px]">
@@ -183,7 +183,7 @@ export function Contact() {
     }
   };
   return (
-    <section id="local" className="relative scroll-mt-20 overflow-hidden bg-forest-deep py-24 text-cream sm:py-32" aria-labelledby="ct-title">
+    <section id="local" className="relative scroll-mt-16 overflow-hidden bg-forest-deep py-24 text-cream sm:py-32" aria-labelledby="ct-title">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-tangerine">Onde estamos</p>
@@ -216,9 +216,9 @@ export function Contact() {
             </div>
           </div>
 
-          {astrud.hours.length > 0 && (
-            <div className="mt-8 flex gap-3 text-cream/85">
-              <Clock className="mt-1 h-5 w-5 shrink-0 text-tangerine" />
+          <div className="mt-8 flex gap-3 text-cream/85">
+            <Clock className="mt-1 h-5 w-5 shrink-0 text-tangerine" />
+            {astrud.hours.length > 0 ? (
               <ul>
                 {astrud.hours.map((h) => (
                   <li key={h.days}>
@@ -226,8 +226,10 @@ export function Contact() {
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
+            ) : (
+              <p>{astrud.hoursNote}</p>
+            )}
+          </div>
         </Reveal>
         <Reveal delay={0.1}>
           <div className="relative h-full min-h-[24rem] overflow-hidden rounded-2xl ring-1 ring-gold/30">
@@ -264,7 +266,7 @@ export function InstagramBand() {
           </h2>
         </div>
         <div className="flex flex-col gap-3">
-          <a href={astrud.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-forest-deep px-8 font-semibold text-cream transition hover:bg-forest">
+          <a href={astrud.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-forest-deep px-7 text-sm font-semibold text-cream transition hover:bg-forest">
             Seguir no Instagram <ArrowUpRight className="h-4 w-4" />
           </a>
           <a href={astrud.linktree} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-2 border-forest-deep/40 px-8 text-sm font-semibold transition hover:border-forest-deep">

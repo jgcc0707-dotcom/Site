@@ -1,48 +1,101 @@
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { MapPin, Menu, Phone, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { astrud, telLink } from '../config/astrud';
-import { AstrudLogo, GoldRule, Logo } from '../components/Brand';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { Menu, ShoppingBag, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { astrud } from '../config/astrud';
+import { GoldRule, Logo } from '../components/Brand';
+import { useOrder } from '../order/OrderContext';
 
-const nav = [
-  ['#happy-wine', 'Happy Wine'],
-  ['#a-la-carte', 'À la carte'],
-  ['#celebration', 'Eventos'],
-  ['#espaco', 'Seu niver aqui'],
-  ['#tpm', 'TPM'],
-  ['#local', 'Onde estamos'],
+export const nav = [
+  ['sobre', 'Sobre'],
+  ['cardapio', 'Cardápio'],
+  ['happy-wine', 'Happy Wine'],
+  ['eventos', 'Eventos'],
+  ['galeria', 'Galeria'],
+  ['reservas', 'Reservas'],
+  ['local', 'Localização'],
 ] as const;
 
-const img = (f: string) => `${import.meta.env.BASE_URL}ig/${f}`;
+const asset = (f: string) => `${import.meta.env.BASE_URL}${f}`;
+
+/** Seção visível no momento (indicador ativo do menu). */
+function useActiveSection() {
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    nav.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
 
 export function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
+  const { count, setOpen: openOrder } = useOrder();
+
   useEffect(() => {
-    const on = () => setSolid(window.scrollY > 40);
+    const on = () => setSolid(window.scrollY > 60);
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
+
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${solid || open ? 'border-tangerine/20 bg-forest-deep/95 backdrop-blur' : 'border-transparent bg-forest-deep/60 backdrop-blur-sm'}`}>
-      <nav aria-label="Principal" className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#inicio" aria-label="Astrud — início" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tangerine">
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid || open ? 'bg-forest-deep/95 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur' : 'bg-gradient-to-b from-forest-night/70 to-transparent'}`}>
+      <nav aria-label="Principal" className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-500 sm:px-8 ${solid ? 'h-16' : 'h-20'}`}>
+        <a href="#inicio" aria-label="Astrud — início">
           <Logo />
         </a>
-        <ul className="hidden items-center gap-6 lg:flex">
-          {nav.map(([h, l]) => (
-            <li key={h}>
-              <a href={h} className="group relative text-[0.92rem] font-medium text-cream/85 transition hover:text-tangerine">
-                {l}
-                <span className="absolute -bottom-1 left-1/2 h-px w-0 -translate-x-1/2 bg-tangerine transition-all duration-300 group-hover:w-full" />
+        <ul className="hidden items-center gap-1 xl:flex">
+          {nav.map(([id, label]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? 'location' : undefined}
+                className={`relative rounded-full px-3.5 py-2 text-[0.88rem] font-medium transition ${active === id ? 'text-forest-deep' : 'text-cream/80 hover:text-cream'}`}
+              >
+                {active === id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-tangerine" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                <span className="relative">{label}</span>
               </a>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <a href={telLink} className="hidden items-center gap-2 rounded-full bg-tangerine px-5 py-2.5 text-sm font-semibold text-forest-deep transition hover:bg-tangerine-soft sm:inline-flex">
-            <Phone className="h-4 w-4" /> Fale com a gente
+          <button
+            type="button"
+            onClick={() => openOrder(true)}
+            aria-label={count ? `Abrir pedido, ${count} itens` : 'Abrir pedido'}
+            className="relative grid h-11 w-11 place-items-center rounded-full border border-cream/25 text-cream transition hover:border-tangerine hover:text-tangerine"
+          >
+            <ShoppingBag className="h-[1.1rem] w-[1.1rem]" />
+            <AnimatePresence>
+              {count > 0 && (
+                <motion.span
+                  key={count}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  exit={{ scale: 0 }}
+                  className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-tangerine px-1 text-[0.65rem] font-bold text-forest-deep"
+                >
+                  {count}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+          <a href="#reservas" className="hidden h-11 items-center rounded-full bg-tangerine px-5 text-sm font-semibold text-forest-deep transition hover:bg-tangerine-soft sm:inline-flex">
+            Reservar
           </a>
           <button
             type="button"
@@ -50,7 +103,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="menu-movel"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-            className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-cream/25 text-cream xl:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -58,26 +111,28 @@ export function Header() {
       </nav>
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <motion.div
             id="menu-movel"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-tangerine/20 bg-forest-deep px-6 lg:hidden"
+            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.5, ease: [0.7, 0, 0.2, 1] }}
+            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-forest-deep px-6 pb-10 pt-6 xl:hidden"
           >
-            {nav.map(([h, l]) => (
-              <li key={h}>
-                <a href={h} onClick={() => setOpen(false)} className="block border-b border-cream/10 py-4 font-logo text-3xl text-cream">
-                  {l}
-                </a>
-              </li>
-            ))}
-            <li className="py-5">
-              <a href={telLink} className="flex items-center justify-center gap-2 rounded-full bg-tangerine py-3.5 font-semibold text-forest-deep">
-                <Phone className="h-4 w-4" /> {astrud.phone.display}
-              </a>
-            </li>
-          </motion.ul>
+            <ul>
+              {nav.map(([id, label], i) => (
+                <motion.li key={id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + i * 0.05 }}>
+                  <a href={`#${id}`} onClick={() => setOpen(false)} className={`flex items-baseline gap-4 border-b border-cream/10 py-4 font-logo text-[2.1rem] ${active === id ? 'text-tangerine' : 'text-cream'}`}>
+                    <span className="text-xs tracking-widest text-gold">0{i + 1}</span>
+                    {label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <p className="mt-8 text-sm text-cream/60">
+              {astrud.address} · {astrud.city}
+            </p>
+          </motion.div>
         )}
       </AnimatePresence>
     </header>
@@ -85,116 +140,63 @@ export function Header() {
 }
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const lift = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -70]);
-  // composição de fotos reage ao mouse/dedo
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 90, damping: 16 });
-  const sy = useSpring(py, { stiffness: 90, damping: 16 });
-  const rotY = useTransform(sx, [-1, 1], [-10, 10]);
-  const rotX = useTransform(sy, [-1, 1], [8, -8]);
-  const shiftA = useTransform(sx, (v) => v * -18);
-  const shiftB = useTransform(sx, (v) => v * 24);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '18%']);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.05, reduce ? 1.05 : 1.18]);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-25%']);
+  const ease = [0.2, 0.8, 0.2, 1] as const;
+  const letters = 'ASTRUD'.split('');
 
   return (
-    <section
-      id="inicio"
-      className="relative isolate overflow-hidden bg-forest-deep pb-20 pt-32 text-cream sm:pb-28 sm:pt-40"
-      aria-label="Astrud"
-      onPointerMove={(e) => {
-        if (reduce) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        px.set(((e.clientX - r.left) / r.width) * 2 - 1);
-        py.set(((e.clientY - r.top) / r.height) * 2 - 1);
-      }}
-    >
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_40%,rgba(247,141,31,0.22),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(36,92,68,0.8),transparent_60%)]" />
-      {/* moldura dourada fina, como nos posts */}
-      <div aria-hidden className="pointer-events-none absolute inset-4 -z-10 border border-gold/30 sm:inset-6" />
+    <section ref={ref} id="inicio" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-forest-night text-cream lg:items-center" aria-label="Astrud">
+      {/* Foto (ilustrativa) com parallax */}
+      <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0 -z-20 lg:left-[46%]">
+        <img
+          src={asset('foto/hero-vinho-1800.webp')}
+          srcSet={`${asset('foto/hero-vinho-900.webp')} 900w, ${asset('foto/hero-vinho-1800.webp')} 1800w`}
+          sizes="(min-width: 1024px) 54vw, 100vw"
+          alt="Vinho tinto sendo servido na taça (imagem ilustrativa)"
+          width={1800}
+          height={2699}
+          fetchPriority="high"
+          className="h-full w-full object-cover object-center"
+        />
+      </motion.div>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-night via-forest-night/75 to-forest-night/30 lg:bg-gradient-to-r lg:from-forest-night lg:from-[46%] lg:via-forest-night/40 lg:to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-4 -z-10 border border-gold/25 sm:inset-6" />
+      <span className="absolute right-10 top-28 hidden rounded-full bg-forest-night/60 px-3 py-1 text-[0.65rem] uppercase tracking-[0.2em] text-cream/60 backdrop-blur lg:block">Imagem ilustrativa</span>
 
-      <motion.div style={{ y: lift }} className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
-        <div>
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-xs font-semibold uppercase tracking-[0.35em] text-tangerine"
-          >
+      <motion.div style={{ y: textY }} className="mx-auto w-full max-w-7xl px-6 pb-20 pt-32 sm:px-10 lg:pb-0">
+        <div className="max-w-xl">
+          <motion.p initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="text-[0.72rem] font-semibold uppercase tracking-[0.42em] text-tangerine">
             {astrud.kind} · {astrud.city}
           </motion.p>
-          <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-            className="mt-6 font-logo text-[clamp(3rem,9vw,6.2rem)] leading-[0.98] text-cream"
-          >
-            Pronto(a) para <span className="text-tangerine">comer bem!</span>
-          </motion.h1>
-          <GoldRule className="mt-8 !justify-start" width="w-16" />
-          <motion.ul
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="mt-7 flex flex-wrap gap-2"
-          >
-            {astrud.offer.map((o) => (
-              <li key={o} className="rounded-full border border-tangerine/40 bg-tangerine/10 px-4 py-2 text-sm font-medium text-cream">
-                {o}
-              </li>
+          <h1 className="mt-6 flex font-logo text-[clamp(4.2rem,16vw,9.5rem)] leading-[0.85] tracking-[0.02em]" aria-label="Astrud">
+            {letters.map((l, i) => (
+              <span key={i} aria-hidden className="inline-block overflow-hidden pb-2">
+                <motion.span className="inline-block" initial={reduce ? false : { y: '110%' }} animate={{ y: '0%' }} transition={{ duration: 1.1, delay: 0.15 + i * 0.07, ease }}>
+                  {l}
+                </motion.span>
+              </span>
             ))}
-          </motion.ul>
-          <p className="mt-6 flex items-start gap-2 text-cream/75">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-tangerine" />
-            {astrud.address} · {astrud.city} – {astrud.state}
-          </p>
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="mt-10 flex flex-col gap-3 sm:flex-row"
-          >
-            <a href="#happy-wine" className="inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full bg-tangerine px-8 font-semibold text-forest-deep shadow-[0_14px_34px_-12px_rgba(247,141,31,0.9)] transition hover:-translate-y-0.5 hover:bg-tangerine-soft">
-              Conheça o Happy Wine
+          </h1>
+          <GoldRule className="mt-6 !justify-start" width="w-14" />
+          <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.75, ease }} className="mt-6 font-logo text-3xl text-cream sm:text-4xl">
+            Pronto(a) para <em className="not-italic text-tangerine">comer bem.</em>
+          </motion.p>
+          <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.95 }} className="mt-4 max-w-md text-cream/75">
+            {astrud.offer.join(' · ')}. {astrud.motto.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.
+          </motion.p>
+          <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.1, ease }} className="mt-10 flex flex-wrap gap-3">
+            <a href="#cardapio" className="group relative inline-flex h-12 items-center overflow-hidden rounded-full bg-tangerine px-7 text-sm font-semibold text-forest-deep transition hover:shadow-[0_14px_34px_-12px_rgba(247,141,31,0.9)]">
+              <span className="relative z-10">Conheça nosso cardápio</span>
+              <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             </a>
-            <a href={telLink} className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-cream/30 px-8 font-semibold text-cream transition hover:border-tangerine hover:text-tangerine">
-              <Phone className="h-4 w-4" /> {astrud.phone.display}
+            <a href="#reservas" className="inline-flex h-12 items-center rounded-full border border-cream/35 px-7 text-sm font-semibold text-cream transition hover:border-tangerine hover:text-tangerine">
+              Faça sua reserva
             </a>
-          </motion.div>
-        </div>
-
-        {/* Logo + fotos do Instagram, com profundidade */}
-        <div className="relative mx-auto h-[22rem] w-full max-w-md [perspective:1200px] sm:h-[28rem]">
-          <motion.div style={{ rotateX: rotX, rotateY: rotY, transformStyle: 'preserve-3d' }} className="relative h-full w-full">
-            <div className="absolute inset-0 grid place-items-center" style={{ transform: 'translateZ(40px)' }}>
-              <motion.div
-                initial={reduce ? false : { scale: 0.6, opacity: 0, rotate: -30 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
-                className="w-[62%] drop-shadow-[0_30px_50px_rgba(0,0,0,0.5)]"
-              >
-                <AstrudLogo className="h-auto w-full" />
-              </motion.div>
-            </div>
-            <motion.figure
-              style={{ x: shiftA }}
-              initial={reduce ? false : { opacity: 0, x: -40, rotate: -14 }}
-              animate={{ opacity: 1, rotate: -8 }}
-              transition={{ delay: 0.5, duration: 0.9 }}
-              className="absolute -left-2 bottom-0 w-[42%] overflow-hidden rounded-xl border-4 border-cream shadow-2xl sm:-left-6"
-            >
-              <img src={img('pintura-e-vinho.webp')} alt="Evento de pintura com vinho no Astrud" width={356} height={382} className="h-auto w-full" />
-            </motion.figure>
-            <motion.figure
-              style={{ x: shiftB }}
-              initial={reduce ? false : { opacity: 0, x: 40 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.9 }}
-              className="absolute -right-1 top-2 w-[34%] overflow-hidden rounded-full border-4 border-tangerine shadow-2xl sm:-right-4"
-            >
-              <img src={img('seu-niver-aqui.webp')} alt="Mesa posta para aniversário no salão do Astrud" width={220} height={220} className="h-auto w-full" />
-            </motion.figure>
           </motion.div>
         </div>
       </motion.div>

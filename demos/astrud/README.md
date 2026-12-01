@@ -11,7 +11,13 @@ Fontes do conteúdo: cardápio oficial (PDF) e perfil do Instagram @astrudpp:
 - Endereço (Av. Washington Luiz, 1038 — CEP 19015-150), Instagram e Linktree vieram do perfil.
 - Fotos em `public/ig/` foram recortadas de um print do perfil (baixa resolução).
 
-**A preencher**: horários e WhatsApp (ficam ocultos até serem preenchidos em `src/config/astrud.ts`).
+**Funcionalidades**: cardápio interativo (filtros, busca, modal, Happy Wine com opções), pedido com
+total automático enviado ao WhatsApp, reserva com validação (sem confirmação automática), galeria com
+lightbox, menu com seção ativa, parallax e animações (respeitam movimento reduzido).
+
+Fotos em `public/foto/` são **ilustrativas** (Unsplash) e aparecem marcadas como tal.
+
+**A preencher**: horários, história oficial (`aboutIsPlaceholder`) e confirmação do WhatsApp (ficam ocultos até serem preenchidos em `src/config/astrud.ts`).
 Para melhor qualidade, substituir as fotos por arquivos originais em alta resolução.
 
 ```bash
