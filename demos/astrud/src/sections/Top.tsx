@@ -6,10 +6,10 @@ import { GoldRule, Logo } from '../components/Brand';
 import { useOrder } from '../order/OrderContext';
 
 export const nav = [
-  ['sobre', 'Sobre'],
   ['cardapio', 'Cardápio'],
   ['happy-wine', 'Happy Wine'],
   ['eventos', 'Eventos'],
+  ['sobre', 'Sobre'],
   ['galeria', 'Galeria'],
   ['reservas', 'Reservas'],
   ['local', 'Localização'],

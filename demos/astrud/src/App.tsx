@@ -5,7 +5,10 @@ import { HappyWine } from './sections/HappyWine';
 import { MenuSection } from './sections/MenuSection';
 import { Celebration, Contact, Footer, InstagramBand, Space, Tpm } from './sections/More';
 import { Reservation } from './sections/Reservation';
-import { Header, Hero } from './sections/Top';
+import { Header } from './sections/Top';
+import { ScrollHero } from './sections/ScrollHero';
+import { Statement } from './sections/Statement';
+import { Experiences, GiantWordmark } from './sections/Experiences';
 import { DishModalProvider } from './order/DishModal';
 import { OrderProvider } from './order/OrderContext';
 import { OrderDrawer } from './order/OrderDrawer';
@@ -19,18 +22,21 @@ export default function App() {
         </a>
         <Header />
         <main>
-          <Hero />
-          <About />
+          <ScrollHero />
+          <Statement />
+          <Experiences />
           <MenuSection />
           <HappyWine />
           <Celebration />
           <Space />
           <Tpm />
+          <About />
           <Gallery />
           <Reservation />
           <Contact />
           <InstagramBand />
         </main>
+        <GiantWordmark />
         <Footer />
         <OrderDrawer />
         <Floating />
