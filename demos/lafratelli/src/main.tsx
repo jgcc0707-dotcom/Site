@@ -1,6 +1,8 @@
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 import '@fontsource/parisienne/400.css';
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/kaushan-script/400.css';
 import '@fontsource-variable/archivo';
 import './index.css';
 import { StrictMode } from 'react';

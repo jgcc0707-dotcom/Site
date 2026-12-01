@@ -1,25 +1,26 @@
+import { useState } from 'react';
 import { OrderProvider } from './order/Order';
-import { Footer, OrderFloat } from './sections/Footer';
-import { Gallery } from './sections/Gallery';
-import { Menu } from './sections/Menu';
-import { Contact, Featured, GiantPhoto, Manifesto } from './sections/Story';
-import { Header, Hero } from './sections/Top';
+import { OrderFloat } from './sections/Footer';
+import { Menu, type Tab } from './sections/Menu';
+import { AboutWhy, BuildYourOwn, ExploreMenu, FeatureStrip, InstaStrip, ModelFooter, ModelHeader, ModelHero, Popular } from './sections/Model';
 
 export default function App() {
+  const [tab, setTab] = useState<Tab>('pizzas');
   return (
     <OrderProvider>
-      <a href="#cardapio" className="fixed left-3 top-3 z-[100] -translate-y-24 bg-cream px-4 py-2 font-semibold text-noir focus:translate-y-0">Pular para o cardápio</a>
-      <Header />
+      <a href="#cardapio" className="fixed left-3 top-3 z-[100] -translate-y-24 bg-mel px-4 py-2 font-bold text-noir focus:translate-y-0">Pular para o cardápio</a>
+      <ModelHeader />
       <main>
-        <Hero />
-        <Manifesto />
-        <GiantPhoto />
-        <Featured />
-        <Menu />
-        <Gallery />
-        <Contact />
+        <ModelHero />
+        <FeatureStrip />
+        <Popular />
+        <BuildYourOwn />
+        <ExploreMenu onPick={setTab} />
+        <Menu tab={tab} setTab={setTab} />
+        <AboutWhy />
+        <InstaStrip />
       </main>
-      <Footer />
+      <ModelFooter />
       <OrderFloat />
     </OrderProvider>
   );
