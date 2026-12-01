@@ -1,0 +1,727 @@
+{
+ "categories": [
+  {
+   "id": "tradicionais",
+   "title": "Pizzas Tradicionais",
+   "subtitle": "Broto R$ 42,99 · Grande R$ 59,99",
+   "items": [
+    {
+     "n": "01",
+     "name": "Mozzarella",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "02",
+     "name": "Marguerita",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, tomate em rodelas, manjericão fresco, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "05",
+     "name": "Calabresa",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, calabresa, cebola, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "07",
+     "name": "Portuguesa",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, presunto, ovos cozidos, ervilhas frescas, cebola, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "09",
+     "name": "Palmito",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, palmito, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "10",
+     "name": "Escarola",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, escarola, bacon, parmesão, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "11",
+     "name": "Atum",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, atum, cebola, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "12",
+     "name": "Bacon",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, bacon, cebola, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "14",
+     "name": "Rúcula",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, rúcula, tomate seco, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "49",
+     "name": "Frango e Milho",
+     "desc": "Mozarela, frango desfiado, milho verde, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "53",
+     "name": "Bauru",
+     "desc": "Mozarela, presunto, tomate rodela, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "71",
+     "name": "Calabresa Paulista",
+     "desc": "Calabresa, cebola, azeitonas e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    },
+    {
+     "n": "80",
+     "name": "Caipira",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, frango desfiado, mozzarella, milho verde, batata palha, azeitona e orégano.",
+     "broto": 42.99,
+     "grande": 59.99
+    }
+   ]
+  },
+  {
+   "id": "especialidades",
+   "title": "Pizzas Especialidades",
+   "subtitle": "Broto R$ 46,99 · Grande R$ 66,99",
+   "items": [
+    {
+     "n": "03",
+     "name": "4 Queijos",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, catupiry, gorgonzola, parmesão, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "04",
+     "name": "Catu Frango",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, frango desfiado, tomate em rodelas, catupiry, milho verde, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "06",
+     "name": "Catu Calabresa",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, calabresa, catupiry, tomate em cubos, cebola, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "51",
+     "name": "Marguerita Especial",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, parmesão, tomate cereja, manjericão fresco, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "08",
+     "name": "Portuguesa à Moda da Casa",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, presunto, calabresa, bacon, ovos cozidos, ervilhas frescas, cebola, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "13",
+     "name": "Brócolis Bacon",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, brócolis, bacon e alho frito.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "15",
+     "name": "Carbonara",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, bacon, ovos cozidos, parmesão, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "16",
+     "name": "Caprese",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, tomate caqui, mozzarella de búfala, pesto de azeitonas, manjericão fresco e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "17",
+     "name": "Pepperoni",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, pepperoni, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "19",
+     "name": "Italiana",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, presunto, calabresa e bacon em cubos, tomate em cubos, creme de leite, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "20",
+     "name": "Paulista",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, calabresa, catupiry, tomate em cubos, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "21",
+     "name": "Cívita",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, calabresa, bacon, parmesão, alho frito, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "22",
+     "name": "Calábria",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, rúcula, mozzarella de búfala, calabresa, parmesão, tomate em cubos, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "23",
+     "name": "Pavarotti",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, calabresa moída, tomate em cubos, catupiry, manjericão, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "24",
+     "name": "Baiana",
+     "desc": "Mozzarella, calabresa moída, cebola fatiada, pimenta granulada, azeitona e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "25",
+     "name": "Brasileirinha",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, calabresa moída, palmito, milho verde, ervilhas frescas, ovos cozidos, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "26",
+     "name": "Filé ao Alho",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, filet mignon e alho frito.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "27",
+     "name": "Corn e Bacon",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, bacon, milho verde e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "28",
+     "name": "Lombinho Canadense",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, lombinho canadense, catupiry, cebola, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "29",
+     "name": "Alho à Moda da Casa",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, rúcula, mozzarella de búfala, calabresa, parmesão, tomate em cubos, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "30",
+     "name": "Siciliana",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, chapeao, bacon, azeitona e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "39",
+     "name": "Capricciosa",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, brócolis, palmito, ervilhas frescas, bacon, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "40",
+     "name": "Gênova",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, presunto, brócolis, catupiry, bacon, alho frito, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "41",
+     "name": "Júlia Carvalho (Francesa)",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, presunto, ovos cozidos, catupiry, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "66",
+     "name": "Doutor",
+     "desc": "Mozarela, bacon cubo, catupiry, tomate picado, alho frito, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "59",
+     "name": "Catu Brócolis",
+     "desc": "Mozarela, brócolis, catupiry, azeitonas e orégano.",
+     "broto": null,
+     "grande": null
+    },
+    {
+     "n": "58",
+     "name": "Strogonoff Frango",
+     "desc": "Mozarela, strogonoff de frango, batata palha, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    },
+    {
+     "n": "58",
+     "name": "Strogonoff Carne",
+     "desc": "Mozarela, strogonoff de carne, batata palha, azeitonas e orégano.",
+     "broto": 46.99,
+     "grande": 66.99
+    }
+   ]
+  },
+  {
+   "id": "prime",
+   "title": "Prime da Brasita",
+   "subtitle": "Broto R$ 52,99 · Grande R$ 74,99",
+   "items": [
+    {
+     "n": "69",
+     "name": "Lombo Prime",
+     "desc": "Mozarela, lombo, bacon cubo, milho verde, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "61",
+     "name": "Costela",
+     "desc": "Mozarela, costela desfiada, cebola, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "62",
+     "name": "Costela Prime",
+     "desc": "Mozarela, costela desfiada, catupiry, cebolinha verde, barbecue, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "67",
+     "name": "Nordestina",
+     "desc": "Mozarella, carne seca desfiada, cebola, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "68",
+     "name": "Nordestina Prime",
+     "desc": "Mozarela, carne seca desfiada, catupiry, cebolinha verde, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "78",
+     "name": "Filé Prime",
+     "desc": "Mozarela, filé mignon, catupiry, cebolinha verde, alho frito, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "67",
+     "name": "Filé Supremo",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, filé mignon, cebola roxa, pimenta biquinho, azeitona e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "68",
+     "name": "Brasita Prime",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, filé mignon, bacon em cubo, cebola roxa, pimenta biquinho, azeitona e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "78",
+     "name": "Pepperoni BBQ",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, pepperoni, cebola roxa, parmesão, barbecue, azeitona e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "79",
+     "name": "Frango BBQ",
+     "desc": "Massa de longa fermentação, molho especial da casa, frango catupiry, bacon cubo, BBQ, azeitona e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "18",
+     "name": "Pepperoni Especial",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, pepperoni, catupiry, cebola roxa, tomate cereja, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "31",
+     "name": "Zucchini",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, lâminas de abobrinha italiana, parmesão, alho frito, tomate cereja, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "32",
+     "name": "Trentacinque",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella de búfala, lâminas de abobrinha italiana, pesto de manjericão, tomate cereja, cebola roxa, manjericão fresco, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "33",
+     "name": "Favorita",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, queijo brie, mozzarella de búfala, presunto parma, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "34",
+     "name": "Basílico",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella de búfala, pesto de manjericão, alho frito, manjericão fresco, tomate cereja, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "35",
+     "name": "Cogumelos",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, shimeji, shitake, cebola, parmesão e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "37",
+     "name": "Grana Padano",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, lâminas de queijo grana padano, alho poró, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "38",
+     "name": "Basilicata",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, lâminas de queijo grana padano, pesto de manjericão, alho poró, tomate cereja, azeitonas e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "90",
+     "name": "Doritos Supremo",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, frango desfiado, mozzarella, cheddar, bacon, Doritos e azeitonas.",
+     "broto": 52.99,
+     "grande": 74.99
+    },
+    {
+     "n": "52",
+     "name": "La Parma",
+     "desc": "Massa de longa fermentação, molho de tomate especial da casa, mozzarella, rúcula fresca, presunto parma, tomate cereja, azeitona e orégano.",
+     "broto": 52.99,
+     "grande": 74.99
+    }
+   ]
+  },
+  {
+   "id": "doces",
+   "title": "Pizzas Doces",
+   "subtitle": "Tradicionais R$ 39,99 / 49,99 · Especiais R$ 47,99 / 56,99",
+   "items": [
+    {
+     "n": "42",
+     "name": "Brigadeiro",
+     "desc": "Chocolate ao leite e brigadeiro.",
+     "broto": 39.99,
+     "grande": 49.99
+    },
+    {
+     "n": "45",
+     "name": "Prestígio",
+     "desc": "Chocolate ao leite e prestígio.",
+     "broto": 39.99,
+     "grande": 49.99
+    },
+    {
+     "n": "46",
+     "name": "Banofe",
+     "desc": "Doce de leite, banana fatiada e canela.",
+     "broto": 39.99,
+     "grande": 49.99
+    },
+    {
+     "n": "47",
+     "name": "Confete",
+     "desc": "Chocolate ao leite e confete.",
+     "broto": 39.99,
+     "grande": 49.99
+    },
+    {
+     "n": "48",
+     "name": "KitKat",
+     "desc": "Chocolate ao leite e KitKat.",
+     "broto": 39.99,
+     "grande": 49.99
+    },
+    {
+     "n": "50",
+     "name": "Ferrero Rocher",
+     "desc": "Chocolate ao leite, Ferrero Rocher e castanha granulada.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "51",
+     "name": "Rafaello",
+     "desc": "Chocolate branco, coco ralado, morango fatiado e Rafaello.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "55",
+     "name": "Banana Nevada",
+     "desc": "Chocolate branco, banana fatiada, açúcar cristal e canela em pó.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "56",
+     "name": "Uva Branca",
+     "desc": "Creme de leite ninho e uva verde.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "64",
+     "name": "Rafaello Moda",
+     "desc": "Creme de leite ninho, morango fresco, coco ralado.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "72",
+     "name": "Morango da Casa",
+     "desc": "Morango fatiado, chocolate branco, açúcar cristal.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "73",
+     "name": "Ioio",
+     "desc": "Chocolate branco, chocolate ao leite, morango fatiado.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "49",
+     "name": "Uva Verde",
+     "desc": "Chocolate ao leite e uva verde.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "57",
+     "name": "Choconana",
+     "desc": "Chocolate ao leite, banana fatiada e canela em pó.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "63",
+     "name": "Dois Amores",
+     "desc": "Chocolate ao leite e chocolate branco.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "74",
+     "name": "Sonho de Valsa",
+     "desc": "Chocolate ao leite e Sonho de Valsa.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "75",
+     "name": "Ouro Branco",
+     "desc": "Chocolate branco e Ouro Branco.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "76",
+     "name": "Pistache",
+     "desc": "Creme de pistache e pistache em pedaços.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "77",
+     "name": "Oreo",
+     "desc": "Chocolate branco e biscoito Oreo.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "88",
+     "name": "Banoffe Supremo",
+     "desc": "Doce de leite, banana fatiada, creme de leite ninho, farofa de biscoito e canela em pó.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "89",
+     "name": "Uva Nevada",
+     "desc": "Massa de longa fermentação, chocolate ao leite, uvas verdes, creme de leite ninho e leite condensado.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "82",
+     "name": "Morango Elite",
+     "desc": "Chocolate ao leite, morangos partidos ao meio e chocolate granulado.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "84",
+     "name": "Kinder Bueno",
+     "desc": "Chocolate ao leite, creme de leite ninho e Kinder Bueno.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "43",
+     "name": "Chocolate com Morango",
+     "desc": "Chocolate ao leite e morango fatiado.",
+     "broto": 47.99,
+     "grande": 56.99
+    },
+    {
+     "n": "44",
+     "name": "Romeu e Julieta",
+     "desc": "Mozarela e goiabada.",
+     "broto": 47.99,
+     "grande": 56.99
+    }
+   ]
+  }
+ ],
+ "drinks": [
+  {
+   "name": "Refrigerantes 350 ml",
+   "desc": "Coca-Cola (Original e Zero Açúcar), Sprite, Fanta Laranja e Guaraná Antarctica (Normal e Zero Açúcar)",
+   "price": 6.0,
+   "options": [
+    "Coca-Cola Original",
+    "Coca-Cola Zero Açúcar",
+    "Sprite",
+    "Fanta Laranja",
+    "Guaraná Antarctica Normal",
+    "Guaraná Antarctica Zero Açúcar"
+   ]
+  },
+  {
+   "name": "Refrigerantes 500 ml",
+   "desc": "H2OH Limão e H2OH Limoneto",
+   "price": 7.0,
+   "options": [
+    "H2OH Limão",
+    "H2OH Limoneto"
+   ]
+  },
+  {
+   "name": "Refrigerantes 600 ml",
+   "desc": "Coca-Cola Original e Zero Açúcar",
+   "price": 8.0,
+   "options": [
+    "Coca-Cola Original",
+    "Coca-Cola Zero Açúcar"
+   ]
+  },
+  {
+   "name": "Refrigerantes 1 L",
+   "desc": "Coca-Cola Original e Zero Açúcar",
+   "price": 7.0,
+   "options": [
+    "Coca-Cola Original",
+    "Coca-Cola Zero Açúcar"
+   ]
+  },
+  {
+   "name": "Refrigerantes 1,5 L",
+   "desc": "Guaraná Antarctica",
+   "price": 11.0,
+   "options": []
+  },
+  {
+   "name": "Coca-Cola 2 L",
+   "desc": "Original e Zero Açúcar",
+   "price": 17.0,
+   "options": [
+    "Original",
+    "Zero Açúcar"
+   ]
+  },
+  {
+   "name": "Guaraná Kuat 2 L",
+   "desc": "",
+   "price": 12.0,
+   "options": []
+  },
+  {
+   "name": "Tubaina Funada 2 L",
+   "desc": "",
+   "price": 13.0,
+   "options": []
+  },
+  {
+   "name": "Split 2 L",
+   "desc": "",
+   "price": 16.0,
+   "options": []
+  },
+  {
+   "name": "Sucos Prats 900 ml",
+   "desc": "Laranja e Uva",
+   "price": 16.0,
+   "options": [
+    "Laranja",
+    "Uva"
+   ]
+  },
+  {
+   "name": "Sucos Prats 300 ml",
+   "desc": "Laranja e Uva",
+   "price": 7.0,
+   "options": [
+    "Laranja",
+    "Uva"
+   ]
+  }
+ ]
+}
