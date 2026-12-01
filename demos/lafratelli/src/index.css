@@ -1,12 +1,26 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
-  html { @apply bg-noir text-cream antialiased; scroll-behavior: smooth; overflow-x: clip; }
+  html { @apply bg-vinho-ink text-paper antialiased; scroll-behavior: smooth; overflow-x: clip; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { @apply bg-noir font-sans; overflow-x: clip; }
-  ::selection { @apply bg-rosso text-cream; }
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #B89A63; outline-offset: 3px; }
+  body { @apply bg-vinho-ink font-sans; overflow-x: clip; font-feature-settings: 'cv11', 'ss01'; }
+  ::selection { @apply bg-paper text-vinho; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
+
+@layer components {
+  /* rótulo pequeno em caixa-alta — usado em toda a interface */
+  .label { @apply font-sans text-[0.68rem] font-semibold uppercase tracking-label; }
+  /* título no padrão do cardápio impresso */
+  .menu-title { @apply font-serif font-bold uppercase leading-[1.02] tracking-[0.015em]; }
+  .btn { @apply inline-flex h-12 items-center justify-center gap-2 px-6 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition duration-300 disabled:cursor-not-allowed; }
+  .btn-paper { @apply btn bg-paper text-vinho hover:bg-white; }
+  .btn-vinho { @apply btn bg-vinho text-paper hover:bg-vinho-deep disabled:bg-ink/25; }
+  .btn-line { @apply btn border border-paper/50 text-paper hover:border-paper hover:bg-paper hover:text-vinho; }
+}
+
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+.text-outline { -webkit-text-stroke: 1px currentColor; color: transparent; }

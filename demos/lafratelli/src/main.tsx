@@ -1,9 +1,8 @@
-import '@fontsource-variable/bodoni-moda/opsz.css';
-import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource/libre-baskerville/400.css';
+import '@fontsource/libre-baskerville/400-italic.css';
+import '@fontsource/libre-baskerville/700.css';
 import '@fontsource/parisienne/400.css';
-import '@fontsource/bebas-neue/400.css';
-import '@fontsource/kaushan-script/400.css';
-import '@fontsource-variable/archivo';
+import '@fontsource-variable/inter';
 import './index.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
