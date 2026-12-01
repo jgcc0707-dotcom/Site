@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-cream text-navy antialiased;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-cream font-sans;
+    overflow-x: clip;
+  }
+  ::selection { @apply bg-crimson text-cream; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #C99A3B; outline-offset: 3px; }
+}
