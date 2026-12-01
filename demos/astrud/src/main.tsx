@@ -1,3 +1,4 @@
+import '@fontsource/gilda-display/400.css';
 import '@fontsource/marcellus/400.css';
 import '@fontsource/ultra/400.css';
 import '@fontsource-variable/crimson-pro';
@@ -18,8 +19,16 @@ ld.textContent = JSON.stringify({
   '@type': 'Restaurant',
   name: astrud.name,
   slogan: astrud.signature,
+  description: `${astrud.kind}. ${astrud.tagline}`,
   telephone: astrud.phone.href.replace('tel:', ''),
-  ...(astrud.address ? { address: astrud.address } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: astrud.address,
+    addressLocality: astrud.city,
+    addressRegion: astrud.state,
+    postalCode: astrud.cep,
+    addressCountry: 'BR',
+  },
   ...(astrud.instagram.url ? { sameAs: [astrud.instagram.url] } : {}),
   hasMenu: {
     '@type': 'Menu',

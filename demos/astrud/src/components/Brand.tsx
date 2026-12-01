@@ -70,9 +70,47 @@ export function Plaque({ children, className = '', tone = 'red' }: { children: R
   );
 }
 
-/** Logotipo tipográfico ASTRUD. */
+/** Monograma do Astrud (A estilizado cortado por um traço), redesenhado do logotipo. */
+export function AstrudMark({ className = '', color = '#15402F' }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 40 30" className={className} aria-hidden fill="none" stroke={color} strokeLinecap="round">
+      <path d="M13 28 21.5 3" strokeWidth="1.6" />
+      <path d="M21.5 3 29 28" strokeWidth="4.2" />
+      <path d="M9 23C17 17 24 10 34 4" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+/** Logotipo completo: círculo laranja, monograma, "Astrud" e "Pronto para comer bem". */
+export function AstrudLogo({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 200" className={className} role="img" aria-label="Astrud — Pronto para comer bem">
+      <circle cx="100" cy="100" r="100" fill="#F78D1F" />
+      <g transform="translate(73 46) scale(1.35)" fill="none" stroke="#15402F" strokeLinecap="round">
+        <path d="M13 28 21.5 3" strokeWidth="1.6" />
+        <path d="M21.5 3 29 28" strokeWidth="4.2" />
+        <path d="M9 23C17 17 24 10 34 4" strokeWidth="1.6" />
+      </g>
+      <text x="100" y="126" textAnchor="middle" fill="#15402F" style={{ font: "400 44px 'Gilda Display', Georgia, serif", letterSpacing: '-0.5px' }}>
+        Astrud
+      </text>
+      <text x="100" y="143" textAnchor="middle" fill="#15402F" style={{ font: "600 7.4px 'Inter Variable', sans-serif", letterSpacing: '2.4px' }}>
+        PRONTO PARA COMER BEM
+      </text>
+    </svg>
+  );
+}
+
+/** Marca compacta para o cabeçalho. */
 export function Logo({ className = '' }: { className?: string }) {
-  return <span className={`font-logo tracking-[0.04em] text-navy ${className}`}>ASTRUD</span>;
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <span className="grid h-10 w-10 place-items-center rounded-full bg-tangerine">
+        <AstrudMark className="h-5 w-7" />
+      </span>
+      <span className="font-logo text-[1.7rem] leading-none text-tangerine">Astrud</span>
+    </span>
+  );
 }
 
 /** Selo "HAPPY WINE": losango azul com moldura dourada; inclina com o ponteiro/dedo. */

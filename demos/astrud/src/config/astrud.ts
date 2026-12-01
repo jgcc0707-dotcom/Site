@@ -1,9 +1,15 @@
 /**
- * DADOS DO ASTRUD — tudo aqui veio do cardápio enviado pelo restaurante.
+ * DADOS DO ASTRUD — fontes: cardápio oficial (PDF) e perfil do Instagram @astrudpp.
  * Campos vazios ('') ainda não foram informados: ficam ocultos no site até serem preenchidos.
  */
 export const astrud = {
   name: 'Astrud',
+  /** Bio do Instagram */
+  kind: 'Restaurante & Wine Bar',
+  tagline: 'Pronto(a) para comer bem!',
+  logoTagline: 'Pronto para comer bem',
+  offer: ['Happy Hour de vinho', 'Jantar', 'Finger Food'],
+  /** Assinatura do cardápio */
   signature: 'Vinho • Gastronomia • Boas companhias',
   motto: ['Bons vinhos', 'Boas companhias', 'Sempre uma boa ideia'],
 
@@ -15,11 +21,19 @@ export const astrud = {
   /** Preencha com o número (somente dígitos, com 55) se este telefone atender pelo WhatsApp. */
   whatsapp: '',
 
-  /** A preencher — não constam no cardápio. */
-  address: '',
-  city: '',
+  address: 'Av. Washington Luiz, 1038',
+  city: 'Presidente Prudente',
+  state: 'SP',
+  cep: '19015-150',
+  maps: {
+    embed: 'https://www.google.com/maps?q=Av.+Washington+Luiz,+1038,+Presidente+Prudente+-+SP,+19015-150&output=embed',
+    directions: 'https://www.google.com/maps/dir/?api=1&destination=Av.+Washington+Luiz%2C+1038%2C+Presidente+Prudente+-+SP%2C+19015-150',
+  },
+  instagram: { handle: '@astrudpp', url: 'https://www.instagram.com/astrudpp/' },
+  linktree: 'https://linktr.ee/astrudpp',
+
+  /** A preencher — horários não informados. */
   hours: [] as { days: string; time: string }[],
-  instagram: { handle: '', url: '' },
 } as const;
 
 export const telLink = astrud.phone.href;

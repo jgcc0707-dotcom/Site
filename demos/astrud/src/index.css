@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    @apply bg-cream text-navy antialiased;
+    @apply bg-cream text-forest antialiased;
     scroll-behavior: smooth;
     overflow-x: clip;
   }
@@ -15,6 +15,6 @@
     @apply bg-cream font-sans;
     overflow-x: clip;
   }
-  ::selection { @apply bg-crimson text-cream; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #C99A3B; outline-offset: 3px; }
+  ::selection { @apply bg-tangerine text-forest-deep; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #F78D1F; outline-offset: 3px; }
 }

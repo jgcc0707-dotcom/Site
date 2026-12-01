@@ -1,15 +1,18 @@
 # Astrud — site
 
-Site do Restaurante Astrud com a identidade visual do cardápio (losangos arlequim em vermelho,
-azul-marinho, azul-claro e amarelo sobre creme, molduras douradas).
+Site do Astrud — Restaurante & Wine Bar (Presidente Prudente).
+Identidade principal do Instagram @astrudpp: laranja + verde-escuro, monograma e "Pronto para comer bem".
+A seção Happy Wine usa a identidade da campanha (losangos arlequim do cardápio).
 
-Todo o conteúdo veio do cardápio enviado pelo restaurante:
+Fontes do conteúdo: cardápio oficial (PDF) e perfil do Instagram @astrudpp:
 - `src/data/menu.ts` — Happy Wine (4 etapas, preços, regrinhas de ouro), à la carte, Astrud Celebration, Nosso Espaço e TPM.
 - `src/config/astrud.ts` — nome, assinatura e telefone **(18) 99616-9070**.
 
-**A preencher** (não constam no cardápio — ficam ocultos até serem preenchidos em `src/config/astrud.ts`):
-endereço, cidade, horários, Instagram e WhatsApp.
-Fotos do salão e dos pratos: enviar as fotos oficiais (ex.: do Instagram) para inclusão.
+- Endereço (Av. Washington Luiz, 1038 — CEP 19015-150), Instagram e Linktree vieram do perfil.
+- Fotos em `public/ig/` foram recortadas de um print do perfil (baixa resolução).
+
+**A preencher**: horários e WhatsApp (ficam ocultos até serem preenchidos em `src/config/astrud.ts`).
+Para melhor qualidade, substituir as fotos por arquivos originais em alta resolução.
 
 ```bash
 npm install && npm run dev
