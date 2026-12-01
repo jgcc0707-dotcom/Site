@@ -78,8 +78,8 @@ function PickBody({ p, onAdd }: { p: Pick; onAdd: (l: Omit<Line, 'key'>) => void
     <div className="overflow-y-auto">
       {photo && <img src={img(photo)} alt={p.item.name} className="aspect-[16/9] w-full object-cover" />}
       <div className="p-6 sm:p-8">
-        {p.kind === 'pizza' && <p className="text-xs font-bold uppercase tracking-[0.25em] text-wine">{p.category} · nº {p.item.n}</p>}
-        <h3 className="mt-2 pr-12 font-display text-4xl uppercase leading-none">{p.item.name}</h3>
+        {p.kind === 'pizza' && <p className="text-xs font-bold uppercase tracking-[0.1em] text-wine">{p.category} · nº {p.item.n}</p>}
+        <h3 className="mt-2 pr-12 font-display text-4xl leading-none">{p.item.name}</h3>
         {p.item.desc && <p className="mt-3 text-ink/70">{p.item.desc}</p>}
 
         {sizes.length > 0 && (
@@ -221,13 +221,13 @@ export function OrderProvider({ children }: { children: ReactNode }) {
 
       <Modal open={cartOpen} onClose={() => setCartOpen(false)} label="Seu pedido" side>
         <div className="border-b border-ink/10 px-6 pb-4 pt-6">
-          <h2 className="font-display text-4xl uppercase">Comanda</h2>
+          <h2 className="font-display text-4xl">Comanda</h2>
           <p className="text-sm text-ink/60">Brasita Pizzaria Delivery · {brasita.phone.display}</p>
         </div>
         <div className="flex-1 overflow-y-auto px-6">
           {lines.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="font-display text-2xl uppercase">Nada aqui ainda</p>
+              <p className="font-display text-2xl">Nada aqui ainda</p>
               <a href="#cardapio" onClick={() => setCartOpen(false)} className="mt-6 inline-flex h-11 items-center bg-wine px-6 font-bold text-paper">
                 Ver cardápio
               </a>

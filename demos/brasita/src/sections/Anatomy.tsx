@@ -21,7 +21,7 @@ function Layer({ i, p, reduce }: { i: number; p: MotionValue<number>; reduce: bo
   const side = i % 2 === 0;
   return (
     <motion.div style={{ y, zIndex: 10 + i }} className="absolute inset-0 flex items-center justify-center">
-      <div className="relative w-[min(64vw,46vh)]" style={{ transform: 'rotateX(62deg)', transformStyle: 'preserve-3d' }}>
+      <div className="relative w-[min(52vw,30vh)] md:w-[min(64vw,46vh)]" style={{ transform: 'rotateX(62deg)', transformStyle: 'preserve-3d' }}>
         <div
           className="aspect-square w-full rounded-full shadow-[0_30px_40px_-10px_rgba(0,0,0,0.55)]"
           style={L.photo ? { backgroundImage: `url(${img(L.photo)})`, backgroundSize: 'cover' } : { background: L.fill }}
@@ -33,7 +33,7 @@ function Layer({ i, p, reduce }: { i: number; p: MotionValue<number>; reduce: bo
       >
         <span className="h-px w-16 bg-mustard" />
         <span>
-          <span className="block font-display text-2xl uppercase leading-tight text-paper lg:text-3xl">{L.title}</span>
+          <span className="block font-display text-2xl leading-tight text-paper lg:text-3xl">{L.title}</span>
         </span>
       </motion.div>
     </motion.div>
@@ -50,11 +50,11 @@ export function Anatomy() {
     <section ref={ref} className={`relative bg-ink text-paper ${reduce ? '' : 'h-[260vh]'}`} aria-labelledby="anatomia">
       <div className={`${reduce ? 'relative h-[100svh]' : 'sticky top-0 h-[100svh]'} overflow-hidden`}>
         <motion.div style={{ opacity: reduce ? 1 : titleO }} className="absolute inset-x-0 top-20 z-30 px-5 text-center">
-          <h2 id="anatomia" className="mt-3 font-display text-[clamp(2.4rem,6vw,5rem)] uppercase leading-none">
+          <h2 id="anatomia" className="mt-3 font-display text-[clamp(2.4rem,6vw,5rem)] leading-none">
             Camada por camada
           </h2>
         </motion.div>
-        <div className="absolute inset-0 top-16 [perspective:1600px]">
+        <div className="absolute inset-x-0 bottom-36 top-24 [perspective:1600px] md:bottom-0 md:top-16">
           {layers.map((_, i) => (
             <Layer key={i} i={i} p={p} reduce={reduce} />
           ))}
@@ -62,7 +62,7 @@ export function Anatomy() {
         {/* legendas no celular */}
         <ul className="absolute inset-x-0 bottom-6 z-30 grid grid-cols-2 gap-2 px-4 md:hidden">
           {layers.map((l) => (
-            <li key={l.key} className="rounded-xl bg-paper/10 px-3 py-2 text-xs font-semibold backdrop-blur">
+            <li key={l.key} className="border-l-2 border-mustard px-3 py-1 text-xs font-semibold text-paper/85">
               {l.title}
             </li>
           ))}

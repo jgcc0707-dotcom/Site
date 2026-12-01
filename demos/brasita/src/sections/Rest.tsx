@@ -17,7 +17,7 @@ export function Marquee() {
   const row = (h?: boolean) => (
     <ul aria-hidden={h} className="flex shrink-0 items-center">
       {words.map((w) => (
-        <li key={w} className="flex items-center gap-6 px-6 font-display text-2xl uppercase text-paper sm:text-4xl">
+        <li key={w} className="flex items-center gap-6 px-6 font-display text-2xl text-paper sm:text-4xl">
           {w} <span aria-hidden className="h-3 w-3 rotate-45 bg-mustard" />
         </li>
       ))}
@@ -40,7 +40,7 @@ export function Reviews() {
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
           <Reveal>
             
-            <h2 id="av-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] uppercase leading-[0.9]">
+            <h2 id="av-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.9]">
               Quem prova, recomenda
             </h2>
             <p className="mt-8 flex items-end gap-3">
@@ -99,7 +99,7 @@ export function About() {
         </div>
         <Reveal>
           
-          <h2 id="sobre-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] uppercase leading-[0.9]">
+          <h2 id="sobre-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.9]">
             Pizzaria delivery do <span className="text-wine">Jardim Caiçara</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-ink/75">{brasita.about}</p>
@@ -128,7 +128,7 @@ export function Location() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2">
         <Reveal>
           
-          <h2 id="loc-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] uppercase leading-[0.9]">Onde estamos</h2>
+          <h2 id="loc-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.9]">Onde estamos</h2>
           <p className="mt-6 flex gap-3 text-lg">
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-wine" />
             <span>
@@ -194,8 +194,8 @@ export function InstagramStrip() {
   return (
     <section className="bg-paper py-20" aria-labelledby="ig-t">
       <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
-        <p className="text-[0.68rem] font-bold uppercase tracking-[0.35em] text-wine">{brasita.instagram.handle}</p>
-        <h2 id="ig-t" className="mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] uppercase leading-none">Direto do nosso Instagram</h2>
+        <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-wine">{brasita.instagram.handle}</p>
+        <h2 id="ig-t" className="mt-3 font-display text-[clamp(2.4rem,5vw,4rem)] leading-none">Direto do nosso Instagram</h2>
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {pics.map((p, i) => (
             <li key={p} className={i === 4 ? 'hidden sm:block' : ''}>
@@ -239,7 +239,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p aria-hidden className="mt-14 select-none overflow-hidden text-center font-display text-[24vw] leading-[0.8] text-wine">BRASITA</p>
+      <p aria-hidden className="mt-14 select-none overflow-hidden text-center font-display text-[24vw] leading-[0.85] italic text-wine">Brasita</p>
       <p className="mt-6 text-center text-xs text-paper/45">© {new Date().getFullYear()} Brasita Pizzaria Delivery. Todos os direitos reservados.</p>
     </footer>
   );

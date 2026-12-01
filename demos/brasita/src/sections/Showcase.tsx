@@ -40,8 +40,8 @@ export function Showcase() {
         <img src={img(s.photo)} alt={`Pizza ${s.name} da Brasita`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[1.4s] group-hover:scale-105" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.3em] text-mustard">{s.tag}</p>
-          <h3 className="mt-2 font-display text-[clamp(2.6rem,6vw,5rem)] uppercase leading-none text-paper">{s.name}</h3>
+          <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-mustard">{s.tag}</p>
+          <h3 className="mt-2 font-display text-[clamp(2.6rem,6vw,5rem)] leading-none text-paper">{s.name}</h3>
           {f && (
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <span className="text-sm text-paper/80">
@@ -68,7 +68,7 @@ export function Showcase() {
     <section ref={ref} className="relative h-[320vh] bg-ink" aria-labelledby="cena">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center gap-6 overflow-hidden pt-14">
         <div className="flex items-end justify-between px-5 sm:px-10">
-          <h2 id="cena" className="font-display text-[clamp(2.6rem,7vw,6rem)] uppercase leading-none text-paper">
+          <h2 id="cena" className="font-display text-[clamp(2.6rem,7vw,6rem)] leading-none text-paper">
             Sabores <span className="text-transparent [-webkit-text-stroke:2px_#F2B632]">em cena</span>
           </h2>
           <span className="hidden font-display text-2xl text-paper/40 sm:block">01 — 03</span>

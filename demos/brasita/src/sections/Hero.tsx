@@ -31,7 +31,7 @@ export function Hero() {
         {/* textura de grade sutil */}
 
         <div className="absolute inset-x-0 top-20 z-20 flex flex-wrap items-center justify-center gap-2 px-4 text-center sm:top-24">
-          <span className="text-[0.68rem] font-bold uppercase tracking-[0.35em] text-wine">Pizza delivery · {brasita.city} – {brasita.state}</span>
+          <span className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-wine">Pizza delivery · {brasita.city} – {brasita.state}</span>
           {status && (
             <span className={`ml-2 inline-flex items-center gap-1.5 text-[0.7rem] font-bold ${status.open ? 'text-[#137a3d]' : 'text-ink/60'}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${status.open ? 'animate-pulse bg-[#1FAF5A]' : 'bg-ink/40'}`} />
@@ -42,16 +42,16 @@ export function Hero() {
 
         {/* BRAS · [pizza] · ITA */}
         <motion.div style={{ opacity: halves }} className="pointer-events-none absolute inset-0 z-10 flex items-center justify-between px-[3vw]">
-          <motion.span style={{ x: leftX }} className="font-display text-[clamp(4.5rem,19vw,20rem)] leading-none text-ink">BRAS</motion.span>
-          <motion.span style={{ x: rightX }} className="font-display text-[clamp(4.5rem,19vw,20rem)] leading-none text-ink">ITA</motion.span>
+          <motion.span style={{ x: leftX }} className="font-display text-[clamp(4.5rem,19vw,20rem)] leading-none tracking-tight text-ink">Bras</motion.span>
+          <motion.span style={{ x: rightX }} className="font-display text-[clamp(4.5rem,19vw,20rem)] leading-none tracking-tight italic text-wine">ita</motion.span>
         </motion.div>
 
         {/* frases que cruzam a tela */}
         <motion.div style={{ opacity: lines }} aria-hidden className="pointer-events-none absolute inset-0 z-0 flex flex-col justify-center gap-[24vh] overflow-hidden whitespace-nowrap">
-          <motion.p style={{ x: l1 }} className="font-display text-[clamp(3rem,11vw,10rem)] uppercase leading-none text-transparent [-webkit-text-stroke:2px_#7F0416]">
+          <motion.p style={{ x: l1 }} className="font-display text-[clamp(3rem,11vw,10rem)] leading-none text-transparent [-webkit-text-stroke:2px_#7F0416]">
             Massa de longa fermentação
           </motion.p>
-          <motion.p style={{ x: l2 }} className="font-display text-[clamp(3rem,11vw,10rem)] uppercase leading-none text-wine">
+          <motion.p style={{ x: l2 }} className="font-display text-[clamp(3rem,11vw,10rem)] leading-none text-wine">
             Sabor que chega quentinho
           </motion.p>
         </motion.div>
@@ -66,7 +66,7 @@ export function Hero() {
 
         {/* final: chamada */}
         <motion.div style={{ opacity: reduce ? 1 : finalO, y: finalY }} className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-paper via-paper/90 to-transparent px-5 pb-10 pt-24 text-center">
-          <h1 className="font-display text-[clamp(2.2rem,6vw,4.5rem)] uppercase leading-none text-ink">
+          <h1 className="font-display text-[clamp(2.2rem,6vw,4.5rem)] leading-none text-ink">
             Brasita <span className="text-wine">Pizza delivery</span>
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-ink/70">Massa de longa fermentação. Sabor que chega quentinho. Tradicionais, especialidades, Prime da Brasita e pizzas doces.</p>
@@ -87,7 +87,7 @@ export function Hero() {
         </motion.div>
 
         {!reduce && (
-          <motion.span style={{ opacity: halves }} className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 text-[0.62rem] font-bold uppercase tracking-[0.4em] text-ink/50">
+          <motion.span style={{ opacity: halves }} className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink/50">
             Role para descobrir
           </motion.span>
         )}

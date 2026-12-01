@@ -25,7 +25,7 @@ export function Header() {
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#inicio" className="flex items-center gap-2.5" aria-label="Brasita — início">
           <img src={img('logo.webp')} alt="" width={40} height={40} className="h-10 w-10 rounded-full ring-2 ring-mustard/60" />
-          <span className={`font-display text-xl tracking-wide transition ${solid || open ? 'text-paper' : 'text-ink'}`}>BRASITA</span>
+          <span className={`font-display text-2xl transition ${solid || open ? 'text-paper' : 'text-ink'}`}>Brasita</span>
         </a>
         <ul className="hidden items-center gap-8 md:flex">
           {nav.map(([h, l]) => (
@@ -53,7 +53,7 @@ export function Header() {
         <ul className="border-t border-paper/10 bg-ink px-6 pb-6 md:hidden">
           {nav.map(([h, l]) => (
             <li key={h}>
-              <a href={h} onClick={() => setOpen(false)} className="block border-b border-paper/10 py-4 font-display text-3xl uppercase text-paper">
+              <a href={h} onClick={() => setOpen(false)} className="block border-b border-paper/10 py-4 font-display text-3xl text-paper">
                 {l}
               </a>
             </li>

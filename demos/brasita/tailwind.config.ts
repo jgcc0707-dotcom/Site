@@ -11,8 +11,8 @@ export default {
         paper: { DEFAULT: '#F3EDE4', 2: '#E9E0D2' },
       },
       fontFamily: {
-        display: ['Anton', 'Impact', 'sans-serif'],
-        sans: ['"DM Sans Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Schibsted Grotesk Variable"', 'system-ui', 'sans-serif'],
       },
     },
   },

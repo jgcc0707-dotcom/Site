@@ -26,10 +26,10 @@ export function Menu() {
   const PizzaRow = ({ i, c }: { i: (typeof categories)[number]['items'][number]; c: (typeof categories)[number] }) => (
     <li className="border-b border-dashed border-ink/20">
       <button type="button" onClick={() => pick({ kind: 'pizza', item: i, category: c.title })} className="group grid w-full grid-cols-[2.2rem_minmax(0,1fr)] gap-x-3 py-4 sm:grid-cols-[2.6rem_minmax(0,1fr)_auto] text-left">
-        <span className="font-display text-2xl leading-none text-wine">{i.n}</span>
+        <span className="pt-1 text-sm font-bold tabular-nums text-wine">{i.n}</span>
         <span className="min-w-0">
           <span className="flex items-baseline gap-2">
-            <span className="font-display text-xl uppercase leading-tight text-ink transition group-hover:text-wine">{i.name}</span>
+            <span className="font-display text-[1.45rem] leading-tight text-ink transition group-hover:text-wine">{i.name}</span>
             <span aria-hidden className="mb-1 hidden flex-1 border-b-2 border-dotted border-ink/25 sm:block" />
           </span>
           <span className="mt-1 block text-sm leading-snug text-ink/65">{i.desc}</span>
@@ -61,7 +61,7 @@ export function Menu() {
     <li className="border-b border-dashed border-ink/20">
       <button type="button" onClick={() => pick({ kind: 'drink', item: d })} className="group flex w-full items-baseline gap-3 py-4 text-left">
         <span className="min-w-0">
-          <span className="block font-display text-xl uppercase text-ink group-hover:text-wine">{d.name}</span>
+          <span className="block font-display text-[1.45rem] text-ink group-hover:text-wine">{d.name}</span>
           {d.desc && <span className="block text-sm text-ink/60">{d.desc}</span>}
         </span>
         <span aria-hidden className="flex-1 border-b-2 border-dotted border-ink/25" />
@@ -86,7 +86,7 @@ export function Menu() {
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <h2 id="cardapio-t" className="mt-3 font-display text-[clamp(3rem,8vw,6.5rem)] uppercase leading-[0.9] text-ink">
+            <h2 id="cardapio-t" className="mt-3 font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] text-ink">
               O que vai <span className="text-wine">ser hoje?</span>
             </h2>
             <p className="mt-3 text-ink/65">Toque no sabor, escolha o tamanho e monte seu pedido. Ele chega pronto no nosso WhatsApp.</p>
@@ -106,7 +106,7 @@ export function Menu() {
         {!results && (
           <div role="group" aria-label="Categorias" className="no-scrollbar sticky top-16 z-20 -mx-5 mt-10 flex gap-2 overflow-x-auto bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
             {tabs.map((t) => (
-              <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)} className="relative shrink-0 px-4 py-2.5 font-display text-lg uppercase">
+              <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)} className="relative shrink-0 px-4 py-2.5 font-display text-lg">
                 {tab === t.id && <motion.span layoutId="tab" className="absolute inset-x-2 bottom-0 h-1 bg-wine" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                 <span className={`relative ${tab === t.id ? 'text-wine' : 'text-ink/55 hover:text-ink'}`}>{t.label}</span>
               </button>
@@ -135,7 +135,7 @@ export function Menu() {
                   <img src={img(banner[cat.id])} alt={`Pizza da categoria ${cat.title}`} loading="lazy" className="mb-8 aspect-[21/8] w-full object-cover" />
                 )}
                 <div className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b-4 border-wine pb-3">
-                  <h3 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] uppercase leading-none">{cat.title}</h3>
+                  <h3 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-none">{cat.title}</h3>
                   <span className="text-sm font-semibold text-ink/60">{cat.items.length} sabores · {cat.subtitle}</span>
                 </div>
                 <Head />
