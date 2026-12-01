@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { brasita, img, openNow } from '../data/brasita';
+import { brasita, img, statusLabel } from '../data/brasita';
 
 /**
  * Abertura no estilo "produto em cena": a pizza fica no centro e gira com a
@@ -22,21 +22,20 @@ export function Hero() {
   const lines = useTransform(p, [0.22, 0.32, 0.68, 0.78], [0, 1, 1, 0]);
   const finalO = useTransform(p, [0.74, 0.86], [0, 1]);
   const finalY = useTransform(p, [0.74, 0.86], [30, 0]);
-  const [open, setOpen] = useState<boolean | null>(null);
-  useEffect(() => setOpen(openNow()), []);
+  const [status, setStatus] = useState<ReturnType<typeof statusLabel> | null>(null);
+  useEffect(() => setStatus(statusLabel()), []);
 
   return (
     <section id="inicio" ref={ref} className={`relative bg-paper ${reduce ? '' : 'h-[300vh]'}`} aria-label="Brasita Pizzaria Delivery">
       <div className={`${reduce ? 'relative min-h-[100svh] pt-20' : 'sticky top-0 h-[100svh]'} overflow-hidden`}>
         {/* textura de grade sutil */}
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(127,4,22,0.08),transparent_60%)]" />
 
         <div className="absolute inset-x-0 top-20 z-20 flex flex-wrap items-center justify-center gap-2 px-4 text-center sm:top-24">
           <span className="text-[0.68rem] font-bold uppercase tracking-[0.35em] text-wine">Pizza delivery · {brasita.city} – {brasita.state}</span>
-          {open !== null && (
-            <span className={`ml-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.68rem] font-bold ${open ? 'bg-[#1FAF5A]/15 text-[#137a3d]' : 'bg-ink/8 text-ink/60'}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${open ? 'animate-pulse bg-[#1FAF5A]' : 'bg-ink/40'}`} />
-              {open ? 'Aberto agora' : 'Fechado agora · abrimos às 18:00'}
+          {status && (
+            <span className={`ml-2 inline-flex items-center gap-1.5 text-[0.7rem] font-bold ${status.open ? 'text-[#137a3d]' : 'text-ink/60'}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${status.open ? 'animate-pulse bg-[#1FAF5A]' : 'bg-ink/40'}`} />
+              {status.text}
             </span>
           )}
         </div>
@@ -67,17 +66,23 @@ export function Hero() {
 
         {/* final: chamada */}
         <motion.div style={{ opacity: reduce ? 1 : finalO, y: finalY }} className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-paper via-paper/90 to-transparent px-5 pb-10 pt-24 text-center">
-          <p className="font-display text-[clamp(2.2rem,6vw,4.5rem)] uppercase leading-none text-ink">
-            Sua noite pede <span className="text-wine">Brasita</span>
-          </p>
+          <h1 className="font-display text-[clamp(2.2rem,6vw,4.5rem)] uppercase leading-none text-ink">
+            Brasita <span className="text-wine">Pizza delivery</span>
+          </h1>
+          <p className="mx-auto mt-3 max-w-xl text-ink/70">Massa de longa fermentação. Sabor que chega quentinho. Tradicionais, especialidades, Prime da Brasita e pizzas doces.</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <a href="#cardapio" className="inline-flex h-12 items-center rounded-full bg-wine px-7 font-bold text-paper transition hover:bg-wine-red">
-              Escolher meu pedido
+            <a href="#cardapio" className="inline-flex h-12 items-center bg-wine px-7 font-bold text-paper transition hover:bg-wine-red">
+              Peça agora
             </a>
-            <span className="inline-flex h-12 items-center gap-2 rounded-full border border-ink/15 bg-white/70 px-5 text-sm font-semibold">
+            <a href="#cardapio" className="inline-flex h-12 items-center border-2 border-ink px-6 font-bold transition hover:bg-ink hover:text-paper">
+              Conheça nosso cardápio
+            </a>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm font-semibold text-ink/70">
+            <span className="inline-flex items-center gap-1.5">
               <Star className="h-4 w-4 fill-mustard text-mustard" /> {brasita.rating.value} · {brasita.rating.count} avaliações no Google
             </span>
-            <span className="inline-flex h-12 items-center rounded-full border border-ink/15 bg-white/70 px-5 text-sm font-semibold">Grande a partir de R$ 59,99</span>
+            <span>Grande a partir de R$ 59,99</span>
           </div>
         </motion.div>
 

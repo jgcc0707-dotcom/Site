@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Instagram, MapPin, Navigation, Phone, Star } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { brasita, days, img, openNow, wa } from '../data/brasita';
+import { brasita, days, img, mapsDirectionsUrl, mapsEmbedUrl, statusLabel, wa } from '../data/brasita';
 
 function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -18,7 +18,7 @@ export function Marquee() {
     <ul aria-hidden={h} className="flex shrink-0 items-center">
       {words.map((w) => (
         <li key={w} className="flex items-center gap-6 px-6 font-display text-2xl uppercase text-paper sm:text-4xl">
-          {w} <span className="text-mustard">✦</span>
+          {w} <span aria-hidden className="h-3 w-3 rotate-45 bg-mustard" />
         </li>
       ))}
     </ul>
@@ -39,7 +39,7 @@ export function Reviews() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
           <Reveal>
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.35em] text-mustard">Avaliações no Google</p>
+            
             <h2 id="av-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] uppercase leading-[0.9]">
               Quem prova, recomenda
             </h2>
@@ -61,7 +61,7 @@ export function Reviews() {
           <ul className="columns-1 gap-4 sm:columns-2">
             {brasita.reviews.map((r, i) => (
               <Reveal key={r.name} delay={i * 0.06} className="mb-4 break-inside-avoid">
-                <li className="rounded-3xl bg-ink-3 p-6 ring-1 ring-paper/10">
+                <li className="rounded-lg bg-ink-3 p-6 ring-1 ring-paper/10">
                   <p className="text-lg leading-snug">“{r.text}”</p>
                   <p className="mt-4 flex items-center gap-3 text-sm">
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-wine font-bold">{r.name[0]}</span>
@@ -93,19 +93,19 @@ export function About() {
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {photos.map(([f, alt], i) => (
             <Reveal key={f} delay={i * 0.08} className={i % 2 ? 'mt-10' : ''}>
-              <img src={img(f)} alt={alt} loading="lazy" className="aspect-[3/4] w-full rounded-3xl object-cover shadow-xl" />
+              <img src={img(f)} alt={alt} loading="lazy" className="aspect-[3/4] w-full rounded-md object-cover shadow-xl" />
             </Reveal>
           ))}
         </div>
         <Reveal>
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.35em] text-wine">Sobre a Brasita</p>
+          
           <h2 id="sobre-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] uppercase leading-[0.9]">
             Pizzaria delivery do <span className="text-wine">Jardim Caiçara</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-ink/75">{brasita.about}</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {brasita.highlights.map((h) => (
-              <li key={h} className="flex items-center gap-3 rounded-2xl bg-white/70 px-4 py-3 font-semibold ring-1 ring-ink/8">
+              <li key={h} className="flex items-center gap-3 border-l-4 border-wine bg-white/70 px-4 py-3 font-semibold">
                 <span className="h-2 w-2 rounded-full bg-wine" /> {h}
               </li>
             ))}
@@ -117,18 +117,17 @@ export function About() {
 }
 
 export function Location() {
-  const [map, setMap] = useState(false);
   const [today, setToday] = useState(-1);
-  const [open, setOpen] = useState<boolean | null>(null);
+  const [status, setStatus] = useState<ReturnType<typeof statusLabel> | null>(null);
   useEffect(() => {
     setToday(new Date().getDay());
-    setOpen(openNow());
+    setStatus(statusLabel());
   }, []);
   return (
     <section id="localizacao" className="scroll-mt-16 bg-paper-2 py-24 sm:py-32" aria-labelledby="loc-t">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2">
         <Reveal>
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.35em] text-wine">Localização e horários</p>
+          
           <h2 id="loc-t" className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] uppercase leading-[0.9]">Onde estamos</h2>
           <p className="mt-6 flex gap-3 text-lg">
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-wine" />
@@ -142,9 +141,9 @@ export function Location() {
             <Phone className="h-5 w-5 text-wine" /> {brasita.phone.display}
           </a>
           <div className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-ink/8">
-            {open !== null && (
-              <p className={`mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ${open ? 'bg-[#1FAF5A]/15 text-[#137a3d]' : 'bg-ink/8 text-ink/60'}`}>
-                <span className={`h-1.5 w-1.5 rounded-full ${open ? 'bg-[#1FAF5A]' : 'bg-ink/40'}`} /> {open ? 'Aberto agora' : 'Fechado agora'}
+            {status && (
+              <p className={`mb-4 inline-flex items-center gap-2 text-sm font-bold ${status.open ? 'text-[#137a3d]' : 'text-ink/60'}`}>
+                <span className={`h-2 w-2 rounded-full ${status.open ? 'bg-[#1FAF5A]' : 'bg-ink/40'}`} /> {status.text}
               </p>
             )}
             <table className="w-full text-sm">
@@ -162,27 +161,27 @@ export function Location() {
             </table>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={brasita.phone.href} className="inline-flex h-12 items-center gap-2 rounded-full bg-wine px-6 font-bold text-paper hover:bg-wine-red">
+            <a href={brasita.phone.href} className="inline-flex h-12 items-center gap-2 bg-wine px-6 font-bold text-paper hover:bg-wine-red">
               <Phone className="h-4 w-4" /> Ligar
             </a>
-            <a href={brasita.maps} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink/15 px-6 font-bold hover:border-wine">
+            <a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 border-2 border-ink/15 px-6 font-bold hover:border-wine">
               <Navigation className="h-4 w-4" /> Como chegar
+            </a>
+            <a href={brasita.maps} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 px-2 font-bold text-wine underline-offset-4 hover:underline">
+              Abrir no Google Maps
             </a>
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="relative h-full min-h-[26rem] overflow-hidden rounded-3xl bg-ink ring-1 ring-ink/10">
-            {map ? (
-              <iframe title="Mapa da Brasita Pizzaria" src={brasita.mapsEmbed} loading="lazy" className="absolute inset-0 h-full w-full" referrerPolicy="no-referrer-when-downgrade" />
-            ) : (
-              <button type="button" onClick={() => setMap(true)} className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-paper">
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-mustard text-ink shadow-[0_0_0_12px_rgba(242,182,50,0.2)]">
-                  <MapPin className="h-7 w-7" />
-                </span>
-                <span className="font-display text-2xl uppercase">Jardim Caiçara</span>
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-mustard">Ver no mapa</span>
-              </button>
-            )}
+          <div className="relative h-full min-h-[26rem] overflow-hidden rounded-lg bg-paper ring-1 ring-ink/10">
+            <iframe
+              title="Mapa: Brasita Pizzaria Delivery, R. Cristo Redentor, 615 – Jardim Caiçara, Presidente Prudente – SP"
+              src={mapsEmbedUrl}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 h-full w-full border-0"
+            />
           </div>
         </Reveal>
       </div>
@@ -206,7 +205,7 @@ export function InstagramStrip() {
             </li>
           ))}
         </ul>
-        <a href={brasita.instagram.url} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-wine px-7 font-bold text-paper hover:bg-wine-red">
+        <a href={brasita.instagram.url} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center gap-2 bg-wine px-7 font-bold text-paper hover:bg-wine-red">
           <Instagram className="h-4 w-4" /> Siga-nos no Instagram
         </a>
       </div>

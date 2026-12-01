@@ -6,11 +6,11 @@ import { img } from '../data/brasita';
  * "Vista explodida": a pizza se separa em camadas — como o relógio do vídeo de referência.
  * Os textos são os diferenciais oficiais da Brasita.
  */
-const layers = [
-  { key: 'massa', title: 'Massa de longa fermentação', sub: 'A base de todas as pizzas', fill: 'radial-gradient(circle at 50% 45%, #f2d9a6 0%, #e7c084 55%, #c98d48 78%, #a86a2e 100%)' },
-  { key: 'molho', title: 'Molho de tomate especial da casa', sub: 'Receita própria da Brasita', fill: 'radial-gradient(circle at 45% 40%, #d8402a 0%, #b52418 60%, #8a160d 100%)' },
-  { key: 'queijo', title: 'Mozzarella', sub: 'Presente nas tradicionais e especialidades', fill: 'radial-gradient(circle at 50% 50%, #fff6d8 0%, #f6e5b4 60%, #e7cf8c 100%)' },
-  { key: 'sabor', title: 'O sabor que você escolher', sub: 'Tradicionais, especialidades, Prime e doces', photo: 'cut-morango.webp' },
+const layers: { key: string; title: string; fill?: string; photo?: string }[] = [
+  { key: 'massa', title: 'Massa de longa fermentação', fill: 'radial-gradient(circle at 50% 45%, #f2d9a6 0%, #e7c084 55%, #c98d48 78%, #a86a2e 100%)' },
+  { key: 'molho', title: 'Molho de tomate especial da casa', fill: 'radial-gradient(circle at 45% 40%, #d8402a 0%, #b52418 60%, #8a160d 100%)' },
+  { key: 'queijo', title: 'Mozzarella', fill: 'radial-gradient(circle at 50% 50%, #fff6d8 0%, #f6e5b4 60%, #e7cf8c 100%)' },
+  { key: 'sabor', title: 'Tradicionais, especialidades, Prime da Brasita e pizzas doces', photo: 'cut-morango.webp' },
 ];
 
 function Layer({ i, p, reduce }: { i: number; p: MotionValue<number>; reduce: boolean | null }) {
@@ -34,7 +34,6 @@ function Layer({ i, p, reduce }: { i: number; p: MotionValue<number>; reduce: bo
         <span className="h-px w-16 bg-mustard" />
         <span>
           <span className="block font-display text-2xl uppercase leading-tight text-paper lg:text-3xl">{L.title}</span>
-          <span className="text-sm text-paper/60">{L.sub}</span>
         </span>
       </motion.div>
     </motion.div>
@@ -50,11 +49,9 @@ export function Anatomy() {
   return (
     <section ref={ref} className={`relative bg-ink text-paper ${reduce ? '' : 'h-[260vh]'}`} aria-labelledby="anatomia">
       <div className={`${reduce ? 'relative h-[100svh]' : 'sticky top-0 h-[100svh]'} overflow-hidden`}>
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgba(127,4,22,0.55),transparent_60%)]" />
         <motion.div style={{ opacity: reduce ? 1 : titleO }} className="absolute inset-x-0 top-20 z-30 px-5 text-center">
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.4em] text-mustard">Anatomia de uma Brasita</p>
           <h2 id="anatomia" className="mt-3 font-display text-[clamp(2.4rem,6vw,5rem)] uppercase leading-none">
-            Feita camada por camada
+            Camada por camada
           </h2>
         </motion.div>
         <div className="absolute inset-0 top-16 [perspective:1600px]">

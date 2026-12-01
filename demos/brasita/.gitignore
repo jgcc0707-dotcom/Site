@@ -2,3 +2,5 @@ node_modules
 dist
 dist-preview
 *.tsbuildinfo
+.env
+.env.local

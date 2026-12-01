@@ -15,7 +15,6 @@ const scenes = [
   { name: 'Lombo Prime', tag: 'Prime da Brasita', photo: 'lombo-prime.webp' },
   { name: 'Ferrero Rocher', tag: 'Pizza doce especial', photo: 'pizza-ferrero.webp' },
   { name: 'Kinder Bueno', tag: 'Pizza doce especial', photo: 'pizza-kinder.webp' },
-  { name: 'Morango da Casa', tag: 'Pizza doce especial', photo: 'pizza-morango.webp' },
 ];
 
 /** "Sabores em cena": a rolagem vertical desliza os sabores na horizontal. */
@@ -48,7 +47,7 @@ export function Showcase() {
               <span className="text-sm text-paper/80">
                 Broto {brl(f.item.broto!)} · Grande {brl(f.item.grande!)}
               </span>
-              <button type="button" onClick={() => pick({ kind: 'pizza', item: f.item as Pizza, category: f.category })} className="inline-flex h-11 items-center rounded-full bg-mustard px-5 text-sm font-bold text-ink transition hover:bg-mustard-soft">
+              <button type="button" onClick={() => pick({ kind: 'pizza', item: f.item as Pizza, category: f.category })} className="inline-flex h-11 items-center bg-mustard px-5 text-sm font-bold text-ink transition hover:bg-mustard-soft">
                 Quero essa
               </button>
             </div>
@@ -72,7 +71,7 @@ export function Showcase() {
           <h2 id="cena" className="font-display text-[clamp(2.6rem,7vw,6rem)] uppercase leading-none text-paper">
             Sabores <span className="text-transparent [-webkit-text-stroke:2px_#F2B632]">em cena</span>
           </h2>
-          <span className="hidden text-[0.65rem] font-bold uppercase tracking-[0.35em] text-paper/50 sm:block">Fotos reais da Brasita</span>
+          <span className="hidden font-display text-2xl text-paper/40 sm:block">01 — 03</span>
         </div>
         <motion.div ref={track} style={{ x }} className="flex gap-5 px-5 sm:px-10">
           {cards}

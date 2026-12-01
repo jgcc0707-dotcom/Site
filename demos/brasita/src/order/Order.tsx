@@ -48,7 +48,7 @@ function Modal({ open, onClose, label, children, side }: { open: boolean; onClos
             animate={side ? { x: 0 } : { y: 0, opacity: 1 }}
             exit={side ? { x: '100%' } : { y: 40, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
-            className={`relative flex flex-col bg-paper text-ink shadow-2xl ${side ? 'h-full w-full max-w-md' : 'max-h-[92dvh] w-full max-w-2xl overflow-hidden rounded-t-3xl sm:rounded-3xl'}`}
+            className={`relative flex flex-col bg-paper text-ink shadow-2xl ${side ? 'h-full w-full max-w-md' : 'max-h-[92dvh] w-full max-w-2xl overflow-hidden rounded-t-2xl sm:rounded-lg'}`}
           >
             <button type="button" onClick={onClose} aria-label="Fechar" className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-paper/90 shadow ring-1 ring-ink/10 hover:bg-mustard">
               <X className="h-5 w-5" />
@@ -139,7 +139,7 @@ function PickBody({ p, onAdd }: { p: Pick; onAdd: (l: Omit<Line, 'key'>) => void
                     note: note.trim() || undefined,
                   })
                 }
-                className="inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-wine px-4 font-bold text-paper transition hover:bg-wine-red"
+                className="inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap bg-wine px-4 font-bold text-paper transition hover:bg-wine-red"
               >
                 <ShoppingBag className="h-4 w-4 shrink-0" /> Adicionar · {brl(unit * qty)}
               </button>
@@ -147,7 +147,7 @@ function PickBody({ p, onAdd }: { p: Pick; onAdd: (l: Omit<Line, 'key'>) => void
           </>
         )}
         {noPrice && (
-          <a href={wa(`Olá, Brasita! Qual o valor da pizza ${p.item.name}?`)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-12 items-center rounded-full bg-wine px-6 font-bold text-paper">
+          <a href={wa(`Olá, Brasita! Qual o valor da pizza ${p.item.name}?`)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-12 items-center bg-wine px-6 font-bold text-paper">
             Perguntar no WhatsApp
           </a>
         )}
@@ -221,20 +221,20 @@ export function OrderProvider({ children }: { children: ReactNode }) {
 
       <Modal open={cartOpen} onClose={() => setCartOpen(false)} label="Seu pedido" side>
         <div className="border-b border-ink/10 px-6 pb-4 pt-6">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-wine">Brasita</p>
-          <h2 className="font-display text-4xl uppercase">Seu pedido</h2>
+          <h2 className="font-display text-4xl uppercase">Comanda</h2>
+          <p className="text-sm text-ink/60">Brasita Pizzaria Delivery · {brasita.phone.display}</p>
         </div>
         <div className="flex-1 overflow-y-auto px-6">
           {lines.length === 0 ? (
             <div className="py-16 text-center">
               <p className="font-display text-2xl uppercase">Nada aqui ainda</p>
-              <a href="#cardapio" onClick={() => setCartOpen(false)} className="mt-6 inline-flex h-11 items-center rounded-full bg-wine px-6 font-bold text-paper">
+              <a href="#cardapio" onClick={() => setCartOpen(false)} className="mt-6 inline-flex h-11 items-center bg-wine px-6 font-bold text-paper">
                 Ver cardápio
               </a>
             </div>
           ) : (
             <>
-              <ul className="divide-y divide-ink/10">
+              <ul className="divide-y divide-dashed divide-ink/25 font-mono text-[0.92rem]">
                 {lines.map((l) => (
                   <li key={l.key} className="py-4">
                     <div className="flex justify-between gap-3">
@@ -293,12 +293,12 @@ export function OrderProvider({ children }: { children: ReactNode }) {
           )}
         </div>
         {lines.length > 0 && (
-          <div className="border-t border-ink/10 bg-paper-2 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+          <div className="border-t-2 border-dashed border-ink/30 bg-paper-2 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm text-ink/65">Total do cardápio ({count})</span>
+              <span className="font-mono text-sm uppercase text-ink/65">Total ({count} itens)</span>
               <span className="font-display text-3xl tabular-nums">{brl(total)}</span>
             </div>
-            <button type="button" onClick={send} className="mt-3 flex h-12 w-full items-center justify-center rounded-full bg-[#1FAF5A] font-bold text-white transition hover:brightness-110">
+            <button type="button" onClick={send} className="mt-3 flex h-12 w-full items-center justify-center bg-[#1FAF5A] font-bold text-white transition hover:brightness-110">
               Enviar pedido pelo WhatsApp
             </button>
             <p className="mt-2 text-center text-[0.7rem] text-ink/55">A Brasita confirma o pedido e a entrega pelo WhatsApp.</p>
