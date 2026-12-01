@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-void text-bone antialiased;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  html,
+  body {
+    overflow-x: clip; /* corta excessos laterais sem quebrar o position: sticky */
+  }
+  body {
+    @apply bg-void font-sans;
+  }
+  ::selection { @apply bg-fire text-void; }
+  @media (pointer: fine) {
+    body, a, button { cursor: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body, a, button { cursor: auto; }
+  }
+  /* granulação sutil */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 95;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@layer utilities {
+  .text-fire-gradient {
+    background: linear-gradient(95deg, #ffc21a 0%, #ff5a1f 40%, #ff1f3d 70%, #ff2e88 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 6s ease-in-out infinite;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(244, 239, 232, 0.85);
+  }
+  .grid-lines {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes shine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-fire-gradient { animation: none; }
+}
