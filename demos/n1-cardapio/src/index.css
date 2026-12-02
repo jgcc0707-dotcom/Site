@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-papel text-tinta antialiased; -webkit-tap-highlight-color: transparent; }
+  body { @apply font-sans; }
+  :focus-visible { outline: 2px solid #1D3118; outline-offset: 2px; }
+  input { font-size: 16px; }
+  mark { @apply rounded-sm bg-[#F3E2A6] px-0.5 text-inherit; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff; }
+  section { break-inside: avoid-page; }
+}
