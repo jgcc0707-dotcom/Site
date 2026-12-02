@@ -3,24 +3,23 @@
 @tailwind utilities;
 
 @layer base {
-  html { @apply bg-vinho-ink text-paper antialiased; scroll-behavior: smooth; overflow-x: clip; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { @apply bg-vinho-ink font-sans; overflow-x: clip; font-feature-settings: 'cv11', 'ss01'; }
-  ::selection { @apply bg-paper text-vinho; }
-  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  html { @apply bg-carvao text-white antialiased; scroll-behavior: smooth; overflow-x: clip; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .animate-ember { animation: none; opacity: 0; } }
+  body { @apply bg-carvao font-sans; overflow-x: clip; }
+  ::selection { @apply bg-fogo text-white; }
+  :focus-visible { outline: 2px solid #F6A821; outline-offset: 3px; }
 }
 
 @layer components {
-  /* rótulo pequeno em caixa-alta — usado em toda a interface */
-  .label { @apply font-sans text-[0.68rem] font-semibold uppercase tracking-label; }
-  /* título no padrão do cardápio impresso */
-  .menu-title { @apply font-serif font-bold uppercase leading-[1.02] tracking-[0.015em]; }
-  .btn { @apply inline-flex h-12 items-center justify-center gap-2 px-6 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition duration-300 disabled:cursor-not-allowed; }
-  .btn-paper { @apply btn bg-paper text-vinho hover:bg-white; }
-  .btn-vinho { @apply btn bg-vinho text-paper hover:bg-vinho-deep disabled:bg-ink/25; }
-  .btn-line { @apply btn border border-paper/50 text-paper hover:border-paper hover:bg-paper hover:text-vinho; }
+  .label { @apply font-sans text-[0.68rem] font-semibold uppercase tracking-[0.14em]; }
+  .title { @apply font-display font-bold uppercase leading-none tracking-[0.01em]; }
+  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 font-display text-[0.92rem] font-semibold uppercase tracking-[0.04em] transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed; }
+  .btn-red { @apply btn bg-fogo text-white hover:bg-fogo-deep disabled:bg-white/15; }
+  .btn-yellow { @apply btn bg-mel text-carvao hover:bg-mel-soft; }
+  .btn-ghost { @apply btn border border-white/60 text-white hover:border-mel hover:text-mel; }
+  .card { @apply rounded-lg border border-carvao-line bg-carvao-2; }
 }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-.text-outline { -webkit-text-stroke: 1px currentColor; color: transparent; }
+.fade-mask { -webkit-mask-image: radial-gradient(ellipse 58% 60% at 55% 50%, #000 52%, transparent 98%); mask-image: radial-gradient(ellipse 58% 60% at 55% 50%, #000 52%, transparent 98%); }

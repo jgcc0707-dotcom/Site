@@ -1,26 +1,36 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Identidade La Fratelli, extraída do cardápio oficial:
- * fundo vinho, tipografia serifada em caixa-alta, descrições em itálico,
- * molduras de filete branco e a bandeira italiana como assinatura.
+ * Layout no modelo escolhido pelo cliente (pizzaria noturna: preto, vermelho e amarelo),
+ * com o logotipo e as cores da bandeira da La Fratelli preservados.
  */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        vinho: { DEFAULT: '#761526', deep: '#5B0F1C', ink: '#2A070D' },
-        paper: { DEFAULT: '#F5EFE6', 2: '#EBE3D6' },
-        ink: { DEFAULT: '#140B0C', soft: '#3A2A2B' },
+        carvao: { DEFAULT: '#0A0A0A', 2: '#131313', 3: '#1C1C1C', line: '#2B2B2B' },
+        fogo: { DEFAULT: '#E0262E', deep: '#B71C22' },
+        mel: { DEFAULT: '#F6A821', soft: '#FFBE45' },
         bandeira: { verde: '#0E8C4A', branco: '#F7F4EE', vermelho: '#CD2C37' },
       },
       fontFamily: {
-        serif: ['"Libre Baskerville"', '"Times New Roman"', 'Georgia', 'serif'],
-        script: ['Parisienne', 'cursive'],
+        impact: ['Anton', 'Impact', 'sans-serif'],
+        display: ['"Oswald Variable"', 'Oswald', 'sans-serif'],
+        brush: ['"Kaushan Script"', 'cursive'],
         sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        // logotipo da La Fratelli
+        serif: ['"Libre Baskerville"', '"Times New Roman"', 'serif'],
+        script: ['Parisienne', 'cursive'],
       },
-      letterSpacing: { label: '0.18em' },
+      keyframes: {
+        ember: {
+          '0%': { transform: 'translateY(0) scale(1)', opacity: '0' },
+          '15%': { opacity: '1' },
+          '100%': { transform: 'translateY(-60vh) translateX(4vw) scale(0.3)', opacity: '0' },
+        },
+      },
+      animation: { ember: 'ember linear infinite' },
     },
   },
 } satisfies Config;

@@ -1,23 +1,27 @@
+import { useState } from 'react';
 import { OrderProvider } from './order/Order';
-import { Carta } from './sections/Carta';
-import { Contact, Footer, OrderFloat, TwoFlavours } from './sections/Closing';
-import { Header, VideoHero } from './sections/Opening';
-import { Manifesto, Showcase } from './sections/Showcase';
+import { Footer, OrderFloat } from './sections/Footer';
+import { AboutWhy, Benefits, BuildDeals, ExploreMenu, FullMenu, Popular, StayUpdated } from './sections/Home';
+import { Header, Hero, PromoBar } from './sections/Top';
 
 export default function App() {
+  const [tab, setTab] = useState<'pizzas' | 'extras' | 'bebidas'>('pizzas');
   return (
     <OrderProvider>
-      <a href="#cardapio" className="label fixed left-3 top-3 z-[100] -translate-y-24 bg-paper px-4 py-3 text-vinho focus:translate-y-0">
+      <a href="#cardapio" className="fixed left-3 top-3 z-[100] -translate-y-24 rounded bg-mel px-4 py-2 font-display font-semibold uppercase text-carvao focus:translate-y-0">
         Pular para o cardápio
       </a>
+      <PromoBar />
       <Header />
       <main>
-        <VideoHero />
-        <Manifesto />
-        <Showcase />
-        <Carta />
-        <TwoFlavours />
-        <Contact />
+        <Hero />
+        <Benefits />
+        <Popular />
+        <BuildDeals />
+        <ExploreMenu onPick={setTab} />
+        <FullMenu tab={tab} setTab={setTab} />
+        <AboutWhy />
+        <StayUpdated />
       </main>
       <Footer />
       <OrderFloat />
