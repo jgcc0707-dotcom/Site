@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --brand: 127 4 22; --brand-deep: 90 3 16; --brand-soft: 247 231 232; }
+  html { @apply bg-paper text-ink antialiased; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply font-sans; overflow-x: clip; }
+  :focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+  input, textarea, select { font-size: 16px; }
+  ::selection { background: rgb(var(--brand)); color: #fff; }
+}
+
+@layer components {
+  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[0.92rem] font-semibold transition duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-deep; }
+  .btn-accent { @apply btn bg-accent text-ink hover:brightness-95; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink-3; }
+  .btn-light { @apply btn border border-white/40 text-white hover:bg-white hover:text-ink; }
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
+  .input { @apply h-11 w-full rounded-lg border border-line bg-white px-3 outline-none transition placeholder:text-ink-3 focus:border-ink-2; }
+  .label { @apply text-[0.8rem] font-medium text-ink-2; }
+  .eyebrow { @apply text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink-3; }
+  .h-section { @apply font-serif text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.02]; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.skeleton { position: relative; overflow: hidden; background: #ECE4D8; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: shimmer 1.3s infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
