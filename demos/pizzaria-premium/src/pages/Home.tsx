@@ -1,4 +1,4 @@
-import { ArrowRight, Bike, ChevronRight, Clock, MessageCircle, Navigation, Phone, Star, Store, Tag } from 'lucide-react';
+import { ArrowRight, Bike, ChevronRight, Clock, MapPin, MessageCircle, Navigation, Phone, Star, Store, Tag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PriceLines } from '../components/ProductCard';
 import { Skel } from '../components/ui';
@@ -9,7 +9,6 @@ import { isPromoLive } from '../lib/pricing';
 import { useCart } from '../state/cart';
 import { useCatalog } from '../state/catalog';
 
-const mapsKey = import.meta.env.VITE_GOOGLE_MAPS_EMBED_KEY as string | undefined;
 
 function Stars({ value = 5, small = false }: { value?: number; small?: boolean }) {
   return (
@@ -33,7 +32,7 @@ function HomeSkeleton() {
 }
 
 export default function Home() {
-  const { catalog, error, reload, visibleCategories, productsOf, priceRange } = useCatalog();
+  const { catalog, error, reload } = useCatalog();
   if (error) return <LoadError error={error} retry={reload} />;
   if (!catalog) return <HomeSkeleton />;
   const s = catalog.settings;
@@ -42,9 +41,6 @@ export default function Home() {
   const todayHours = hoursFor(s.hours, today);
   const featured = catalog.products.filter((p) => p.featured).slice(0, 6);
   const promos = catalog.promotions.filter((p) => p.active && (p.kind === 'banner' || isPromoLive(p)));
-  const mapsEmbed = mapsKey
-    ? `https://www.google.com/maps/embed/v1/place?key=${mapsKey}&q=${encodeURIComponent(s.mapsQuery)}&language=pt-BR`
-    : `https://maps.google.com/maps?q=${encodeURIComponent(s.mapsQuery)}&hl=pt-BR&z=16&output=embed`;
   const modes = [s.deliveryEnabled && 'Entrega', s.pickupEnabled && 'Retirada'].filter(Boolean).join(' e ');
 
   return (
@@ -65,10 +61,10 @@ export default function Home() {
               <Link to="/cardapio" className="btn-light h-12 px-6">Ver cardápio</Link>
             </div>
             {s.rating && (
-              <Link to="/#avaliacoes" className="mt-8 inline-flex items-center gap-3 text-[0.88rem] text-white/85 hover:text-white">
+              <p className="mt-8 inline-flex items-center gap-3 text-[0.88rem] text-white/85">
                 <Stars value={s.rating} />
                 <span><b className="text-white">{s.rating.toLocaleString('pt-BR')}</b> · {s.ratingCount} avaliações no Google</span>
-              </Link>
+              </p>
             )}
           </div>
           <div className="relative h-[46svh] md:h-[70svh]" aria-hidden>
@@ -127,67 +123,6 @@ export default function Home() {
         </section>
       )}
 
-      {/* ---------------- Categorias ---------------- */}
-      <section aria-labelledby="cat-t" className="mx-auto mt-16 max-w-[1180px] px-4 sm:px-6">
-        <p className="eyebrow">Cardápio</p>
-        <h2 id="cat-t" className="h-section mt-1">Escolha por categoria</h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleCategories.map((c) => {
-            const n = productsOf(c.id).length;
-            const range = priceRange(c.id);
-            const simple = productsOf(c.id).map((p) => p.price).filter((v): v is number => v != null);
-            return (
-              <li key={c.id}>
-                <Link to={`/cardapio#${c.id}`} className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition hover:-translate-y-0.5 hover:shadow-lift">
-                  <span>
-                    <span className="block font-serif text-[1.5rem] leading-none">{c.name}</span>
-                    <span className="mt-1.5 block text-[0.82rem] text-ink-3">
-                      {n} {n === 1 ? 'item' : 'itens'}
-                      {range.length > 0 && ` · ${range.map((r) => `${catalog.sizes.find((z) => z.id === r.sizeId)?.name} a partir de ${brl(r.min)}`).join(' · ')}`}
-                      {!range.length && simple.length > 0 && ` · a partir de ${brl(Math.min(...simple))}`}
-                    </span>
-                  </span>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-brand transition group-hover:bg-brand group-hover:text-white"><ArrowRight className="h-4 w-4" /></span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      {/* ---------------- Avaliações ---------------- */}
-      {s.reviews.length > 0 && (
-        <section id="avaliacoes" aria-labelledby="av-t" className="mx-auto mt-16 max-w-[1180px] scroll-mt-24 px-4 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">Quem pede, recomenda</p>
-              <h2 id="av-t" className="h-section mt-1">Avaliações no Google</h2>
-            </div>
-            {s.rating && (
-              <div className="flex items-center gap-3">
-                <span className="font-serif text-[3rem] leading-none">{s.rating.toLocaleString('pt-BR')}</span>
-                <span className="text-[0.85rem] text-ink-2"><Stars value={s.rating} /><br />{s.ratingCount} avaliações</span>
-              </div>
-            )}
-          </div>
-          <ul className="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto scroll-pl-4 px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:px-0">
-            {s.reviews.map((r) => (
-              <li key={r.author} className="w-[82%] shrink-0 snap-start sm:w-[46%] md:w-auto">
-                <figure className="card flex h-full flex-col p-5">
-                  <Stars small />
-                  <blockquote className="mt-3 flex-1 text-[0.95rem] leading-relaxed">“{r.text}”</blockquote>
-                  <figcaption className="mt-4 flex items-center gap-2.5 text-[0.82rem]">
-                    <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-brand text-[0.8rem] font-semibold text-white">{r.author[0]}</span>
-                    <span><b className="block">{r.author}</b><span className="text-ink-3">via {r.source}</span></span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-          <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-[0.9rem] font-semibold text-brand hover:underline">Ver todas no Google <ChevronRight className="h-4 w-4" /></a>
-        </section>
-      )}
-
       {/* ---------------- Horários e localização ---------------- */}
       <section id="contato" aria-labelledby="ct-t" className="mx-auto mt-16 max-w-[1180px] scroll-mt-24 px-4 sm:px-6">
         <p className="eyebrow">Onde estamos</p>
@@ -214,13 +149,15 @@ export default function Home() {
               {s.pickupEnabled && <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5"><Store className="h-3.5 w-3.5" /> Retirada no local</span>}
             </div>
           </div>
-          <div className="card overflow-hidden p-0">
-            <div className="relative aspect-[16/10] bg-paper-2 sm:aspect-[16/8]">
-              <iframe title={`Mapa: ${s.storeName}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="absolute inset-0 h-full w-full border-0" />
+          <div className="card flex flex-col justify-between gap-6 p-5">
+            <div>
+              <h3 className="flex items-center gap-2 font-semibold"><MapPin className="h-4 w-4 text-brand" /> Localização</h3>
+              <p className="mt-4 font-serif text-[clamp(1.7rem,3.5vw,2.3rem)] leading-[1.05]">{s.address}</p>
+              <p className="mt-2 text-[0.95rem] text-ink-2">{s.city}</p>
             </div>
-            <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[0.92rem]"><b className="block">{s.address}</b><span className="text-ink-2">{s.city}</span></p>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.mapsQuery)}`} target="_blank" rel="noopener noreferrer" className="btn-primary shrink-0"><Navigation className="h-4 w-4" /> Como chegar</a>
+            <div className="flex flex-wrap gap-2">
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.mapsQuery)}`} target="_blank" rel="noopener noreferrer" className="btn-primary"><Navigation className="h-4 w-4" /> Como chegar</a>
+              {s.phone && <a href={telHref(s.phone)} className="btn-ghost"><Phone className="h-4 w-4" /> {s.phone}</a>}
             </div>
           </div>
         </div>

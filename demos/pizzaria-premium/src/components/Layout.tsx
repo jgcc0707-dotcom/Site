@@ -9,7 +9,6 @@ import { useCatalog } from '../state/catalog';
 const links = [
   ['/', 'Início'],
   ['/cardapio', 'Cardápio'],
-  ['/#avaliacoes', 'Avaliações'],
   ['/#contato', 'Contato'],
 ] as const;
 
@@ -109,7 +108,6 @@ export function Footer() {
         <div className="space-y-2.5 text-[0.9rem]">
           <p className="eyebrow text-white/50">Navegue</p>
           <Link to="/cardapio" className="block hover:text-white">Cardápio completo</Link>
-          <Link to="/#avaliacoes" className="block hover:text-white">Avaliações</Link>
           <Link to="/#contato" className="block hover:text-white">Horários e localização</Link>
         </div>
       </div>
