@@ -1,13 +1,13 @@
-import { Bike, Check, ChevronRight, Clock, MapPin, MessageCircle, Phone, Plus, Instagram, Search, Share2, ShoppingBag, Star, X } from 'lucide-react';
+import { Bike, Check, ChevronRight, Navigation, Clock, MapPin, MessageCircle, Phone, Plus, Instagram, Search, Share2, ShoppingBag, Star, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useBag } from './bag';
 import { Checkout } from './Checkout';
-import { brl, casa, days, drinks, img, photos, pizzaCats, status as getStatus, today, type Pizza } from './data';
+import { brl, casa, days, drinks, img, mapsDirectionsUrl, mapsEmbedUrl, photos, pizzaCats, reviews, status as getStatus, today, type Pizza } from './data';
 import { ProductSheet, type Product } from './ItemSheet';
 import { Sheet } from './Sheet';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const cats = [...pizzaCats.map((c) => ({ id: c.id, label: c.title.replace('Pizzas ', '') })), { id: 'bebidas', label: 'Bebidas' }];
+const cats = [...pizzaCats.map((c) => ({ id: c.id, label: c.title.replace('Pizzas ', '') })), { id: 'bebidas', label: 'Bebidas' }, { id: 'avaliacoes', label: 'Avaliações' }, { id: 'localizacao', label: 'Localização' }];
 const OFFSET = 168;
 
 const PREFIX = 'Massa de longa fermentação, molho de tomate especial da casa, ';
@@ -41,6 +41,16 @@ function PizzaCard({ p, onOpen }: { p: Pizza; onOpen: () => void }) {
         )}
       </span>
     </button>
+  );
+}
+
+function Stars({ small = false }: { small?: boolean }) {
+  return (
+    <span role="img" aria-label="5 de 5 estrelas" className="flex gap-0.5">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Star key={i} className={`${small ? 'h-3.5 w-3.5' : 'h-4 w-4'} fill-mostarda text-mostarda`} />
+      ))}
+    </span>
   );
 }
 
@@ -156,7 +166,9 @@ export default function App() {
               </p>
               <ul className="mt-0.5 flex flex-wrap items-center gap-y-1 text-[0.85rem] text-tinta-2 [&>li+li]:before:mx-2 [&>li+li]:before:text-tinta-3 [&>li+li]:before:content-['•']">
                 <li className="inline-flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-mostarda text-mostarda" /> {casa.rating.value} <span className="text-tinta-3">({casa.rating.count} no Google)</span>
+                  <button type="button" onClick={() => goTo('avaliacoes')} className="inline-flex items-center gap-1 underline-offset-2 hover:underline">
+                    <Star className="h-3.5 w-3.5 fill-mostarda text-mostarda" /> {casa.rating.value} <span className="text-tinta-3">({casa.rating.count} no Google)</span>
+                  </button>
                 </li>
                 <li>Presidente Prudente – SP</li>
               </ul>
@@ -212,8 +224,8 @@ export default function App() {
         </div>
       </nav>
 
-      <div className="mx-auto grid max-w-[1100px] gap-8 px-4 pb-32 pt-5 lg:grid-cols-[1fr_330px] lg:pb-16">
-        <main>
+      <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-8 px-4 pb-32 pt-5 lg:grid-cols-[minmax(0,1fr)_330px] lg:pb-16">
+        <main className="min-w-0">
           {term && (
             <p role="status" className="mb-2 text-[0.85rem] text-tinta-2">
               {results ? `${results} ${results === 1 ? 'resultado' : 'resultados'} para “${q.trim()}”` : `Nenhum item encontrado para “${q.trim()}”. Tente outro sabor, ingrediente ou número.`}
@@ -285,6 +297,68 @@ export default function App() {
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {!term && (
+            <section id="avaliacoes" aria-labelledby="t-avaliacoes" className="mb-9">
+              <h2 id="t-avaliacoes" className="font-serif text-[1.75rem] leading-none">Avaliações no Google</h2>
+              <div className="mt-3 flex items-center gap-4 rounded-xl border border-linha bg-white p-4">
+                <p className="font-serif text-[3rem] leading-none tabular-nums">{casa.rating.value}</p>
+                <div>
+                  <Stars />
+                  <p className="mt-1 text-[0.82rem] text-tinta-2">{casa.rating.count} avaliações no Google</p>
+                </div>
+                <a href={casa.maps} target="_blank" rel="noopener noreferrer" className="ml-auto hidden text-[0.85rem] font-semibold text-vinho hover:underline sm:block">Ver no Google</a>
+              </div>
+              <ul className="no-scrollbar -mx-4 mt-3 flex snap-x gap-3 overflow-x-auto scroll-pl-4 px-4 pb-1 md:mx-0 md:grid md:grid-cols-2 md:px-0">
+                {reviews.map((r) => (
+                  <li key={r.name} className="w-[82%] shrink-0 snap-start md:w-auto">
+                    <figure className="flex h-full flex-col rounded-xl border border-linha bg-white p-4">
+                      <Stars small />
+                      <blockquote className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-tinta">“{r.text}”</blockquote>
+                      <figcaption className="mt-3 flex items-center gap-2.5 text-[0.8rem]">
+                        <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-vinho text-[0.8rem] font-semibold text-white">{r.name[0]}</span>
+                        <span>
+                          <span className="block font-semibold">{r.name}</span>
+                          <span className="text-tinta-3">via Google</span>
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+              <a href={casa.maps} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-[0.85rem] font-semibold text-vinho hover:underline">
+                Ver todas as avaliações no Google <ChevronRight className="h-4 w-4" />
+              </a>
+            </section>
+          )}
+
+          {!term && (
+            <section id="localizacao" aria-labelledby="t-localizacao" className="mb-9">
+              <h2 id="t-localizacao" className="font-serif text-[1.75rem] leading-none">Localização</h2>
+              <div className="mt-3 overflow-hidden rounded-xl border border-linha bg-white">
+                <div className="relative aspect-[16/10] bg-linha sm:aspect-[16/7]">
+                  <iframe title={`Mapa: ${casa.name}`} src={mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="absolute inset-0 h-full w-full border-0" />
+                </div>
+                <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="flex gap-2 text-[0.88rem] text-tinta-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-vinho" />
+                    <span>
+                      <span className="block font-semibold text-tinta">{casa.address}</span>
+                      {casa.cityLine}
+                    </span>
+                  </p>
+                  <div className="flex gap-2">
+                    <a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-vinho px-4 text-[0.85rem] font-semibold text-white transition hover:bg-vinho-deep sm:flex-none">
+                      <Navigation className="h-4 w-4" /> Como chegar
+                    </a>
+                    <a href={casa.maps} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-linha px-4 text-[0.85rem] font-semibold transition hover:border-tinta-3 sm:flex-none">
+                      Abrir no Maps
+                    </a>
+                  </div>
+                </div>
+              </div>
             </section>
           )}
 
@@ -383,6 +457,9 @@ export default function App() {
             </tbody>
           </table>
           <h3 className="mt-6 text-[0.95rem] font-semibold">Endereço</h3>
+          <div className="relative mt-2 aspect-[16/9] overflow-hidden rounded-lg border border-linha bg-linha">
+            {info && <iframe title={`Mapa: ${casa.name}`} src={mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />}
+          </div>
           <a href={casa.maps} target="_blank" rel="noopener noreferrer" className="mt-1 flex gap-2 text-[0.88rem] text-tinta-2 hover:text-tinta">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{casa.address}<br />{casa.cityLine}<span className="mt-1 block font-semibold text-vinho">Ver no mapa</span></span>

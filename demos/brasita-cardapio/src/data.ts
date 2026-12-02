@@ -58,3 +58,24 @@ export const today = () => nowBR().getDay();
 export const img = (f: string) => `${import.meta.env.BASE_URL}img/${f}`;
 export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const wa = (text: string) => `https://wa.me/${casa.whatsapp}?text=${encodeURIComponent(text)}`;
+
+/** Avaliações exibidas no site oficial como "via Google" (todas 5 estrelas). */
+export const reviews = [
+  { name: 'Douglas Gomes', text: 'A melhor e mais saborosa pizza da cidade! Sempre peço e recomendo' },
+  { name: 'Ju Beijo Chiclete', text: 'Sem mi-mi-mi uma pizza única, saborosa e sem mais ou menos. Na medida e no sabor exato. Eu particularmente sou apaixonado desde a massa até os o ingredientes. Parabéns à todos da Brasita Pizzaria Delivery' },
+  { name: 'Gabriela Freitas', text: 'A melhor pizza super recomendo top qualidade é um sabor surreal' },
+  { name: 'Vinicius Santana', text: 'Uma delícia de sabor !' },
+  { name: 'Junior Nabor', text: 'Top as pizza' },
+];
+
+/**
+ * Google Maps integrado.
+ * - Com VITE_GOOGLE_MAPS_EMBED_KEY (arquivo .env): Maps Embed API oficial, modo "place".
+ * - Sem chave: embed público do Google Maps, com marcador no endereço.
+ */
+const mapsQuery = 'Brasita Pizzaria Delivery, R. Cristo Redentor, 615 – Jardim Caiçara, Presidente Prudente – SP, 19050-640';
+const embedKey = import.meta.env.VITE_GOOGLE_MAPS_EMBED_KEY as string | undefined;
+export const mapsEmbedUrl = embedKey
+  ? `https://www.google.com/maps/embed/v1/place?key=${embedKey}&q=${encodeURIComponent(mapsQuery)}&language=pt-BR&region=BR`
+  : `https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&hl=pt-BR&z=16&output=embed`;
+export const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapsQuery)}`;
