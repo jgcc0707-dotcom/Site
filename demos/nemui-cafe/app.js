@@ -153,12 +153,25 @@
   /* --------------------------------------------------------- detalhe */
   const sheet = $('#sheet');
   let lastFocus = null;
+  function showSheet(html) {
+    $('#sheet-body').innerHTML = html;
+    const panel = $('.sheet-panel');
+    panel.scrollTop = 0;
+    if (sheet.hidden) {
+      lastFocus = document.activeElement;
+      sheet.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
+    }
+    panel.focus();
+  }
   function openItem(nome) {
     const i = all.find((x) => x.nome === nome);
     if (!i) return;
     const gl = glossFor(i);
-    const wa = C.whatsapp ? `https://wa.me/${C.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`${C.mensagemWhatsapp} pedir: ${i.nome} (${brl(i.preco)})`)}` : '';
-    $('#sheet-body').innerHTML = `
+    const order = window.NemuiOrder?.enabled;
+    const wa = !order && C.whatsapp ? `https://wa.me/${C.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`${C.mensagemWhatsapp} pedir: ${i.nome} (${brl(i.preco)})`)}` : '';
+    showSheet(`
       ${art(i, { big: true })}
       <div class="sheet-content">
         <p class="eyebrow">${esc(i.cat.nome)}</p>
@@ -167,13 +180,9 @@
         ${priceHTML(i.preco)}
         <div class="tags">${badges(i)}${i.tags.includes('leite') ? '<span class="badge">Pode ser com leite de aveia</span>' : ''}</div>
         ${gl.map((g) => `<p class="gloss"><b>${esc(g.termo)}:</b> ${esc(g.texto)}</p>`).join('')}
+        ${order ? window.NemuiOrder.form(i) : ''}
         ${wa ? `<a class="btn btn-dark" href="${wa}" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a>` : ''}
-      </div>`;
-    lastFocus = document.activeElement;
-    sheet.hidden = false;
-    document.body.style.overflow = 'hidden';
-    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
-    $('.sheet-panel').focus();
+      </div>`);
   }
   function closeItem() {
     sheet.classList.remove('open');
@@ -181,6 +190,7 @@
     setTimeout(() => (sheet.hidden = true), reduce ? 0 : 380);
     lastFocus?.focus();
   }
+  window.NemuiUI = { showSheet, closeSheet: closeItem, all, esc, brl, priceHTML, art };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-item]');
     if (b) openItem(b.dataset.item);
@@ -190,7 +200,7 @@
     if (sheet.hidden) return;
     if (e.key === 'Escape') closeItem();
     if (e.key === 'Tab') {
-      const f = [...sheet.querySelectorAll('button, a[href]')];
+      const f = [...sheet.querySelectorAll('button:not([disabled]), a[href], input, textarea')];
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
       else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }

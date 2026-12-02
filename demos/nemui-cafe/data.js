@@ -21,6 +21,15 @@ window.NEMUI = {
     instagram: '',
     endereco: '',
     horarios: [], // ex.: [['Terça a sexta', '8h às 18h'], ['Sábado', '9h às 14h']]
+
+    /**
+     * PEDIDO PRESENCIAL pelo cardápio (QR Code na mesa).
+     * O cliente monta o pedido e, ao finalizar, recebe uma tela para mostrar no balcão.
+     * Se `whatsapp` estiver preenchido, também pode enviar o pedido para o balcão por lá.
+     * Para QR Code por mesa, use o link com ?mesa=NÚMERO (ex.: .../?mesa=4).
+     */
+    pedidoPresencial: true,
+    pagamento: 'Pagamento no caixa.',
   },
 
   categorias: [
@@ -39,7 +48,7 @@ window.NEMUI = {
         { nome: 'Cappuccino Nemui', preco: 16, desc: 'Adoçado e cremoso (contém cacau e canela)', foto: 'cappuccino-nemui', tags: ['cafe', 'leite'], destaque: 'Da casa' },
         { nome: 'Café latte', preco: 16, desc: 'Espresso, leite vaporizado', foto: 'latte', tags: ['cafe', 'leite'] },
         { nome: 'Macchiato', preco: 12, desc: 'Espresso com espuma de leite', foto: 'macchiato', tags: ['cafe', 'leite'] },
-        { nome: 'Mocha', preco: 14.9, desc: 'Espresso, leite vaporizado e calda (calda de chocolate ou caramelo de missô)', ilustracao: 'xicara', tags: ['cafe', 'leite'], especial: 'missô' },
+        { nome: 'Mocha', preco: 14.9, desc: 'Espresso, leite vaporizado e calda (calda de chocolate ou caramelo de missô)', ilustracao: 'xicara', tags: ['cafe', 'leite'], especial: 'missô', opcoes: { titulo: 'Calda', itens: ['Chocolate', 'Caramelo de missô'] } },
         { nome: 'Chocolate quente', preco: 15, desc: 'Ganache de chocolate com leite vaporizado', ilustracao: 'caneca', tags: ['leite'] },
         { nome: 'Matcha latte', preco: 22, desc: 'Matcha com leite vaporizado', foto: 'matcha-latte', tags: ['matcha', 'leite'] },
       ],
@@ -57,7 +66,7 @@ window.NEMUI = {
         { nome: 'Iced chocolate', preco: 17, desc: '', ilustracao: 'copo', tags: ['leite'] },
         { nome: 'Iced latte', preco: 18, desc: '', foto: 'iced-latte', tags: ['cafe', 'leite'] },
         { nome: 'Iced mocha', preco: 16.9, desc: '', foto: 'iced-mocha', tags: ['cafe', 'leite'] },
-        { nome: 'Soda italiana', preco: 16, desc: 'Xarope (lichia, maçã-verde, melão e yuzu) e água com gás', ilustracao: 'soda', tags: [], especial: 'yuzu' },
+        { nome: 'Soda italiana', preco: 16, desc: 'Xarope (lichia, maçã-verde, melão e yuzu) e água com gás', ilustracao: 'soda', tags: [], especial: 'yuzu', opcoes: { titulo: 'Sabor do xarope', itens: ['Lichia', 'Maçã-verde', 'Melão', 'Yuzu'] } },
         { nome: 'Iced matcha latte', preco: 24, desc: 'Matcha com leite e gelo', ilustracao: 'matcha', tags: ['matcha', 'leite'] },
         { nome: 'Mango matcha latte', preco: 26.9, desc: 'Matcha com leite, gelo e creme de manga', ilustracao: 'manga', tags: ['matcha', 'leite'], destaque: 'Especial' },
         { nome: 'Strawberry matcha latte', preco: 26.9, desc: 'Matcha com leite, gelo e purê de morango', ilustracao: 'morango', tags: ['matcha', 'leite'], destaque: 'Especial' },
