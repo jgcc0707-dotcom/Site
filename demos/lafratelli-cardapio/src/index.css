@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-fundo text-tinta antialiased; -webkit-tap-highlight-color: transparent; }
+  body { @apply font-sans; font-feature-settings: 'cv11', 'tnum' 0; }
+  :focus-visible { outline: 2px solid #8E2433; outline-offset: 2px; }
+  input, textarea { font-size: 16px; } /* evita zoom no iOS */
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.text-outline { -webkit-text-stroke: 1.1px currentColor; -webkit-text-fill-color: transparent; }
+.marca { font-variation-settings: 'SOFT' 100, 'WONK' 0; }
