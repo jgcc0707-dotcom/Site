@@ -38,9 +38,9 @@ function Modal({ open, onClose, label, side, children }: { open: boolean; onClos
             animate={side ? { x: 0 } : { y: 0, opacity: 1 }}
             exit={side ? { x: '100%' } : { y: 40, opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-            className={`relative flex flex-col bg-carvao-2 text-white ${side ? 'h-full w-full max-w-md' : 'max-h-[94dvh] w-full max-w-4xl overflow-hidden'}`}
+            className={`relative flex flex-col bg-noite-2 text-creme ${side ? 'h-full w-full max-w-md' : 'max-h-[94dvh] w-full max-w-4xl overflow-hidden'}`}
           >
-            <button type="button" onClick={onClose} aria-label="Fechar" className="absolute right-3 top-3 z-20 grid h-11 w-11 place-items-center bg-carvao-3 text-white hover:bg-fogo">
+            <button type="button" onClick={onClose} aria-label="Fechar" className="absolute right-3 top-3 z-20 grid h-11 w-11 place-items-center bg-noite-3 text-creme hover:bg-vinho">
               <X className="h-5 w-5" />
             </button>
             {children}
@@ -51,7 +51,7 @@ function Modal({ open, onClose, label, side, children }: { open: boolean; onClos
   );
 }
 
-const sectionLabel = 'font-display text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-mel';
+const sectionLabel = 'font-display text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-ouro';
 
 /** Monte sua pizza: 1 ou 2 sabores (vale o maior preço), borda e adicionais. */
 function Builder({ first, onAdd }: { first: Pizza; onAdd: (l: Omit<Line, 'key'>) => void }) {
@@ -86,46 +86,46 @@ function Builder({ first, onAdd }: { first: Pizza; onAdd: (l: Omit<Line, 'key'>)
           {two && second && (
             <motion.div key={second.code} initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 50%)' }} exit={{ clipPath: 'inset(0 0 0 100%)' }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} className="absolute inset-0">
               <img src={img(second.photo)} alt="" className="h-full w-full object-cover" />
-              <span className="absolute inset-y-0 left-1/2 w-px bg-carvao-2" />
+              <span className="absolute inset-y-0 left-1/2 w-px bg-noite-2" />
             </motion.div>
           )}
         </AnimatePresence>
-        <span className="absolute bottom-3 left-3 bg-black/70 px-2 py-1 text-[0.62rem] uppercase tracking-[0.14em] text-white">Imagem ilustrativa</span>
+        <span className="absolute bottom-3 left-3 bg-black/70 px-2 py-1 text-[0.62rem] uppercase tracking-[0.14em] text-creme">Imagem ilustrativa</span>
       </div>
 
       <div className="flex min-h-0 flex-col md:overflow-y-auto">
         <div className="flex-1 space-y-7 p-6 md:p-9">
           <div>
-            <p className="label text-white/50">{first.code} · Especialidade</p>
+            <p className="label text-creme/50">{first.code} · Especialidade</p>
             <h3 className="title mt-2 pr-10 text-4xl md:text-5xl">{first.name}</h3>
-            <p className="mt-3 text-[0.95rem] leading-snug text-white/70">{first.desc}</p>
-            <p className="mt-3 font-display text-2xl font-semibold tabular-nums text-mel">{brl(first.price)}</p>
+            <p className="mt-3 text-[0.95rem] leading-snug text-creme/70">{first.desc}</p>
+            <p className="mt-3 font-display text-2xl font-semibold tabular-nums text-ouro">{brl(first.price)}</p>
           </div>
 
           <fieldset>
             <legend className={sectionLabel}>Sabores</legend>
-            <div className="mt-3 grid grid-cols-2 border border-white/15">
+            <div className="mt-3 grid grid-cols-2 border border-creme/15">
               {[false, true].map((v) => (
-                <button key={String(v)} type="button" aria-pressed={two === v} onClick={() => setTwo(v)} className={`py-3 text-sm font-semibold transition ${two === v ? 'bg-fogo text-white' : 'hover:bg-carvao-3'}`}>
+                <button key={String(v)} type="button" aria-pressed={two === v} onClick={() => setTwo(v)} className={`py-3 text-sm font-semibold transition ${two === v ? 'bg-vinho text-creme' : 'hover:bg-noite-3'}`}>
                   {v ? '2 sabores' : '1 sabor'}
                 </button>
               ))}
             </div>
             {two && (
               <div className="mt-3">
-                <p className="text-xs text-white/60">{brand.rules[1]}</p>
-                <ul className="mt-2 max-h-56 divide-y divide-white/10 overflow-y-auto border-y border-white/10">
+                <p className="text-xs text-creme/60">{brand.rules[1]}</p>
+                <ul className="mt-2 max-h-56 divide-y divide-creme/10 overflow-y-auto border-y border-creme/10">
                   {pizzas
                     .filter((p) => p.code !== first.code)
                     .map((p) => (
                       <li key={p.code}>
-                        <label className={`flex cursor-pointer items-center justify-between gap-3 px-1 py-2.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-mel ${second?.code === p.code ? 'text-mel' : ''}`}>
+                        <label className={`flex cursor-pointer items-center justify-between gap-3 px-1 py-2.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ouro ${second?.code === p.code ? 'text-ouro' : ''}`}>
                           <span className="flex items-center gap-3">
                             <input type="radio" name="segundo" className="sr-only" checked={second?.code === p.code} onChange={() => setSecond(p)} />
-                            <span className={`grid h-4 w-4 place-items-center rounded-full border ${second?.code === p.code ? 'border-mel' : 'border-white/35'}`}>{second?.code === p.code && <span className="h-2 w-2 rounded-full bg-fogo" />}</span>
+                            <span className={`grid h-4 w-4 place-items-center rounded-full border ${second?.code === p.code ? 'border-ouro' : 'border-creme/35'}`}>{second?.code === p.code && <span className="h-2 w-2 rounded-full bg-vinho" />}</span>
                             ½ {p.name}
                           </span>
-                          <span className="tabular-nums text-white/60">{brl(p.price)}</span>
+                          <span className="tabular-nums text-creme/60">{brl(p.price)}</span>
                         </label>
                       </li>
                     ))}
@@ -136,9 +136,9 @@ function Builder({ first, onAdd }: { first: Pizza; onAdd: (l: Omit<Line, 'key'>)
 
           <fieldset>
             <legend className={sectionLabel}>Borda</legend>
-            <label className="mt-3 flex cursor-pointer items-center justify-between border-b border-white/10 py-2.5 text-sm">
+            <label className="mt-3 flex cursor-pointer items-center justify-between border-b border-creme/10 py-2.5 text-sm">
               <span className="flex items-center gap-3">
-                <input type="checkbox" checked={withBorda} onChange={(e) => setBorda(e.target.checked)} className="h-4 w-4 accent-[#E0262E]" />
+                <input type="checkbox" checked={withBorda} onChange={(e) => setBorda(e.target.checked)} className="h-4 w-4 accent-[#9E2536]" />
                 {borda.name}
               </span>
               <span className="tabular-nums">+ {brl(borda.price)}</span>
@@ -149,9 +149,9 @@ function Builder({ first, onAdd }: { first: Pizza; onAdd: (l: Omit<Line, 'key'>)
             <legend className={sectionLabel}>Personalize sua pizza (adicionais)</legend>
             <div className="mt-3">
               {adicionais.map((a) => (
-                <label key={a.code} className="flex cursor-pointer items-center justify-between border-b border-white/10 py-2.5 text-sm">
+                <label key={a.code} className="flex cursor-pointer items-center justify-between border-b border-creme/10 py-2.5 text-sm">
                   <span className="flex items-center gap-3">
-                    <input type="checkbox" checked={extras.includes(a.code)} onChange={(e) => setExtras((x) => (e.target.checked ? [...x, a.code] : x.filter((c) => c !== a.code)))} className="h-4 w-4 accent-[#E0262E]" />
+                    <input type="checkbox" checked={extras.includes(a.code)} onChange={(e) => setExtras((x) => (e.target.checked ? [...x, a.code] : x.filter((c) => c !== a.code)))} className="h-4 w-4 accent-[#9E2536]" />
                     {a.name}
                   </span>
                   <span className="tabular-nums">+ {brl(a.price)}</span>
@@ -162,12 +162,12 @@ function Builder({ first, onAdd }: { first: Pizza; onAdd: (l: Omit<Line, 'key'>)
 
           <label className="block">
             <span className={sectionLabel}>Observações</span>
-            <input value={note} maxLength={140} onChange={(e) => setNote(e.target.value)} placeholder="Ex.: sem cebola" className="mt-2 w-full border-b border-white/25 bg-transparent py-2 outline-none focus:border-mel" />
+            <input value={note} maxLength={140} onChange={(e) => setNote(e.target.value)} placeholder="Ex.: sem cebola" className="mt-2 w-full border-b border-creme/25 bg-transparent py-2 outline-none focus:border-ouro" />
           </label>
         </div>
 
-        <div className="sticky bottom-0 flex items-center gap-3 border-t border-white/10 bg-carvao-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-9">
-          <div role="group" aria-label="Quantidade" className="inline-flex items-center border border-white/20">
+        <div className="sticky bottom-0 flex items-center gap-3 border-t border-creme/10 bg-noite-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-9">
+          <div role="group" aria-label="Quantidade" className="inline-flex items-center border border-creme/20">
             <button type="button" aria-label="Diminuir" disabled={qty < 2} onClick={() => setQty(qty - 1)} className="grid h-12 w-11 place-items-center disabled:opacity-30">
               <Minus className="h-4 w-4" />
             </button>
@@ -176,7 +176,7 @@ function Builder({ first, onAdd }: { first: Pizza; onAdd: (l: Omit<Line, 'key'>)
               <Plus className="h-4 w-4" />
             </button>
           </div>
-          <button type="button" disabled={blocked} onClick={add} className="h-12 min-w-0 flex-1 bg-fogo px-4 text-sm font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-fogo-deep disabled:bg-white/15">
+          <button type="button" disabled={blocked} onClick={add} className="h-12 min-w-0 flex-1 bg-vinho px-4 text-sm font-semibold uppercase tracking-[0.12em] text-creme transition hover:bg-vinho-deep disabled:bg-creme/15">
             {blocked ? 'Escolha o 2º sabor' : `Adicionar · ${brl(unit * qty)}`}
           </button>
         </div>
@@ -264,7 +264,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const field = 'mt-1 w-full border-b border-white/25 bg-transparent py-2 outline-none focus:border-mel';
+  const field = 'mt-1 w-full border-b border-creme/25 bg-transparent py-2 outline-none focus:border-ouro';
 
   return (
     <C.Provider value={value}>
@@ -283,34 +283,34 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       </Modal>
 
       <Modal open={cart} onClose={() => setCart(false)} label="Seu pedido" side>
-        <div className="border-b border-carvao-line bg-carvao px-6 pb-5 pt-7">
-          <p className="font-brush text-xl text-mel">La Fratelli · Pizzaria Express</p>
-          <h2 className="title mt-1 text-4xl">Seu <span className="text-mel">pedido</span></h2>
+        <div className="border-b border-noite-line bg-noite px-6 pb-5 pt-7">
+          <p className="font-brush text-xl text-ouro">La Fratelli Pizza · apenas delivery</p>
+          <h2 className="title mt-1 text-4xl">Seu <span className="text-ouro">pedido</span></h2>
         </div>
         <div className="flex-1 overflow-y-auto px-6">
           {lines.length === 0 ? (
             <div className="py-16 text-center">
               <p className="title text-2xl">Nenhum item ainda.</p>
-              <a href="#cardapio" onClick={() => setCart(false)} className="mt-6 inline-block border-b border-white pb-1 text-sm font-semibold uppercase tracking-[0.14em]">
+              <a href="#cardapio" onClick={() => setCart(false)} className="mt-6 inline-block border-b border-creme pb-1 text-sm font-semibold uppercase tracking-[0.14em]">
                 Explore nosso cardápio
               </a>
             </div>
           ) : (
             <>
-              <ul className="divide-y divide-white/10">
+              <ul className="divide-y divide-creme/10">
                 {lines.map((l) => (
                   <li key={l.key} className="py-5">
                     <div className="flex justify-between gap-4">
                       <p className="title text-[1.05rem] leading-snug">{l.title}</p>
                       <p className="shrink-0 font-display text-lg font-semibold tabular-nums">{brl(l.unit * l.qty)}</p>
                     </div>
-                    <ul className="mt-1 space-y-0.5 text-xs text-white/60">
+                    <ul className="mt-1 space-y-0.5 text-xs text-creme/60">
                       {l.details.map((d) => (
                         <li key={d}>{d}</li>
                       ))}
                     </ul>
                     <div className="mt-3 flex items-center justify-between">
-                      <div role="group" aria-label={`Quantidade de ${l.title}`} className="inline-flex items-center border border-white/20">
+                      <div role="group" aria-label={`Quantidade de ${l.title}`} className="inline-flex items-center border border-creme/20">
                         <button type="button" aria-label="Diminuir" onClick={() => setQty(l.key, l.qty - 1)} className="grid h-9 w-9 place-items-center">
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -319,7 +319,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <button type="button" aria-label={`Remover ${l.title}`} onClick={() => setQty(l.key, 0)} className="text-xs uppercase tracking-[0.12em] text-white/55 hover:text-mel">
+                      <button type="button" aria-label={`Remover ${l.title}`} onClick={() => setQty(l.key, 0)} className="text-xs uppercase tracking-[0.12em] text-creme/55 hover:text-ouro">
                         Remover
                       </button>
                     </div>
@@ -331,10 +331,10 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                   <span className={sectionLabel}>Seu nome</span>
                   <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={field} />
                 </label>
-                {brand.modes.length > 0 && (
-                  <div role="group" aria-label="Entrega ou retirada" className="flex border border-white/15">
+                {brand.modes.length > 1 && (
+                  <div role="group" aria-label="Entrega ou retirada" className="flex border border-creme/15">
                     {brand.modes.map((m) => (
-                      <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`flex-1 py-3 text-sm font-semibold capitalize ${mode === m ? 'bg-fogo text-white' : ''}`}>
+                      <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`flex-1 py-3 text-sm font-semibold capitalize ${mode === m ? 'bg-vinho text-creme' : ''}`}>
                         {m}
                       </button>
                     ))}
@@ -350,21 +350,21 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                   <span className={sectionLabel}>Observações</span>
                   <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={`${field} resize-none`} />
                 </label>
-                {err && <p role="alert" className="text-sm font-semibold text-mel">{err}</p>}
+                {err && <p role="alert" className="text-sm font-semibold text-ouro">{err}</p>}
               </div>
             </>
           )}
         </div>
         {lines.length > 0 && (
-          <div className="border-t border-white/15 bg-carvao-3 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5">
+          <div className="border-t border-creme/15 bg-noite-3 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5">
             <div className="flex items-baseline justify-between">
               <span className={sectionLabel}>Total</span>
-              <span className="font-display text-3xl font-semibold tabular-nums text-mel">{brl(total)}</span>
+              <span className="font-display text-3xl font-semibold tabular-nums text-ouro">{brl(total)}</span>
             </div>
-            <button type="button" onClick={send} className="mt-4 flex h-12 w-full items-center justify-center gap-2 bg-fogo text-sm font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-fogo-deep">
+            <button type="button" onClick={send} className="mt-4 flex h-12 w-full items-center justify-center gap-2 bg-vinho text-sm font-semibold uppercase tracking-[0.14em] text-creme transition hover:bg-vinho-deep">
               {brand.whatsapp ? 'Enviar pedido pelo WhatsApp' : copied ? (<><Check className="h-4 w-4" /> Pedido copiado</>) : (<><Copy className="h-4 w-4" /> Copiar pedido</>)}
             </button>
-            <p className="mt-2 text-center text-[0.7rem] text-white/55">
+            <p className="mt-2 text-center text-[0.7rem] text-creme/55">
               {brand.whatsapp ? 'A pizzaria confirma o pedido pelo WhatsApp.' : `WhatsApp oficial a confirmar. Envie o pedido copiado pelo Instagram ${brand.instagram.handle}.`}
             </p>
           </div>
@@ -374,9 +374,9 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[70] flex justify-center px-4">
         <AnimatePresence>
           {toast && (
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="pointer-events-auto flex items-center gap-4 border border-white/15 bg-carvao-3 px-5 py-3 text-sm text-white shadow-2xl">
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="pointer-events-auto flex items-center gap-4 border border-creme/15 bg-noite-3 px-5 py-3 text-sm text-creme shadow-2xl">
               <span>{toast} adicionado</span>
-              <button type="button" onClick={() => setCart(true)} className="font-semibold text-white underline underline-offset-4">
+              <button type="button" onClick={() => setCart(true)} className="font-semibold text-creme underline underline-offset-4">
                 Ver pedido
               </button>
             </motion.div>

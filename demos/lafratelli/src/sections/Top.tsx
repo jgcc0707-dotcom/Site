@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, BookOpen, Layers, Menu as MenuIcon, ShoppingCart, X } from 'lucide-react';
+import { ArrowRight, Bike, BookOpen, Menu as MenuIcon, ShoppingCart, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { brand, brl, img, pizzas } from '../data/lafratelli';
+import { brand, brl, img, openStatus, pizzas } from '../data/lafratelli';
 import { useOrder } from '../order/Order';
 import { Logo } from '../ui/Brand';
 
@@ -19,13 +19,24 @@ const minPrice = Math.min(...pizzas.map((p) => p.price));
 
 /** Faixa promocional do topo (no modelo era o anúncio do template; aqui, informação real). */
 export function PromoBar() {
+  const [status, setStatus] = useState(() => openStatus());
+  useEffect(() => {
+    const t = setInterval(() => setStatus(openStatus()), 60_000);
+    return () => clearInterval(t);
+  }, []);
   return (
-    <div className="relative overflow-hidden border-b border-carvao-line bg-[linear-gradient(90deg,#0A0A0A,#1a1a1a_50%,#0A0A0A)]">
-      <div className="mx-auto flex h-12 max-w-[1200px] items-center justify-center gap-6 px-4">
-        <p className="title truncate text-[clamp(0.8rem,1.6vw,1.25rem)] tracking-[0.02em]">
-          Pizzas artesanais de longa fermentação, <span className="text-mel">até 2 sabores!</span>
+    <div className="relative overflow-hidden border-b border-noite-line bg-vinho-selo">
+      {brand.notice && <p role="status" className="bg-ouro px-4 py-2 text-center text-sm font-semibold text-noite">{brand.notice}</p>}
+      <div className="mx-auto flex h-12 max-w-[1200px] items-center justify-center gap-x-6 px-4">
+        <p className="title truncate text-[clamp(0.78rem,1.6vw,1.2rem)]">
+          Apenas delivery · <span className="text-ouro">{brand.schedule.label}</span>
+          <span className="hidden sm:inline"> · {brand.schedule.closedLabel.toLowerCase()}</span>
         </p>
-        <a href="#cardapio" className="hidden h-8 items-center rounded-md bg-mel px-4 font-display text-xs font-semibold uppercase text-carvao transition hover:bg-mel-soft sm:inline-flex">
+        <span className="hidden items-center gap-2 rounded-full bg-noite/40 px-3 py-1 text-xs font-semibold md:flex">
+          <span className={`h-2 w-2 rounded-full ${status.open ? 'bg-[#3BC45E]' : 'bg-creme/40'}`} />
+          {status.text}
+        </span>
+        <a href="#cardapio" className="hidden h-8 items-center rounded-md bg-ouro px-4 text-xs font-bold uppercase tracking-[0.06em] text-noite transition hover:bg-ouro-soft sm:inline-flex">
           Faça seu pedido
         </a>
       </div>
@@ -48,27 +59,27 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-carvao-line bg-carvao/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-noite-line bg-noite/95 backdrop-blur">
       <div className="mx-auto flex h-[4.75rem] max-w-[1200px] items-center justify-between gap-6 px-4">
-        <a href="#inicio" aria-label="La Fratelli Pizzaria Express — início">
+        <a href="#inicio" aria-label="La Fratelli Pizza — início">
           <Logo />
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex gap-7">
             {nav.map(([h, l]) => (
               <li key={h}>
-                <a href={h} aria-current={active === h ? 'location' : undefined} className={`relative block py-2 font-display text-[0.8rem] font-medium uppercase tracking-[0.06em] transition ${active === h ? 'text-mel' : 'text-white hover:text-mel'}`}>
+                <a href={h} aria-current={active === h ? 'location' : undefined} className={`relative block py-2 font-display text-[0.8rem] font-medium uppercase tracking-[0.06em] transition ${active === h ? 'text-ouro' : 'text-creme hover:text-ouro'}`}>
                   {l}
-                  {active === h && <motion.span layoutId="nav-underline" className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-mel" />}
+                  {active === h && <motion.span layoutId="nav-underline" className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-ouro" />}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-4">
-          <button type="button" onClick={openCart} aria-label={`Abrir pedido, ${count} ${count === 1 ? 'item' : 'itens'}`} className="relative grid h-10 w-10 place-items-center rounded-full border border-white/40 transition hover:border-mel hover:text-mel">
+          <button type="button" onClick={openCart} aria-label={`Abrir pedido, ${count} ${count === 1 ? 'item' : 'itens'}`} className="relative grid h-10 w-10 place-items-center rounded-full border border-creme/40 transition hover:border-ouro hover:text-ouro">
             <ShoppingCart className="h-[18px] w-[18px]" />
-            <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-fogo px-1 text-[0.65rem] font-bold tabular-nums text-white">{count}</span>
+            <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-vinho px-1 text-[0.65rem] font-bold tabular-nums text-creme">{count}</span>
           </button>
           <a href="#cardapio" className="btn-red hidden sm:inline-flex">
             Peça agora <ArrowRight className="h-4 w-4" />
@@ -80,10 +91,10 @@ export function Header() {
       </div>
       <AnimatePresence>
         {open && (
-          <motion.ul id="menu-mobile" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden border-t border-carvao-line px-4 lg:hidden">
+          <motion.ul id="menu-mobile" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden border-t border-noite-line px-4 lg:hidden">
             {nav.map(([h, l]) => (
               <li key={h}>
-                <a href={h} onClick={() => setOpen(false)} className="title block border-b border-carvao-line py-4 text-xl">{l}</a>
+                <a href={h} onClick={() => setOpen(false)} className="title block border-b border-noite-line py-4 text-xl">{l}</a>
               </li>
             ))}
           </motion.ul>
@@ -124,29 +135,29 @@ export function Hero() {
   const ease = [0.2, 0.8, 0.2, 1] as const;
 
   return (
-    <section id="inicio" className="relative overflow-hidden bg-carvao" aria-label="La Fratelli Pizzaria Express" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(224,38,46,0.18),transparent_60%)]" />
+    <section id="inicio" className="relative overflow-hidden bg-noite" aria-label="La Fratelli Pizza" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(158,37,54,0.35),transparent_60%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-full">
         {embers.map((e, k) => (
-          <span key={k} className="absolute bottom-0 animate-ember rounded-full bg-mel shadow-[0_0_8px_2px_rgba(246,168,33,0.6)]" style={{ left: e.left, width: e.size, height: e.size, animationDuration: `${e.dur}s`, animationDelay: `${e.delay}s` }} />
+          <span key={k} className="absolute bottom-0 animate-ember rounded-full bg-ouro shadow-[0_0_8px_2px_rgba(246,168,33,0.6)]" style={{ left: e.left, width: e.size, height: e.size, animationDuration: `${e.dur}s`, animationDelay: `${e.delay}s` }} />
         ))}
       </div>
 
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-4 px-4 pb-12 pt-8 lg:min-h-[560px] lg:grid-cols-[0.9fr_1.1fr] lg:pb-10 lg:pt-4">
         <div className="relative z-10 order-2 lg:order-1">
-          <motion.p initial={reduce ? false : { opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease }} className="font-brush text-[clamp(1.4rem,2.6vw,2rem)] text-mel">
-            Artesanal. Fresca. Deliciosa.
+          <motion.p initial={reduce ? false : { opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease }} className="font-brush text-[clamp(1.4rem,2.6vw,2rem)] text-ouro">
+            {brand.slogan}
           </motion.p>
-          <h1 className="mt-1 font-impact uppercase leading-[0.95]">
-            <motion.span initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.7, ease }} className="block text-[clamp(4.2rem,10vw,7.4rem)] text-white">
+          <h1 className="title mt-1 leading-[0.92]">
+            <motion.span initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.7, ease }} className="block text-[clamp(4.2rem,10vw,7.4rem)] text-creme">
               Pizza
             </motion.span>
-            <motion.span initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7, ease }} className="block text-[clamp(2.6rem,6.2vw,4.6rem)] text-fogo">
+            <motion.span initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7, ease }} className="block text-[clamp(2.3rem,5.2vw,4rem)] text-vinho-vivo">
               Feita pra você!
             </motion.span>
-            <span className="sr-only"> — La Fratelli Pizzaria Express, {brand.city}</span>
+            <span className="sr-only"> — La Fratelli Pizza, {brand.city}</span>
           </h1>
-          <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.7 }} className="mt-5 max-w-[26rem] text-[1.05rem] leading-relaxed text-white/85">
+          <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.7 }} className="mt-5 max-w-[26rem] text-[1.05rem] leading-relaxed text-creme/85">
             {brand.intro}
           </motion.p>
           <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.7, ease }} className="mt-7 flex flex-wrap gap-3">
@@ -158,10 +169,10 @@ export function Hero() {
             </a>
           </motion.div>
           <div className="mt-7 flex items-center gap-3">
-            <Layers className="h-9 w-9 text-white" strokeWidth={1.4} />
+            <Bike className="h-9 w-9 text-creme" strokeWidth={1.4} />
             <p className="font-display text-sm uppercase leading-tight">
-              <span className="block font-semibold text-mel">Até 2 sabores</span>
-              vale o sabor de maior preço
+              <span className="block font-semibold text-ouro">Apenas delivery</span>
+              {brand.schedule.label} · {brand.schedule.closedLabel.toLowerCase()}
             </p>
           </div>
         </div>
@@ -177,10 +188,10 @@ export function Hero() {
             </motion.div>
           </AnimatePresence>
 
-          <motion.div initial={reduce ? false : { scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.6, type: 'spring', stiffness: 180, damping: 14 }} className="absolute right-[2%] top-[8%] z-10 grid h-[6.6rem] w-[6.6rem] place-items-center rounded-full border-2 border-dashed border-white/80 bg-carvao/85 text-center sm:h-32 sm:w-32">
+          <motion.div initial={reduce ? false : { scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.6, type: 'spring', stiffness: 180, damping: 14 }} className="absolute right-[2%] top-[8%] z-10 grid h-[6.6rem] w-[6.6rem] place-items-center rounded-full border-2 border-dashed border-creme/80 bg-noite/85 text-center sm:h-32 sm:w-32">
             <span className="font-display uppercase leading-none">
               <span className="block text-[0.7rem] font-semibold">A partir de</span>
-              <span className="mt-1 block font-impact text-[1.75rem] text-mel sm:text-[2.15rem]">
+              <span className="mt-1 block font-display text-[1.75rem] text-ouro sm:text-[2.15rem]">
                 <span className="mr-0.5 align-top text-[0.45em]">R$</span>
                 {brl(minPrice).replace(/^R\$\s*/, '')}
               </span>
@@ -191,11 +202,11 @@ export function Hero() {
           <div className="absolute bottom-2 right-2 z-10 flex items-center gap-2" role="group" aria-label="Imagens do destaque">
             {slides.map((_, k) => (
               <button key={k} type="button" onClick={() => setI(k)} aria-label={`Mostrar imagem ${k + 1}`} aria-pressed={i === k} className="grid h-6 w-6 place-items-center">
-                <span className={`block h-2 rounded-full transition-all ${i === k ? 'w-2 bg-white' : 'w-2 bg-white/35 hover:bg-white/70'}`} />
+                <span className={`block h-2 rounded-full transition-all ${i === k ? 'w-2 bg-creme' : 'w-2 bg-creme/35 hover:bg-creme/70'}`} />
               </button>
             ))}
           </div>
-          <p className="absolute bottom-3 left-2 z-10 font-sans text-[0.6rem] uppercase tracking-[0.12em] text-white/45">{s.kind === 'video' ? 'Vídeo ilustrativo' : 'Imagem ilustrativa'}</p>
+          <p className="absolute bottom-3 left-2 z-10 font-sans text-[0.6rem] uppercase tracking-[0.12em] text-creme/45">{s.kind === 'video' ? 'Vídeo ilustrativo' : 'Imagem ilustrativa'}</p>
         </div>
       </div>
     </section>

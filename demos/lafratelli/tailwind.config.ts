@@ -1,27 +1,26 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Layout no modelo escolhido pelo cliente (pizzaria noturna: preto, vermelho e amarelo),
- * com o logotipo e as cores da bandeira da La Fratelli preservados.
+ * Identidade La Fratelli Pizza (Instagram @lafratelli.pizza):
+ * vinho do selo, creme do letreiro e dourado dos destaques, sobre um fundo noite avinhado.
+ * Layout no modelo escolhido pelo cliente.
  */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        carvao: { DEFAULT: '#0A0A0A', 2: '#131313', 3: '#1C1C1C', line: '#2B2B2B' },
-        fogo: { DEFAULT: '#E0262E', deep: '#B71C22' },
-        mel: { DEFAULT: '#F6A821', soft: '#FFBE45' },
+        noite: { DEFAULT: '#170A0D', 2: '#221014', 3: '#2D161B', line: '#45232B' },
+        vinho: { DEFAULT: '#9E2536', deep: '#7C1B2B', selo: '#8E2433', vivo: '#DB4A5E' },
+        ouro: { DEFAULT: '#EFBF6E', soft: '#F6D49A' },
+        creme: { DEFAULT: '#F7E8D0' },
         bandeira: { verde: '#0E8C4A', branco: '#F7F4EE', vermelho: '#CD2C37' },
       },
       fontFamily: {
-        impact: ['Anton', 'Impact', 'sans-serif'],
-        display: ['"Oswald Variable"', 'Oswald', 'sans-serif'],
+        // letreiro do logotipo: serifada pesada e arredondada
+        display: ['"Fraunces Variable"', 'Georgia', 'serif'],
         brush: ['"Kaushan Script"', 'cursive'],
         sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
-        // logotipo da La Fratelli
-        serif: ['"Libre Baskerville"', '"Times New Roman"', 'serif'],
-        script: ['Parisienne', 'cursive'],
       },
       keyframes: {
         ember: {

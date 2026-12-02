@@ -1,27 +1,55 @@
 /**
- * La Fratelli Pizzaria Express — dados transcritos do cardápio oficial (páginas 1, 2 e 3).
+ * La Fratelli Pizza — dados do cardápio oficial (páginas 1, 2 e 3) e da bio do
+ * Instagram oficial @lafratelli.pizza.
  * Campos vazios ('' ou []) ainda NÃO foram confirmados pela pizzaria: ficam ocultos no site.
  */
 export const brand = {
-  name: 'La Fratelli',
+  name: 'La Fratelli Pizza',
+  short: 'La Fratelli',
+  /** linha usada no cardápio impresso */
   tagline: 'Pizzaria Express',
+  /** bio do Instagram */
+  slogan: 'A melhor pizza artesanal!',
   city: 'Presidente Prudente – SP',
-  instagram: { handle: '@pizzariaexpress.lafratelli', url: 'https://www.instagram.com/pizzariaexpress.lafratelli/' },
+  instagram: { handle: '@lafratelli.pizza', url: 'https://www.instagram.com/lafratelli.pizza/' },
   instagramCall: 'Acompanhe novidades, lançamentos e promoções.',
   intro: 'Produzidas artesanalmente com massa de longa fermentação, respeitando o tempo necessário para desenvolver sabor e qualidade.',
   rules: ['Aceitamos pizzas com até 2 sabores.', 'Nas pizzas com 2 sabores, prevalece o valor do sabor de maior preço.'],
 
-  /* ---------- A CONFIRMAR com a pizzaria (não constam no cardápio) ---------- */
-  /** WhatsApp oficial, só dígitos com 55. Vazio = o pedido é copiado para a área de transferência. */
+  /** Bio do Instagram: "19h00 às 23h00 - segunda fechado" */
+  schedule: { opens: 19, closes: 23, closedWeekdays: [1] as number[], label: '19h às 23h', closedLabel: 'Segunda fechado' },
+  /** Bio do Instagram: "Apenas delivery!" */
+  modes: ['entrega'] as ('entrega' | 'retirada')[],
+
+  /**
+   * Aviso no topo do site (ex.: o post "Temporariamente fechados — mudança de endereço").
+   * Vazio = sem aviso.
+   */
+  notice: '',
+
+  /* ---------- A CONFIRMAR com a pizzaria ---------- */
+  /** WhatsApp oficial, só dígitos com 55 (o link da bio aparece cortado: wa.me/551…). Vazio = o pedido é copiado. */
   whatsapp: '',
   phone: { display: '', href: '' },
+  /** Em mudança de endereço (post do Instagram): só preencher com o endereço novo. */
   address: '',
-  hours: [] as { days: string; time: string }[],
-  /** 'entrega' e/ou 'retirada' — só o que a pizzaria confirmar. */
-  modes: [] as ('entrega' | 'retirada')[],
-  /** Texto institucional/história oficial (vazio = usa só o texto do cardápio). */
   story: '',
 };
+
+/** Aberto agora? Calcula pelo horário da bio (fuso de Brasília). */
+export function openStatus(now = new Date()) {
+  const br = new Date(now.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const { opens, closes, closedWeekdays } = brand.schedule;
+  const day = br.getDay();
+  const h = br.getHours() + br.getMinutes() / 60;
+  const openToday = !closedWeekdays.includes(day);
+  if (openToday && h >= opens && h < closes) return { open: true, text: `Aberto agora · até ${closes}h` };
+  if (openToday && h < opens) return { open: false, text: `Fechado · abre hoje às ${opens}h` };
+  let d = (day + 1) % 7;
+  while (closedWeekdays.includes(d)) d = (d + 1) % 7;
+  const names = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  return { open: false, text: `Fechado · abre ${d === (day + 1) % 7 ? 'amanhã' : names[d]} às ${opens}h` };
+}
 
 export interface Pizza {
   code: string;

@@ -1,8 +1,5 @@
-import '@fontsource/libre-baskerville/700.css';
-import '@fontsource/parisienne/400.css';
+import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/oswald';
-import '@fontsource/anton/400.css';
 import '@fontsource/kaushan-script/400.css';
 import './index.css';
 import { StrictMode } from 'react';
@@ -16,9 +13,10 @@ ld.type = 'application/ld+json';
 ld.textContent = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
-  name: `${brand.name} ${brand.tagline}`,
+  name: brand.name,
   servesCuisine: 'Pizza',
   sameAs: [brand.instagram.url],
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '19:00', closes: '23:00' }],
   address: { '@type': 'PostalAddress', addressLocality: 'Presidente Prudente', addressRegion: 'SP', addressCountry: 'BR', ...(brand.address ? { streetAddress: brand.address } : {}) },
   hasMenu: {
     '@type': 'Menu',

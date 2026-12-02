@@ -8,7 +8,7 @@ export default function App() {
   const [tab, setTab] = useState<'pizzas' | 'extras' | 'bebidas'>('pizzas');
   return (
     <OrderProvider>
-      <a href="#cardapio" className="fixed left-3 top-3 z-[100] -translate-y-24 rounded bg-mel px-4 py-2 font-display font-semibold uppercase text-carvao focus:translate-y-0">
+      <a href="#cardapio" className="fixed left-3 top-3 z-[100] -translate-y-24 rounded bg-ouro px-4 py-2 font-display font-semibold uppercase text-noite focus:translate-y-0">
         Pular para o cardápio
       </a>
       <PromoBar />
