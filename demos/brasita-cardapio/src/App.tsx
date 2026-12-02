@@ -1,4 +1,4 @@
-import { Bike, ChevronRight, Clock, MapPin, MessageCircle, Phone, Instagram, Search, Share2, ShoppingBag, Star, X } from 'lucide-react';
+import { Bike, Check, ChevronRight, Clock, MapPin, MessageCircle, Phone, Plus, Instagram, Search, Share2, ShoppingBag, Star, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useBag } from './bag';
 import { Checkout } from './Checkout';
@@ -10,35 +10,48 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 const cats = [...pizzaCats.map((c) => ({ id: c.id, label: c.title.replace('Pizzas ', '') })), { id: 'bebidas', label: 'Bebidas' }];
 const OFFSET = 168;
 
+const PREFIX = 'Massa de longa fermentação, molho de tomate especial da casa, ';
+/** No card, omite o trecho comum a quase todos os sabores (a descrição completa aparece ao abrir). */
+const shortDesc = (d: string) => (d.startsWith(PREFIX) ? d.slice(PREFIX.length).replace(/^./, (c) => c.toUpperCase()) : d);
+
 function PizzaCard({ p, onOpen }: { p: Pizza; onOpen: () => void }) {
-  const photo = photos[p.name];
+  const priced = p.broto != null && p.grande != null;
   return (
-    <button type="button" onClick={onOpen} className="flex h-full w-full gap-3 rounded-xl border border-linha bg-white p-3 text-left transition hover:border-tinta-3/60 active:bg-fundo">
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="flex items-baseline gap-2">
-          <span className="text-[0.72rem] font-medium tabular-nums text-tinta-3">{p.n}</span>
-          <span className="text-[0.95rem] font-semibold leading-snug">{p.name}</span>
-        </span>
-        <span className="mt-1 line-clamp-2 text-[0.8rem] leading-snug text-tinta-3">{p.desc}</span>
-        <span className="mt-auto flex flex-wrap gap-x-3 pt-2 text-[0.85rem] tabular-nums">
-          {p.broto != null && p.grande != null ? (
-            <>
-              <span><span className="text-tinta-3">Broto</span> {brl(p.broto)}</span>
-              <span><span className="text-tinta-3">Grande</span> {brl(p.grande)}</span>
-            </>
-          ) : (
-            <span className="text-tinta-3">Preço sob consulta</span>
-          )}
-        </span>
+    <button type="button" onClick={onOpen} className="group grid h-full w-full grid-cols-[1fr_auto] gap-x-4 rounded-xl border border-linha bg-white px-4 py-3.5 text-left transition hover:border-tinta-3/50 hover:shadow-[0_2px_10px_-4px_rgba(26,15,14,0.15)] active:bg-fundo">
+      <span className="flex items-baseline gap-2">
+        <span className="w-5 shrink-0 text-[0.72rem] font-medium tabular-nums text-tinta-3">{p.n}</span>
+        <span className="text-[0.97rem] font-semibold leading-snug">{p.name}</span>
       </span>
-      {photo && (
-        <span className="h-[92px] w-[92px] shrink-0 overflow-hidden rounded-lg bg-linha">
-          <img src={img(photo)} alt="" loading="lazy" className="h-full w-full object-cover" />
-        </span>
+      {priced ? (
+        <dl className="row-span-1 grid grid-cols-[auto_auto] items-baseline gap-x-2 text-right tabular-nums">
+          <dt className="text-[0.64rem] font-medium uppercase tracking-[0.06em] text-tinta-3">Broto</dt>
+          <dd className="text-[0.85rem]">{brl(p.broto!)}</dd>
+          <dt className="text-[0.64rem] font-medium uppercase tracking-[0.06em] text-tinta-3">Grande</dt>
+          <dd className="text-[0.85rem] font-semibold">{brl(p.grande!)}</dd>
+        </dl>
+      ) : (
+        <span className="text-right text-[0.78rem] text-tinta-3">Sob consulta</span>
       )}
+      <span className="mt-1.5 line-clamp-2 pl-7 text-[0.8rem] leading-snug text-tinta-3">{shortDesc(p.desc)}</span>
+      <span className="flex items-end justify-end">
+        {priced && (
+          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full border border-linha text-vinho transition group-hover:border-vinho group-hover:bg-vinho group-hover:text-white">
+            <Plus className="h-4 w-4" strokeWidth={2.4} />
+          </span>
+        )}
+      </span>
     </button>
   );
 }
+
+/** Sabores com foto real publicada pela Brasita. */
+const vitrine = Object.keys(photos)
+  .map((name) => {
+    const cat = pizzaCats.find((c) => c.items.some((i) => i.name === name));
+    const item = cat?.items.find((i) => i.name === name);
+    return cat && item ? { cat, item, photo: photos[name] } : null;
+  })
+  .filter((v): v is NonNullable<typeof v> => !!v);
 
 export default function App() {
   const bag = useBag();
@@ -154,8 +167,8 @@ export default function App() {
           </div>
           <ul className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-linha bg-linha text-[0.8rem] sm:grid-cols-4">
             <li className="flex items-center gap-2 bg-white px-3 py-2.5"><Bike className="h-4 w-4 shrink-0 text-tinta-2" /> Delivery e retirada</li>
-            <li className="flex items-center gap-2 bg-white px-3 py-2.5"><Clock className="h-4 w-4 shrink-0 text-tinta-2" /> {todayHours ? `Hoje ${todayHours[0]}–${todayHours[1]}` : 'Hoje fechado'}</li>
-            <li className="flex items-center gap-2 bg-white px-3 py-2.5"><Clock className="h-4 w-4 shrink-0 text-tinta-2" /> Quarta: fechado</li>
+            <li className="flex items-center gap-2 bg-white px-3 py-2.5"><Clock className="h-4 w-4 shrink-0 text-tinta-2" /> {todayHours ? `Hoje ${todayHours[0]}–${todayHours[1]}` : 'Hoje fechado (quarta)'}</li>
+            <li className="flex items-center gap-2 bg-white px-3 py-2.5"><MessageCircle className="h-4 w-4 shrink-0 text-tinta-2" /> Pedido pelo WhatsApp</li>
             <li className="bg-white"><a href={casa.phone.href} className="flex h-full items-center gap-2 px-3 py-2.5"><Phone className="h-4 w-4 shrink-0 text-tinta-2" /> {casa.phone.display}</a></li>
           </ul>
         </div>
@@ -207,6 +220,28 @@ export default function App() {
             </p>
           )}
 
+          {!term && vitrine.length > 0 && (
+            <section aria-labelledby="t-vitrine" className="mb-9">
+              <h2 id="t-vitrine" className="font-serif text-[1.75rem] leading-none">Veja de perto</h2>
+              <ul className="no-scrollbar -mx-4 mt-3 flex snap-x gap-3 overflow-x-auto scroll-pl-4 px-4 pb-1 md:mx-0 md:grid md:grid-cols-3 md:px-0">
+                {vitrine.map(({ cat, item, photo }) => (
+                  <li key={item.name} className="w-[68%] shrink-0 snap-start sm:w-[40%] md:w-auto">
+                    <button type="button" onClick={() => open({ kind: 'pizza', item, category: cat.title })} className="group block w-full overflow-hidden rounded-xl border border-linha bg-white text-left transition hover:border-tinta-3/50">
+                      <span className="block aspect-[4/3] overflow-hidden bg-linha">
+                        <img src={img(photo)} alt={`Pizza ${item.name}`} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                      </span>
+                      <span className="block p-3">
+                        <span className="block text-[0.72rem] text-tinta-3">{cat.title}</span>
+                        <span className="block text-[0.97rem] font-semibold">{item.name}</span>
+                        {item.broto != null && <span className="mt-0.5 block text-[0.85rem] tabular-nums text-tinta-2">a partir de {brl(item.broto)}</span>}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {filtered.pizzas.map(
             (c) =>
               c.items.length > 0 && (
@@ -215,7 +250,10 @@ export default function App() {
                     <span className="font-serif text-[1.75rem] leading-none">{c.title}</span>
                     <span className="shrink-0 text-[0.78rem] text-tinta-3">{c.items.length} {c.items.length === 1 ? 'sabor' : 'sabores'}</span>
                   </h2>
-                  <p className="mt-1.5 inline-block rounded-md bg-mostarda-soft px-2 py-1 text-[0.78rem] font-medium tabular-nums text-tinta-2">{c.subtitle}</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <p className="inline-flex rounded-md bg-mostarda-soft px-2 py-1 text-[0.78rem] font-medium tabular-nums text-tinta-2">{c.subtitle}</p>
+                    {c.items.some((i) => i.desc.startsWith(PREFIX)) && <p className="text-[0.78rem] text-tinta-3">Massa de longa fermentação e molho de tomate especial da casa.</p>}
+                  </div>
                   <ul className="mt-3 grid gap-3 md:grid-cols-2">
                     {c.items.map((p) => (
                       <li key={p.n + p.name}>
@@ -292,7 +330,7 @@ export default function App() {
           <button type="button" onClick={() => setCheckout(true)} className="flex h-12 w-full items-center justify-between rounded-lg bg-vinho px-4 text-white active:scale-[0.99]">
             <span className="relative">
               <ShoppingBag className="h-5 w-5" />
-              <span className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-mostarda px-1 text-[0.62rem] font-bold text-tinta">{bag.count}</span>
+              <span key={bag.count} className="absolute -right-2 -top-1.5 grid h-4 min-w-4 animate-[pop_.35s_ease-out] place-items-center rounded-full bg-mostarda px-1 text-[0.62rem] font-bold text-tinta">{bag.count}</span>
             </span>
             <span className="text-[0.92rem] font-semibold">Ver sacola</span>
             <span className="text-[0.92rem] font-semibold tabular-nums">{brl(bag.total)}</span>
@@ -301,7 +339,11 @@ export default function App() {
       )}
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-40 flex justify-center px-4 lg:bottom-8">
-        {toast && <p className="rounded-lg bg-tinta px-4 py-2.5 text-[0.85rem] text-white shadow-lg">{toast}</p>}
+        {toast && (
+          <p className="flex items-center gap-2 rounded-lg bg-tinta px-4 py-2.5 text-[0.85rem] text-white shadow-lg">
+            <Check className="h-4 w-4 text-mostarda" strokeWidth={2.6} /> {toast}
+          </p>
+        )}
       </div>
 
       {product && (

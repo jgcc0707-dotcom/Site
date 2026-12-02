@@ -107,10 +107,14 @@ export function ProductSheet({ product, open, onClose, onAdd }: { product: Produ
           <img src={img(photo)} alt={`Pizza ${product.item.name}`} className="h-full w-full object-cover" />
         </div>
       ) : (
-        <div className="h-14" />
+        <div className="relative flex h-24 items-end overflow-hidden bg-vinho px-4 pb-3 text-white">
+          <span aria-hidden className="absolute -right-3 -top-6 font-serif text-[7rem] leading-none text-white/10">{isPizza ? product.item.n : ''}</span>
+          <span className="relative text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/75">{isPizza ? product.category : 'Bebidas'}</span>
+        </div>
       )}
       <div className="px-4 pb-4 pt-4">
-        {isPizza && <p className="text-[0.78rem] font-medium tabular-nums text-tinta-3">Nº {product.item.n} · {product.category}</p>}
+        {isPizza && photo && <p className="text-[0.78rem] font-medium tabular-nums text-tinta-3">Nº {product.item.n} · {product.category}</p>}
+        {isPizza && !photo && <p className="text-[0.78rem] font-medium tabular-nums text-tinta-3">Nº {product.item.n}</p>}
         <h2 className="mt-0.5 pr-10 text-[1.3rem] font-semibold leading-tight">{product.item.name}</h2>
         {product.item.desc && <p className="mt-1.5 text-[0.88rem] leading-relaxed text-tinta-2">{product.item.desc}</p>}
         <p className="mt-3 text-[1rem] font-semibold tabular-nums">
