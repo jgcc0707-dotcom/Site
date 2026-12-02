@@ -13,9 +13,12 @@ function PizzaLine({ className }: { className: string }) {
   );
 }
 
-export function Selo({ className = 'h-20 w-20' }: { className?: string }) {
+export function Selo({ className = 'h-20 w-20', mini = false }: { className?: string; mini?: boolean }) {
   return (
     <span role="img" aria-label="La Fratelli Pizza" className={`grid shrink-0 place-items-center rounded-full bg-vinho text-creme ring-4 ring-white ${className}`}>
+      {mini ? (
+        <span className="marca font-marca text-[0.7rem] font-black uppercase leading-none">LF</span>
+      ) : (
       <span className="marca flex flex-col font-marca font-black uppercase leading-[0.86]">
         <span className="flex items-end justify-between">
           <span className="text-[0.55rem]">La</span>
@@ -24,6 +27,7 @@ export function Selo({ className = 'h-20 w-20' }: { className?: string }) {
         <span className="text-[0.82rem]">Fratelli</span>
         <span className="text-outline text-[0.66rem] tracking-[0.06em]">Pizza</span>
       </span>
+      )}
     </span>
   );
 }

@@ -96,3 +96,10 @@ export const bebidas = [
 export const img = (f: string) => `${import.meta.env.BASE_URL}img/${f}`;
 export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const wa = (text: string) => (brand.whatsapp ? `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}` : '');
+
+/**
+ * Foto da capa do cardápio. Para usar a foto REAL da pizzaria:
+ * coloque o arquivo em public/img/ (ex.: capa-real.webp), troque `file` e marque `real: true`
+ * (o selo "Imagem ilustrativa" some automaticamente).
+ */
+export const capa = { file: 'hero-forno-a-lenha.webp', real: false, alt: 'Pizza saindo do forno' };

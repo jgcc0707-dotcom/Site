@@ -1,9 +1,9 @@
-import { Bike, ChevronRight, Clock, Info, Instagram, MapPin, Plus, Search, ShoppingBag, X } from 'lucide-react';
+import { Bike, ChevronRight, Clock, Info, Instagram, MapPin, Plus, Search, Share2, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useBag } from './bag';
 import { Selo } from './Brand';
 import { Checkout } from './Checkout';
-import { adicionais, bebidas, borda, brand, brl, img, openStatus, pizzas, type Pizza } from './data';
+import { adicionais, bebidas, borda, brand, brl, capa, img, openStatus, pizzas, type Pizza } from './data';
 import { PizzaSheet } from './ItemSheet';
 import { Sheet } from './Sheet';
 
@@ -26,6 +26,8 @@ export default function App() {
   const [checkout, setCheckout] = useState(false);
   const [toast, setToast] = useState('');
   const chips = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
+  const [compact, setCompact] = useState(false);
   const toastTimer = useRef<number>();
 
   useEffect(() => {
@@ -33,9 +35,18 @@ export default function App() {
     return () => clearInterval(t);
   }, []);
 
+  // barra compacta com a marca depois que a capa sai da tela
+  useEffect(() => {
+    const el = headRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setCompact(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // categoria ativa conforme a rolagem
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-130px 0px -65% 0px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-170px 0px -60% 0px' });
     cats.forEach((c) => {
       const el = document.getElementById(c.id);
       if (el) io.observe(el);
@@ -60,7 +71,17 @@ export default function App() {
   };
   const goTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 118, behavior: 'smooth' });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 168, behavior: 'smooth' });
+  };
+  const share = async () => {
+    const data = { title: `Cardápio ${brand.name}`, text: `${brand.name} · ${brand.slogan}`, url: location.href };
+    try {
+      if (navigator.share) return await navigator.share(data);
+      await navigator.clipboard.writeText(location.href);
+      notify('Link do cardápio copiado');
+    } catch {
+      /* compartilhamento cancelado */
+    }
   };
   const openPizza = (p: Pizza) => {
     setPizza(p);
@@ -71,27 +92,31 @@ export default function App() {
     <>
       {/* ---------- capa ---------- */}
       <header>
-        <div className="relative h-[168px] overflow-hidden bg-tinta sm:h-[210px]">
-          <img src={img('hero-forno-a-lenha.webp')} alt="" className="h-full w-full object-cover opacity-90" />
-          <span className="absolute bottom-2 right-3 text-[0.6rem] text-white/75">Imagem ilustrativa</span>
+        <div className="sm:mx-auto sm:max-w-[1100px] sm:px-4 sm:pt-4">
+          <div className="relative h-[200px] overflow-hidden bg-tinta sm:h-[260px] sm:rounded-2xl">
+            <img src={img(capa.file)} alt={capa.real ? capa.alt : ''} fetchPriority="high" className="h-full w-full object-cover" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20" />
+            <button type="button" onClick={share} aria-label="Compartilhar cardápio" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-tinta shadow-sm transition hover:bg-white">
+              <Share2 className="h-4 w-4" />
+            </button>
+            {!capa.real && <span className="absolute bottom-2 right-3 text-[0.6rem] text-white/80">Imagem ilustrativa</span>}
+          </div>
         </div>
-        <div className="mx-auto max-w-[1100px] px-4">
-          <div className="relative z-10 -mt-10 flex items-end gap-4">
+        <div ref={headRef} className="mx-auto max-w-[1100px] px-4">
+          <div className="relative z-10 -mt-10 flex items-end gap-4 sm:pl-4">
             <Selo className="h-[84px] w-[84px]" />
           </div>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h1 className="text-[1.45rem] font-bold leading-tight">{brand.name}</h1>
-              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.85rem] text-tinta-2">
-                <span className={`inline-flex items-center gap-1.5 font-semibold ${status.open ? 'text-aberto' : 'text-vinho'}`}>
+              <ul className="mt-1 flex flex-wrap items-center gap-y-1 text-[0.85rem] text-tinta-2 [&>li+li]:before:mx-2 [&>li+li]:before:text-tinta-3 [&>li+li]:before:content-['•']">
+                <li className={`inline-flex items-center gap-1.5 font-semibold ${status.open ? 'text-aberto' : 'text-vinho'}`}>
                   <span className={`h-2 w-2 rounded-full ${status.open ? 'bg-aberto' : 'bg-vinho'}`} />
                   {status.text}
-                </span>
-                <span aria-hidden className="text-tinta-3">•</span>
-                <span>Pizzaria</span>
-                <span aria-hidden className="text-tinta-3">•</span>
-                <span>{brand.city}</span>
-              </p>
+                </li>
+                <li>Pizzaria</li>
+                <li>{brand.city}</li>
+              </ul>
             </div>
             <button type="button" onClick={() => setInfo(true)} className="inline-flex items-center gap-1 self-start text-[0.85rem] font-semibold text-vinho sm:self-auto">
               Perfil da loja <ChevronRight className="h-4 w-4" />
@@ -109,6 +134,20 @@ export default function App() {
       {/* ---------- busca + categorias ---------- */}
       <nav aria-label="Categorias do cardápio" className="sticky top-0 z-30 mt-4 border-b border-linha bg-fundo/95 backdrop-blur">
         <div className="mx-auto max-w-[1100px] px-4 pt-3">
+          <div className={`grid transition-[grid-template-rows,opacity] duration-200 ${compact ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`} aria-hidden={!compact}>
+            <div className="overflow-hidden">
+              <div className="flex items-center gap-3 pb-3">
+                <Selo className="h-9 w-9 ring-2" mini />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[0.92rem] font-bold leading-tight">{brand.name}</p>
+                  <p className={`text-[0.72rem] font-medium ${status.open ? 'text-aberto' : 'text-vinho'}`}>{status.text}</p>
+                </div>
+                <button type="button" tabIndex={compact ? 0 : -1} onClick={share} aria-label="Compartilhar cardápio" className="grid h-9 w-9 place-items-center rounded-full border border-linha bg-white text-tinta-2">
+                  <Share2 className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
           <div className="relative">
             <label htmlFor="busca" className="sr-only">Buscar no cardápio</label>
             <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-tinta-3" />
@@ -141,7 +180,7 @@ export default function App() {
 
           {fPizzas.length > 0 && (
             <section id="especialidades" aria-labelledby="t-especialidades" className="scroll-mt-32">
-              <h2 id="t-especialidades" className="text-[1.1rem] font-bold">Especialidades La Fratelli</h2>
+              <h2 id="t-especialidades" className="flex items-baseline justify-between text-[1.1rem] font-bold">Especialidades La Fratelli <span className="text-[0.78rem] font-normal text-tinta-3">{fPizzas.length} {fPizzas.length === 1 ? 'sabor' : 'sabores'}</span></h2>
               <p className="mt-1 text-[0.82rem] leading-relaxed text-tinta-3">{brand.intro}</p>
               <p className="mt-2 rounded-lg bg-vinho-soft px-3 py-2 text-[0.8rem] text-vinho-deep">
                 {brand.rules[0]} {brand.rules[1]}
@@ -188,7 +227,7 @@ export default function App() {
 
           {fDrinks.length > 0 && (
             <section id="bebidas" aria-labelledby="t-bebidas" className="mt-8 scroll-mt-32">
-              <h2 id="t-bebidas" className="text-[1.1rem] font-bold">Bebidas</h2>
+              <h2 id="t-bebidas" className="flex items-baseline justify-between text-[1.1rem] font-bold">Bebidas <span className="text-[0.78rem] font-normal text-tinta-3">{fDrinks.length} {fDrinks.length === 1 ? 'item' : 'itens'}</span></h2>
               <ul className="mt-3 grid gap-3 md:grid-cols-2">
                 {fDrinks.map((b) => (
                   <li key={b.code} className="flex items-center justify-between gap-3 rounded-xl border border-linha bg-white p-3 pl-4">
