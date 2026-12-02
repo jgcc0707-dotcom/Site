@@ -23,9 +23,9 @@
 
   function art(item, { big = false } = {}) {
     if (item.foto) {
-      return `<div class="art" data-tone="${tone(item)}"><img src="img/${item.foto}.webp" alt="${esc(item.nome)} (imagem ilustrativa)" loading="${big ? 'eager' : 'lazy'}" decoding="async"><span class="note">ilustrativa</span></div>`;
+      return `<div class="art" data-tone="${tone(item)}"><img src="img/${item.foto}.webp" alt="${esc(item.nome)} (imagem ilustrativa)" loading="${big ? 'eager' : 'lazy'}" decoding="async"><span class="note">${big ? 'Imagem ilustrativa' : 'Ilustrativa'}</span></div>`;
     }
-    return `<div class="art" data-tone="${tone(item)}" role="img" aria-label="Ilustração: ${esc(item.nome)}"><span class="ilus">${IL[item.ilustracao] || IL.xicara}</span></div>`;
+    return `<div class="art" data-tone="${tone(item)}" role="img" aria-label="Ilustração: ${esc(item.nome)}"><span class="ilus">${IL[item.ilustracao] || IL.xicara}</span><span class="note">Ilustrativa</span></div>`;
   }
 
   function badges(item) {
