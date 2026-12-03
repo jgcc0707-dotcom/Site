@@ -1,0 +1,37 @@
+{
+  "categories": [
+    {"id":"lancamento","name":"Lançamento","subtitle":"Novidade da casa","sort":0},
+    {"id":"classicos","name":"Cookies clássicos","subtitle":"A receita original","sort":1},
+    {"id":"recheados","name":"Cookies recheados","subtitle":"Para quem quer mais","sort":2},
+    {"id":"forno","name":"Do forno","subtitle":"Croissants e doces","sort":3},
+    {"id":"sanduiches","name":"Sanduíches","subtitle":"Para o almoço ou o lanche","sort":4},
+    {"id":"cafes","name":"Cafés","subtitle":"Grãos de fabricação própria","sort":5},
+    {"id":"geladas","name":"Bebidas geladas","subtitle":"Para os dias quentes de Bauru","sort":6}
+  ],
+  "products": [
+    {"id":"mille-kat","category_id":"lancamento","name":"Mille Kat Novo","description":"Meio a meio: baunilha com chocolate branco e KitKat branco; chocolate com KitKat crocante.","price":24.9,"image_url":"img/cookie-1.webp","badge":"Lançamento","sort":0},
+    {"id":"tradicional","category_id":"classicos","name":"Mille Tradicional","description":"O clássico da casa, com gotas de chocolate.","price":17.5,"image_url":"img/hero-cookies.webp","badge":"","sort":1},
+    {"id":"chocolate","category_id":"classicos","name":"Mille Chocolate","description":"Massa de chocolate com gotas de chocolate.","price":17.5,"image_url":"img/cookie-1.webp","badge":"","sort":2},
+    {"id":"duolate","category_id":"classicos","name":"Mille Duolate","description":"Dois chocolates em um cookie.","price":17.5,"image_url":"img/hero-cookies.webp","badge":"","sort":3},
+    {"id":"zero-a-cem","category_id":"classicos","name":"Mille Zero a Cem Vegano","description":"Versão vegana.","price":19.5,"image_url":"img/cookie-1.webp","badge":"Vegano","sort":4},
+    {"id":"tri-choqui","category_id":"recheados","name":"Mille Tri Choqui","description":"Três chocolates, recheado.","price":21.5,"image_url":"img/cookie-1.webp","badge":"","sort":5},
+    {"id":"nutella","category_id":"recheados","name":"Mille Nutella","description":"Tradicional recheado com Nutella.","price":21.5,"image_url":"img/hero-cookies.webp","badge":"","sort":6},
+    {"id":"doce-de-leite","category_id":"recheados","name":"Mille Doce de Leite","description":"Recheado com doce de leite.","price":21.5,"image_url":"img/cookie-1.webp","badge":"","sort":7},
+    {"id":"marsh","category_id":"recheados","name":"Mille Marsh","description":"Recheado com marshmallow.","price":21.5,"image_url":"img/hero-cookies.webp","badge":"","sort":8},
+    {"id":"bueno","category_id":"recheados","name":"Mille Bueno","description":"","price":null,"image_url":"img/cookie-1.webp","badge":"","sort":9},
+    {"id":"red-velvet","category_id":"recheados","name":"Red Velvet","description":"","price":null,"image_url":null,"badge":"","sort":10},
+    {"id":"croissant","category_id":"forno","name":"Croissant tradicional","description":"","price":null,"image_url":"img/croissant.webp","badge":"","sort":11},
+    {"id":"croissant-chocolate","category_id":"forno","name":"Croissant de chocolate","description":"","price":null,"image_url":"img/croissant-choc.webp","badge":"","sort":12},
+    {"id":"cinnamon-roll","category_id":"forno","name":"Cinnamon roll","description":"","price":null,"image_url":"img/cinnamon.webp","badge":"","sort":13},
+    {"id":"pastrami","category_id":"sanduiches","name":"Pastrami","description":"","price":null,"image_url":"img/sanduiche.webp","badge":"","sort":14},
+    {"id":"queijudo","category_id":"sanduiches","name":"Queijudo","description":"","price":null,"image_url":"img/queijudo.webp","badge":"","sort":15},
+    {"id":"misto-quente","category_id":"sanduiches","name":"Misto quente","description":"","price":null,"image_url":"img/queijudo.webp","badge":"","sort":16},
+    {"id":"espresso","category_id":"cafes","name":"Espresso","description":"","price":null,"image_url":"img/espresso.webp","badge":"","sort":17},
+    {"id":"coado","category_id":"cafes","name":"Café especial coado","description":"","price":null,"image_url":"img/coado.webp","badge":"","sort":18},
+    {"id":"cappuccino-ddl","category_id":"cafes","name":"Cappuccino de doce de leite","description":"","price":null,"image_url":"img/cappuccino.webp","badge":"","sort":19},
+    {"id":"iced-coffee","category_id":"geladas","name":"Iced coffee","description":"","price":null,"image_url":"img/iced-coffee.webp","badge":"","sort":20},
+    {"id":"mate","category_id":"geladas","name":"Mate gelado","description":"","price":null,"image_url":"img/mate.webp","badge":"","sort":21},
+    {"id":"matcha","category_id":"geladas","name":"Matcha gelado","description":"","price":null,"image_url":"img/matcha.webp","badge":"","sort":22},
+    {"id":"matcha-morango","category_id":"geladas","name":"Matcha com morango","description":"","price":null,"image_url":"img/matcha-morango.webp","badge":"","sort":23}
+  ]
+}
