@@ -1,8 +1,9 @@
-import { ArrowRight, Clock, Coffee, Cookie, Instagram, Laptop, MapPin, Navigation, Phone, Wifi } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, Coffee, Cookie, Instagram, Laptop, MapPin, Navigation, Phone, Wifi } from 'lucide-react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { brand, mapsEmbed, mapsUrl, openNow, telHref } from '../lib/brand';
-import { asset } from '../lib/format';
+import { asset, brl } from '../lib/format';
 import { useStore } from '../state/store';
 
 /** Raminho de grãos, como o ornamento do modelo. */
@@ -26,37 +27,10 @@ export default function Home() {
   const { menu } = useStore();
   const pick = ['mille-kat', 'tradicional', 'nutella', 'zero-a-cem'];
   const highlights = pick.map((id) => menu?.products.find((p) => p.id === id)).filter(Boolean);
-  const open = openNow();
 
   return (
     <>
-      {/* ------------------------------------------------ HERO (composição sobre "mesa" creme) */}
-      <section className="paper relative overflow-hidden" aria-labelledby="hero-t">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <img src={asset('img/hero-cafe.webp')} alt="" className="absolute -left-12 -top-12 h-36 w-36 rounded-full object-cover shadow-lift sm:-left-10 sm:h-72 sm:w-72 lg:left-[2%] lg:top-[-30px] lg:h-80 lg:w-80" />
-          <img src={asset('img/hero-croissant.webp')} alt="" className="absolute -bottom-14 -left-14 h-40 w-40 rounded-full object-cover shadow-lift sm:h-72 sm:w-72 lg:bottom-[-60px] lg:left-[4%] lg:h-[22rem] lg:w-[22rem]" />
-          <img src={asset('img/hero-cinnamon.webp')} alt="" className="absolute -right-12 -top-12 h-36 w-36 rounded-full object-cover shadow-lift sm:-right-20 sm:-top-14 sm:h-64 sm:w-64 lg:right-[6%] lg:h-72 lg:w-72" />
-          <img src={asset('img/hero-cookies.webp')} alt="" className="absolute -bottom-14 -right-14 h-40 w-40 rounded-full object-cover shadow-lift sm:h-80 sm:w-80 lg:bottom-[-40px] lg:right-[3%] lg:h-[24rem] lg:w-[24rem]" />
-          <span className="absolute bottom-3 right-3 rounded-full bg-black/45 px-2 py-0.5 text-[0.6rem] text-white">Imagens ilustrativas</span>
-        </div>
-        <div className="relative mx-auto flex min-h-[640px] max-w-[640px] flex-col items-center justify-center px-6 py-32 sm:py-28 text-center lg:min-h-[640px]">
-          <div className="absolute inset-x-6 inset-y-24 -z-0 rounded-[48px] bg-creme/80 blur-2xl sm:inset-x-0" aria-hidden />
-          <div className="relative animate-rise">
-            <p className="font-script text-[2rem] text-laranja sm:text-[2.4rem]">Bem-vindo à Mille Cuca</p>
-            <h1 id="hero-t" className="mt-2 font-serif text-[clamp(2.4rem,6.5vw,4.2rem)] font-semibold leading-[1.05]">
-              Seu momento favorito tem sabor de Mille Cuca.
-            </h1>
-            <p className="mx-auto mt-5 max-w-md text-[1.02rem] leading-relaxed text-choco-2">Cookies recheados, croissants e cafés em Bauru. Escolha, peça pelo site e retire quentinho no balcão.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link to="/cardapio" className="btn-laranja h-12 px-7">Fazer meu pedido</Link>
-              <Link to="/cardapio" className="btn-line h-12 bg-white/70 px-7">Conhecer nosso cardápio</Link>
-            </div>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-xs font-semibold">
-              <span className={`h-2 w-2 rounded-full ${open ? 'bg-verde' : 'bg-choco-3'}`} /> {open ? 'Aberto agora' : 'Fechado agora'} · Seg a sáb, 9h às 18h30
-            </p>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* ------------------------------------------------ POR QUE A MILLE CUCA */}
       <section id="experiencia" className="mx-auto max-w-[1180px] scroll-mt-24 px-4 pt-20 sm:px-6" aria-labelledby="why-t">
@@ -77,7 +51,7 @@ export default function Home() {
                 <c.icon className="mx-auto h-6 w-6 text-laranja" strokeWidth={1.6} />
                 <h3 className="mt-2 font-serif text-xl font-semibold">{c.t}</h3>
                 <p className="mx-auto mt-2 max-w-[28ch] text-sm leading-relaxed text-choco-2">{c.d}</p>
-                <Link to={c.to} className="btn-choco mt-5 h-9 px-5 text-[0.68rem]">Saiba mais</Link>
+                <Link to={c.to} className="mx-auto mt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-choco transition hover:text-laranja-deep">Saiba mais <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </li>
           ))}
@@ -163,5 +137,98 @@ export default function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+/* ---------------------------------------------------------------- HERO (modelo: foto escura + texto à esquerda + cards à direita) */
+const heroPicks = ['mille-kat', 'nutella', 'tri-choqui', 'tradicional', 'zero-a-cem', 'croissant'];
+
+function Hero() {
+  const { menu, add, notify } = useStore();
+  const open = openNow();
+  const rail = useRef<HTMLUListElement>(null);
+  const items = heroPicks.map((id) => menu?.products.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
+  const slide = (dir: number) => {
+    const r = rail.current;
+    if (!r) return;
+    const card = r.querySelector('li');
+    r.scrollBy({ left: dir * ((card?.clientWidth ?? 220) + 16), behavior: 'smooth' });
+  };
+  return (
+    <section className="relative -mt-[72px] overflow-hidden bg-[#140d09] text-white" aria-labelledby="hero-t">
+      <img src={asset('img/hero-coado.webp')} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[30%_50%] opacity-55" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#140d09] via-[#140d09]/75 to-[#140d09]/30" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#140d09] to-transparent" />
+      <span className="absolute bottom-3 left-3 z-10 rounded-full bg-black/45 px-2 py-0.5 text-[0.6rem] text-white/80">Imagens ilustrativas</span>
+
+      <div className="relative mx-auto grid min-h-[100svh] max-w-[1180px] items-center gap-12 px-4 pb-16 pt-[120px] sm:px-6 lg:min-h-[720px] lg:grid-cols-[1fr_1.15fr] lg:pb-20">
+        <div className="animate-rise">
+          <p className="text-[0.72rem] font-bold uppercase tracking-[0.32em] text-laranja">Bem-vindo à Mille Cuca</p>
+          <h1 id="hero-t" className="mt-4 font-serif text-[clamp(2.5rem,6vw,4.4rem)] font-semibold leading-[1.03]">
+            Seu momento favorito tem sabor de Mille&nbsp;Cuca.
+          </h1>
+          <p className="mt-4 text-[0.72rem] font-bold uppercase tracking-[0.32em] text-laranja">Cookies, croissants, café e alegria</p>
+          <p className="mt-5 max-w-md leading-relaxed text-white/75">Cookies recheados, croissants e cafés em Bauru. Escolha pelo site, confirme o pedido e retire quentinho no balcão.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link to="/cardapio" className="btn h-12 border border-white px-7 text-white transition hover:bg-white hover:text-choco">Fazer meu pedido</Link>
+            <Link to="/cardapio" className="btn h-12 px-4 text-white/85 underline-offset-4 hover:text-white hover:underline">Conhecer nosso cardápio <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3 text-sm">
+            {[
+              [brand.instagramUrl, Instagram, 'Instagram @millecuca.bauru', true],
+              [telHref, Phone, `Telefone ${brand.phone}`, false],
+              [mapsUrl, MapPin, 'Abrir localização no Google Maps', true],
+            ].map(([href, I, label, ext]) => {
+              const Icon = I as typeof Phone;
+              return (
+                <a key={label as string} href={href as string} aria-label={label as string} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white/85 transition hover:border-laranja hover:bg-laranja hover:text-white">
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
+            <span className="ml-1 inline-flex items-center gap-2 text-xs text-white/70">
+              <span className={`h-2 w-2 rounded-full ${open ? 'bg-[#5BD08A]' : 'bg-white/40'}`} /> {open ? 'Aberto agora' : 'Fechado agora'} · Seg a sáb, 9h às 18h30
+            </span>
+          </div>
+        </div>
+
+        <div className="relative min-w-0 animate-rise [animation-delay:120ms]">
+          <ul ref={rail} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0" aria-label="Destaques do cardápio">
+            {(items.length ? items : Array.from({ length: 3 }, () => null)).map((p, i) => (
+              <li key={p?.id ?? i} className="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-[calc((100%-2rem)/3)]">
+                {p ? (
+                  <article className="flex h-full flex-col overflow-hidden bg-white text-choco shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)]">
+                    <div className="relative aspect-[4/3.6] overflow-hidden bg-creme-2">
+                      {p.image_url && <img src={asset(p.image_url)} alt={`${p.name} (imagem ilustrativa)`} loading={i < 3 ? 'eager' : 'lazy'} className="h-full w-full object-cover transition duration-500 hover:scale-105" />}
+                      {p.badge && <span className="absolute left-2 top-2 bg-laranja px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-white">{p.badge}</span>}
+                    </div>
+                    <div className="flex flex-1 flex-col p-4">
+                      <h3 className="font-serif text-lg font-semibold leading-tight text-laranja-deep">{p.name}</h3>
+                      <p className="mt-1.5 line-clamp-3 flex-1 text-[0.8rem] leading-snug text-choco-2">{p.description || 'Consulte no cardápio.'}</p>
+                      <p className={`mt-3 text-sm font-bold ${p.price == null ? 'text-choco-3' : ''}`}>{p.price == null ? 'Preço a confirmar' : brl(p.price)}</p>
+                      {p.price != null && p.available ? (
+                        <button type="button" onClick={() => (add(p.id), notify(`${p.name} no carrinho`))} className="mt-3 inline-flex items-center justify-between border-t border-linha pt-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-choco transition hover:text-laranja-deep" aria-label={`Adicionar ${p.name} ao pedido`}>
+                          Adicionar <ArrowRight className="h-4 w-4" />
+                        </button>
+                      ) : (
+                        <Link to="/cardapio" className="mt-3 inline-flex items-center justify-between border-t border-linha pt-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-choco transition hover:text-laranja-deep">
+                          Ver no cardápio <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                ) : (
+                  <div className="aspect-[3/4.4] animate-pulse bg-white/10" />
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 flex items-center justify-end gap-2 lg:mt-0">
+            <button type="button" onClick={() => slide(-1)} aria-label="Destaques anteriores" className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-choco transition hover:bg-laranja hover:text-white lg:absolute lg:-left-5 lg:top-[38%]"><ChevronLeft className="h-5 w-5" /></button>
+            <button type="button" onClick={() => slide(1)} aria-label="Próximos destaques" className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-choco transition hover:bg-laranja hover:text-white lg:absolute lg:-right-5 lg:top-[38%]"><ChevronRight className="h-5 w-5" /></button>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
