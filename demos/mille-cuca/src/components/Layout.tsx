@@ -55,7 +55,7 @@ export function Header() {
     addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
   }, []);
-  const over = loc.pathname === '/' && !solid && !menu; // transparente sobre a foto do topo
+  const over = false; // cabeçalho sempre claro (estilo limpo)
   return (
     <header className={`sticky top-0 z-50 transition-[background-color,box-shadow,color] duration-300 ${over ? 'bg-transparent text-white' : 'bg-creme/95 text-choco backdrop-blur'} ${solid ? 'shadow-[0_1px_0_#E2D3BF]' : ''}`}>
       <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between gap-6 px-4 sm:px-6">

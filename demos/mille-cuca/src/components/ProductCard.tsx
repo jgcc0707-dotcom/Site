@@ -2,15 +2,13 @@ import { Plus } from 'lucide-react';
 import { asset, brl } from '../lib/format';
 import type { Product } from '../lib/types';
 import { useStore } from '../state/store';
-import { Tilt } from './fx3d';
 
 export function ProductCard({ p, compact = false }: { p: Product; compact?: boolean }) {
   const { add, notify, lines } = useStore();
   const inCart = lines.find((l) => l.productId === p.id)?.qty ?? 0;
   const orderable = p.available && p.price != null;
   return (
-    <Tilt className="h-full rounded-2xl" max={7}>
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-linha bg-white shadow-card transition duration-300 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-linha bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className={`relative overflow-hidden bg-creme-2 ${compact ? 'aspect-[4/3.4]' : 'aspect-[4/3]'}`}>
         {p.image_url ? (
           <img src={asset(p.image_url)} alt={`${p.name} (imagem ilustrativa)`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -38,6 +36,5 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
         )}
       </div>
     </article>
-    </Tilt>
   );
 }
