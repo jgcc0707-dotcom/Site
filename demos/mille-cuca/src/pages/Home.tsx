@@ -110,7 +110,7 @@ function Abertura() {
             className="absolute left-1/2 top-1/2 w-[clamp(120px,33vw,420px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.65)]"
             style={{ transform: `translate(-50%, -50%) translate(8%, ${6 - k * 40}%) scale(${1 + k * 0.15})` }}
           />
-          <p className="relative z-10 font-display text-[clamp(7.5rem,31vw,27rem)] leading-[0.82] tracking-[0.01em] text-creme/45" style={{ transform: `translateY(${k * 60}px)` }}>
+          <p className="relative z-10 font-display text-[clamp(7.5rem,31vw,27rem)] leading-[0.82] tracking-[0.01em] text-creme/95" style={{ transform: `translateY(${k * 60}px)` }}>
             MILLE
           </p>
           <p className="absolute bottom-[4%] right-[2%] z-10 font-script text-[clamp(1.3rem,3.4vw,2.6rem)] leading-tight text-laranja [text-shadow:0_2px_12px_rgba(0,0,0,.6)] sm:right-[6%]">Muito mais<br />que cookie.</p>
