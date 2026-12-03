@@ -1,4 +1,4 @@
-# Mille Cuca Bauru · site + pedidos online
+# Mille Cuca Hortolândia · site + pedidos online
 
 Site institucional com cardápio, carrinho e **pedido online sem WhatsApp**. O pedido vai para o banco de dados (Supabase) e aparece **na hora** no painel da loja, com alerta sonoro e visual.
 

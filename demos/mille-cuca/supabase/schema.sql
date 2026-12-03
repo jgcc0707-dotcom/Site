@@ -1,5 +1,5 @@
 -- =====================================================================
--- Mille Cuca Bauru — banco de dados (Supabase / PostgreSQL)
+-- Mille Cuca Hortolândia — banco de dados (Supabase / PostgreSQL)
 -- Rode no SQL Editor do Supabase. Idempotente (pode rodar de novo).
 --
 -- Segurança:

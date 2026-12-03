@@ -36,7 +36,7 @@ export default function OrderPage() {
     return (
       <div className="mx-auto max-w-md px-6 py-24 text-center">
         <h1 className="font-serif text-3xl font-semibold">Pedido não encontrado</h1>
-        <p className="mt-2 text-sm text-choco-2">Confira o link do pedido ou fale com a loja pelo {brand.phone}.</p>
+        <p className="mt-2 text-sm text-choco-2">Confira o link do pedido ou fale com a loja pelo {brand.phone ?? `Instagram ${brand.instagram}`}.</p>
         <Link to="/cardapio" className="btn-choco mt-6">Ver cardápio</Link>
       </div>
     );
@@ -71,7 +71,7 @@ export default function OrderPage() {
             <div className="flex justify-between text-choco-3"><dt>Última atualização</dt><dd className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {fmtTime(o.updated_at)}</dd></div>
           </dl>
           {err && <p className="mt-3 text-xs text-laranja-deep">{err}</p>}
-          <p className="mt-4 text-xs text-choco-3">Esta página atualiza sozinha. Guarde o link para acompanhar. Dúvidas: {brand.phone}.</p>
+          <p className="mt-4 text-xs text-choco-3">Esta página atualiza sozinha. Guarde o link para acompanhar. Dúvidas: {brand.phone ?? `Instagram ${brand.instagram}`}.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <button type="button" onClick={load} className="btn-line"><RefreshCw className="h-4 w-4" /> Atualizar</button>
             <Link to="/cardapio" className="btn-choco">Fazer outro pedido</Link>

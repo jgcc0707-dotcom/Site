@@ -2,6 +2,7 @@ import { AlertTriangle, ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from 'luci
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { repo, UserError } from '../data';
+import { brand } from '../lib/brand';
 import { asset, brl, money, phoneMask, uuid } from '../lib/format';
 import { useStore } from '../state/store';
 import { Sheet } from './Sheet';
@@ -185,7 +186,7 @@ export function CartSheet() {
               </div>
             </fieldset>
           )}
-          {modes.length === 1 && <p className="rounded-xl bg-white px-3 py-2.5 text-sm"><b>{modes[0] === 'retirada' ? 'Retirada na loja' : 'Entrega'}</b>{modes[0] === 'retirada' ? ' · R. Vivaldo Guimarães, 14-47' : ''}</p>}
+          {modes.length === 1 && <p className="rounded-xl bg-white px-3 py-2.5 text-sm"><b>{modes[0] === 'retirada' ? 'Retirada na loja' : 'Entrega'}</b>{modes[0] === 'retirada' ? ` · ${brand.address}` : ''}</p>}
           {f.mode === 'entrega' && (
             <div>
               <label className="label" htmlFor="ck-address">Endereço completo</label>
@@ -239,7 +240,7 @@ export function CartSheet() {
         <dl className="card mt-3 grid gap-2 p-4 text-sm">
           <div><dt className="text-xs text-choco-3">Nome</dt><dd className="font-semibold">{f.name}</dd></div>
           <div><dt className="text-xs text-choco-3">Telefone</dt><dd className="font-semibold">{f.phone}</dd></div>
-          <div><dt className="text-xs text-choco-3">Recebimento</dt><dd className="font-semibold">{f.mode === 'retirada' ? 'Retirada na loja — R. Vivaldo Guimarães, 14-47' : `Entrega — ${f.address}`}</dd></div>
+          <div><dt className="text-xs text-choco-3">Recebimento</dt><dd className="font-semibold">{f.mode === 'retirada' ? `Retirada na loja — ${brand.address}` : `Entrega — ${f.address}`}</dd></div>
           {f.payment && <div><dt className="text-xs text-choco-3">Pagamento</dt><dd className="font-semibold">{f.payment} (na {f.mode === 'retirada' ? 'retirada' : 'entrega'})</dd></div>}
           {f.notes.trim() && <div><dt className="text-xs text-choco-3">Observações</dt><dd>{f.notes}</dd></div>}
         </dl>

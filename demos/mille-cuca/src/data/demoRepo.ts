@@ -9,7 +9,7 @@ import seed from './seed.json';
  * Os pedidos ficam guardados neste navegador e aparecem no painel aberto NESTE navegador.
  * Eles NÃO chegam à loja. Em produção, configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY.
  */
-const K = { menu: 'mc:demo:menu:v1', orders: 'mc:demo:orders:v1', settings: 'mc:demo:settings:v1' };
+const K = { menu: 'mc:demo:menu:v2', orders: 'mc:demo:orders:v2', settings: 'mc:demo:settings:v1' };
 const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('mc-demo-orders') : null;
 const read = <T,>(k: string, fb: T): T => {
   try {

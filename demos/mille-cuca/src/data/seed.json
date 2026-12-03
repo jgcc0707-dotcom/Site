@@ -1,37 +1,382 @@
 {
-  "categories": [
-    {"id":"lancamento","name":"Lançamento","subtitle":"Novidade da casa","sort":0},
-    {"id":"classicos","name":"Cookies clássicos","subtitle":"A receita original","sort":1},
-    {"id":"recheados","name":"Cookies recheados","subtitle":"Para quem quer mais","sort":2},
-    {"id":"forno","name":"Do forno","subtitle":"Croissants e doces","sort":3},
-    {"id":"sanduiches","name":"Sanduíches","subtitle":"Para o almoço ou o lanche","sort":4},
-    {"id":"cafes","name":"Cafés","subtitle":"Grãos de fabricação própria","sort":5},
-    {"id":"geladas","name":"Bebidas geladas","subtitle":"Para os dias quentes de Bauru","sort":6}
-  ],
-  "products": [
-    {"id":"mille-kat","category_id":"lancamento","name":"Mille Kat Novo","description":"Meio a meio: baunilha com chocolate branco e KitKat branco; chocolate com KitKat crocante.","price":24.9,"image_url":"img/cookie-1.webp","badge":"Lançamento","sort":0},
-    {"id":"tradicional","category_id":"classicos","name":"Mille Tradicional","description":"O clássico da casa, com gotas de chocolate.","price":17.5,"image_url":"img/hero-cookies.webp","badge":"","sort":1},
-    {"id":"chocolate","category_id":"classicos","name":"Mille Chocolate","description":"Massa de chocolate com gotas de chocolate.","price":17.5,"image_url":"img/cookie-1.webp","badge":"","sort":2},
-    {"id":"duolate","category_id":"classicos","name":"Mille Duolate","description":"Dois chocolates em um cookie.","price":17.5,"image_url":"img/hero-cookies.webp","badge":"","sort":3},
-    {"id":"zero-a-cem","category_id":"classicos","name":"Mille Zero a Cem Vegano","description":"Versão vegana.","price":19.5,"image_url":"img/cookie-1.webp","badge":"Vegano","sort":4},
-    {"id":"tri-choqui","category_id":"recheados","name":"Mille Tri Choqui","description":"Três chocolates, recheado.","price":21.5,"image_url":"img/cookie-1.webp","badge":"","sort":5},
-    {"id":"nutella","category_id":"recheados","name":"Mille Nutella","description":"Tradicional recheado com Nutella.","price":21.5,"image_url":"img/hero-cookies.webp","badge":"","sort":6},
-    {"id":"doce-de-leite","category_id":"recheados","name":"Mille Doce de Leite","description":"Recheado com doce de leite.","price":21.5,"image_url":"img/cookie-1.webp","badge":"","sort":7},
-    {"id":"marsh","category_id":"recheados","name":"Mille Marsh","description":"Recheado com marshmallow.","price":21.5,"image_url":"img/hero-cookies.webp","badge":"","sort":8},
-    {"id":"bueno","category_id":"recheados","name":"Mille Bueno","description":"","price":null,"image_url":"img/cookie-1.webp","badge":"","sort":9},
-    {"id":"red-velvet","category_id":"recheados","name":"Red Velvet","description":"","price":null,"image_url":null,"badge":"","sort":10},
-    {"id":"croissant","category_id":"forno","name":"Croissant tradicional","description":"","price":null,"image_url":"img/croissant.webp","badge":"","sort":11},
-    {"id":"croissant-chocolate","category_id":"forno","name":"Croissant de chocolate","description":"","price":null,"image_url":"img/croissant-choc.webp","badge":"","sort":12},
-    {"id":"cinnamon-roll","category_id":"forno","name":"Cinnamon roll","description":"","price":null,"image_url":"img/cinnamon.webp","badge":"","sort":13},
-    {"id":"pastrami","category_id":"sanduiches","name":"Pastrami","description":"","price":null,"image_url":"img/sanduiche.webp","badge":"","sort":14},
-    {"id":"queijudo","category_id":"sanduiches","name":"Queijudo","description":"","price":null,"image_url":"img/queijudo.webp","badge":"","sort":15},
-    {"id":"misto-quente","category_id":"sanduiches","name":"Misto quente","description":"","price":null,"image_url":"img/queijudo.webp","badge":"","sort":16},
-    {"id":"espresso","category_id":"cafes","name":"Espresso","description":"","price":null,"image_url":"img/espresso.webp","badge":"","sort":17},
-    {"id":"coado","category_id":"cafes","name":"Café especial coado","description":"","price":null,"image_url":"img/coado.webp","badge":"","sort":18},
-    {"id":"cappuccino-ddl","category_id":"cafes","name":"Cappuccino de doce de leite","description":"","price":null,"image_url":"img/cappuccino.webp","badge":"","sort":19},
-    {"id":"iced-coffee","category_id":"geladas","name":"Iced coffee","description":"","price":null,"image_url":"img/iced-coffee.webp","badge":"","sort":20},
-    {"id":"mate","category_id":"geladas","name":"Mate gelado","description":"","price":null,"image_url":"img/mate.webp","badge":"","sort":21},
-    {"id":"matcha","category_id":"geladas","name":"Matcha gelado","description":"","price":null,"image_url":"img/matcha.webp","badge":"","sort":22},
-    {"id":"matcha-morango","category_id":"geladas","name":"Matcha com morango","description":"","price":null,"image_url":"img/matcha-morango.webp","badge":"","sort":23}
-  ]
+ "categories": [
+  {
+   "id": "classicos",
+   "name": "Cookies clássicos",
+   "subtitle": "A receita original",
+   "sort": 0
+  },
+  {
+   "id": "recheados",
+   "name": "Cookies recheados",
+   "subtitle": "Para quem quer mais",
+   "sort": 1
+  },
+  {
+   "id": "experiencias",
+   "name": "Cookies experiências",
+   "subtitle": "Sabores especiais",
+   "sort": 2
+  },
+  {
+   "id": "vegano",
+   "name": "Cookie vegano",
+   "subtitle": "0% lactose",
+   "sort": 3
+  },
+  {
+   "id": "combos",
+   "name": "Combos da Mille",
+   "subtitle": "Para dividir",
+   "sort": 4
+  },
+  {
+   "id": "gelatos",
+   "name": "Gelatos",
+   "subtitle": "Gelato com cookie",
+   "sort": 5
+  },
+  {
+   "id": "croissants",
+   "name": "Croissants",
+   "subtitle": "Do forno",
+   "sort": 6
+  },
+  {
+   "id": "sanduiches",
+   "name": "Sanduíches",
+   "subtitle": "Quentinhos na chapa",
+   "sort": 7
+  },
+  {
+   "id": "salgados",
+   "name": "Salgados",
+   "subtitle": "Assados na hora",
+   "sort": 8
+  },
+  {
+   "id": "geladas",
+   "name": "Bebidas geladas",
+   "subtitle": "Cafés e chás gelados",
+   "sort": 9
+  },
+  {
+   "id": "bebidas",
+   "name": "Bebidas",
+   "subtitle": "Refrigerantes e água",
+   "sort": 10
+  }
+ ],
+ "products": [
+  {
+   "id": "tradicional",
+   "category_id": "classicos",
+   "name": "Mille Tradicional",
+   "description": "Nossa receita exclusiva de cookie tradicional.",
+   "price": 25.5,
+   "image_url": "img/p/tradicional.webp",
+   "badge": "",
+   "sort": 0
+  },
+  {
+   "id": "chocolate",
+   "category_id": "classicos",
+   "name": "Mille Chocolate",
+   "description": "Para os amantes do chocolate meio amargo.",
+   "price": 25.5,
+   "image_url": "img/p/chocolate.webp",
+   "badge": "",
+   "sort": 1
+  },
+  {
+   "id": "duolate",
+   "category_id": "classicos",
+   "name": "Mille Duolate",
+   "description": "Uma estrela em nosso cardápio.",
+   "price": 25.5,
+   "image_url": "img/p/duolate.webp",
+   "badge": "Mais pedido",
+   "sort": 2
+  },
+  {
+   "id": "tri-choqui",
+   "category_id": "recheados",
+   "name": "Mille Tri Choqui",
+   "description": "Uma combinação irresistível: cookie tradicional recheado.",
+   "price": 32.5,
+   "image_url": "img/p/tri-choqui.webp",
+   "badge": "",
+   "sort": 3
+  },
+  {
+   "id": "nutella",
+   "category_id": "recheados",
+   "name": "Mille Nutella",
+   "description": "Nosso cookie tradicional recheado com Nutella.",
+   "price": 32.5,
+   "image_url": "img/p/nutella.webp",
+   "badge": "",
+   "sort": 4
+  },
+  {
+   "id": "doce-de-leite",
+   "category_id": "recheados",
+   "name": "Mille Doce de Leite",
+   "description": "O pioneiro, nascido em 2016 pelas mãos criativas da Mille.",
+   "price": 32.5,
+   "image_url": "img/p/doce-de-leite.webp",
+   "badge": "",
+   "sort": 5
+  },
+  {
+   "id": "pistache",
+   "category_id": "experiencias",
+   "name": "Mille Pistache",
+   "description": "Delicie-se com a experiência única de saborear nosso cookie de pistache.",
+   "price": 36.5,
+   "image_url": "img/p/pistache.webp",
+   "badge": "",
+   "sort": 6
+  },
+  {
+   "id": "limoeiro",
+   "category_id": "experiencias",
+   "name": "Mille Limoeiro",
+   "description": "Cookie de baunilha com gotas de chocolate branco, recheado.",
+   "price": 34.5,
+   "image_url": "img/p/limoeiro.webp",
+   "badge": "",
+   "sort": 7
+  },
+  {
+   "id": "zero-a-cem",
+   "category_id": "vegano",
+   "name": "Mille Zero a Cem",
+   "description": "Vegano. Um cookie bem chocolatudo, 0% lactose.",
+   "price": 33.5,
+   "image_url": "img/p/zero-a-cem.webp",
+   "badge": "Vegano",
+   "sort": 8
+  },
+  {
+   "id": "mini-cookies",
+   "category_id": "combos",
+   "name": "Mini Cookies da Mille",
+   "description": "Uma verdadeira caixinha da alegria, com 10 mini cookies.",
+   "price": 60.0,
+   "image_url": "img/p/mini-cookies.webp",
+   "badge": "",
+   "sort": 9
+  },
+  {
+   "id": "combo-croissant",
+   "category_id": "combos",
+   "name": "Croissant Francês Clássico (5 unidades)",
+   "description": "Combo com 5 croissants clássicos.",
+   "price": 110.0,
+   "image_url": "img/p/combo-croissant.webp",
+   "badge": "",
+   "sort": 10
+  },
+  {
+   "id": "gelato-classico",
+   "category_id": "gelatos",
+   "name": "Gelato com Cookie Clássico",
+   "description": "Gelato cremoso de baunilha com um cookie clássico.",
+   "price": 45.0,
+   "image_url": "img/p/gelato-classico.webp",
+   "badge": "",
+   "sort": 11
+  },
+  {
+   "id": "gelato-recheado",
+   "category_id": "gelatos",
+   "name": "Gelato com Cookie Recheado",
+   "description": "Gelato cremoso de baunilha com um cookie recheado.",
+   "price": 50.0,
+   "image_url": "img/p/gelato-recheado.webp",
+   "badge": "",
+   "sort": 12
+  },
+  {
+   "id": "croissant",
+   "category_id": "croissants",
+   "name": "Croissant Francês Clássico",
+   "description": "Autêntico croissant francês.",
+   "price": 24.0,
+   "image_url": "img/p/croissant.webp",
+   "badge": "",
+   "sort": 13
+  },
+  {
+   "id": "croissant-catupiry",
+   "category_id": "croissants",
+   "name": "Croissant com Catupiry",
+   "description": "Croissant francês recheado com o tradicional Catupiry, chapado.",
+   "price": 34.0,
+   "image_url": "img/p/croissant-catupiry.webp",
+   "badge": "",
+   "sort": 14
+  },
+  {
+   "id": "croissant-chocolat",
+   "category_id": "croissants",
+   "name": "Croissant Chocolat (doce)",
+   "description": "Croissant francês recheado com ganache de chocolate.",
+   "price": 40.0,
+   "image_url": "img/p/croissant-chocolat.webp",
+   "badge": "",
+   "sort": 15
+  },
+  {
+   "id": "queijudo",
+   "category_id": "sanduiches",
+   "name": "Mille Queijudo",
+   "description": "Famoso queijo quente: sanduíche três queijos.",
+   "price": 42.0,
+   "image_url": "img/p/queijudo.webp",
+   "badge": "",
+   "sort": 16
+  },
+  {
+   "id": "misto-quente",
+   "category_id": "sanduiches",
+   "name": "Mille Misto Quente",
+   "description": "No pão italiano de fermentação natural.",
+   "price": 42.0,
+   "image_url": "img/p/misto-quente.webp",
+   "badge": "",
+   "sort": 17
+  },
+  {
+   "id": "pao-de-queijo",
+   "category_id": "salgados",
+   "name": "Pão de Queijo (3 unidades)",
+   "description": "Assado na hora.",
+   "price": 26.0,
+   "image_url": "img/p/pao-de-queijo.webp",
+   "badge": "",
+   "sort": 18
+  },
+  {
+   "id": "caramelado",
+   "category_id": "geladas",
+   "name": "Caramelado",
+   "description": "Café, caramelo, leite integral ou vegetal e gelo. 300 ml.",
+   "price": 28.5,
+   "image_url": "img/p/caramelado.webp",
+   "badge": "",
+   "sort": 19
+  },
+  {
+   "id": "vanilou",
+   "category_id": "geladas",
+   "name": "Vanilou",
+   "description": "Café, xarope de baunilha, leite integral ou vegetal e gelo. 300 ml.",
+   "price": 28.5,
+   "image_url": "img/p/vanilou.webp",
+   "badge": "",
+   "sort": 20
+  },
+  {
+   "id": "guabisco",
+   "category_id": "geladas",
+   "name": "Guabisco (hibisco + goiaba)",
+   "description": "Bebida gelada e refrescante.",
+   "price": 28.5,
+   "image_url": "img/p/guabisco.webp",
+   "badge": "",
+   "sort": 21
+  },
+  {
+   "id": "iced-pink",
+   "category_id": "geladas",
+   "name": "Iced Pink",
+   "description": "Bebida gelada cremosa e refrescante.",
+   "price": 28.5,
+   "image_url": "img/p/iced-pink.webp",
+   "badge": "",
+   "sort": 22
+  },
+  {
+   "id": "iced-matcha-latte",
+   "category_id": "geladas",
+   "name": "Iced Matcha Latte",
+   "description": "Erva matcha, leite integral ou vegetal e xarope de açúcar.",
+   "price": 34.0,
+   "image_url": "img/p/iced-matcha-latte.webp",
+   "badge": "",
+   "sort": 23
+  },
+  {
+   "id": "iced-matcha",
+   "category_id": "geladas",
+   "name": "Iced Matcha",
+   "description": "Erva matcha, gelo e água com gás.",
+   "price": 30.0,
+   "image_url": "img/matcha.webp",
+   "badge": "",
+   "sort": 24
+  },
+  {
+   "id": "iced-mocha",
+   "category_id": "geladas",
+   "name": "Iced Mocha",
+   "description": "Ganache de chocolate com café, leite e gelo.",
+   "price": 33.5,
+   "image_url": "img/p/iced-mocha.webp",
+   "badge": "",
+   "sort": 25
+  },
+  {
+   "id": "mocha-mousse",
+   "category_id": "geladas",
+   "name": "Mocha Mousse",
+   "description": "Bebida gelada chocolatuda.",
+   "price": 33.5,
+   "image_url": "img/p/mocha-mousse.webp",
+   "badge": "",
+   "sort": 26
+  },
+  {
+   "id": "coca",
+   "category_id": "bebidas",
+   "name": "Coca-Cola lata 350 ml",
+   "description": "Lata 350 ml.",
+   "price": 16.0,
+   "image_url": "img/p/coca.webp",
+   "badge": "",
+   "sort": 27
+  },
+  {
+   "id": "coca-zero",
+   "category_id": "bebidas",
+   "name": "Coca-Cola Zero Açúcar lata 350 ml",
+   "description": "Lata 350 ml.",
+   "price": 16.0,
+   "image_url": "img/p/coca-zero.webp",
+   "badge": "",
+   "sort": 28
+  },
+  {
+   "id": "agua",
+   "category_id": "bebidas",
+   "name": "Água sem gás 500 ml",
+   "description": "Água mineral sem gás.",
+   "price": 7.5,
+   "image_url": "img/p/agua.webp",
+   "badge": "",
+   "sort": 29
+  },
+  {
+   "id": "agua-gas",
+   "category_id": "bebidas",
+   "name": "Água com gás 500 ml",
+   "description": "Água mineral com gás.",
+   "price": 7.5,
+   "image_url": "img/p/agua-gas.webp",
+   "badge": "",
+   "sort": 30
+  }
+ ]
 }

@@ -1,18 +1,18 @@
 import { Clock, Instagram, MapPin, Menu as MenuIcon, Phone, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { brand, mapsUrl, openNow, telHref } from '../lib/brand';
+import { brand, contactHref, contactLabel, mapsUrl, openNow } from '../lib/brand';
 import { asset, brl } from '../lib/format';
 import { useStore } from '../state/store';
 
-/** Logotipo: símbolo oficial (perfil do Instagram @millecuca.bauru) + nome. */
+/** Logotipo: símbolo oficial (perfil do Instagram da loja) + nome. */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5 leading-none">
       <img src={asset('img/logo.png')} alt="" width={42} height={42} className="h-[42px] w-[42px] rounded-full" />
       <span className="flex flex-col">
         <span className={`font-script text-[1.65rem] leading-none ${light ? 'text-creme' : 'text-choco'}`}>Mille Cuca</span>
-        <span className={`mt-0.5 text-[0.58rem] font-bold uppercase tracking-[0.3em] ${light ? 'text-laranja-soft' : 'text-laranja'}`}>Bauru</span>
+        <span className={`mt-0.5 text-[0.58rem] font-bold uppercase tracking-[0.3em] ${light ? 'text-laranja-soft' : 'text-laranja'}`}>{brand.city}</span>
       </span>
     </span>
   );
@@ -21,8 +21,8 @@ export function Logo({ light = false }: { light?: boolean }) {
 const links = [
   ['/', 'Início'],
   ['/cardapio', 'Cardápio'],
-  ['/#experiencia', 'A casa'],
-  ['/#coworking', 'Coworking'],
+  ['/#sobre', 'Sobre'],
+  ['/#destaques', 'Destaques'],
   ['/#contato', 'Contato'],
 ] as const;
 
@@ -31,11 +31,11 @@ export function TopBar() {
   const { pathname } = useLocation();
   if (pathname === '/') return null; // na home o topo escuro ocupa a tela (como no modelo)
   return (
-    <div className="hidden border-b border-linha bg-creme-2 text-[0.75rem] text-choco-2 sm:block">
+    <div className="hidden border-b border-white/10 bg-[#0E0806] text-[0.75rem] text-creme/70 sm:block">
       <div className="mx-auto flex h-9 max-w-[1180px] items-center justify-between px-6">
         <p>{brand.slogan}</p>
         <div className="flex items-center gap-5">
-          <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Seg a sáb, 9h às 18h30 · <b className={open ? 'text-verde' : 'text-choco-3'}>{open ? 'Aberto agora' : 'Fechado agora'}</b></span>
+          <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {brand.hours.map(([d, h]) => `${d}, ${h}`).join(' · ')} · <b className={open ? 'text-[#5BD08A]' : 'text-creme/50'}>{open ? 'Aberto agora' : 'Fechado agora'}</b></span>
           <a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-laranja"><Instagram className="h-4 w-4" /></a>
         </div>
       </div>
@@ -55,11 +55,11 @@ export function Header() {
     addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
   }, []);
-  const over = loc.pathname === '/' && !solid && !menu; // transparente sobre a foto do topo
+  const over = true; // cabeçalho escuro em todo o site (modelo de referência)
   return (
-    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow,color] duration-300 ${over ? 'bg-transparent text-white' : 'bg-creme/95 text-choco backdrop-blur'} ${solid ? 'shadow-[0_1px_0_#E2D3BF]' : ''}`}>
+    <header className={`sticky top-0 z-50 transition-[background-color,box-shadow,color] duration-300 bg-[#120B08]/90 text-creme backdrop-blur ${solid ? 'shadow-[0_1px_0_rgba(255,255,255,.08)]' : ''}`}>
       <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between gap-6 px-4 sm:px-6">
-        <Link to="/" aria-label="Mille Cuca Bauru — início"><Logo light={over} /></Link>
+        <Link to="/" aria-label={`${brand.name} — início`}><Logo light={over} /></Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex gap-8 text-[0.78rem] font-bold uppercase tracking-[0.1em]">
             {links.map(([to, l]) => (
@@ -82,10 +82,10 @@ export function Header() {
         </div>
       </div>
       {menu && (
-        <nav id="menu-mobile" aria-label="Menu" className="border-t border-linha px-4 pb-5 lg:hidden">
+        <nav id="menu-mobile" aria-label="Menu" className="border-t border-white/10 px-4 pb-5 lg:hidden">
           <ul>
             {links.map(([to, l]) => (
-              <li key={to} className="border-b border-linha"><Link to={to} className="block py-4 font-serif text-2xl">{l}</Link></li>
+              <li key={to} className="border-b border-white/10"><Link to={to} className="block py-4 font-serif text-2xl">{l}</Link></li>
             ))}
           </ul>
           <Link to="/cardapio" className="btn-laranja mt-4 w-full">Fazer meu pedido</Link>
@@ -97,7 +97,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-verde text-creme/80">
+    <footer className="bg-[#0E0806] text-creme/75">
       <div className="mx-auto grid max-w-[1180px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Logo light />
@@ -106,16 +106,16 @@ export function Footer() {
         <div className="space-y-2.5 text-sm">
           <p className="mb-3 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-laranja-soft">Visite</p>
           <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-2 hover:text-white"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /><span>{brand.address}<br />{brand.district}</span></a>
-          <p className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0" /> Seg a sáb, 9h às 18h30</p>
+          <p className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0" /> {brand.hours.map(([d, h]) => `${d}, ${h}`).join(' · ')}</p>
         </div>
         <div className="space-y-2.5 text-sm">
           <p className="mb-3 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-laranja-soft">Fale com a gente</p>
-          <a href={telHref} className="flex gap-2 hover:text-white"><Phone className="h-4 w-4" /> {brand.phone}</a>
+          {brand.phone && <a href={contactHref} className="flex gap-2 hover:text-white"><Phone className="h-4 w-4" /> {contactLabel}</a>}
           <a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex gap-2 hover:text-white"><Instagram className="h-4 w-4" /> {brand.instagram}</a>
           <Link to="/cardapio" className="mt-2 inline-block font-bold text-laranja-soft hover:text-white">Ver cardápio e pedir →</Link>
         </div>
       </div>
-      <p className="border-t border-white/10 px-6 py-5 text-center text-[0.72rem] text-creme/50">© {new Date().getFullYear()} Mille Cuca Bauru · Imagens ilustrativas · Preços sujeitos a alteração</p>
+      <p className="border-t border-white/10 px-6 py-5 text-center text-[0.72rem] text-creme/50">© {new Date().getFullYear()} {brand.name} · Imagens ilustrativas · Preços sujeitos a alteração</p>
     </footer>
   );
 }
