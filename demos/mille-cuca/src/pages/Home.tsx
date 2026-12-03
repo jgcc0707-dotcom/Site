@@ -104,16 +104,16 @@ function Abertura() {
       <div className="relative mx-auto w-full max-w-[1280px] px-4 pb-16 pt-28 text-center sm:px-6">
         <div className="relative z-10 animate-rise"><Label light>Cafeteria · Bauru</Label></div>
         <div className="relative mx-auto mt-2 select-none" aria-hidden>
-          <p className="font-display text-[clamp(7.5rem,31vw,27rem)] leading-[0.82] tracking-[0.01em] text-creme/95" style={{ transform: `translateY(${k * 60}px)` }}>
-            MILLE
-          </p>
           <img
             src={asset('img/ck-1.webp')}
             alt=""
-            className="absolute left-1/2 top-1/2 w-[clamp(96px,27vw,380px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.65)]"
-            style={{ transform: `translate(-50%, -50%) translate(${8 - k * 30}%, ${-6 - k * 40}%) rotate(${-18 + k * 120}deg) scale(${1 + k * 0.15})` }}
+            className="absolute left-1/2 top-1/2 w-[clamp(130px,36vw,470px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.65)]"
+            style={{ transform: `translate(-50%, -50%) translate(8%, ${6 - k * 40}%) scale(${1 + k * 0.15})` }}
           />
-          <p className="absolute bottom-[4%] right-[2%] font-script text-[clamp(1.3rem,3.4vw,2.6rem)] leading-tight text-laranja [text-shadow:0_2px_12px_rgba(0,0,0,.6)] sm:right-[6%]">Muito mais<br />que cookie.</p>
+          <p className="relative z-10 font-display text-[clamp(7.5rem,31vw,27rem)] leading-[0.82] tracking-[0.01em] text-creme/95" style={{ transform: `translateY(${k * 60}px)` }}>
+            MILLE
+          </p>
+          <p className="absolute bottom-[4%] right-[2%] z-10 font-script text-[clamp(1.3rem,3.4vw,2.6rem)] leading-tight text-laranja [text-shadow:0_2px_12px_rgba(0,0,0,.6)] sm:right-[6%]">Muito mais<br />que cookie.</p>
         </div>
         <h1 id="hero-t" className="mx-auto mt-6 max-w-2xl animate-rise font-serif text-[clamp(1.6rem,3.6vw,2.6rem)] font-medium leading-tight [animation-delay:150ms]">
           Seu momento favorito tem sabor de Mille&nbsp;Cuca.
@@ -156,9 +156,9 @@ function Vitrine() {
     <section id="sabores" ref={ref} className="paper relative scroll-mt-0 bg-creme" style={{ height: `${100 + (n - 1) * 55}vh` }} aria-labelledby="vit-t">
       <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-6 pt-20">
         {/* cookies desfocados em primeiro plano, como ingredientes voando */}
-        <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-16 top-[14%] w-32 opacity-80 blur-[5px] sm:w-64 sm:opacity-90" style={{ transform: `translateY(${-p * 120}px) rotate(${p * 160}deg)` }} />
-        <img aria-hidden src={asset('img/ck-3.webp')} alt="" className="pointer-events-none absolute -right-16 bottom-[4%] w-36 opacity-80 blur-[6px] sm:-right-20 sm:bottom-[10%] sm:w-72 sm:opacity-90" style={{ transform: `translateY(${p * 140}px) rotate(${-p * 140}deg)` }} />
-        <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute right-[12%] top-[8%] hidden w-24 opacity-70 blur-[3px] md:block" style={{ transform: `translateY(${-p * 220}px) rotate(${p * 300}deg)` }} />
+        <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-16 top-[14%] w-32 opacity-80 blur-[5px] sm:w-64 sm:opacity-90" style={{ transform: `translateY(${-p * 120}px)` }} />
+        <img aria-hidden src={asset('img/ck-3.webp')} alt="" className="pointer-events-none absolute -right-16 bottom-[4%] w-36 opacity-80 blur-[6px] sm:-right-20 sm:bottom-[10%] sm:w-72 sm:opacity-90" style={{ transform: `translateY(${p * 140}px)` }} />
+        <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute right-[12%] top-[8%] hidden w-24 opacity-70 blur-[3px] md:block" style={{ transform: `translateY(${-p * 220}px)` }} />
 
         <Label>Nossos cookies</Label>
         <h2 id="vit-t" className="mt-2 text-center font-display text-[clamp(2.6rem,7.4vw,6rem)] leading-[0.95] text-choco">
@@ -179,7 +179,7 @@ function Vitrine() {
                 onClick={() => go(k)}
                 className="absolute left-1/2 top-1/2 w-[min(50vw,330px)] cursor-pointer drop-shadow-[0_26px_30px_rgba(75,46,33,.35)] will-change-transform"
                 style={{
-                  transform: `translate(-50%,-50%) translateX(${o * 118}%) scale(${1 - Math.min(a, 2.2) * 0.3}) rotate(${k * 67 + f * 40}deg)`,
+                  transform: `translate(-50%,-50%) translateX(${o * 118}%) scale(${1 - Math.min(a, 2.2) * 0.3})`,
                   filter: a > 0.6 ? `blur(${Math.min(a, 2) * 1.6}px) saturate(.85)` : 'none',
                   opacity: a > 2.6 ? 0 : 1,
                   zIndex: 10 - Math.round(a),
@@ -326,8 +326,8 @@ function Fechamento() {
   const [ref, p] = useProgress<HTMLElement>('view');
   return (
     <section ref={ref} className="relative overflow-hidden bg-[#120B08] py-28 text-center text-white" aria-labelledby="fim-t">
-      <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 opacity-90 blur-[2px] sm:w-80" style={{ transform: `rotate(${p * 120}deg) translateY(${(0.5 - p) * 80}px)` }} />
-      <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 opacity-90 sm:w-96" style={{ transform: `rotate(${-p * 100}deg) translateY(${(p - 0.5) * 80}px)` }} />
+      <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 opacity-90 blur-[2px] sm:w-80" style={{ transform: `translateY(${(0.5 - p) * 80}px)` }} />
+      <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 opacity-90 sm:w-96" style={{ transform: `translateY(${(p - 0.5) * 80}px)` }} />
       <div className="relative mx-auto max-w-3xl px-4">
         <Label light>Mille Cuca Bauru</Label>
         <h2 id="fim-t" className="mt-3 font-display text-[clamp(3rem,10vw,7.5rem)] leading-[0.9]">Cookie sempre é<br /><span className="text-laranja">uma boa ideia.</span></h2>
