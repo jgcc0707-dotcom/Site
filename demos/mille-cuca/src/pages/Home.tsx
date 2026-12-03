@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { brand, mapsEmbed, mapsUrl, openNow, telHref } from '../lib/brand';
 import { asset, brl } from '../lib/format';
 import { useStore } from '../state/store';
+import { Tilt, usePointer } from '../components/fx3d';
 
 /* Página inicial em "capítulos" que reagem à rolagem: abertura, vitrine de sabores, cinema, companhia, detalhes, visita e fechamento. */
 
@@ -74,9 +75,9 @@ export default function Home() {
           </div>
           <div className="grid gap-3">
             <div className="grid grid-cols-3 gap-3">
-              <Photo src="img/ambiente-3.webp" alt="Ambiente da cafeteria" className="aspect-[3/4] rounded-2xl" />
-              <Photo src="img/cappuccino.webp" alt="Cappuccino" className="aspect-[3/4] rounded-2xl" />
-              <Photo src="img/balcao.webp" alt="Balcão" className="aspect-[3/4] rounded-2xl" />
+              <Tilt className="rounded-2xl"><Photo src="img/ambiente-3.webp" alt="Ambiente da cafeteria" className="aspect-[3/4] rounded-2xl" /></Tilt>
+              <Tilt className="rounded-2xl"><Photo src="img/cappuccino.webp" alt="Cappuccino" className="aspect-[3/4] rounded-2xl" /></Tilt>
+              <Tilt className="rounded-2xl"><Photo src="img/balcao.webp" alt="Balcão" className="aspect-[3/4] rounded-2xl" /></Tilt>
             </div>
             <div className="relative h-72 overflow-hidden rounded-2xl border border-linha bg-creme">
               <iframe title="Mapa: Mille Cuca Bauru" src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />
@@ -95,6 +96,7 @@ function Abertura() {
   const [ref, p] = useProgress<HTMLElement>('view');
   const open = openNow();
   const k = clamp((p - 0.5) * 2); // 0 no topo da página, 1 quando a abertura sai da tela
+  const m = usePointer();
   return (
     <section ref={ref} className="relative -mt-[72px] flex min-h-[100svh] items-center overflow-hidden bg-[#120B08] text-white" aria-labelledby="hero-t">
       <IntroVideo />
@@ -103,17 +105,19 @@ function Abertura() {
 
       <div className="relative mx-auto w-full max-w-[1280px] px-4 pb-16 pt-28 text-center sm:px-6">
         <div className="relative z-10 animate-rise"><Label light>Cafeteria · Bauru</Label></div>
-        <div className="relative mx-auto mt-2 select-none" aria-hidden>
+        <div className="relative mx-auto mt-2 select-none [perspective:1200px]" aria-hidden>
+          <div className="preserve-3d relative transition-transform duration-500 ease-out" style={{ transform: `rotateX(${-m.y * 7 + k * 28}deg) rotateY(${m.x * 11}deg) translateZ(${-k * 120}px)` }}>
           <img
             src={asset('img/ck-1.webp')}
             alt=""
             className="absolute left-1/2 top-1/2 w-[clamp(120px,33vw,420px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.65)]"
-            style={{ transform: `translate(-50%, -50%) translate(8%, ${6 - k * 40}%) scale(${1 + k * 0.15})` }}
+            style={{ transform: `translate(-50%, -50%) translate(8%, ${6 - k * 40}%) translateZ(-90px) scale(${1.12 + k * 0.15})` }}
           />
-          <p className="relative z-10 font-display text-[clamp(7.5rem,31vw,27rem)] leading-[0.82] tracking-[0.01em] text-creme/95" style={{ transform: `translateY(${k * 60}px)` }}>
+          <p className="text-3d relative z-10 font-display text-[clamp(7.5rem,31vw,27rem)] leading-[0.82] tracking-[0.01em] text-creme" style={{ transform: `translateY(${k * 60}px) translateZ(40px)` }}>
             MILLE
           </p>
-          <p className="absolute bottom-[4%] right-[2%] z-10 font-script text-[clamp(1.3rem,3.4vw,2.6rem)] leading-tight text-laranja [text-shadow:0_2px_12px_rgba(0,0,0,.6)] sm:right-[6%]">Muito mais<br />que cookie.</p>
+          <p className="absolute bottom-[4%] right-[2%] z-10 font-script text-[clamp(1.3rem,3.4vw,2.6rem)] leading-tight text-laranja [text-shadow:0_2px_12px_rgba(0,0,0,.6)] sm:right-[6%]" style={{ transform: 'translateZ(120px)' }}>Muito mais<br />que cookie.</p>
+          </div>
         </div>
         <h1 id="hero-t" className="mx-auto mt-6 max-w-2xl animate-rise font-serif text-[clamp(1.6rem,3.6vw,2.6rem)] font-medium leading-tight [animation-delay:150ms]">
           Seu momento favorito tem sabor de Mille&nbsp;Cuca.
@@ -147,6 +151,7 @@ function Vitrine() {
   const idx = Math.round(f);
   const cur = items[idx];
   const lim = typeof window !== 'undefined' && innerWidth < 640 ? 0.6 : 1.5; // no celular, só o cookie do meio
+  const m = usePointer();
   const go = (k: number) => {
     const el = ref.current;
     if (!el) return;
@@ -157,12 +162,13 @@ function Vitrine() {
     <section id="sabores" ref={ref} className="paper relative scroll-mt-0 bg-creme" style={{ height: `${100 + (n - 1) * 55}vh` }} aria-labelledby="vit-t">
       <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-6 pt-20">
         <Label>Nossos cookies</Label>
-        <h2 id="vit-t" className="mt-2 text-center font-display text-[clamp(2.6rem,7.4vw,6rem)] leading-[0.95] text-choco">
+        <h2 id="vit-t" className="text-3d-choco mt-2 text-center font-display text-[clamp(2.6rem,7.4vw,6rem)] leading-[0.95] text-choco">
           Eu me rendo ao{' '}
-          {cur && <span key={cur.id} className="inline-block animate-swap text-laranja">{cur.name}</span>}
+          {cur && <span key={cur.id} className="text-3d-laranja inline-block animate-swap text-laranja">{cur.name}</span>}
         </h2>
 
-        <div className="relative mt-2 h-[min(56vw,360px)] w-full max-w-[1100px]">
+        <div className="preserve-3d relative mt-2 h-[min(56vw,360px)] w-full max-w-[1100px] [perspective:1100px]" style={{ transform: `rotateX(${-m.y * 6}deg) rotateY(${m.x * 8}deg)`, transition: 'transform .5s ease-out' }}>
+          <span aria-hidden className="absolute left-1/2 top-[86%] h-8 w-[min(44vw,300px)] -translate-x-1/2 rounded-[50%] bg-choco/25 blur-xl" />
           {items.map((it, k) => {
             const o = k - f;
             const a = Math.abs(o);
@@ -175,7 +181,7 @@ function Vitrine() {
                 onClick={() => go(k)}
                 className="absolute left-1/2 top-1/2 w-[min(50vw,330px)] cursor-pointer drop-shadow-[0_26px_30px_rgba(75,46,33,.35)] will-change-transform"
                 style={{
-                  transform: `translate(-50%,-50%) translateX(${o * 118}%) scale(${1 - Math.min(a, 2.2) * 0.3})`,
+                  transform: `translate(-50%,-50%) translateX(${o * 150}%) translateZ(${-a * 220 + (a < 0.5 ? 50 : 0)}px) rotateY(${-Math.max(-1, Math.min(1, o)) * 24}deg)`,
                   opacity: a > lim ? 0 : 1,
                   pointerEvents: a > lim ? 'none' : 'auto',
                   transition: 'opacity .3s',
@@ -218,12 +224,12 @@ function Vitrine() {
 function Cinema() {
   const [ref, p] = useProgress<HTMLElement>('view');
   return (
-    <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden bg-black text-white" aria-labelledby="cin-t">
-      <img src={asset('img/hero-croissant.webp')} alt="Croissants (imagem ilustrativa)" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ transform: `scale(${1.25 - p * 0.25}) translateY(${(p - 0.5) * -40}px)` }} />
+    <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden bg-black text-white [perspective:1200px]" aria-labelledby="cin-t">
+      <img src={asset('img/hero-croissant.webp')} alt="Croissants (imagem ilustrativa)" loading="lazy" className="absolute inset-0 h-full w-full origin-bottom object-cover" style={{ transform: `rotateX(${(0.5 - p) * 22}deg) scale(${1.32 - p * 0.22}) translateY(${(p - 0.5) * -40}px)` }} />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35)_60%,rgba(0,0,0,.15))] max-md:bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.8)_55%,rgba(0,0,0,.85))]" />
-      <div className="relative mx-auto w-full max-w-[1180px] px-4 sm:px-6" style={{ opacity: clamp(p * 3 - 0.4), transform: `translateY(${(1 - clamp(p * 2)) * 40}px)` }}>
+      <div className="relative mx-auto w-full max-w-[1180px] px-4 sm:px-6" style={{ opacity: clamp(p * 3 - 0.4), transform: `translateY(${(1 - clamp(p * 2)) * 40}px) translateZ(${(1 - clamp(p * 2)) * 160}px) rotateY(${(0.5 - p) * 10}deg)` }}>
         <Label light>Do forno</Label>
-        <h2 id="cin-t" className="mt-3 max-w-xl font-serif text-[clamp(2.6rem,6.5vw,5.2rem)] font-medium leading-[1.02]">
+        <h2 id="cin-t" className="mt-3 max-w-xl font-serif [text-shadow:0_.04em_0_rgba(0,0,0,.5),0_.12em_.2em_rgba(0,0,0,.55)] text-[clamp(2.6rem,6.5vw,5.2rem)] font-medium leading-[1.02]">
           Croissant, café<br />e um tempo <em className="text-laranja">pra você.</em>
         </h2>
         <p className="mt-5 max-w-sm text-white/75">Croissant tradicional, de chocolate e cinnamon roll para acompanhar o cafezinho.</p>
@@ -262,10 +268,19 @@ function Companhia() {
           <a href={telHref} className="btn-laranja mt-7">Reservar pelo telefone</a>
         </div>
       </div>
-      <div className="mt-14 flex gap-4 pl-4 sm:pl-6" style={{ transform: `translateX(${(0.5 - p) * 40}%)` }}>
-        {pics.map(([src, alt], i) => (
-          <Photo key={src} src={src} alt={alt} className={`shrink-0 rounded-2xl ${i % 2 ? 'mt-10 h-[min(52vw,300px)] w-[min(70vw,360px)]' : 'h-[min(60vw,360px)] w-[min(80vw,460px)]'}`} />
-        ))}
+      <div className="mt-14 [perspective:1300px]">
+        <div className="preserve-3d flex gap-4 pl-4 sm:pl-6" style={{ transform: `translateX(${(0.5 - p) * 40}%)` }}>
+          {pics.map(([src, alt], i) => {
+            const rel = i - (pics.length - 1) * clamp((p - 0.15) / 0.7); // posição relativa ao centro da tela
+            return (
+              <div key={src} className="preserve-3d shrink-0" style={{ transform: `rotateY(${clamp(rel, -2, 2) * -16}deg) translateZ(${-Math.abs(clamp(rel, -2, 2)) * 50}px)` }}>
+                <Tilt className="rounded-2xl" max={8}>
+                  <Photo src={src} alt={alt} className={`rounded-2xl shadow-[0_30px_50px_-20px_rgba(0,0,0,.6)] ${i % 2 ? 'mt-10 h-[min(52vw,300px)] w-[min(70vw,360px)]' : 'h-[min(60vw,360px)] w-[min(80vw,460px)]'}`} />
+                </Tilt>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -283,17 +298,24 @@ function Detalhes() {
   const [ref, p] = useProgress<HTMLElement>('sticky');
   const n = passos.length;
   const idx = Math.min(n - 1, Math.floor(p * n));
+  const m = usePointer();
   return (
     <section id="experiencia" ref={ref} className="relative bg-white" style={{ height: `${100 + (n - 1) * 60}vh` }} aria-labelledby="det-t">
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-4 pt-16 sm:px-6">
         <div className="mx-auto w-full max-w-[1080px]">
           <h2 id="det-t" className="text-center font-serif text-[clamp(1.9rem,4.4vw,3rem)] font-medium">O segredo está nos <em className="text-laranja-deep">detalhes.</em></h2>
           <div className="mt-8 grid items-center gap-6 md:mt-12 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
-            <div className="relative mx-auto aspect-[4/5] w-[min(62vw,400px)] overflow-hidden rounded-[22px] shadow-lift">
-              {passos.map((s, k) => (
-                <img key={s.img} src={asset(s.img)} alt={k === idx ? `${s.t} (imagem ilustrativa)` : ''} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700" style={{ opacity: k === idx ? 1 : 0, transform: k === idx ? 'scale(1)' : 'scale(1.08)' }} />
-              ))}
-              <span className="tag-ilus">Imagem ilustrativa</span>
+            {/* prisma 3D: cada face é uma foto; gira 90° a cada passo da rolagem */}
+            <div className="relative mx-auto h-[calc(var(--w)*1.25)] w-[var(--w)] [--w:min(56vw,380px)] [perspective:1400px]">
+              <div className="preserve-3d absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.2,.8,.2,1)]" style={{ transform: `translateZ(calc(var(--w) / -2)) rotateY(${-idx * 90 + (m.x * 10)}deg) rotateX(${-m.y * 6}deg)` }}>
+                {passos.map((s, k) => (
+                  <figure key={s.img} className="absolute inset-0 m-0 overflow-hidden rounded-[22px] [backface-visibility:hidden]" style={{ transform: `rotateY(${k * 90}deg) translateZ(calc(var(--w) / 2))` }}>
+                    <img src={asset(s.img)} alt={k === idx ? `${s.t} (imagem ilustrativa)` : ''} aria-hidden={k !== idx} loading="lazy" className="h-full w-full object-cover" />
+                    <span className="tag-ilus">Imagem ilustrativa</span>
+                  </figure>
+                ))}
+              </div>
+              <span aria-hidden className="absolute -bottom-8 left-1/2 h-8 w-[90%] -translate-x-1/2 rounded-[50%] bg-choco/25 blur-xl" />
             </div>
             <div className="text-center md:text-left">
               <ol className="space-y-1">
@@ -321,13 +343,14 @@ function Detalhes() {
 /* ================================================================ 7. FECHAMENTO */
 function Fechamento() {
   const [ref, p] = useProgress<HTMLElement>('view');
+  const m = usePointer();
   return (
-    <section ref={ref} className="relative overflow-hidden bg-[#120B08] py-28 text-center text-white" aria-labelledby="fim-t">
-      <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 sm:w-80" style={{ transform: `translateY(${(0.5 - p) * 80}px)` }} />
-      <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 sm:w-96" style={{ transform: `translateY(${(p - 0.5) * 80}px)` }} />
-      <div className="relative mx-auto max-w-3xl px-4">
+    <section ref={ref} className="relative overflow-hidden bg-[#120B08] py-28 text-center text-white [perspective:1000px]" aria-labelledby="fim-t">
+      <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-80" style={{ transform: `translate3d(${m.x * -30}px, ${(0.5 - p) * 80 + m.y * -20}px, 80px)` }} />
+      <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-96" style={{ transform: `translate3d(${m.x * -45}px, ${(p - 0.5) * 80 + m.y * -30}px, 140px)` }} />
+      <div className="preserve-3d relative mx-auto max-w-3xl px-4 transition-transform duration-500 ease-out" style={{ transform: `rotateX(${-m.y * 8 + (0.5 - p) * 20}deg) rotateY(${m.x * 12}deg)` }}>
         <Label light>Mille Cuca Bauru</Label>
-        <h2 id="fim-t" className="mt-3 font-display text-[clamp(3rem,10vw,7.5rem)] leading-[0.9]">Cookie sempre é<br /><span className="text-laranja">uma boa ideia.</span></h2>
+        <h2 id="fim-t" className="text-3d mt-3 font-display text-[clamp(3rem,10vw,7.5rem)] leading-[0.9]" style={{ transform: 'translateZ(60px)' }}>Cookie sempre é<br /><span className="text-3d-laranja text-laranja">uma boa ideia.</span></h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/cardapio" className="btn-laranja h-12 px-8">Fazer meu pedido</Link>
           <a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn h-12 border border-white/50 px-6 text-white hover:bg-white hover:text-choco"><Instagram className="h-4 w-4" /> {brand.instagram}</a>

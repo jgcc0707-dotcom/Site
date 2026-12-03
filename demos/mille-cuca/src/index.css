@@ -28,3 +28,16 @@
 .font-serif { font-variant-numeric: lining-nums tabular-nums; }
 
 .grain { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence baseFrequency=%27.85%27 numOctaves=%273%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E"); }
+
+/* Letras com volume (extrusão 3D) — medidas em em para acompanhar o tamanho da fonte */
+.text-3d {
+  text-shadow: 0 .006em 0 #E3D7C6, 0 .012em 0 #D6C7B2, 0 .018em 0 #C8B59C, 0 .024em 0 #B9A384, 0 .03em 0 #A88F6E, 0 .036em 0 #957B5B,
+    0 .042em .004em rgba(0,0,0,.35), 0 .06em .05em rgba(0,0,0,.45), 0 .12em .14em rgba(0,0,0,.4);
+}
+.text-3d-choco {
+  text-shadow: 0 .02em 0 #3A2218, 0 .04em 0 #2F1B12, 0 .06em 0 #26150E, 0 .08em .02em rgba(75,46,33,.35), 0 .16em .18em rgba(75,46,33,.25);
+}
+.text-3d-laranja {
+  text-shadow: 0 .02em 0 #D6600F, 0 .04em 0 #B9500B, 0 .06em 0 #9C4209, 0 .08em .02em rgba(156,66,9,.35), 0 .16em .18em rgba(75,46,33,.22);
+}
+.preserve-3d { transform-style: preserve-3d; }
