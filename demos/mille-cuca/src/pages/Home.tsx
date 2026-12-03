@@ -146,6 +146,7 @@ function Vitrine() {
   const f = p * (n - 1);
   const idx = Math.round(f);
   const cur = items[idx];
+  const lim = typeof window !== 'undefined' && innerWidth < 640 ? 0.6 : 1.5; // no celular, só o cookie do meio
   const go = (k: number) => {
     const el = ref.current;
     if (!el) return;
@@ -155,11 +156,6 @@ function Vitrine() {
   return (
     <section id="sabores" ref={ref} className="paper relative scroll-mt-0 bg-creme" style={{ height: `${100 + (n - 1) * 55}vh` }} aria-labelledby="vit-t">
       <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-6 pt-20">
-        {/* cookies desfocados em primeiro plano, como ingredientes voando */}
-        <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-16 top-[14%] w-32 opacity-80 blur-[5px] sm:w-64 sm:opacity-90" style={{ transform: `translateY(${-p * 120}px)` }} />
-        <img aria-hidden src={asset('img/ck-3.webp')} alt="" className="pointer-events-none absolute -right-16 bottom-[4%] w-36 opacity-80 blur-[6px] sm:-right-20 sm:bottom-[10%] sm:w-72 sm:opacity-90" style={{ transform: `translateY(${p * 140}px)` }} />
-        <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute right-[12%] top-[8%] hidden w-24 opacity-70 blur-[3px] md:block" style={{ transform: `translateY(${-p * 220}px)` }} />
-
         <Label>Nossos cookies</Label>
         <h2 id="vit-t" className="mt-2 text-center font-display text-[clamp(2.6rem,7.4vw,6rem)] leading-[0.95] text-choco">
           Eu me rendo ao{' '}
@@ -180,8 +176,9 @@ function Vitrine() {
                 className="absolute left-1/2 top-1/2 w-[min(50vw,330px)] cursor-pointer drop-shadow-[0_26px_30px_rgba(75,46,33,.35)] will-change-transform"
                 style={{
                   transform: `translate(-50%,-50%) translateX(${o * 118}%) scale(${1 - Math.min(a, 2.2) * 0.3})`,
-                  filter: a > 0.6 ? `blur(${Math.min(a, 2) * 1.6}px) saturate(.85)` : 'none',
-                  opacity: a > 2.6 ? 0 : 1,
+                  opacity: a > lim ? 0 : 1,
+                  pointerEvents: a > lim ? 'none' : 'auto',
+                  transition: 'opacity .3s',
                   zIndex: 10 - Math.round(a),
                 }}
               />
@@ -326,8 +323,8 @@ function Fechamento() {
   const [ref, p] = useProgress<HTMLElement>('view');
   return (
     <section ref={ref} className="relative overflow-hidden bg-[#120B08] py-28 text-center text-white" aria-labelledby="fim-t">
-      <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 opacity-90 blur-[2px] sm:w-80" style={{ transform: `translateY(${(0.5 - p) * 80}px)` }} />
-      <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 opacity-90 sm:w-96" style={{ transform: `translateY(${(p - 0.5) * 80}px)` }} />
+      <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 sm:w-80" style={{ transform: `translateY(${(0.5 - p) * 80}px)` }} />
+      <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 sm:w-96" style={{ transform: `translateY(${(p - 0.5) * 80}px)` }} />
       <div className="relative mx-auto max-w-3xl px-4">
         <Label light>Mille Cuca Bauru</Label>
         <h2 id="fim-t" className="mt-3 font-display text-[clamp(3rem,10vw,7.5rem)] leading-[0.9]">Cookie sempre é<br /><span className="text-laranja">uma boa ideia.</span></h2>
