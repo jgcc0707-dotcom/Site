@@ -1,9 +1,9 @@
-import { ArrowRight, ChevronLeft, ChevronRight, Clock, Coffee, Cookie, Instagram, Laptop, MapPin, Navigation, Phone, Wifi } from 'lucide-react';
-import { useRef } from 'react';
+import { ArrowRight, Clock, Coffee, Cookie, Instagram, Laptop, MapPin, Navigation, Phone, Wifi } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ProductCard } from '../components/ProductCard';
+import { Coverflow } from '../components/Coverflow';
+import { Scene3D } from '../components/Scene3D';
 import { brand, mapsEmbed, mapsUrl, openNow, telHref } from '../lib/brand';
-import { asset, brl } from '../lib/format';
+import { asset } from '../lib/format';
 import { useStore } from '../state/store';
 
 /** Raminho de grãos, como o ornamento do modelo. */
@@ -24,10 +24,6 @@ function Photo({ src, alt, className = '' }: { src: string; alt: string; classNa
 }
 
 export default function Home() {
-  const { menu } = useStore();
-  const pick = ['mille-kat', 'tradicional', 'nutella', 'zero-a-cem'];
-  const highlights = pick.map((id) => menu?.products.find((p) => p.id === id)).filter(Boolean);
-
   return (
     <>
       <Hero />
@@ -56,21 +52,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* ------------------------------------------------ DESTAQUES */}
-      <section className="mx-auto max-w-[1180px] px-4 pt-20 sm:px-6" aria-labelledby="dest-t">
-        <div className="text-center">
-          <Ornament />
-          <h2 id="dest-t" className="h-sec mt-2">Destaques do cardápio</h2>
-          <p className="mt-2 text-sm text-choco-2">Feitos com carinho, do jeito que você gosta.</p>
-        </div>
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {highlights.length
-            ? highlights.map((p) => <li key={p!.id}><ProductCard p={p!} compact /></li>)
-            : Array.from({ length: 4 }, (_, i) => <li key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-creme-2" />)}
-        </ul>
-        <div className="mt-8 text-center"><Link to="/cardapio" className="btn-choco">Ver cardápio completo</Link></div>
       </section>
 
       {/* ------------------------------------------------ COWORKING */}
@@ -140,29 +121,20 @@ export default function Home() {
   );
 }
 
-/* ---------------------------------------------------------------- HERO (modelo: foto escura + texto à esquerda + cards à direita) */
-const heroPicks = ['mille-kat', 'nutella', 'tri-choqui', 'tradicional', 'zero-a-cem', 'croissant'];
+/* ---------------------------------------------------------------- HERO 3D (modelo: fundo escuro + texto à esquerda + destaques) */
+const heroPicks = ['mille-kat', 'nutella', 'tri-choqui', 'tradicional', 'zero-a-cem', 'doce-de-leite', 'croissant'];
 
 function Hero() {
-  const { menu, add, notify } = useStore();
+  const { menu } = useStore();
   const open = openNow();
-  const rail = useRef<HTMLUListElement>(null);
   const items = heroPicks.map((id) => menu?.products.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
-  const slide = (dir: number) => {
-    const r = rail.current;
-    if (!r) return;
-    const card = r.querySelector('li');
-    r.scrollBy({ left: dir * ((card?.clientWidth ?? 220) + 16), behavior: 'smooth' });
-  };
   return (
-    <section className="relative -mt-[72px] overflow-hidden bg-[#140d09] text-white" aria-labelledby="hero-t">
-      <img src={asset('img/hero-coado.webp')} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[30%_50%] opacity-55" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#140d09] via-[#140d09]/75 to-[#140d09]/30" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#140d09] to-transparent" />
-      <span className="absolute bottom-3 left-3 z-10 rounded-full bg-black/45 px-2 py-0.5 text-[0.6rem] text-white/80">Imagens ilustrativas</span>
+    <section className="relative -mt-[72px] overflow-hidden bg-[#160E0A] text-white" aria-labelledby="hero-t">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_72%_38%,rgba(238,111,28,.28),transparent_70%),radial-gradient(50%_40%_at_10%_90%,rgba(30,70,48,.45),transparent_70%)]" />
+      <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-[0.07]" />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-[1180px] items-center gap-12 px-4 pb-16 pt-[120px] sm:px-6 lg:min-h-[720px] lg:grid-cols-[1fr_1.15fr] lg:pb-20">
-        <div className="animate-rise">
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-4 px-4 pt-[104px] sm:px-6 lg:min-h-[760px] lg:grid-cols-[1fr_1.1fr] lg:pt-[72px]">
+        <div className="relative z-10 animate-rise">
           <p className="text-[0.72rem] font-bold uppercase tracking-[0.32em] text-laranja">Bem-vindo à Mille Cuca</p>
           <h1 id="hero-t" className="mt-4 font-serif text-[clamp(2.5rem,6vw,4.4rem)] font-semibold leading-[1.03]">
             Seu momento favorito tem sabor de Mille&nbsp;Cuca.
@@ -192,42 +164,20 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative min-w-0 animate-rise [animation-delay:120ms]">
-          <ul ref={rail} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0" aria-label="Destaques do cardápio">
-            {(items.length ? items : Array.from({ length: 3 }, () => null)).map((p, i) => (
-              <li key={p?.id ?? i} className="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-[calc((100%-2rem)/3)]">
-                {p ? (
-                  <article className="flex h-full flex-col overflow-hidden bg-white text-choco shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)]">
-                    <div className="relative aspect-[4/3.6] overflow-hidden bg-creme-2">
-                      {p.image_url && <img src={asset(p.image_url)} alt={`${p.name} (imagem ilustrativa)`} loading={i < 3 ? 'eager' : 'lazy'} className="h-full w-full object-cover transition duration-500 hover:scale-105" />}
-                      {p.badge && <span className="absolute left-2 top-2 bg-laranja px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-white">{p.badge}</span>}
-                    </div>
-                    <div className="flex flex-1 flex-col p-4">
-                      <h3 className="font-serif text-lg font-semibold leading-tight text-laranja-deep">{p.name}</h3>
-                      <p className="mt-1.5 line-clamp-3 flex-1 text-[0.8rem] leading-snug text-choco-2">{p.description || 'Consulte no cardápio.'}</p>
-                      <p className={`mt-3 text-sm font-bold ${p.price == null ? 'text-choco-3' : ''}`}>{p.price == null ? 'Preço a confirmar' : brl(p.price)}</p>
-                      {p.price != null && p.available ? (
-                        <button type="button" onClick={() => (add(p.id), notify(`${p.name} no carrinho`))} className="mt-3 inline-flex items-center justify-between border-t border-linha pt-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-choco transition hover:text-laranja-deep" aria-label={`Adicionar ${p.name} ao pedido`}>
-                          Adicionar <ArrowRight className="h-4 w-4" />
-                        </button>
-                      ) : (
-                        <Link to="/cardapio" className="mt-3 inline-flex items-center justify-between border-t border-linha pt-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-choco transition hover:text-laranja-deep">
-                          Ver no cardápio <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      )}
-                    </div>
-                  </article>
-                ) : (
-                  <div className="aspect-[3/4.4] animate-pulse bg-white/10" />
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 flex items-center justify-end gap-2 lg:mt-0">
-            <button type="button" onClick={() => slide(-1)} aria-label="Destaques anteriores" className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-choco transition hover:bg-laranja hover:text-white lg:absolute lg:-left-5 lg:top-[38%]"><ChevronLeft className="h-5 w-5" /></button>
-            <button type="button" onClick={() => slide(1)} aria-label="Próximos destaques" className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-choco transition hover:bg-laranja hover:text-white lg:absolute lg:-right-5 lg:top-[38%]"><ChevronRight className="h-5 w-5" /></button>
-          </div>
+        <div className="relative -mx-4 sm:mx-0">
+          <Scene3D className="h-[380px] sm:h-[480px] lg:h-[620px]" />
+          <p className="pointer-events-none absolute bottom-3 right-4 hidden text-[0.65rem] uppercase tracking-[0.2em] text-white/45 lg:block">Arraste para girar · ilustração 3D</p>
+          <p className="pointer-events-none absolute bottom-2 right-4 text-[0.6rem] text-white/45 lg:hidden">Ilustração 3D</p>
         </div>
+      </div>
+
+      <div id="destaques" className="relative mx-auto max-w-[1180px] scroll-mt-24 px-4 pb-20 pt-10 sm:px-6">
+        <div className="mb-10 flex flex-col items-center text-center">
+          <p className="text-[0.72rem] font-bold uppercase tracking-[0.32em] text-laranja">Feitos com carinho</p>
+          <h2 className="h-sec mt-2">Destaques do cardápio</h2>
+        </div>
+        <Coverflow items={items} />
+        <div className="mt-10 text-center"><Link to="/cardapio" className="btn-laranja">Ver cardápio completo</Link></div>
       </div>
     </section>
   );
