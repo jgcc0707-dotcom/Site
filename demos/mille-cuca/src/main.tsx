@@ -1,6 +1,7 @@
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/manrope';
 import '@fontsource/yellowtail/400.css';
+import '@fontsource/bebas-neue/400.css';
 import './index.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
