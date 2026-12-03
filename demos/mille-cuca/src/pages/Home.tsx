@@ -10,6 +10,9 @@ import { Tilt, usePointer } from '../components/fx3d';
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+/** Cookie em alta definição: recorte da foto original (≈1600–1900 px) e versão leve de 800 px; o navegador escolhe pela tela. */
+const ck = (name: string, sizes: string) => ({ src: asset(`img/${name}.webp`), srcSet: `${asset(`img/${name}-800.webp`)} 800w, ${asset(`img/${name}.webp`)} 1800w`, sizes, decoding: 'async' as const });
+
 /** Progresso 0→1 de uma seção. 'sticky': enquanto a parte fixa percorre a seção; 'view': da entrada à saída da tela. */
 function useProgress<T extends HTMLElement>(mode: 'sticky' | 'view') {
   const ref = useRef<T>(null);
@@ -108,7 +111,7 @@ function Abertura() {
         <div className="relative mx-auto mt-2 select-none [perspective:1200px]" aria-hidden>
           <div className="preserve-3d relative transition-transform duration-500 ease-out" style={{ transform: `rotateX(${-m.y * 7 + k * 28}deg) rotateY(${m.x * 11}deg) translateZ(${-k * 120}px)` }}>
           <img
-            src={asset('img/ck-1.webp')}
+            {...ck('ck-1', '(max-width: 640px) 70vw, 560px')}
             alt=""
             className="absolute left-1/2 top-1/2 w-[clamp(120px,33vw,420px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.65)]"
             style={{ transform: `translate(-50%, -50%) translate(8%, ${6 - k * 40}%) translateZ(-90px) scale(${1.12 + k * 0.15})` }}
@@ -140,7 +143,7 @@ function Abertura() {
 
 /* ================================================================ 2. VITRINE — "Eu me rendo ao…" (troca de sabor com a rolagem) */
 const flavorIds = ['mille-kat', 'nutella', 'tri-choqui', 'doce-de-leite', 'marsh', 'tradicional'];
-const cookieImg = ['img/ck-1.webp', 'img/ck-2.webp', 'img/ck-3.webp'];
+const cookieImg = ['ck-1', 'ck-2', 'ck-3'];
 
 function Vitrine() {
   const { menu, add, notify } = useStore();
@@ -175,7 +178,7 @@ function Vitrine() {
             return (
               <img
                 key={it.id}
-                src={asset(cookieImg[k % cookieImg.length])}
+                {...ck(cookieImg[k % cookieImg.length], '(max-width: 640px) 50vw, 330px')}
                 alt={a < 0.5 ? `${it.name} (imagem ilustrativa)` : ''}
                 aria-hidden={a >= 0.5}
                 onClick={() => go(k)}
@@ -346,8 +349,8 @@ function Fechamento() {
   const m = usePointer();
   return (
     <section ref={ref} className="relative overflow-hidden bg-[#120B08] py-28 text-center text-white [perspective:1000px]" aria-labelledby="fim-t">
-      <img aria-hidden src={asset('img/ck-2.webp')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-80" style={{ transform: `translate3d(${m.x * -30}px, ${(0.5 - p) * 80 + m.y * -20}px, 80px)` }} />
-      <img aria-hidden src={asset('img/ck-1.webp')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-96" style={{ transform: `translate3d(${m.x * -45}px, ${(p - 0.5) * 80 + m.y * -30}px, 140px)` }} />
+      <img aria-hidden {...ck('ck-2', '320px')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-80" style={{ transform: `translate3d(${m.x * -30}px, ${(0.5 - p) * 80 + m.y * -20}px, 80px)` }} />
+      <img aria-hidden {...ck('ck-1', '384px')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-96" style={{ transform: `translate3d(${m.x * -45}px, ${(p - 0.5) * 80 + m.y * -30}px, 140px)` }} />
       <div className="preserve-3d relative mx-auto max-w-3xl px-4 transition-transform duration-500 ease-out" style={{ transform: `rotateX(${-m.y * 8 + (0.5 - p) * 20}deg) rotateY(${m.x * 12}deg)` }}>
         <Label light>Mille Cuca Bauru</Label>
         <h2 id="fim-t" className="text-3d mt-3 font-display text-[clamp(3rem,10vw,7.5rem)] leading-[0.9]" style={{ transform: 'translateZ(60px)' }}>Cookie sempre é<br /><span className="text-3d-laranja text-laranja">uma boa ideia.</span></h2>
