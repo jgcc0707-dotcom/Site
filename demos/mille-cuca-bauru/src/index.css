@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  html { @apply bg-creme text-choco antialiased; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply font-sans; overflow-x: clip; }
+  :focus-visible { outline: 2px solid #EE6F1C; outline-offset: 2px; }
+  input, textarea, select { font-size: 16px; }
+}
+@layer components {
+  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[0.8rem] font-bold uppercase tracking-[0.08em] transition duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-laranja { @apply btn bg-laranja text-white hover:bg-laranja-deep; }
+  .btn-choco { @apply btn bg-choco text-creme hover:bg-choco-2; }
+  .btn-verde { @apply btn bg-verde text-creme hover:bg-verde-deep; }
+  .btn-line { @apply btn border border-choco/30 text-choco hover:border-choco hover:bg-white; }
+  .input { @apply h-11 w-full rounded-xl border border-linha bg-white px-3 text-choco outline-none transition placeholder:text-choco-3 focus:border-laranja; }
+  .label { @apply mb-1 block text-[0.8rem] font-semibold text-choco-2; }
+  .card { @apply rounded-2xl border border-linha bg-white shadow-card; }
+  .h-sec { @apply font-serif text-[clamp(1.9rem,4.4vw,2.8rem)] font-semibold leading-[1.08]; }
+  .tag-ilus { @apply pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/45 px-2 py-0.5 text-[0.6rem] font-medium text-white backdrop-blur; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.paper { background-color: #F6EEE3; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* números alinhados (nº do pedido, preços) */
+.font-serif { font-variant-numeric: lining-nums tabular-nums; }
+
+.grain { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence baseFrequency=%27.85%27 numOctaves=%273%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E"); }
+
+/* Letras com volume (extrusão 3D) — medidas em em para acompanhar o tamanho da fonte */
+.text-3d {
+  text-shadow: 0 .006em 0 #E3D7C6, 0 .012em 0 #D6C7B2, 0 .018em 0 #C8B59C, 0 .024em 0 #B9A384, 0 .03em 0 #A88F6E, 0 .036em 0 #957B5B,
+    0 .042em .004em rgba(0,0,0,.35), 0 .06em .05em rgba(0,0,0,.45), 0 .12em .14em rgba(0,0,0,.4);
+}
+.text-3d-choco {
+  text-shadow: 0 .02em 0 #3A2218, 0 .04em 0 #2F1B12, 0 .06em 0 #26150E, 0 .08em .02em rgba(75,46,33,.35), 0 .16em .18em rgba(75,46,33,.25);
+}
+.text-3d-laranja {
+  text-shadow: 0 .02em 0 #D6600F, 0 .04em 0 #B9500B, 0 .06em 0 #9C4209, 0 .08em .02em rgba(156,66,9,.35), 0 .16em .18em rgba(75,46,33,.22);
+}
+.preserve-3d { transform-style: preserve-3d; }
