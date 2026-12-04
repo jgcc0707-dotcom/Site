@@ -71,6 +71,7 @@ $('#nDoc').textContent = D.rodizio.doces.length;
 $('#rodSal').innerHTML = D.rodizio.salgadas.map(s => `<li>${esc(s)}</li>`).join('');
 $('#rodDoc').innerHTML = D.rodizio.doces.map(s => `<li>${esc(s)}</li>`).join('');
 if (C.precoRodizio) { $('#rodPreco').hidden = false; $('#rodPreco').textContent = C.precoRodizio; }
+if (C.precosDemo) $$('.demo-aviso').forEach(el => { el.hidden = false; });
 
 /* ---------- cardápio ---------- */
 $('#tabs').innerHTML = D.categorias.map((c, i) => `<button class="tab${i ? '' : ' on'}" role="tab" data-tab="${c.id}">${esc(c.nome)}</button>`).join('');

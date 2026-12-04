@@ -10,6 +10,8 @@
  *   precoRodizio → ex.: 'R$ 59,90 por pessoa'
  *   promocoes → [{ titulo: 'Terça do rodízio', texto: '…', foto: 'pizza-2' }, …]
  *   destaques → fotos (nome do arquivo em img/) dos itens exibidos em "Da casa para a sua mesa"
+ * DEMONSTRAÇÃO: preços, rodízio e promoções abaixo são fictícios (precosDemo: true).
+ *   Troque pelos valores reais e mude precosDemo para false.
  * Fotos marcadas como ilustrativas até a casa enviar as próprias (pasta img/).
  */
 window.N1 = {
@@ -25,9 +27,30 @@ window.N1 = {
   "horarios": [],
   "mensagemWhatsapp": "Olá, Nº 1! Gostaria de fazer um pedido:",
   "historia": "",
-  "precoRodizio": "",
-  "promocoes": [],
-  "destaques": ["calabresa", "portuguesa", "quatro-queijos", "rucula", "tomate-seco", "kitkat"]
+  "precoRodizio": "R$ 59,90 por pessoa",
+  "promocoes": [
+   {
+    "titulo": "Terça do rodízio",
+    "texto": "Rodízio completo de pizzas salgadas e doces por R$ 49,90 por pessoa, toda terça."
+   },
+   {
+    "titulo": "Combo casal",
+    "texto": "1 pizza grande salgada + 1 broto doce + 2 chopps por R$ 99,90."
+   },
+   {
+    "titulo": "Happy hour do chopp",
+    "texto": "Chopp 250 ml com 30% de desconto de segunda a quinta, das 18h às 20h."
+   }
+  ],
+  "destaques": [
+   "calabresa",
+   "portuguesa",
+   "quatro-queijos",
+   "rucula",
+   "tomate-seco",
+   "kitkat"
+  ],
+  "precosDemo": true
  },
  "rodizio": {
   "salgadas": [
@@ -82,253 +105,253 @@ window.N1 = {
       {
        "nome": "Alho e Óleo",
        "desc": "Mussarela, alho frito e azeitonas",
-       "preco": null,
+       "preco": 52.9,
        "foto": null
       },
       {
        "nome": "Aliche",
        "desc": "Mussarela, aliche e azeitonas",
-       "preco": null,
+       "preco": 62.9,
        "foto": null
       },
       {
        "nome": "Atum",
        "desc": "Atum, mussarela e azeitonas",
-       "preco": null,
+       "preco": 59.9,
        "foto": null
       },
       {
        "nome": "Brócolis",
        "desc": "Brócolis, tomates secos, alho frito e azeitonas",
-       "preco": null,
+       "preco": 58.9,
        "foto": null
       },
       {
        "nome": "Bacalhau",
        "desc": "Bacalhau desfiado ao molho, mussarela e azeitonas",
-       "preco": null,
+       "preco": 79.9,
        "foto": null
       },
       {
        "nome": "Baiana",
        "desc": "Mussarela, calabresa moída, cebola e azeitonas",
-       "preco": null,
+       "preco": 56.9,
        "foto": null
       },
       {
        "nome": "CatuFrango",
        "desc": "Peito de frango desfiado, catupiry, mussarela e azeitonas",
-       "preco": null,
+       "preco": 62.9,
        "foto": null
       },
       {
        "nome": "CatuFramilho",
        "desc": "Peito de frango desfiado, catupiry, milho, mussarela e azeitonas",
-       "preco": null,
+       "preco": 63.9,
        "foto": null
       },
       {
        "nome": "CatuFrango c/ Palmito",
        "desc": "Peito de frango desfiado, catupiry, palmito, mussarela e azeitonas",
-       "preco": null,
+       "preco": 66.9,
        "foto": null
       },
       {
        "nome": "Calabresa",
        "desc": "Mussarela, calabresa e azeitonas",
-       "preco": null,
+       "preco": 54.9,
        "foto": "calabresa"
       },
       {
        "nome": "CatuCalabresa",
        "desc": "Catupiry, mussarela, calabresa e azeitonas",
-       "preco": null,
+       "preco": 62.9,
        "foto": null
       },
       {
        "nome": "CatuBaiana",
        "desc": "Catupiry, mussarela, calabresa moída, cebola e azeitonas",
-       "preco": null,
+       "preco": 63.9,
        "foto": null
       },
       {
        "nome": "Camarão",
        "desc": "Camarão ao molho, mussarela e azeitonas",
-       "preco": null,
+       "preco": 82.9,
        "foto": null
       },
       {
        "nome": "CatuBacalhau",
        "desc": "Catupiry, bacalhau desfiado ao molho, mussarela e azeitonas",
-       "preco": null,
+       "preco": 84.9,
        "foto": null
       },
       {
        "nome": "CatuCamarão",
        "desc": "Catupiry, camarão ao molho, mussarela e azeitonas",
-       "preco": null,
+       "preco": 86.9,
        "foto": null
       },
       {
        "nome": "Catupiry",
        "desc": "Molho de tomate, catupiry, mussarela e azeitonas",
-       "preco": null,
+       "preco": 58.9,
        "foto": "catupiry"
       },
       {
        "nome": "Carne Seca",
        "desc": "Catupiry, carne seca desfiada, cebola, mussarela e azeitonas",
-       "preco": null,
+       "preco": 72.9,
        "foto": null
       },
       {
        "nome": "CatuLombo",
        "desc": "Catupiry, lombo canadense, cebola, mussarela e azeitonas",
-       "preco": null,
+       "preco": 64.9,
        "foto": null
       },
       {
        "nome": "Champignon",
        "desc": "Champignon, mussarela, tomate picado, cebola e azeitonas",
-       "preco": null,
+       "preco": 59.9,
        "foto": null
       },
       {
        "nome": "CatuChampignon",
        "desc": "Catupiry, champignon, mussarela, tomate, cebola e azeitonas",
-       "preco": null,
+       "preco": 65.9,
        "foto": null
       },
       {
        "nome": "CatuAtum",
        "desc": "Atum, catupiry, mussarela e azeitonas",
-       "preco": null,
+       "preco": 65.9,
        "foto": null
       },
       {
        "nome": "Escarola",
        "desc": "Escarola refogada, aliche, mussarela e azeitonas",
-       "preco": null,
+       "preco": 59.9,
        "foto": null
       },
       {
        "nome": "Espanhola",
        "desc": "Palmito, bacon, mussarela e azeitonas",
-       "preco": null,
+       "preco": 61.9,
        "foto": null
       },
       {
        "nome": "Frango",
        "desc": "Peito de frango desfiado, mussarela e azeitonas",
-       "preco": null,
+       "preco": 56.9,
        "foto": null
       },
       {
        "nome": "Frango com Milho",
        "desc": "Peito de frango desfiado, milho, mussarela e azeitonas",
-       "preco": null,
+       "preco": 57.9,
        "foto": null
       },
       {
        "nome": "Filé Mignon",
        "desc": "Filé em tiras, mussarela e azeitonas",
-       "preco": null,
+       "preco": 76.9,
        "foto": null
       },
       {
        "nome": "Lombo",
        "desc": "Mussarela, lombo canadense, cebola e azeitonas",
-       "preco": null,
+       "preco": 59.9,
        "foto": null
       },
       {
        "nome": "Marguerita",
        "desc": "Mussarela, tomate picado, manjericão e azeitonas",
-       "preco": null,
+       "preco": 54.9,
        "foto": "marguerita"
       },
       {
        "nome": "Mussarela",
        "desc": "Mussarela, tomates em rodelas e azeitonas",
-       "preco": null,
+       "preco": 52.9,
        "foto": "mussarela"
       },
       {
        "nome": "Milho Verde",
        "desc": "Mussarela, milho verde e azeitonas",
-       "preco": null,
+       "preco": 52.9,
        "foto": null
       },
       {
        "nome": "Pernil (Porco)",
        "desc": "Pernil defumado, cebola, azeitonas e mussarela",
-       "preco": null,
+       "preco": 63.9,
        "foto": null
       },
       {
        "nome": "Portuguesa à Moda",
        "desc": "Mussarela, presunto, calabresa, ervilha, ovos, cebola, bacon e azeitonas",
-       "preco": null,
+       "preco": 62.9,
        "foto": "portuguesa"
       },
       {
        "nome": "Pizza Nº 1",
        "desc": "Mussarela, tomate, calabresa, salame, creme de leite e azeitonas",
-       "preco": null,
+       "preco": 74.9,
        "foto": null
       },
       {
        "nome": "Pepperoni",
        "desc": "Mussarela, pepperoni e azeitonas",
-       "preco": null,
+       "preco": 62.9,
        "foto": null
       },
       {
        "nome": "Palmito",
        "desc": "Palmito, mussarela e azeitonas",
-       "preco": null,
+       "preco": 61.9,
        "foto": null
       },
       {
        "nome": "Palmito c/ Molho Rosé",
        "desc": "Palmito, mussarela, azeitonas e molho rosé",
-       "preco": null,
+       "preco": 65.9,
        "foto": null
       },
       {
        "nome": "CatuPalmito",
        "desc": "Catupiry, palmito, mussarela e azeitonas",
-       "preco": null,
+       "preco": 66.9,
        "foto": null
       },
       {
        "nome": "Romana",
        "desc": "Mussarela, aliche, cebola, tomate e azeitonas",
-       "preco": null,
+       "preco": 62.9,
        "foto": null
       },
       {
        "nome": "Rúcula",
        "desc": "Mussarela de búfala, tomate seco, rúcula e azeitonas",
-       "preco": null,
+       "preco": 66.9,
        "foto": "rucula"
       },
       {
        "nome": "Strogonoff",
        "desc": "Filé em pedaços ao molho com champignon",
-       "preco": null,
+       "preco": 74.9,
        "foto": null
       },
       {
        "nome": "Tomate Seco",
        "desc": "Mussarela, tomate seco, ervas finas e azeitonas",
-       "preco": null,
+       "preco": 63.9,
        "foto": "tomate-seco"
       },
       {
        "nome": "4 Queijos",
        "desc": "Catupiry, parmesão, provolone, mussarela e azeitonas",
-       "preco": null,
+       "preco": 66.9,
        "foto": "quatro-queijos"
       }
      ]
@@ -346,85 +369,85 @@ window.N1 = {
       {
        "nome": "Califórnia",
        "desc": "Mussarela, figo, pêssego, abacaxi e cereja",
-       "preco": null,
+       "preco": 59.9,
        "foto": null
       },
       {
        "nome": "Catu Califórnia",
        "desc": "Mussarela, catupiry, figo, pêssego, abacaxi e cereja",
-       "preco": null,
+       "preco": 63.9,
        "foto": null
       },
       {
        "nome": "Banana",
        "desc": "Mussarela, banana, açúcar e canela",
-       "preco": null,
+       "preco": 52.9,
        "foto": null
       },
       {
        "nome": "Romeu e Julieta",
        "desc": "Mussarela e goiabada",
-       "preco": null,
+       "preco": 52.9,
        "foto": null
       },
       {
        "nome": "Chocolate",
        "desc": "Chocolate e cereja",
-       "preco": null,
+       "preco": 54.9,
        "foto": null
       },
       {
        "nome": "Kit Kat",
        "desc": "Nutella com 1 Kit Kat por cima de cada pedaço",
-       "preco": null,
+       "preco": 66.9,
        "foto": "kitkat"
       },
       {
        "nome": "Ferrero Rocher",
        "desc": "Nutella, castanha de caju e ½ Ferrero em cima de cada pedaço",
-       "preco": null,
+       "preco": 69.9,
        "foto": null
       },
       {
        "nome": "Sonho de Valsa",
        "desc": "Chocolate branco com Sonho de Valsa picado, ½ Sonho de Valsa em cima de cada pedaço e um fio de cobertura de chocolate",
-       "preco": null,
+       "preco": 62.9,
        "foto": null
       },
       {
        "nome": "Sorvete",
        "desc": "Nutella com 1 bola de sorvete de creme e uma casquinha por pedaço de pizza",
-       "preco": null,
+       "preco": 64.9,
        "foto": "sorvete"
       },
       {
        "nome": "Leite Ninho",
        "desc": "Nutella com leite Ninho polvilhado por cima e 1 fatia de morango por pedaço",
-       "preco": null,
+       "preco": 64.9,
        "foto": null
       },
       {
        "nome": "Brigadeiro",
        "desc": "Chocolate e cereja",
-       "preco": null,
+       "preco": 54.9,
        "foto": null
       },
       {
        "nome": "Confete",
        "desc": "Chocolate e confete",
-       "preco": null,
+       "preco": 56.9,
        "foto": null
       },
       {
        "nome": "Nutella",
        "desc": "Nutella e castanha de caju por cima",
-       "preco": null,
+       "preco": 66.9,
        "foto": "nutella"
       },
       {
        "nome": "Açaí",
        "desc": "Nutella com 1 bola de açaí por pedaço, castanha de caju, leite Ninho polvilhado por cima e morango",
-       "preco": null,
+       "preco": 64.9,
        "foto": null
       }
      ]
@@ -443,31 +466,31 @@ window.N1 = {
       {
        "nome": "Filé à Parmegiana",
        "desc": "Com purê e arroz",
-       "preco": null,
+       "preco": 49.9,
        "foto": "parmegiana"
       },
       {
        "nome": "Filé ao Molho Madeira",
        "desc": "Com purê e arroz",
-       "preco": null,
+       "preco": 47.9,
        "foto": null
       },
       {
        "nome": "Filé Grelhado",
        "desc": "Com legumes e arroz",
-       "preco": null,
+       "preco": 42.9,
        "foto": null
       },
       {
        "nome": "Filé Grelhado",
        "desc": "Com fritas",
-       "preco": null,
+       "preco": 42.9,
        "foto": null
       },
       {
        "nome": "Filé Barretos Grelhado",
        "desc": "Com presunto, palmito, batata cozida, ervilhas, ovo e bacon, com arroz",
-       "preco": null,
+       "preco": 52.9,
        "foto": "barretos"
       }
      ]
@@ -485,31 +508,31 @@ window.N1 = {
       {
        "nome": "Filé de Frango à Hollywood",
        "desc": "À milanesa, enrolado com queijo e presunto, legumes, frutas, purê e catupiry",
-       "preco": null,
+       "preco": 64.9,
        "foto": null
       },
       {
        "nome": "Filé de Frango à Carioca",
        "desc": "À milanesa com molho de tomate coberto com queijo, presunto, palmito, purê e banana à milanesa",
-       "preco": null,
+       "preco": 62.9,
        "foto": null
       },
       {
        "nome": "Supremo de Frango",
        "desc": "À milanesa com legumes, suflê de milho e purê",
-       "preco": null,
+       "preco": 66.9,
        "foto": null
       },
       {
        "nome": "Frango à Sidnei",
        "desc": "À milanesa com legumes, creme de leite, purê e fritas",
-       "preco": null,
+       "preco": 66.9,
        "foto": null
       },
       {
        "nome": "Filé de Frango Grelhado com Bacon",
        "desc": "",
-       "preco": null,
+       "preco": 59.9,
        "foto": null
       }
      ]
@@ -520,103 +543,103 @@ window.N1 = {
       {
        "nome": "Filé à Inglesa",
        "desc": "Filé alto, mal passado, com alho e óleo, batata sauté e arroz com ervilha",
-       "preco": null,
+       "preco": 99.9,
        "foto": null
       },
       {
        "nome": "Filé à Moda da Casa",
        "desc": "À milanesa com molho de tomate, presunto, ervilha, queijo, legumes, banana à milanesa, purê e fritas",
-       "preco": null,
+       "preco": 96.9,
        "foto": null
       },
       {
        "nome": "Filé à Carioca",
        "desc": "À milanesa com molho, queijo, palmito, presunto, ervilha, banana e purê",
-       "preco": null,
+       "preco": 99.9,
        "foto": null
       },
       {
        "nome": "Filé à Barretos",
        "desc": "Grelhado com presunto, palmito, batata cozida, ervilha, ovo e bacon",
-       "preco": null,
+       "preco": 104.9,
        "foto": "barretos"
       },
       {
        "nome": "Filé ao Molho Madeira",
        "desc": "Grelhado com molho madeira com champignon e purê",
-       "preco": null,
+       "preco": 99.9,
        "foto": null
       },
       {
        "nome": "Filé à Cubana",
        "desc": "À milanesa com legumes, ovo, fritas, figo e pêssego",
-       "preco": null,
+       "preco": 104.9,
        "foto": null
       },
       {
        "nome": "Filé com Palmito",
        "desc": "Grelhado com palmito na manteiga",
-       "preco": null,
+       "preco": 99.9,
        "foto": null
       },
       {
        "nome": "Filé com Brócolis",
        "desc": "Grelhado com brócolis e alho",
-       "preco": null,
+       "preco": 96.9,
        "foto": null
       },
       {
        "nome": "Filé à Hollywood",
        "desc": "À milanesa, enrolado com presunto e queijo, legumes, frutas, catupiry e purê",
-       "preco": null,
+       "preco": 102.9,
        "foto": null
       },
       {
        "nome": "Filé à Rio Grande",
        "desc": "Grelhado com fritas, farofa e banana à milanesa",
-       "preco": null,
+       "preco": 104.9,
        "foto": null
       },
       {
        "nome": "Filé com Fritas",
        "desc": "Grelhado",
-       "preco": null,
+       "preco": 92.9,
        "foto": null
       },
       {
        "nome": "Filé Medalhão",
        "desc": "Filé enrolado com bacon, molho madeira, champignon e purê",
-       "preco": null,
+       "preco": 106.9,
        "foto": null
       },
       {
        "nome": "Filé à Cavalo Acebolado",
        "desc": "Grelhado com ovo e cebola",
-       "preco": null,
+       "preco": 98.9,
        "foto": null
       },
       {
        "nome": "Filé à Parmegiana",
        "desc": "À milanesa com queijo, molho de tomate e purê",
-       "preco": null,
+       "preco": 104.9,
        "foto": "parmegiana"
       },
       {
        "nome": "À Milanesa",
        "desc": "À milanesa com fritas",
-       "preco": null,
+       "preco": 92.9,
        "foto": null
       },
       {
        "nome": "Filé Alho e Óleo",
        "desc": "Grelhado",
-       "preco": null,
+       "preco": 94.9,
        "foto": null
       },
       {
        "nome": "Strogonoff c/ Fritas",
        "desc": "Pedaços de filé ao molho e champignon, acompanhado de fritas",
-       "preco": null,
+       "preco": 92.9,
        "foto": null
       }
      ]
@@ -634,19 +657,19 @@ window.N1 = {
       {
        "nome": "Galinhada",
        "desc": "Frango na junta ao molho, com ervilha, arroz e palmito",
-       "preco": null,
+       "preco": 69.9,
        "foto": null
       },
       {
        "nome": "Strogonoff de Frango",
        "desc": "Arroz ao molho de tomate com frango em cubos",
-       "preco": null,
+       "preco": 64.9,
        "foto": null
       },
       {
        "nome": "Canja de Frango",
        "desc": "Com frango desfiado e arroz",
-       "preco": null,
+       "preco": 34.9,
        "foto": null
       }
      ]
@@ -657,31 +680,31 @@ window.N1 = {
       {
        "nome": "Espaguete Parisiense",
        "desc": "Frango, ervilha, presunto, palmito e mussarela",
-       "preco": null,
+       "preco": 59.9,
        "foto": null
       },
       {
        "nome": "Espaguete Alho e Óleo",
        "desc": "Com molho de tomate e carne moída",
-       "preco": null,
+       "preco": 44.9,
        "foto": null
       },
       {
        "nome": "Espaguete Bolonhesa",
        "desc": "",
-       "preco": null,
+       "preco": 49.9,
        "foto": null
       },
       {
        "nome": "Lasanha ao Molho Branco",
        "desc": "Com presunto",
-       "preco": null,
+       "preco": 56.9,
        "foto": null
       },
       {
        "nome": "Lasanha à Bolonhesa",
        "desc": "Com molho de tomate e carne moída",
-       "preco": null,
+       "preco": 56.9,
        "foto": null
       }
      ]
@@ -692,19 +715,19 @@ window.N1 = {
       {
        "nome": "Completa",
        "desc": "Palmito, alface, tomate, legumes, presunto, cebola, azeitonas e queijo",
-       "preco": null,
+       "preco": 39.9,
        "foto": null
       },
       {
        "nome": "Palmito e Azeitona",
        "desc": "",
-       "preco": null,
+       "preco": 34.9,
        "foto": null
       },
       {
        "nome": "Alface, Tomate, Cebola e Azeitona",
        "desc": "",
-       "preco": null,
+       "preco": 26.9,
        "foto": null
       }
      ]
@@ -715,73 +738,73 @@ window.N1 = {
       {
        "nome": "Provolone à Doré",
        "desc": "",
-       "preco": null,
+       "preco": 49.9,
        "foto": null
       },
       {
        "nome": "Salame",
        "desc": "",
-       "preco": null,
+       "preco": 39.9,
        "foto": null
       },
       {
        "nome": "Calabresa Acebolada",
        "desc": "",
-       "preco": null,
+       "preco": 42.9,
        "foto": null
       },
       {
        "nome": "Filé Aperitivo Acebolado",
        "desc": "",
-       "preco": null,
+       "preco": 79.9,
        "foto": null
       },
       {
        "nome": "Frango a Passarinho c/ Bacon e Polenta Frita",
        "desc": "",
-       "preco": null,
+       "preco": 64.9,
        "foto": "porcoes"
       },
       {
        "nome": "Fritas",
        "desc": "",
-       "preco": null,
+       "preco": 32.9,
        "foto": null
       },
       {
        "nome": "Arroz Branco",
        "desc": "",
-       "preco": null,
+       "preco": 14.9,
        "foto": null
       },
       {
        "nome": "Arroz com Milho",
        "desc": "",
-       "preco": null,
+       "preco": 18.9,
        "foto": null
       },
       {
        "nome": "Arroz à Grega",
        "desc": "",
-       "preco": null,
+       "preco": 22.9,
        "foto": null
       },
       {
        "nome": "Torrada com Provolone e Alho",
        "desc": "",
-       "preco": null,
+       "preco": 36.9,
        "foto": null
       },
       {
        "nome": "Carne de Sol",
        "desc": "Com torradas na manteiga",
-       "preco": null,
+       "preco": 84.9,
        "foto": null
       },
       {
        "nome": "Carpaccio",
        "desc": "Fatias finas de carne, com molho de mostarda, alcaparra e parmesão",
-       "preco": null,
+       "preco": 54.9,
        "foto": null
       }
      ]
@@ -792,67 +815,67 @@ window.N1 = {
       {
        "nome": "Americano no Pão",
        "desc": "",
-       "preco": null,
+       "preco": 22.9,
        "foto": null
       },
       {
        "nome": "Americano no Prato",
        "desc": "",
-       "preco": null,
+       "preco": 26.9,
        "foto": null
       },
       {
        "nome": "Marta Rocha",
        "desc": "",
-       "preco": null,
+       "preco": 27.9,
        "foto": null
       },
       {
        "nome": "Cheese Salada",
        "desc": "",
-       "preco": null,
+       "preco": 26.9,
        "foto": null
       },
       {
        "nome": "Cheese Bacon",
        "desc": "",
-       "preco": null,
+       "preco": 29.9,
        "foto": null
       },
       {
        "nome": "Cheese Bacon Salada",
        "desc": "",
-       "preco": null,
+       "preco": 31.9,
        "foto": null
       },
       {
        "nome": "Cheese Burguer",
        "desc": "",
-       "preco": null,
+       "preco": 24.9,
        "foto": null
       },
       {
        "nome": "Cheese Frango",
        "desc": "",
-       "preco": null,
+       "preco": 27.9,
        "foto": null
       },
       {
        "nome": "Cheese Frango Salada com Milho",
        "desc": "",
-       "preco": null,
+       "preco": 31.9,
        "foto": null
       },
       {
        "nome": "Cheese Tudo",
        "desc": "",
-       "preco": null,
+       "preco": 36.9,
        "foto": null
       },
       {
        "nome": "Cheese Frango Tudo",
        "desc": "",
-       "preco": null,
+       "preco": 36.9,
        "foto": null
       }
      ]
@@ -870,25 +893,25 @@ window.N1 = {
       {
        "nome": "Sorvete com Figo e Creme de Leite",
        "desc": "",
-       "preco": null,
+       "preco": 22.9,
        "foto": null
       },
       {
        "nome": "Sorvete com Abacaxi e Creme de Leite",
        "desc": "",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Sorvete com Pêssego e Creme de Leite",
        "desc": "",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Café Expresso",
        "desc": "",
-       "preco": null,
+       "preco": 6.9,
        "foto": null
       }
      ]
@@ -899,43 +922,43 @@ window.N1 = {
       {
        "nome": "Taça Simples",
        "desc": "",
-       "preco": null,
+       "preco": 16.9,
        "foto": null
       },
       {
        "nome": "½ Taça Simples",
        "desc": "",
-       "preco": null,
+       "preco": 10.9,
        "foto": null
       },
       {
        "nome": "Colegial",
        "desc": "",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Sundae",
        "desc": "",
-       "preco": null,
+       "preco": 21.9,
        "foto": null
       },
       {
        "nome": "Banana Split",
        "desc": "",
-       "preco": null,
+       "preco": 26.9,
        "foto": null
       },
       {
        "nome": "Milk Shake",
        "desc": "",
-       "preco": null,
+       "preco": 22.9,
        "foto": null
       },
       {
        "nome": "Vaca Preta",
        "desc": "",
-       "preco": null,
+       "preco": 18.9,
        "foto": null
       }
      ]
@@ -953,31 +976,31 @@ window.N1 = {
       {
        "nome": "Chopp",
        "desc": "250 ml",
-       "preco": null,
+       "preco": 11.9,
        "foto": null
       },
       {
        "nome": "Cervejas",
        "desc": "Brahma, Skol e Antarctica Original, Stella Artois e Heineken",
-       "preco": null,
+       "preco": 14.9,
        "foto": null
       },
       {
        "nome": "Império",
        "desc": "",
-       "preco": null,
+       "preco": 13.9,
        "foto": null
       },
       {
        "nome": "Brahma Zero",
        "desc": "Lata",
-       "preco": null,
+       "preco": 8.9,
        "foto": null
       },
       {
        "nome": "Malzbier",
        "desc": "Long neck",
-       "preco": null,
+       "preco": 10.9,
        "foto": null
       }
      ]
@@ -988,43 +1011,43 @@ window.N1 = {
       {
        "nome": "Água Mineral",
        "desc": "",
-       "preco": null,
+       "preco": 5.9,
        "foto": null
       },
       {
        "nome": "Refrigerantes",
        "desc": "290 ml",
-       "preco": null,
+       "preco": 7.9,
        "foto": null
       },
       {
        "nome": "Refrigerante",
        "desc": "Lata",
-       "preco": null,
+       "preco": 7.5,
        "foto": null
       },
       {
        "nome": "Sucos",
        "desc": "Laranja, abacaxi, caju, goiaba, limão, acerola, maracujá e morango · 250 ml",
-       "preco": null,
+       "preco": 11.9,
        "foto": null
       },
       {
        "nome": "Sucos com Leite",
        "desc": "",
-       "preco": null,
+       "preco": 13.9,
        "foto": null
       },
       {
        "nome": "H2O e Limoneto",
        "desc": "",
-       "preco": null,
+       "preco": 9.9,
        "foto": null
       },
       {
        "nome": "Red Bull",
        "desc": "",
-       "preco": null,
+       "preco": 16.9,
        "foto": null
       }
      ]
@@ -1035,121 +1058,121 @@ window.N1 = {
       {
        "nome": "Caipirinha de Pinga",
        "desc": "25 ml",
-       "preco": null,
+       "preco": 16.9,
        "foto": null
       },
       {
        "nome": "Caipirinha de Vodka",
        "desc": "250 ml",
-       "preco": null,
+       "preco": 22.9,
        "foto": null
       },
       {
        "nome": "Campari",
        "desc": "",
-       "preco": null,
+       "preco": 14.9,
        "foto": null
       },
       {
        "nome": "Martini",
        "desc": "",
-       "preco": null,
+       "preco": 14.9,
        "foto": null
       },
       {
        "nome": "Menta",
        "desc": "",
-       "preco": null,
+       "preco": 9.9,
        "foto": null
       },
       {
        "nome": "Vodka Orloff ou Smirnoff",
        "desc": "",
-       "preco": null,
+       "preco": 14.9,
        "foto": null
       },
       {
        "nome": "Cuba Libre",
        "desc": "",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Hi-Fi",
        "desc": "",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Gin Seagers",
        "desc": "",
-       "preco": null,
+       "preco": 15.9,
        "foto": null
       },
       {
        "nome": "Gin Tônica",
        "desc": "",
-       "preco": null,
+       "preco": 26.9,
        "foto": null
       },
       {
        "nome": "Conhaque Presidente ou Dreher",
        "desc": "",
-       "preco": null,
+       "preco": 8.9,
        "foto": null
       },
       {
        "nome": "Conhaque Domecq",
        "desc": "",
-       "preco": null,
+       "preco": 12.9,
        "foto": null
       },
       {
        "nome": "Tequila José Cuervo",
        "desc": "",
-       "preco": null,
+       "preco": 18.9,
        "foto": null
       },
       {
        "nome": "Steinhäger",
        "desc": "",
-       "preco": null,
+       "preco": 9.9,
        "foto": null
       },
       {
        "nome": "Smirnoff Ice",
        "desc": "",
-       "preco": null,
+       "preco": 14.9,
        "foto": null
       },
       {
        "nome": "Whisky White Horse (Cavalo Branco)",
        "desc": "",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Whisky Chivas, Black Label ou Old Parr",
        "desc": "",
-       "preco": null,
+       "preco": 34.9,
        "foto": null
       },
       {
        "nome": "Whisky Red",
        "desc": "",
-       "preco": null,
+       "preco": 24.9,
        "foto": null
       },
       {
        "nome": "Licor de Amarula",
        "desc": "",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Licor Cointreau",
        "desc": "",
-       "preco": null,
+       "preco": 24.9,
        "foto": null
       }
      ]
@@ -1160,55 +1183,55 @@ window.N1 = {
       {
        "nome": "Jarra",
        "desc": "600 ml",
-       "preco": null,
+       "preco": 39.9,
        "foto": null
       },
       {
        "nome": "Taça",
        "desc": "250 ml",
-       "preco": null,
+       "preco": 19.9,
        "foto": null
       },
       {
        "nome": "Classic Tinto Suave",
        "desc": "750 ml",
-       "preco": null,
+       "preco": 49.9,
        "foto": null
       },
       {
        "nome": "St. James Tinto Suave",
        "desc": "750 ml",
-       "preco": null,
+       "preco": 54.9,
        "foto": null
       },
       {
        "nome": "Santa Helena",
        "desc": "Chile · Tinto seco · 750 ml",
-       "preco": null,
+       "preco": 79.9,
        "foto": null
       },
       {
        "nome": "Cella Itália",
        "desc": "Branco e tinto · 750 ml",
-       "preco": null,
+       "preco": 69.9,
        "foto": null
       },
       {
        "nome": "Miolo",
        "desc": "Tinto seco · 750 ml",
-       "preco": null,
+       "preco": 99.9,
        "foto": null
       },
       {
        "nome": "Casillero del Diablo",
        "desc": "750 ml",
-       "preco": null,
+       "preco": 119.9,
        "foto": null
       },
       {
        "nome": "Concha y Toro",
        "desc": "Tinto · 750 ml",
-       "preco": null,
+       "preco": 89.9,
        "foto": null
       }
      ]
@@ -1226,19 +1249,19 @@ window.N1 = {
       {
        "nome": "Batidas Cremosas",
        "desc": "Sorvete, leite condensado com champagne ou vodka",
-       "preco": null,
+       "preco": 24.9,
        "foto": "drink-1"
       },
       {
        "nome": "Nº 1",
        "desc": "Vodka ou Martini, sorvete de morango e creme de leite",
-       "preco": null,
+       "preco": 26.9,
        "foto": "drink-3"
       },
       {
        "nome": "Nº 1",
        "desc": "Vodka ou champagne, licor de cacau, canela em pó e creme de leite",
-       "preco": null,
+       "preco": 26.9,
        "foto": "drink-2"
       }
      ]

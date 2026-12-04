@@ -132,6 +132,9 @@ a.fx:hover b{color:var(--gold2)}
 .rod-big span{color:rgba(255,255,255,.5);font-weight:500}
 .rod-txt p{color:rgba(255,255,255,.82)}
 .rod-txt .btn{margin-top:26px}
+.demo-aviso{display:inline-block;margin-top:10px;font-size:13px!important;font-weight:600;color:#8a5a12!important;background:#f7ead0;padding:4px 10px;border-radius:999px}
+.promo .demo-aviso{margin:-8px 0 16px}
+.rodizio .demo-aviso{display:table;background:rgba(226,196,135,.15);color:var(--gold2)!important;margin-top:6px}
 .rod-preco{font:700 22px var(--slab);color:#fff;margin-top:14px}
 .rod-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:28px}
 .rod-lists h3{color:var(--gold2);font-size:17px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid rgba(201,164,92,.35)}
