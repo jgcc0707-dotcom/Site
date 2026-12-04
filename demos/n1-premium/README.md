@@ -13,4 +13,4 @@ Fotos e o vídeo da abertura de banco de imagens aparecem com o selo "ilustrativ
 `preview.html` é a versão usada na pré-visualização no Claude.
 
 ## Vídeos de mussarela e pepperoni
-`video/mussarela.mp4` e `video/pepperoni.mp4` são clipes do Mixkit (Mixkit Stock Video Free License, uso comercial gratuito): 42478, 44001 e 44002. Aparecem no site como "Vídeo ilustrativo".
+`video/mussarela.mp4`, `video/pepperoni.mp4` e `video/cinema-pepperoni.mp4` são clipes do Mixkit (Mixkit Stock Video Free License, uso comercial gratuito): 42478, 44001, 44002 e 44006. Aparecem no site como "Vídeo ilustrativo".

@@ -197,14 +197,20 @@ $('#pedidoForm').addEventListener('submit', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sheet').hidden) fecharSheet(); if (!$('#drawer').hidden) menu(false); } });
 renderBag();
 
-/* ---------- item da pizza 3D ---------- */
-const p3dItem = $('#p3dItem');
-const mostrar3d = id => {
-  const it = itens.find(i => i.catId === 'pizzas' && norm(i.nome) === id);
-  if (!it || !p3dItem) return;
-  p3dItem.innerHTML = `<h3>${esc(it.nome)}</h3><p>${esc(it.desc)}</p><div class="ft">${preco(it)}${botoes(it)}</div>`;
-};
-mostrar3d('pepperoni');
+/* ---------- vídeo de cinema (pepperoni) ---------- */
+{
+  const box = $('#cineItem'), v = $('#cineVideo'), bt = $('#cinePlay'), it = itens.find(i => i.catId === 'pizzas' && norm(i.nome) === 'pepperoni');
+  if (box && it) box.innerHTML = `<div><h3>${esc(it.nome)}</h3><p>${esc(it.desc)}</p></div><div class="ft">${preco(it)}${botoes(it)}</div>`;
+  if (v && 'IntersectionObserver' in window) {
+    let pausado = false;
+    const tocar = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !pausado) tocar(); else v.pause(); }), { threshold: .2 }).observe(v);
+    bt.addEventListener('click', () => { pausado = !pausado; pausado ? v.pause() : tocar(); bt.classList.toggle('parado', pausado); bt.setAttribute('aria-label', pausado ? 'Reproduzir vídeo' : 'Pausar vídeo'); });
+    const sec = $('#cinema'), vw = $('.cine-v');
+    const par = () => { const r = sec.getBoundingClientRect(), k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; vw.style.transform = `translate3d(0,${(k * -60).toFixed(1)}px,0) scale(1.12)`; };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', par, { passive: true }); par(); }
+  } else if (v) v.autoplay = true;
+}
 
 /* ---------- vídeos de mussarela e pepperoni ---------- */
 $$('.vd').forEach(card => {
@@ -214,7 +220,6 @@ $$('.vd').forEach(card => {
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .25 }).observe(card);
   else v.autoplay = true;
 });
-addEventListener('n1:sabor3d', e => mostrar3d(e.detail));
 
 /* ---------- topo, menu móvel, scroll ---------- */
 const top = $('#top'), burger = $('#burger'), drawer = $('#drawer');

@@ -74,24 +74,19 @@
   <div class="faixa-in" id="faixaIn"></div>
 </section>
 
-<section class="p3d" id="pizza3d" aria-label="Pizza em 3D">
-  <div class="p3d-sticky">
-    <canvas id="p3dCanvas" aria-label="Pizza em 3D: arraste para girar" role="img"></canvas>
-    <img class="p3d-alt" src="img/pizza-3.webp" alt="Pizza fatiada sobre tábua de madeira" loading="lazy">
-    <div class="p3d-ui">
-      <div class="p3d-txt">
-        <h2>Direto do forno para a tábua</h2>
-        <p class="p3d-sub">Massa fina, borda assada e queijo que puxa. Arraste para girar e role a página para servir uma fatia.</p>
-        <div class="p3d-sab" role="group" aria-label="Sabor">
-          <button type="button" data-sabor="pepperoni" aria-pressed="true">Pepperoni</button>
-          <button type="button" data-sabor="marguerita" aria-pressed="false">Marguerita</button>
-        </div>
-        <div class="p3d-item" id="p3dItem"></div>
-      </div>
-    </div>
-    <div class="p3d-dica" aria-hidden="true"><span></span>Role para servir</div>
-    <span class="tag">Modelo 3D ilustrativo</span>
+<section class="cine" id="cinema" aria-label="Pizza de pepperoni em vídeo">
+  <div class="cine-v">
+    <video id="cineVideo" muted loop playsinline preload="metadata" poster="img/poster-cinema.jpg" aria-label="Pizza de pepperoni com queijo derretido servida na mesa"><source src="video/cinema-pepperoni.mp4" type="video/mp4"></video>
   </div>
+  <div class="cine-in">
+    <div class="cine-txt rv">
+      <h2>Direto do forno para a mesa</h2>
+      <p class="cine-sub">Massa fina, borda assada e queijo derretendo. É assim que a pizza chega até você.</p>
+      <div class="cine-item" id="cineItem"></div>
+    </div>
+  </div>
+  <button class="cine-play" id="cinePlay" type="button" aria-label="Pausar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+  <span class="tag">Vídeo ilustrativo</span>
 </section>
 
 <section class="band videos" id="videos" aria-label="Mussarela e pepperoni em vídeo">
@@ -269,6 +264,4 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="vendor/three.min.js"></script>
-<script src="vendor/RoomEnvironment.js"></script>
 <script src="fx3d.js"></script>
-<script src="pizza3d.js"></script>
