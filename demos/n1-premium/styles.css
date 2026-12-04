@@ -142,6 +142,24 @@ a.fx:hover b{color:var(--gold2)}
 @keyframes roda{60%{transform:translateY(10px);opacity:0}100%{opacity:0}}
 .p3d .tag{right:var(--gutR);bottom:22px;z-index:3}
 
+/* vídeos mussarela e pepperoni */
+.videos{background:#0c1309;color:#fff}
+.videos h2{color:#fff}
+.videos .head p{color:rgba(255,255,255,.7)}
+.vd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.vd{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#000;isolation:isolate}
+.vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vd:hover video{transform:scale(1.04)}
+.vd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(8,12,6,.92));pointer-events:none}
+.vd .tag{top:14px;right:14px;bottom:auto;z-index:2}
+.vd-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px}
+.vd-info h3{font-size:clamp(26px,2.6vw,34px);color:#fff}
+.vd-info p{color:rgba(255,255,255,.8);margin-top:6px;max-width:40ch}
+.vd-info .ft{display:flex;align-items:center;gap:10px;margin-top:16px}
+.vd-info .price{color:var(--gold2);font-size:22px}
+.vd-info .add{background:var(--gold);color:var(--g9)}
+.vd-info .add:hover{background:var(--gold2)}
+
 /* carrossel 3D */
 .anel-wrap{position:relative;margin-top:clamp(48px,6vw,80px)}
 .anel-t{text-align:center;font:700 clamp(20px,2.2vw,26px) var(--slab);color:var(--gold2);margin-bottom:6px}
@@ -358,7 +376,8 @@ a.fx:hover b{color:var(--gold2)}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
-  .rod-grid,.casa-grid,.onde-grid{grid-template-columns:minmax(0,1fr)}
+  .rod-grid,.casa-grid,.onde-grid,.vd-grid{grid-template-columns:minmax(0,1fr)}
+  .vd{aspect-ratio:4/4.4}
   .list{grid-template-columns:minmax(0,1fr)}
   .casa-foto{aspect-ratio:16/10}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}

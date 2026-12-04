@@ -11,3 +11,6 @@ Site estático (HTML, CSS e JS puros). Abra `index.html` ou publique a pasta em 
 Campos vazios ficam escondidos no site e aparecem assim que são preenchidos.
 Fotos e o vídeo da abertura de banco de imagens aparecem com o selo "ilustrativo".
 `preview.html` é a versão usada na pré-visualização no Claude.
+
+## Vídeos de mussarela e pepperoni
+`video/mussarela.mp4` e `video/pepperoni.mp4` são clipes do Mixkit (Mixkit Stock Video Free License, uso comercial gratuito): 42478, 44001 e 44002. Aparecem no site como "Vídeo ilustrativo".

@@ -205,6 +205,15 @@ const mostrar3d = id => {
   p3dItem.innerHTML = `<h3>${esc(it.nome)}</h3><p>${esc(it.desc)}</p><div class="ft">${preco(it)}${botoes(it)}</div>`;
 };
 mostrar3d('pepperoni');
+
+/* ---------- vídeos de mussarela e pepperoni ---------- */
+$$('.vd').forEach(card => {
+  const it = itens.find(i => i.catId === 'pizzas' && norm(i.nome) === card.dataset.item);
+  if (it) card.querySelector('.vd-info').innerHTML = `<h3>${esc(it.nome)}</h3><p>${esc(it.desc)}</p><div class="ft">${preco(it)}${botoes(it)}</div>`;
+  const v = card.querySelector('video');
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .25 }).observe(card);
+  else v.autoplay = true;
+});
 addEventListener('n1:sabor3d', e => mostrar3d(e.detail));
 
 /* ---------- topo, menu móvel, scroll ---------- */
