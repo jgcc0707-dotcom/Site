@@ -1,225 +1,365 @@
-import { ArrowRight, ChevronLeft, ChevronRight, Clock, Cookie, Croissant, IceCreamCone, Instagram, MapPin, Navigation, Plus, ShoppingBag, Smile, Store, Wallet } from 'lucide-react';
+import { ArrowRight, Clock, Coffee, Cookie, Instagram, MapPin, Navigation, Phone, ShoppingBag, Smile, Wifi } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { brand, mapsEmbed, mapsUrl, openNow } from '../lib/brand';
 import { asset, brl } from '../lib/format';
 import { useStore } from '../state/store';
-import { Tilt } from '../components/fx3d';
+import { Tilt, usePointer } from '../components/fx3d';
 
-/* Página inicial no modelo escuro de cafeteria: hero com texto + imagem, "sobre", carrossel de favoritos,
-   faixa de vantagens e visita. Preços e produtos vêm do cardápio (painel). */
+/* Página inicial em "capítulos" que reagem à rolagem: abertura, vitrine de sabores, cinema, companhia, detalhes, visita e fechamento. */
 
-const hours = brand.hours.map(([d, h]) => `${d}, ${h}`).join(' · ');
-const caramel = 'text-[#E0A46E]';
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-const Script = ({ children }: { children: React.ReactNode }) => <p className={`font-script text-[1.35rem] leading-none sm:text-2xl ${caramel}`}>{children}</p>;
+/** Cookie em alta definição: recorte da foto original (≈1600–1900 px) e versão leve de 800 px; o navegador escolhe pela tela. */
+const ck = (name: string, sizes: string) => ({ src: asset(`img/${name}.webp`), srcSet: `${asset(`img/${name}-800.webp`)} 800w, ${asset(`img/${name}.webp`)} 1800w`, sizes, decoding: 'async' as const });
 
-/** Surge suavemente ao entrar na tela. */
-function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
+/** Progresso 0→1 de uma seção. 'sticky': enquanto a parte fixa percorre a seção; 'view': da entrada à saída da tela. */
+function useProgress<T extends HTMLElement>(mode: 'sticky' | 'view') {
+  const ref = useRef<T>(null);
+  const [p, setP] = useState(0);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setOn(true), io.disconnect()), { rootMargin: '0px 0px -8% 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const h = innerHeight;
+        setP(mode === 'sticky' ? clamp(-r.top / Math.max(1, r.height - h)) : clamp((h - r.top) / (h + r.height)));
+      });
+    };
+    on();
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('scroll', on);
+      removeEventListener('resize', on);
+    };
+  }, [mode]);
+  return [ref, p] as const;
+}
+
+/** Fotos em img/p/ são fotos reais da loja; as demais são ilustrativas. */
+const real = (src: string) => src.startsWith('img/p/');
+
+function Photo({ src, alt, className = '', style }: { src: string; alt: string; className?: string; style?: React.CSSProperties }) {
   return (
-    <div ref={ref} className={`transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${on ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
+    <figure className={`relative m-0 overflow-hidden ${className}`} style={style}>
+      <img src={asset(src)} alt={real(src) ? alt : `${alt} (imagem ilustrativa)`} loading="lazy" className="h-full w-full object-cover" />
+      {!real(src) && <span className="tag-ilus">Imagem ilustrativa</span>}
+    </figure>
   );
 }
+
+const Label = ({ children, light = false }: { children: React.ReactNode; light?: boolean }) => (
+  <p className={`text-[0.7rem] font-bold uppercase tracking-[0.34em] ${light ? 'text-laranja' : 'text-laranja-deep'}`}>{children}</p>
+);
 
 export default function Home() {
   return (
-    <div className="bg-[#120B08] text-creme">
-      <Hero />
-      <Sobre />
-      <Favoritos />
-      <Vantagens />
-      <Visite />
-    </div>
+    <>
+      <Abertura />
+      <Vitrine />
+      <Cinema />
+      <Companhia />
+      <Detalhes />
+      {/* ------------------------------------------------ VISITE (modelo: texto + 3 fotos) */}
+      <section id="contato" className="scroll-mt-24 bg-creme-2" aria-labelledby="vis-t">
+        <div className="mx-auto grid max-w-[1180px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h2 id="vis-t" className="h-sec">Venha nos visitar</h2>
+            <span className="mt-3 block h-px w-24 bg-laranja" />
+            <ul className="mt-6 space-y-4 text-sm">
+              <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-laranja" /><span><b className="block text-base">{brand.address}</b>{brand.district}</span></li>
+              <li className="flex gap-3"><Clock className="mt-0.5 h-5 w-5 shrink-0 text-laranja" /><span>{brand.hours.map(([d, h]) => <span key={d} className="block"><b>{d}:</b> {h}</span>)}</span></li>
+              {brand.phone && <li className="flex gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-laranja" /><span className="font-semibold">{brand.phone}</span></li>}
+              <li className="flex gap-3"><Instagram className="mt-0.5 h-5 w-5 shrink-0 text-laranja" /><a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-laranja">{brand.instagram}</a></li>
+            </ul>
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-choco mt-7"><Navigation className="h-4 w-4" /> Abrir no Google Maps</a>
+          </div>
+          <div className="grid gap-3">
+            <div className="grid grid-cols-3 gap-3">
+              <Tilt className="rounded-2xl"><Photo src="img/ambiente-3.webp" alt="Ambiente da cafeteria" className="aspect-[3/4] rounded-2xl" /></Tilt>
+              <Tilt className="rounded-2xl"><Photo src="img/cappuccino.webp" alt="Cappuccino" className="aspect-[3/4] rounded-2xl" /></Tilt>
+              <Tilt className="rounded-2xl"><Photo src="img/balcao.webp" alt="Balcão" className="aspect-[3/4] rounded-2xl" /></Tilt>
+            </div>
+            <div className="relative h-72 overflow-hidden rounded-2xl border border-linha bg-creme">
+              <iframe title={`Mapa: ${brand.name}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Fechamento />
+    </>
   );
 }
 
-/* ================================================================ HERO */
-function Hero() {
+/* ================================================================ 1. ABERTURA — vídeo + tipografia gigante */
+function Abertura() {
+  const [ref, p] = useProgress<HTMLElement>('view');
   const open = openNow();
+  const k = clamp((p - 0.5) * 2); // 0 no topo da página, 1 quando a abertura sai da tela
+  const m = usePointer();
   return (
-    <section className="relative overflow-hidden" aria-labelledby="hero-t">
-      <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-40" />
-      <div className="relative mx-auto grid min-h-[calc(100svh-72px)] max-w-[1180px] items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
-        <div className="relative z-10 order-2 text-center lg:order-1 lg:text-left">
-          <div className="animate-rise"><Script>Cookie. Café. Croissant.</Script></div>
-          <h1 id="hero-t" className="mt-4 animate-rise font-serif text-[clamp(2.4rem,5.6vw,4.4rem)] font-medium leading-[1.04] [animation-delay:100ms]">
-            Seu momento favorito tem sabor de <span className={caramel}>Mille&nbsp;Cuca.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-md animate-rise text-creme/65 [animation-delay:180ms] lg:mx-0">Cookies clássicos e recheados, croissants, gelatos e bebidas geladas em {brand.city}. Peça pelo site e retire na loja.</p>
-          <div className="mt-8 flex animate-rise flex-wrap justify-center gap-3 [animation-delay:250ms] lg:justify-start">
-            <Link to="/cardapio" className="btn-laranja h-12 px-7">Fazer meu pedido <ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/cardapio" className="btn h-12 border border-creme/30 px-7 text-creme transition hover:border-creme hover:bg-creme hover:text-choco">Conhecer o cardápio</Link>
-          </div>
-          <ul className="mt-10 flex animate-rise flex-wrap justify-center gap-x-7 gap-y-4 text-left text-[0.78rem] text-creme/70 [animation-delay:320ms] lg:justify-start">
-            {[[Clock, 'Aberto', 'todos os dias'], [ShoppingBag, 'Peça pelo', 'site'], [Store, 'Retire', 'na loja']].map(([I, a, b]) => {
-              const Icon = I as typeof Clock;
-              return (
-                <li key={a as string} className="flex items-center gap-2.5">
-                  <span className="grid h-9 w-9 place-items-center rounded-full border border-[#E0A46E]/40 text-[#E0A46E]"><Icon className="h-4 w-4" /></span>
-                  <span className="leading-tight">{a as string}<br />{b as string}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-6 inline-flex items-center gap-2 text-xs text-creme/55">
-            <span className={`h-2 w-2 rounded-full ${open ? 'bg-[#5BD08A]' : 'bg-creme/30'}`} /> {open ? 'Aberto agora' : 'Fechado agora'} · {hours}
+    <section ref={ref} className="relative -mt-[72px] flex min-h-[100svh] items-center overflow-hidden bg-[#120B08] text-white" aria-labelledby="hero-t">
+      <IntroVideo />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_45%,rgba(18,11,8,.35),rgba(18,11,8,.88))]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#120B08]" />
+
+      <div className="relative mx-auto w-full max-w-[1280px] px-4 pb-16 pt-28 text-center sm:px-6">
+        <div className="relative z-10 animate-rise"><Label light>Cafeteria · {brand.city}</Label></div>
+        <div className="relative mx-auto mt-2 select-none [perspective:1200px]" aria-hidden>
+          <div className="preserve-3d relative transition-transform duration-500 ease-out" style={{ transform: `rotateX(${-m.y * 7 + k * 28}deg) rotateY(${m.x * 11}deg) translateZ(${-k * 120}px)` }}>
+          <img
+            {...ck('ck-1', '(max-width: 640px) 70vw, 560px')}
+            alt=""
+            className="absolute left-1/2 top-1/2 w-[clamp(120px,33vw,420px)] drop-shadow-[0_30px_40px_rgba(0,0,0,.65)]"
+            style={{ transform: `translate(-50%, -50%) translate(8%, ${6 - k * 40}%) translateZ(-90px) scale(${1.12 + k * 0.15})` }}
+          />
+          <p className="text-3d relative z-10 font-display text-[clamp(7.5rem,31vw,27rem)] leading-[0.82] tracking-[0.01em] text-creme" style={{ transform: `translateY(${k * 60}px) translateZ(40px)` }}>
+            MILLE
           </p>
-        </div>
-        <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2">
-          <div className="relative aspect-square overflow-hidden rounded-full [mask-image:radial-gradient(closest-side,#000_70%,transparent)]">
-            <IntroVideo />
+          <p className="absolute bottom-[4%] right-[2%] z-10 font-script text-[clamp(1.3rem,3.4vw,2.6rem)] leading-tight text-laranja [text-shadow:0_2px_12px_rgba(0,0,0,.6)] sm:right-[6%]" style={{ transform: 'translateZ(120px)' }}>Muito mais<br />que cookie.</p>
           </div>
-          <span className="absolute bottom-6 right-6 rounded-full bg-black/50 px-2 py-0.5 text-[0.6rem] text-white/80">Vídeo ilustrativo</span>
         </div>
+        <h1 id="hero-t" className="mx-auto mt-6 max-w-2xl animate-rise font-serif text-[clamp(1.6rem,3.6vw,2.6rem)] font-medium leading-tight [animation-delay:150ms]">
+          Seu momento favorito tem sabor de Mille&nbsp;Cuca.
+        </h1>
+        <div className="mt-7 flex animate-rise flex-wrap justify-center gap-3 [animation-delay:250ms]">
+          <Link to="/cardapio" className="btn-laranja h-12 px-7">Fazer meu pedido</Link>
+          <Link to="/cardapio" className="btn h-12 border border-white/60 px-7 text-white transition hover:bg-white hover:text-choco">Conhecer nosso cardápio</Link>
+        </div>
+        <p className="mt-6 inline-flex items-center gap-2 text-xs text-white/70">
+          <span className={`h-2 w-2 rounded-full ${open ? 'bg-[#5BD08A]' : 'bg-white/40'}`} /> {open ? 'Aberto agora' : 'Fechado agora'} · {brand.hours.map(([d, h]) => `${d}, ${h}`).join(' · ')}
+        </p>
+        <a href="#sabores" className="mx-auto mt-10 flex w-fit flex-col items-center gap-2 text-[0.62rem] font-bold uppercase tracking-[0.3em] text-white/55 hover:text-white">
+          Role para descobrir <span className="block h-7 w-4 rounded-full border border-current p-1"><span className="block h-1.5 w-full animate-cue rounded-full bg-current" /></span>
+        </a>
       </div>
+      <span className="absolute bottom-3 right-3 z-10 rounded-full bg-black/45 px-2 py-0.5 text-[0.6rem] text-white/80">Vídeo e imagem ilustrativos</span>
     </section>
   );
 }
 
-/* ================================================================ SOBRE */
-function Sobre() {
-  const feats: [typeof Cookie, string][] = [
-    [Cookie, 'Cookies clássicos, recheados e vegano'],
-    [Croissant, 'Croissants franceses'],
-    [IceCreamCone, 'Gelato com cookie'],
-    [Smile, 'Espaço kids'],
-  ];
-  return (
-    <section id="sobre" className="scroll-mt-20 border-t border-white/5" aria-labelledby="sobre-t">
-      <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16">
-        <Reveal>
-          <figure className="relative m-0 overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
-            <img src={asset('img/hero-cookies.webp')} alt="Cookies (imagem ilustrativa)" loading="lazy" className="aspect-[4/3] w-full object-cover" />
-            <span className="tag-ilus">Imagem ilustrativa</span>
-          </figure>
-        </Reveal>
-        <Reveal delay={120}>
-          <Script>Sobre nós</Script>
-          <h2 id="sobre-t" className="mt-3 font-serif text-[clamp(2rem,4.2vw,3.2rem)] font-medium leading-tight">Muito mais que <span className={caramel}>cookie.</span></h2>
-          <p className="mt-5 max-w-md text-creme/65">Na Mille Cuca {brand.city} tem cookie, café, croissant e sanduíche — para aproveitar na loja, levar para casa ou pedir pelo site.</p>
-          <ul className="mt-6 space-y-3 text-sm text-creme/80">
-            {feats.map(([Icon, t]) => (
-              <li key={t} className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-full border border-[#E0A46E]/35 text-[#E0A46E]"><Icon className="h-4 w-4" /></span>{t}</li>
-            ))}
-          </ul>
-          <Link to="/cardapio" className="btn mt-8 h-11 bg-[#9C6B45] px-6 text-white transition hover:bg-[#B27D53]">Ver cardápio <ArrowRight className="h-4 w-4" /></Link>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
+/* ================================================================ 2. VITRINE — "Eu me rendo ao…" (troca de sabor com a rolagem) */
+const flavorIds = ['duolate', 'nutella', 'tri-choqui', 'doce-de-leite', 'pistache', 'limoeiro'];
+const cookieImg = ['ck-1', 'ck-2', 'ck-3'];
 
-/* ================================================================ FAVORITOS (carrossel) */
-const favIds = ['duolate', 'nutella', 'doce-de-leite', 'pistache', 'gelato-recheado', 'croissant-chocolat', 'iced-matcha-latte', 'caramelado'];
-
-function Favoritos() {
+function Vitrine() {
   const { menu, add, notify } = useStore();
-  const items = favIds.map((id) => menu?.products.find((p) => p.id === id && p.active)).filter((x): x is NonNullable<typeof x> => !!x);
-  const track = useRef<HTMLUListElement>(null);
-  const slide = (dir: number) => {
-    const el = track.current;
-    if (el) el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.8, 600), behavior: 'smooth' });
+  const items = flavorIds.map((id) => menu?.products.find((p) => p.id === id)).filter((x): x is NonNullable<typeof x> => !!x);
+  const n = Math.max(1, items.length);
+  const [ref, p] = useProgress<HTMLElement>('sticky');
+  const f = p * (n - 1);
+  const idx = Math.round(f);
+  const cur = items[idx];
+  const lim = typeof window !== 'undefined' && innerWidth < 640 ? 0.6 : 1.5; // no celular, só o cookie do meio
+  const m = usePointer();
+  const go = (k: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (k / (n - 1)) * (el.offsetHeight - innerHeight) + 2, behavior: 'smooth' });
   };
   return (
-    <section id="destaques" className="scroll-mt-20 border-t border-white/5 py-20" aria-labelledby="fav-t">
-      <div className="mx-auto max-w-[1180px] px-4 text-center sm:px-6">
-        <Script>Os favoritos</Script>
-        <h2 id="fav-t" className="mt-2 font-serif text-[clamp(2rem,4.2vw,3rem)] font-medium">Mais pedidos</h2>
-        <span aria-hidden className="mx-auto mt-4 flex w-40 items-center gap-2 text-[#E0A46E]/60"><span className="h-px flex-1 bg-current" /><Cookie className="h-3.5 w-3.5" /><span className="h-px flex-1 bg-current" /></span>
-      </div>
-      <div className="relative mx-auto mt-10 max-w-[1240px] px-4 sm:px-12">
-        <button type="button" onClick={() => slide(-1)} aria-label="Anteriores" className="absolute left-1 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#120B08]/80 text-creme hover:border-[#E0A46E] sm:grid"><ChevronLeft className="h-5 w-5" /></button>
-        <button type="button" onClick={() => slide(1)} aria-label="Próximos" className="absolute right-1 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#120B08]/80 text-creme hover:border-[#E0A46E] sm:grid"><ChevronRight className="h-5 w-5" /></button>
-        <ul ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {items.map((p) => {
-            const ok = p.available && p.price != null;
+    <section id="sabores" ref={ref} className="paper relative scroll-mt-0 bg-creme" style={{ height: `${100 + (n - 1) * 55}vh` }} aria-labelledby="vit-t">
+      <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-6 pt-20">
+        <Label>Nossos cookies</Label>
+        <h2 id="vit-t" className="text-3d-choco mt-2 text-center font-display text-[clamp(2.6rem,7.4vw,6rem)] leading-[0.95] text-choco">
+          Eu me rendo ao{' '}
+          {cur && <span key={cur.id} className="text-3d-laranja inline-block animate-swap text-laranja">{cur.name}</span>}
+        </h2>
+
+        <div className="preserve-3d relative mt-2 h-[min(56vw,360px)] w-full max-w-[1100px] [perspective:1100px]" style={{ transform: `rotateX(${-m.y * 6}deg) rotateY(${m.x * 8}deg)`, transition: 'transform .5s ease-out' }}>
+          <span aria-hidden className="absolute left-1/2 top-[86%] h-8 w-[min(44vw,300px)] -translate-x-1/2 rounded-[50%] bg-choco/25 blur-xl" />
+          {items.map((it, k) => {
+            const o = k - f;
+            const a = Math.abs(o);
             return (
-              <li key={p.id} className="w-[72%] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">
-                <Tilt className="h-full rounded-2xl" max={6}>
-                  <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1C130F] p-3 text-left">
-                    <div className="relative aspect-square overflow-hidden rounded-xl bg-white">
-                      {p.image_url && <img src={asset(p.image_url)} alt={p.name} loading="lazy" className="h-full w-full object-cover" />}
-                      {p.badge && <span className="absolute left-2 top-2 rounded-full bg-laranja px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.06em] text-white">{p.badge}</span>}
-                    </div>
-                    <h3 className="mt-3 font-serif text-lg font-semibold leading-snug">{p.name}</h3>
-                    <p className="mt-1 line-clamp-2 text-[0.8rem] leading-snug text-creme/55">{p.description}</p>
-                    <div className="mt-auto flex items-center justify-between pt-4">
-                      <span className="font-bold">{p.price == null ? 'Preço a confirmar' : brl(p.price)}</span>
-                      <button type="button" disabled={!ok} onClick={() => (add(p.id), notify(`${p.name} no carrinho`))} aria-label={`Adicionar ${p.name} ao pedido`} className="grid h-9 w-9 place-items-center rounded-lg border border-[#E0A46E]/50 text-[#E0A46E] transition hover:bg-[#E0A46E] hover:text-[#120B08] disabled:opacity-40">
-                        <Plus className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </article>
-                </Tilt>
-              </li>
+              <img
+                key={it.id}
+                {...ck(cookieImg[k % cookieImg.length], '(max-width: 640px) 50vw, 330px')}
+                alt={a < 0.5 ? `${it.name} (imagem ilustrativa)` : ''}
+                aria-hidden={a >= 0.5}
+                onClick={() => go(k)}
+                className="absolute left-1/2 top-1/2 w-[min(50vw,330px)] cursor-pointer drop-shadow-[0_26px_30px_rgba(75,46,33,.35)] will-change-transform"
+                style={{
+                  transform: `translate(-50%,-50%) translateX(${o * 150}%) translateZ(${-a * 220 + (a < 0.5 ? 50 : 0)}px) rotateY(${-Math.max(-1, Math.min(1, o)) * 24}deg)`,
+                  opacity: a > lim ? 0 : 1,
+                  pointerEvents: a > lim ? 'none' : 'auto',
+                  transition: 'opacity .3s',
+                  zIndex: 10 - Math.round(a),
+                }}
+              />
             );
           })}
-        </ul>
+        </div>
+
+        {cur && (
+          <div key={cur.id} className="relative z-20 mt-1 max-w-md animate-swap text-center">
+            <p className="text-sm text-choco-2">{cur.description}</p>
+            <div className="mt-3 flex items-center justify-center gap-3">
+              <span className="font-serif text-2xl font-semibold">{cur.price == null ? 'Preço a confirmar' : brl(cur.price)}</span>
+              {cur.price != null && cur.available ? (
+                <button type="button" className="btn-laranja h-11 px-5" onClick={() => (add(cur.id), notify(`${cur.name} no carrinho`))} aria-label={`Adicionar ${cur.name} ao pedido`}>
+                  Adicionar
+                </button>
+              ) : (
+                <Link to="/cardapio" className="btn-line h-11 px-5">Ver no cardápio</Link>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="relative z-20 mt-5 flex items-center gap-2" role="tablist" aria-label="Escolher sabor">
+          {items.map((it, k) => (
+            <button key={it.id} type="button" role="tab" aria-selected={k === idx} aria-label={it.name} onClick={() => go(k)} className={`h-2 rounded-full transition-all ${k === idx ? 'w-7 bg-laranja' : 'w-2 bg-choco/25 hover:bg-choco/50'}`} />
+          ))}
+        </div>
+        <Link to="/cardapio" className="relative z-20 mt-4 inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-choco-2 hover:text-laranja-deep">Ver todos os sabores <ArrowRight className="h-3.5 w-3.5" /></Link>
+        <span className="absolute bottom-3 right-3 rounded-full bg-black/40 px-2 py-0.5 text-[0.6rem] text-white">Imagens ilustrativas</span>
       </div>
-      <p className="mt-8 text-center">
-        <Link to="/cardapio" className="btn h-11 border border-creme/25 px-6 text-creme transition hover:border-creme">Ver cardápio completo <ArrowRight className="h-4 w-4" /></Link>
-      </p>
     </section>
   );
 }
 
-/* ================================================================ VANTAGENS */
-function Vantagens() {
-  const v: [typeof Clock, string, string][] = [
-    [ShoppingBag, 'Pedido pelo site', 'Sem precisar de aplicativo'],
-    [Store, 'Retire na loja', brand.address],
-    [Clock, 'Todos os dias', '9h às 18h30'],
-    [Wallet, 'Pague na retirada', 'Confira as formas no pedido'],
+/* ================================================================ 3. CINEMA — foto em tela cheia com zoom na rolagem */
+function Cinema() {
+  const [ref, p] = useProgress<HTMLElement>('view');
+  return (
+    <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden bg-black text-white [perspective:1200px]" aria-labelledby="cin-t">
+      <img src={asset('img/hero-croissant.webp')} alt="Croissants (imagem ilustrativa)" loading="lazy" className="absolute inset-0 h-full w-full origin-bottom object-cover" style={{ transform: `rotateX(${(0.5 - p) * 22}deg) scale(${1.32 - p * 0.22}) translateY(${(p - 0.5) * -40}px)` }} />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35)_60%,rgba(0,0,0,.15))] max-md:bg-[linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.8)_55%,rgba(0,0,0,.85))]" />
+      <div className="relative mx-auto w-full max-w-[1180px] px-4 sm:px-6" style={{ opacity: clamp(p * 3 - 0.4), transform: `translateY(${(1 - clamp(p * 2)) * 40}px) translateZ(${(1 - clamp(p * 2)) * 160}px) rotateY(${(0.5 - p) * 10}deg)` }}>
+        <Label light>Do forno</Label>
+        <h2 id="cin-t" className="mt-3 max-w-xl font-serif [text-shadow:0_.04em_0_rgba(0,0,0,.5),0_.12em_.2em_rgba(0,0,0,.55)] text-[clamp(2.6rem,6.5vw,5.2rem)] font-medium leading-[1.02]">
+          Croissant, café<br />e um tempo <em className="text-laranja">pra você.</em>
+        </h2>
+        <p className="mt-5 max-w-sm text-white/75">Croissant francês clássico, com Catupiry ou chocolat — e gelato com cookie para acompanhar.</p>
+        <Link to="/cardapio#croissants" className="btn mt-8 h-11 border border-white/60 px-6 text-white hover:bg-white hover:text-choco">Ver os do forno <ArrowRight className="h-4 w-4" /></Link>
+      </div>
+      <span className="tag-ilus">Imagem ilustrativa</span>
+    </section>
+  );
+}
+
+/* ================================================================ 4. COMPANHIA — a loja, com galeria que desliza */
+function Companhia() {
+  const [ref, p] = useProgress<HTMLElement>('view');
+  const pics: [string, string][] = [
+    ['img/p/gelato-recheado.webp', 'Gelato com cookie recheado'],
+    ['img/p/duolate.webp', 'Mille Duolate'],
+    ['img/p/croissant-catupiry.webp', 'Croissant com Catupiry'],
+    ['img/p/iced-matcha-latte.webp', 'Iced Matcha Latte'],
+    ['img/p/mini-cookies.webp', 'Mini Cookies da Mille'],
   ];
   return (
-    <section className="px-4 sm:px-6" aria-label="Vantagens">
-      <ul className="mx-auto grid max-w-[1180px] gap-6 rounded-2xl border border-white/10 bg-[#1C130F] px-6 py-7 sm:grid-cols-2 lg:grid-cols-4">
-        {v.map(([Icon, t, d]) => (
-          <li key={t} className="flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#E0A46E]/40 text-[#E0A46E]"><Icon className="h-5 w-5" /></span>
-            <span><b className="block text-sm">{t}</b><span className="text-xs text-creme/55">{d}</span></span>
-          </li>
-        ))}
-      </ul>
+    <section id="companhia" ref={ref} className="relative scroll-mt-16 overflow-hidden bg-verde py-24 text-creme" aria-labelledby="cw-t">
+      <div className="mx-auto grid max-w-[1180px] gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div>
+          <Label light>{brand.name}</Label>
+          <h2 id="cw-t" className="mt-3 font-serif text-[clamp(2.6rem,6vw,4.8rem)] font-medium leading-[1.02]">Sabor em<br /><em className="text-laranja-soft">boa companhia.</em></h2>
+        </div>
+        <div>
+          <p className="max-w-md text-creme/80">Cookie, café, croissant e sanduíche para aproveitar na loja com quem você gosta — e a criançada tem espaço kids.</p>
+          <ul className="mt-5 grid max-w-md grid-cols-2 gap-3 text-sm">
+            {[[Clock, 'Todos os dias, 9h às 18h30'], [Smile, 'Espaço kids'], [ShoppingBag, 'Peça pelo site'], [Coffee, 'Bebidas geladas']].map(([I, t]) => {
+              const Icon = I as typeof Wifi;
+              return <li key={t as string} className="flex items-center gap-2.5"><Icon className="h-4 w-4 text-laranja-soft" /> {t as string}</li>;
+            })}
+          </ul>
+          <a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-laranja mt-7"><Instagram className="h-4 w-4" /> {brand.instagram}</a>
+        </div>
+      </div>
+      <div className="mt-14 [perspective:1300px]">
+        <div className="preserve-3d flex gap-4 pl-4 sm:pl-6" style={{ transform: `translateX(${(0.5 - p) * 40}%)` }}>
+          {pics.map(([src, alt], i) => {
+            const rel = i - (pics.length - 1) * clamp((p - 0.15) / 0.7); // posição relativa ao centro da tela
+            return (
+              <div key={src} className="preserve-3d shrink-0" style={{ transform: `rotateY(${clamp(rel, -2, 2) * -16}deg) translateZ(${-Math.abs(clamp(rel, -2, 2)) * 50}px)` }}>
+                <Tilt className="rounded-2xl" max={8}>
+                  <Photo src={src} alt={alt} className={`rounded-2xl shadow-[0_30px_50px_-20px_rgba(0,0,0,.6)] ${i % 2 ? 'mt-10 h-[min(52vw,300px)] w-[min(70vw,360px)]' : 'h-[min(60vw,360px)] w-[min(80vw,460px)]'}`} />
+                </Tilt>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }
 
-/* ================================================================ VISITE */
-function Visite() {
+/* ================================================================ 5. DETALHES — imagem fixa que troca a cada passo */
+const passos = [
+  { img: 'img/p/tri-choqui.webp', icon: Cookie, t: 'Cookies clássicos e recheados', d: 'Do Mille Tradicional ao Mille Nutella — e tem o vegano Zero a Cem.' },
+  { img: 'img/p/pistache.webp', icon: Cookie, t: 'Cookies experiências', d: 'Mille Pistache e Mille Limoeiro.' },
+  { img: 'img/p/croissant-chocolat.webp', icon: Cookie, t: 'Croissants e gelatos', d: 'Croissant francês clássico, com Catupiry ou chocolat — e gelato com cookie.' },
+  { img: 'img/p/iced-matcha-latte.webp', icon: Coffee, t: 'Bebidas geladas', d: 'Caramelado, Vanilou, Iced Matcha Latte, Mocha Mousse e mais.' },
+];
+
+function Detalhes() {
+  const [ref, p] = useProgress<HTMLElement>('sticky');
+  const n = passos.length;
+  const idx = Math.min(n - 1, Math.floor(p * n));
   return (
-    <section id="contato" className="scroll-mt-20" aria-labelledby="vis-t">
-      <div className="mx-auto grid max-w-[1180px] gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-        <Reveal>
-          <Script>Venha nos visitar</Script>
-          <h2 id="vis-t" className="mt-3 font-serif text-[clamp(2rem,4.2vw,3rem)] font-medium leading-tight">Te esperamos em <span className={caramel}>{brand.city}.</span></h2>
-          <ul className="mt-7 space-y-4 text-sm text-creme/80">
-            <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#E0A46E]" /><span><b className="block text-base text-creme">{brand.address}</b>{brand.district}</span></li>
-            <li className="flex gap-3"><Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#E0A46E]" /><span>{hours}</span></li>
-            <li className="flex gap-3"><Instagram className="mt-0.5 h-5 w-5 shrink-0 text-[#E0A46E]" /><a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-[#E0A46E]">{brand.instagram}</a></li>
-          </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-laranja h-12 px-6"><Navigation className="h-4 w-4" /> Abrir no Google Maps</a>
-            <Link to="/cardapio" className="btn h-12 border border-creme/25 px-6 text-creme hover:border-creme">Fazer pedido</Link>
+    <section id="experiencia" ref={ref} className="relative bg-white" style={{ height: `${100 + (n - 1) * 60}vh` }} aria-labelledby="det-t">
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-4 pt-16 sm:px-6">
+        <div className="mx-auto w-full max-w-[1080px]">
+          <h2 id="det-t" className="text-center font-serif text-[clamp(1.9rem,4.4vw,3rem)] font-medium">O segredo está nos <em className="text-laranja-deep">detalhes.</em></h2>
+          <div className="mt-8 grid items-center gap-6 md:mt-12 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
+            {/* foto que troca suavemente a cada passo da rolagem */}
+            <div className="relative mx-auto w-[min(56vw,380px)]">
+              <span aria-hidden className="absolute -bottom-8 left-1/2 h-8 w-[90%] -translate-x-1/2 rounded-[50%] bg-choco/25 blur-xl" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] shadow-card">
+                {passos.map((s, k) => (
+                  <img key={s.img} src={asset(s.img)} alt={k === idx ? s.t : ''} aria-hidden={k !== idx} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out" style={{ opacity: k === idx ? 1 : 0, transform: k === idx ? 'scale(1)' : 'scale(1.06)' }} />
+                ))}
+                <span className="tag-ilus">Imagem ilustrativa</span>
+              </div>
+            </div>
+            <div className="text-center md:text-left">
+              <ol className="space-y-1">
+                {passos.map((s, k) => (
+                  <li key={s.t} className={`transition-all duration-500 ${k === idx ? 'opacity-100' : 'opacity-35 max-md:hidden'}`}>
+                    <div className={`flex items-center justify-center gap-3 py-2 md:justify-start ${k === idx ? '' : 'md:py-1'}`}>
+                      <span className="font-display text-xl text-laranja">0{k + 1}</span>
+                      <h3 className={`font-serif font-semibold transition-all ${k === idx ? 'text-2xl md:text-3xl' : 'text-lg'}`}>{s.t}</h3>
+                    </div>
+                    {k === idx && <p className="animate-swap pb-2 text-choco-2 md:pl-9">{s.d}</p>}
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 flex justify-center gap-1.5 md:justify-start md:pl-9" aria-hidden>
+                {passos.map((_, k) => <span key={k} className={`h-1.5 rounded-full transition-all ${k === idx ? 'w-6 bg-laranja' : 'w-1.5 bg-choco/20'}`} />)}
+              </div>
+            </div>
           </div>
-        </Reveal>
-        <Reveal delay={120}>
-          <div className="relative h-80 overflow-hidden rounded-2xl border border-white/10 lg:h-[420px]">
-            <iframe title={`Mapa: ${brand.name}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0 [filter:grayscale(.3)_contrast(1.05)]" />
-          </div>
-        </Reveal>
+        </div>
       </div>
+    </section>
+  );
+}
+
+/* ================================================================ 7. FECHAMENTO */
+function Fechamento() {
+  const [ref, p] = useProgress<HTMLElement>('view');
+  const m = usePointer();
+  return (
+    <section ref={ref} className="relative overflow-hidden bg-[#120B08] py-28 text-center text-white [perspective:1000px]" aria-labelledby="fim-t">
+      <img aria-hidden {...ck('ck-2', '320px')} alt="" className="pointer-events-none absolute -left-20 top-6 w-64 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-80" style={{ transform: `translate3d(${m.x * -30}px, ${(0.5 - p) * 80 + m.y * -20}px, 80px)` }} />
+      <img aria-hidden {...ck('ck-1', '384px')} alt="" className="pointer-events-none absolute -bottom-16 -right-16 w-72 drop-shadow-[0_30px_30px_rgba(0,0,0,.6)] transition-transform duration-500 ease-out sm:w-96" style={{ transform: `translate3d(${m.x * -45}px, ${(p - 0.5) * 80 + m.y * -30}px, 140px)` }} />
+      <div className="preserve-3d relative mx-auto max-w-3xl px-4 transition-transform duration-500 ease-out" style={{ transform: `rotateX(${-m.y * 8 + (0.5 - p) * 20}deg) rotateY(${m.x * 12}deg)` }}>
+        <Label light>{brand.name}</Label>
+        <h2 id="fim-t" className="text-3d mt-3 font-display text-[clamp(3rem,10vw,7.5rem)] leading-[0.9]" style={{ transform: 'translateZ(60px)' }}>Cookie sempre é<br /><span className="text-3d-laranja text-laranja">uma boa ideia.</span></h2>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/cardapio" className="btn-laranja h-12 px-8">Fazer meu pedido</Link>
+          <a href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn h-12 border border-white/50 px-6 text-white hover:bg-white hover:text-choco"><Instagram className="h-4 w-4" /> {brand.instagram}</a>
+        </div>
+      </div>
+      <span className="absolute bottom-3 left-3 rounded-full bg-black/45 px-2 py-0.5 text-[0.6rem] text-white/80">Imagens ilustrativas</span>
     </section>
   );
 }
