@@ -206,9 +206,34 @@ renderBag();
     const tocar = () => { const p = v.play(); if (p) p.catch(() => {}); };
     new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !pausado) tocar(); else v.pause(); }), { threshold: .2 }).observe(v);
     bt.addEventListener('click', () => { pausado = !pausado; pausado ? v.pause() : tocar(); bt.classList.toggle('parado', pausado); bt.setAttribute('aria-label', pausado ? 'Reproduzir vídeo' : 'Pausar vídeo'); });
-    const sec = $('#cinema'), vw = $('.cine-v');
-    const par = () => { const r = sec.getBoundingClientRect(), k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; vw.style.transform = `translate3d(0,${(k * -60).toFixed(1)}px,0) scale(1.12)`; };
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', par, { passive: true }); par(); }
+    /* efeito 3D: a tela inclinada se endireita com a rolagem; camadas acompanham o mouse */
+    const sec = $('#cinema'), card = $('#cineCard'), stage = $('#cineStage');
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let mx = 0, my = 0, sx = 0, sy = 0, prog = 0, ps = 0, ativo = false;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const medir = () => { const r = sec.getBoundingClientRect(), tot = r.height - innerHeight; prog = tot > 0 ? Math.max(0, Math.min(1, -r.top / tot)) : 1; };
+    if (fino) {
+      stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; });
+      stage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+    }
+    const quadro = () => {
+      if (!ativo) return;
+      requestAnimationFrame(quadro);
+      ps += (prog - ps) * .12; sx += (mx - sx) * .08; sy += (my - sy) * .08;
+      const e = ease(Math.min(1, ps / .55));
+      const rx = 26 * (1 - e) - sy * 5, ry = sx * 7, sc = .72 + .28 * e, ty = 70 * (1 - e);
+      card.style.transform = `translateY(${ty.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+      card.style.setProperty('--r', (26 * (1 - e)).toFixed(1) + 'px');
+      card.style.setProperty('--gx', (50 + sx * 30).toFixed(1) + '%');
+      card.style.setProperty('--gy', (30 + sy * 30).toFixed(1) + '%');
+      card.style.setProperty('--z', (1 - e * .35).toFixed(3));
+    };
+    if (!reduz) {
+      sec.classList.add('cine-3d');
+      addEventListener('scroll', medir, { passive: true }); addEventListener('resize', medir); medir(); ps = prog;
+      new IntersectionObserver(es => { const vis = es[0].isIntersecting; if (vis && !ativo) { ativo = true; requestAnimationFrame(quadro); } else if (!vis) ativo = false; }).observe(sec);
+    }
   } else if (v) v.autoplay = true;
 }
 

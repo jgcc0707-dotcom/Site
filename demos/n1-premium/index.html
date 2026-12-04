@@ -79,18 +79,23 @@
 </section>
 
 <section class="cine" id="cinema" aria-label="Pizza de pepperoni em vídeo">
-  <div class="cine-v">
-    <video id="cineVideo" muted loop playsinline preload="metadata" poster="img/poster-cinema.jpg" aria-label="Pizza de pepperoni com queijo derretido servida na mesa"><source src="video/cinema-pepperoni.mp4" type="video/mp4"></video>
-  </div>
-  <div class="cine-in">
-    <div class="cine-txt rv">
-      <h2>Direto do forno para a mesa</h2>
-      <p class="cine-sub">Massa fina, borda assada e queijo derretendo. É assim que a pizza chega até você.</p>
-      <div class="cine-item" id="cineItem"></div>
+  <div class="cine-stage" id="cineStage">
+    <div class="cine-card" id="cineCard">
+      <div class="cine-media">
+        <video id="cineVideo" muted loop playsinline preload="metadata" poster="img/poster-cinema.jpg" aria-label="Pizza de pepperoni com queijo derretido servida na mesa"><source src="video/cinema-pepperoni.mp4" type="video/mp4"></video>
+        <div class="cine-glare"></div>
+        <span class="tag">Vídeo ilustrativo</span>
+      </div>
+      <div class="cine-in">
+        <div class="cine-txt">
+          <h2 class="cine-l1">Direto do forno para a mesa</h2>
+          <p class="cine-sub cine-l2">Massa fina, borda assada e queijo derretendo. É assim que a pizza chega até você.</p>
+          <div class="cine-item cine-l3" id="cineItem"></div>
+        </div>
+      </div>
+      <button class="cine-play" id="cinePlay" type="button" aria-label="Pausar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
     </div>
   </div>
-  <button class="cine-play" id="cinePlay" type="button" aria-label="Pausar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
-  <span class="tag">Vídeo ilustrativo</span>
 </section>
 
 <section class="band videos" id="videos" aria-label="Mussarela e pepperoni em vídeo">
