@@ -197,6 +197,16 @@ $('#pedidoForm').addEventListener('submit', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sheet').hidden) fecharSheet(); if (!$('#drawer').hidden) menu(false); } });
 renderBag();
 
+/* ---------- item da pizza 3D ---------- */
+const p3dItem = $('#p3dItem');
+const mostrar3d = id => {
+  const it = itens.find(i => i.catId === 'pizzas' && norm(i.nome) === id);
+  if (!it || !p3dItem) return;
+  p3dItem.innerHTML = `<h3>${esc(it.nome)}</h3><p>${esc(it.desc)}</p><div class="ft">${preco(it)}${botoes(it)}</div>`;
+};
+mostrar3d('pepperoni');
+addEventListener('n1:sabor3d', e => mostrar3d(e.detail));
+
 /* ---------- topo, menu móvel, scroll ---------- */
 const top = $('#top'), burger = $('#burger'), drawer = $('#drawer');
 const menu = open => { drawer.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); document.body.style.overflow = open ? 'hidden' : ''; onScroll(); };
