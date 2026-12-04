@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzaria & Choperia Nº 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pizzaria & Choperia Nº 1: rodízio com 20 pizzas salgadas e 15 doces, pizzas, pratos executivos, filés, porções, chopp e coquetéis. Av. Coronel José Soares Marcondes, 3.711. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#14230f">
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pizzaria & Choperia Nº 1">
+<meta property="og:description" content="Uma experiência de sabores para todos os momentos. Cardápio completo e pedidos pelo WhatsApp.">
+<meta property="og:image" content="img/hero-poster.jpg">
+<link rel="icon" href="img/logo-n1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pizzaria & Choperia Nº 1","servesCuisine":["Pizza","Brasileira","Choperia"],"address":{"@type":"PostalAddress","streetAddress":"Av. Coronel José Soares Marcondes, 3.711","addressCountry":"BR"},"hasMenu":"#cardapio","acceptsReservations":"True","sameAs":["https://www.instagram.com/pizzaria_n1/"]}</script>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true"><img src="img/logo-n1.png" alt=""><span></span></div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio" aria-label="Pizzaria & Choperia Nº 1, início"><img src="img/logo-n1.png" alt="Logo Pizzaria & Choperia Nº 1" width="602" height="510"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#rodizio">Rodízio</a>
+      <a href="#destaques">Destaques</a>
+      <a href="#casa">A casa</a>
+      <a href="#onde">Onde estamos</a>
+    </nav>
+    <a class="btn btn-wa top-cta" data-wa href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Menu móvel">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#rodizio">Rodízio</a>
+    <a href="#destaques">Destaques</a>
+    <a href="#casa">A casa</a>
+    <a href="#onde">Onde estamos</a>
+  </nav>
+  <a class="btn btn-wa" data-wa href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a>
+  <p class="drawer-addr" data-f="enderecoCompleto"></p>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <video class="hero-v" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <img class="hero-logo" src="img/logo-n1.png" alt="" width="602" height="510">
+    <h1>Pizzaria &amp; Choperia Nº&nbsp;1</h1>
+    <p class="hero-sub" data-f="frase"></p>
+    <div class="hero-act">
+      <a class="btn btn-gold" href="#cardapio">Ver cardápio</a>
+      <a class="btn btn-wa" data-wa href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a>
+    </div>
+  </div>
+  <span class="tag tag-hero">Vídeo ilustrativo</span>
+  <a class="hero-down" href="#faixa" aria-label="Rolar para baixo"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<section class="faixa" id="faixa" aria-label="Informações rápidas">
+  <div class="faixa-in" id="faixaIn"></div>
+</section>
+
+<section class="band destaques" id="destaques">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Da casa para a sua mesa</h2>
+      <p>Sabores do nosso cardápio, com fotos dos próprios pratos.</p>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+    <div class="promo" id="promoBox" hidden>
+      <h3>Promoções e combos</h3>
+      <div class="promo-grid" id="promoGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rodizio" id="rodizio">
+  <div class="wrap rod-grid">
+    <div class="rod-txt rv">
+      <h2>Rodízio de pizzas</h2>
+      <p class="rod-big"><b id="nSal"></b> salgadas <span>+</span> <b id="nDoc"></b> doces</p>
+      <p>Os sabores passam na mesa até você dizer chega. Confira a seleção do rodízio.</p>
+      <p class="rod-preco" id="rodPreco" hidden></p>
+      <a class="btn btn-gold" data-wa data-msg="Olá, Nº 1! Gostaria de informações sobre o rodízio de pizzas." href="#">Perguntar sobre o rodízio</a>
+    </div>
+    <div class="rod-lists rv">
+      <div><h3>Salgadas</h3><ul id="rodSal"></ul></div>
+      <div><h3>Doces</h3><ul id="rodDoc"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cardapio" id="cardapio">
+  <div class="wrap">
+    <div class="head head-row rv">
+      <div>
+        <h2>Cardápio</h2>
+        <p>Toque em <b>+</b> para montar o pedido e enviar tudo de uma vez pelo WhatsApp.</p>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="busca" type="search" placeholder="Buscar no cardápio" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="tabs" id="tabsBar"><div class="tabs-in" id="tabs" role="tablist"></div></div>
+  <div class="wrap">
+    <div id="menu" class="menu"></div>
+    <p class="empty" id="semRes" hidden>Nenhum item encontrado. Tente outra palavra.</p>
+  </div>
+</section>
+
+<section class="band casa" id="casa">
+  <div class="wrap casa-grid">
+    <figure class="casa-foto rv">
+      <img src="img/ambiente.webp" alt="Ambiente de pizzaria" loading="lazy">
+      <span class="tag">Imagem ilustrativa</span>
+    </figure>
+    <div class="casa-txt rv">
+      <h2>Pizzaria e choperia, no mesmo endereço</h2>
+      <p id="historia"></p>
+      <ul class="difs" id="difs"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band galeria" aria-label="Galeria">
+  <div class="wrap">
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band onde" id="onde">
+  <div class="wrap onde-grid">
+    <div class="onde-txt rv">
+      <h2>Onde estamos</h2>
+      <dl class="info" id="info"></dl>
+      <div class="onde-act">
+        <a class="btn btn-wa" data-wa href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a>
+        <a class="btn btn-line" id="rota" href="#" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+    <div class="mapa rv" id="mapa"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="img/logo-n1.png" alt="Pizzaria & Choperia Nº 1" width="602" height="510" loading="lazy">
+      <p data-f="frase"></p>
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <a href="#cardapio">Cardápio</a><a href="#rodizio">Rodízio</a><a href="#destaques">Destaques</a><a href="#casa">A casa</a><a href="#onde">Onde estamos</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <div id="footContato"></div>
+    </div>
+    <div>
+      <h4>Horários</h4>
+      <div id="footHoras"></div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© <span id="ano"></span> Pizzaria &amp; Choperia Nº 1</span>
+    <span>Fotos e vídeo marcados como ilustrativos são apenas referência visual.</span>
+  </div>
+</footer>
+
+<button class="bag-fab" id="bagFab" hidden aria-label="Ver pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Seu pedido</span><b id="bagN">0</b></button>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <aside class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="sheet-h"><h3 id="sheetT">Seu pedido</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+    <ul class="bag" id="bagList"></ul>
+    <form id="pedidoForm" class="pform">
+      <label for="pNome">Seu nome</label>
+      <input id="pNome" autocomplete="name" placeholder="Como devemos chamar você">
+      <fieldset class="seg"><legend>Como prefere</legend>
+        <label><input type="radio" name="tipo" value="Retirada" checked><span>Retirar</span></label>
+        <label><input type="radio" name="tipo" value="Entrega"><span>Entrega</span></label>
+        <label><input type="radio" name="tipo" value="Comer no local"><span>No local</span></label>
+      </fieldset>
+      <div id="endBox" hidden><label for="pEnd">Endereço de entrega</label><input id="pEnd" autocomplete="street-address" placeholder="Rua, número e bairro"></div>
+      <label for="pObs">Observações</label>
+      <textarea id="pObs" rows="2" placeholder="Ex.: meia calabresa, meia mussarela; sem cebola"></textarea>
+      <p class="note" id="precoNota">Os valores são confirmados pela pizzaria no WhatsApp.</p>
+      <button class="btn btn-wa btn-full" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido pelo WhatsApp</button>
+      <button class="link" type="button" id="limpar">Limpar pedido</button>
+    </form>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
