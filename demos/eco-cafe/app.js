@@ -7,6 +7,8 @@ const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' 
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const img = f => `img/menu/${f}.webp`;
+const hd = f => `img/menu/hd/${f}.webp`;
+const srcset = f => `srcset="${img(f)} 600w, ${hd(f)} 1200w"`;
 const priceHtml = i => `<span class="price">${brl(i.preco)}</span>`;
 
 /* filtros derivados apenas do texto oficial (nome + descrição) */
@@ -153,7 +155,7 @@ const DEST = ['waffle-de-frutas', 'ricota-eggs', 'berry-matcha-latte', 'quarteco
   'torta-de-morango-com-chocolate-s-acucar-montada-na-hora', 'avotoast', 'smoothie-frutas-vermelhas', 'bolo-pao-de-mel-montado-na-hora'].map(f => byFoto[f]).filter(Boolean);
 $('#destRail').innerHTML = DEST.map(i => `
   <button class="dcard" data-item="${i.id}" aria-label="${esc(i.nome)} — ver detalhes">
-    <div class="ph"><img loading="lazy" src="${img(i.foto)}" alt="${esc(i.nome)}"></div>
+    <div class="ph"><img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 80vw, 360px" alt="${esc(i.nome)}"></div>
     <div class="tx"><h3>${esc(i.nome)}</h3><p>${esc(i.desc)}</p>${priceHtml(i)}</div>
   </button>`).join('');
 const rail = $('#destRail');
@@ -173,7 +175,7 @@ $('#expGrid').innerHTML = EXP.map(([cls, cat, f, t, s], k) => {
   const c = MENU.find(x => x.id === cat); if (!c) return '';
   const ph = byFoto[f] ? f : c.itens.find(i => i.foto)?.foto;
   return `<a class="exp ${cls} rv" style="--d:${k * .08}s" href="#cat-${cat}" data-cat="${cat}">
-    <img loading="lazy" src="${img(ph)}" alt="">
+    <img loading="lazy" src="${img(ph)}" ${srcset(ph)} sizes="(max-width:1020px) 100vw, 45vw" alt="">
     <span class="cap"><b>${t}</b><span>${s}</span></span></a>`;
 }).join('');
 observeRv($('#expGrid'));
@@ -211,7 +213,7 @@ const renderMenu = () => {
       ${ph.length ? `<div class="grid">${ph.map(i => `
         <div class="mi-w">
           <button class="mi" data-item="${i.id}" aria-label="${esc(i.nome)}, ${brl(i.preco)} — ver detalhes">
-            <span class="ph"><img loading="lazy" src="${img(i.foto)}" alt="" width="300" height="300"></span>
+            <span class="ph"><img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 50vw, 290px" alt="" width="600" height="800"></span>
             <span class="tx"><h4>${hl(i.nome, words)}</h4>${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}${tagHtml(i)}${priceHtml(i)}</span>
           </button>
           <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola">+</button>
@@ -265,7 +267,7 @@ const openItem = id => {
   dlgQty = 1;
   $('#dlgBody').className = 'dlg-body' + (i.foto ? '' : ' nophoto');
   $('#dlgBody').innerHTML = `
-    ${i.foto ? `<div class="dlg-ph"><img src="${img(i.foto)}" alt="${esc(i.nome)}"></div>` : ''}
+    ${i.foto ? `<div class="dlg-ph"><img src="${hd(i.foto)}" alt="${esc(i.nome)}"></div>` : ''}
     <div class="dlg-tx">
       <p class="kicker">${esc(i.cat.nome)}</p>
       <h3 id="dlgTitle">${esc(i.nome)}</h3>
@@ -390,9 +392,9 @@ const GAL = ['waffle-de-frutas', 'toast-caprese', 'berry-matcha-latte', 'quartec
   'croque-madame', 'smoothie-frutas-vermelhas', 'omelete-e-salada', 'torta-de-morango-com-chocolate-s-acucar-montada-na-hora', 'mocha-gelado-da-eco',
   'banana-toast', 'bolo-pao-de-mel-montado-na-hora', 'capuccino-italiano', 'parfait-de-iogurte', 'panqueca-kids', 'suco-verde', 'dueco']
   .map(f => byFoto[f]).filter(Boolean);
-$('#gal').innerHTML = GAL.map((i, k) => `<button class="gi" data-g="${k}" aria-label="Ampliar foto: ${esc(i.nome)}"><img loading="lazy" src="${img(i.foto)}" alt="${esc(i.nome)}"><span>${esc(i.nome)}</span></button>`).join('');
+$('#gal').innerHTML = GAL.map((i, k) => `<button class="gi" data-g="${k}" aria-label="Ampliar foto: ${esc(i.nome)}"><img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 50vw, 300px" alt="${esc(i.nome)}"><span>${esc(i.nome)}</span></button>`).join('');
 const lb = $('#lb'); let gk = 0;
-const showG = k => { gk = (k + GAL.length) % GAL.length; const i = GAL[gk]; $('#lbImg').src = img(i.foto); $('#lbImg').alt = i.nome; $('#lbCap').textContent = i.nome; };
+const showG = k => { gk = (k + GAL.length) % GAL.length; const i = GAL[gk]; $('#lbImg').src = hd(i.foto); $('#lbImg').alt = i.nome; $('#lbCap').textContent = i.nome; };
 $('#gal').addEventListener('click', e => { const b = e.target.closest('.gi'); if (!b) return; showG(+b.dataset.g); lb.showModal(); });
 $('#lbPrev').onclick = () => showG(gk - 1); $('#lbNext').onclick = () => showG(gk + 1);
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showG(gk - 1); if (e.key === 'ArrowRight') showG(gk + 1); });
@@ -422,7 +424,7 @@ observeRv($('#revList'));
 
 /* ---------- instagram ---------- */
 $('#igGrid').innerHTML = ['berry-matcha-latte', 'avotoast', 'waffle-eco', 'brownie-belga-cremoso', 'chocolate-quente-cremoso', 'toast-de-bacon-e-ovos']
-  .map(f => byFoto[f]).filter(Boolean).map(i => `<img loading="lazy" src="${img(i.foto)}" alt="">`).join('');
+  .map(f => byFoto[f]).filter(Boolean).map(i => `<img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 33vw, 220px" alt="">`).join('');
 
 /* ---------- contato ---------- */
 const cards = [];

@@ -24,14 +24,14 @@ window.ECO_MENU = [
    {
     "id": "parfait-de-iogurte-1",
     "nome": "Parfait de Iogurte",
-    "desc": "Montado na hora, com camada de geleia de frutas vermelhas da casa sem açúcar, iogurte feito na casa com leite tipo A Xando e granola da casa adocada com mel e acucar de coco",
+    "desc": "Montado na hora, com camada de geleia de frutas vermelhas da casa sem açúcar, iogurte feito na casa com leite tipo A Xandô e granola da casa adoçada com mel e açúcar de coco.",
     "preco": 20.1,
     "foto": "parfait-de-iogurte"
    },
    {
     "id": "ovos-cremosos-1",
     "nome": "Ovos Cremosos",
-    "desc": "2 Ovos cremosos preparados em fogo baixo, com textura macia, aveludada e sabor irresistível. Acompanha pequena fatia de Pao fermentação natural",
+    "desc": "2 ovos cremosos preparados em fogo baixo, com textura macia, aveludada e sabor irresistível. Acompanha pequena fatia de pão de fermentação natural.",
     "preco": 25,
     "foto": "ovos-cremosos"
    },
@@ -45,14 +45,14 @@ window.ECO_MENU = [
    {
     "id": "torta-de-frango-e-salada-1",
     "nome": "Torta de Frango e Salada",
-    "desc": "Torta de frango feita com massa sem trigo, recheio de frango Korin sem antibióticos e sem ração transgênica, queijo minas padrão, acompanhada de salada de alface e rúcula orgânicas e tomatinhos com molho à sua escolha. TEMPO DE PREPARO:20 MINUTOS",
+    "desc": "Torta de frango feita com massa sem trigo, recheio de frango Korin sem antibióticos e sem ração transgênica, queijo minas padrão, acompanhada de salada de alface e rúcula orgânicas e tomatinhos com molho à sua escolha. Tempo de preparo: 20 minutos.",
     "preco": 33.9,
     "foto": "torta-de-frango-e-salada"
    },
    {
     "id": "torta-de-frango-1",
     "nome": "Torta de Frango",
-    "desc": "Torta de frango feita com massa sem trigo, recheio de frango Korin sem antibióticos e sem ração transgênica e queijo minas padrão. TEMPO DE PREPARO: 20 MINUTOS",
+    "desc": "Torta de frango feita com massa sem trigo, recheio de frango Korin sem antibióticos e sem ração transgênica e queijo minas padrão. Tempo de preparo: 20 minutos.",
     "preco": 29.4,
     "foto": "torta-de-frango"
    },
@@ -88,14 +88,14 @@ window.ECO_MENU = [
    {
     "id": "toast-caprese-3",
     "nome": "Toast Caprese",
-    "desc": "Pão de fermentação natural, com tomatinhos, mozzarela de búfala cereja , pesto da casa e manjericão fresco orgânico",
+    "desc": "Pão de fermentação natural, com tomatinhos, mozzarella de búfala cereja, pesto da casa e manjericão fresco orgânico",
     "preco": 33.3,
     "foto": "toast-caprese"
    },
    {
     "id": "avotoast-3",
     "nome": "Avotoast",
-    "desc": "Pão de fermentação natural , abacate e o ovo caipira e orgânico estalado.",
+    "desc": "Pão de fermentação natural, abacate e o ovo caipira e orgânico estalado.",
     "preco": 26.7,
     "foto": "avotoast"
    },
@@ -109,7 +109,7 @@ window.ECO_MENU = [
    {
     "id": "banana-toast-3",
     "nome": "Banana Toast",
-    "desc": "Pão de fermentação natural, queijo coalho, banana , canela e mel.",
+    "desc": "Pão de fermentação natural, queijo coalho, banana, canela e mel.",
     "preco": 27.9,
     "foto": "banana-toast"
    },
@@ -130,14 +130,14 @@ window.ECO_MENU = [
    {
     "id": "pao-brioche-na-chapa-3",
     "nome": "Pão Brioche na Chapa",
-    "desc": "Duas fatias de Brioche tostado na chapa com manteiga ou no azeite conforme sua escolha",
+    "desc": "Duas fatias de brioche tostado na chapa com manteiga ou no azeite conforme sua escolha",
     "preco": 15.9,
     "foto": "pao-brioche-na-chapa"
    },
    {
     "id": "pao-italiano-na-chapa-3",
     "nome": "Pão Italiano na Chapa",
-    "desc": "Fatia de Pão Italiano tostado na chapa com manteiga ou no azeite conforme sua escolha",
+    "desc": "Fatia de pão italiano tostado na chapa com manteiga ou no azeite conforme sua escolha",
     "preco": 11.9,
     "foto": "pao-italiano-na-chapa"
    },
@@ -158,15 +158,15 @@ window.ECO_MENU = [
   "itens": [
    {
     "id": "sanduiche-de-pastrami-4",
-    "nome": "Sanduiche de Pastrami",
+    "nome": "Sanduíche de Pastrami",
     "desc": "Pão ciabatta de fermentação natural, pastrami artesanal, tomate e pesto da casa.",
     "preco": 41.5,
     "foto": "sanduiche-de-pastrami"
    },
    {
     "id": "sanduiche-de-carne-seca-com-queijo-coalho-cremoso-4",
-    "nome": "Sanduiche de Carne Seca com Queijo Coalho Cremoso",
-    "desc": "Sanduíche no pão ciabatta com recheio de carne seca e queijo coalho cremoso. Tempo de preparo 20 minutos",
+    "nome": "Sanduíche de Carne Seca com Queijo Coalho Cremoso",
+    "desc": "Sanduíche no pão ciabatta com recheio de carne seca e queijo coalho cremoso. Tempo de preparo: 20 minutos.",
     "preco": 49.2,
     "foto": "sanduiche-de-carne-seca-com-queijo-coalho-cremoso"
    },
@@ -215,8 +215,8 @@ window.ECO_MENU = [
   "itens": [
    {
     "id": "waffle-de-pao-de-queijo-multigraos-19",
-    "nome": "Waffle de Pao de Queijo Multigrãos",
-    "desc": "Waffle de pão de queijo da casa com linhaça e gergelim, acompanhado de creme de ricota e geléia de frutas vermelhas da casa. Sem trigo.",
+    "nome": "Waffle de Pão de Queijo Multigrãos",
+    "desc": "Waffle de pão de queijo da casa com linhaça e gergelim, acompanhado de creme de ricota e geleia de frutas vermelhas da casa. Sem trigo.",
     "preco": 26.4,
     "foto": "waffle-de-pao-de-queijo-multigraos"
    },
@@ -230,28 +230,28 @@ window.ECO_MENU = [
    {
     "id": "waffle-com-ovos-cremosos-19",
     "nome": "Waffle com Ovos Cremosos",
-    "desc": "Massa de waffle sem trigo, acompanhado de 3 ovos caipira e orgânico cremosos .",
+    "desc": "Massa de waffle sem trigo, acompanhado de 3 ovos caipiras e orgânicos cremosos.",
     "preco": 27,
     "foto": "waffle-com-ovos-cremosos"
    },
    {
     "id": "waffle-de-frutas-19",
     "nome": "Waffle de Frutas",
-    "desc": "Waffle sem trigo levemente adoçado com maça em pó, geléia de frutas vermelhas da casa sem açucar, frutas da estação e mel (tempo de preparo 20 min aproximadamente.)",
+    "desc": "Waffle sem trigo levemente adoçado com maçã em pó, geleia de frutas vermelhas da casa sem açúcar, frutas da estação e mel. Tempo de preparo: aproximadamente 20 minutos.",
     "preco": 37.3,
     "foto": "waffle-de-frutas"
    },
    {
     "id": "quarteco-19",
     "nome": "Quarteco",
-    "desc": "Quarteto de Waffle com nossa massa sem trigo e cada um com um recheio diferente.\n1/4 com pasta de avocado e ovo caipira e orgânico frito, 1/4 com tomatinhos, mozarella de búfala e pesto da casa, 1/4com doce de leite e amêndoas e 1/4com pasta de paçoca, banana e canela",
+    "desc": "Quarteto de Waffle com nossa massa sem trigo e cada um com um recheio diferente.\n1/4 com pasta de avocado e ovo caipira e orgânico frito, 1/4 com tomatinhos, mozzarella de búfala e pesto da casa, 1/4 com doce de leite e amêndoas e 1/4 com pasta de paçoca, banana e canela",
     "preco": 33.2,
     "foto": "quarteco"
    },
    {
     "id": "dueco-19",
     "nome": "Dueco",
-    "desc": "Duo de Waffles feito com massa sem trigo, com recheio caprese ( tomatinhos, mozzarella de búfala e pesto de manjericão da casa) e de doce de leite, amêndoas laminadas e mirtilo",
+    "desc": "Duo de Waffles feito com massa sem trigo, com recheio caprese (tomatinhos, mozzarella de búfala e pesto de manjericão da casa) e de doce de leite, amêndoas laminadas e mirtilo",
     "preco": 21,
     "foto": "dueco"
    }
@@ -272,7 +272,7 @@ window.ECO_MENU = [
    },
    {
     "id": "pao-com-ovo-sem-gluten-27",
-    "nome": "Pao com Ovo sem Glúten",
+    "nome": "Pão com Ovo sem Glúten",
     "desc": "Pão brioche sem glúten, 2 ovos caipiras e orgânicos estalados e queijo muçarela. Pode haver contaminação cruzada",
     "preco": 27.9,
     "foto": "pao-com-ovo-sem-gluten"
@@ -295,7 +295,7 @@ window.ECO_MENU = [
    {
     "id": "panqueca-kids-11",
     "nome": "Panqueca Kids",
-    "desc": "Mini panquecas em formato de bichinhos adoçadas com maça em pó, acompanhadas de geleia de frutas vermelhas da casa sem açúcar (adoçada com maça) , creme de avelã sem açúcar e morango. (Tempo aprox. de preparo 20 min)",
+    "desc": "Mini panquecas em formato de bichinhos adoçadas com maçã em pó, acompanhadas de geleia de frutas vermelhas da casa sem açúcar (adoçada com maçã), creme de avelã sem açúcar e morango. (Tempo aprox. de preparo 20 min)",
     "preco": 29.6,
     "foto": "panqueca-kids"
    },
@@ -322,8 +322,8 @@ window.ECO_MENU = [
    },
    {
     "id": "waffle-de-pao-queijo-kids-11",
-    "nome": "Waffle de Pão Queijo Kids",
-    "desc": "Waffle de pão de queijo da casa acompanhado de creme de ricota OU geleia de frutas vermelhas, adoçada com maça. Sem trigo",
+    "nome": "Waffle de Pão de Queijo Kids",
+    "desc": "Waffle de pão de queijo da casa acompanhado de creme de ricota ou geleia de frutas vermelhas, adoçada com maçã. Sem trigo",
     "preco": 15,
     "foto": "waffle-de-pao-queijo-kids"
    },
@@ -337,7 +337,7 @@ window.ECO_MENU = [
    {
     "id": "tostex-kids-meia-porcao-11",
     "nome": "Tostex Kids Meia Porção",
-    "desc": "Meia porção de Tostex com pão brioche de fermentação natural com lombo artesanal e quejo muçarela.",
+    "desc": "Meia porção de Tostex com pão brioche de fermentação natural com lombo artesanal e queijo muçarela.",
     "preco": 19,
     "foto": "tostex-kids-meia-porcao"
    },
@@ -365,7 +365,7 @@ window.ECO_MENU = [
    },
    {
     "id": "torta-de-pera-montada-na-hora-5",
-    "nome": "Torta de Pera (montada na Hora)",
+    "nome": "Torta de Pera (montada na hora)",
     "desc": "Massa de aveia, com creme de confeiteiro e peras levemente cozidas com canela.\nAdoçada com mel e açúcar demerara. Sem trigo.",
     "preco": 18.9,
     "foto": "torta-de-pera-montada-na-hora"
@@ -373,20 +373,20 @@ window.ECO_MENU = [
    {
     "id": "cookie-de-chocolate-belga-com-toque-de-flor-de-sal-5",
     "nome": "Cookie de Chocolate Belga com Toque de Flor de Sal",
-    "desc": "Cookies com massa de chocolate belga Callebaut ® , sem nenhum tipo de farinha.\nAdoçada com açúcar de coco. Sem Trigo",
+    "desc": "Cookies com massa de chocolate belga Callebaut®, sem nenhum tipo de farinha.\nAdoçada com açúcar de coco. Sem trigo",
     "preco": 19.4,
     "foto": "cookie-de-chocolate-belga-com-toque-de-flor-de-sal"
    },
    {
     "id": "bolo-pao-de-mel-montado-na-hora-5",
-    "nome": "Bolo Pão de Mel (montado na Hora)",
+    "nome": "Bolo Pão de Mel (montado na hora)",
     "desc": "Bolo de aveia e mel, recheado com doce de leite da casa sem açúcar (adoçado com stevia) e coberto com chocolate ao leite sem açúcar. Sem lactose. Sem trigo.\nObs: montado na hora",
     "preco": 20.6,
     "foto": "bolo-pao-de-mel-montado-na-hora"
    },
    {
     "id": "bolo-de-cenoura-c-cobertura-de-brigadeiro-s-acucar-5",
-    "nome": "Bolo de Cenoura C/cobertura de Brigadeiro s/ Açúcar",
+    "nome": "Bolo de Cenoura com Cobertura de Brigadeiro sem Açúcar",
     "desc": "Bolo de cenoura montado na hora, sem trigo, adoçado com maçã em pó, com cobertura de brigadeiro sem açúcar. Sem lactose.\nObs: montado na hora",
     "preco": 22.7,
     "foto": "bolo-de-cenoura-c-cobertura-de-brigadeiro-s-acucar"
@@ -394,28 +394,28 @@ window.ECO_MENU = [
    {
     "id": "brownie-belga-cremoso-5",
     "nome": "Brownie Belga Cremoso",
-    "desc": "Brownie feito com chocolate belga Callebaut ®adoçado com açúcar de coco e demerara. Sem trigo.",
+    "desc": "Brownie feito com chocolate belga Callebaut®, adoçado com açúcar de coco e demerara. Sem trigo.",
     "preco": 19.4,
     "foto": "brownie-belga-cremoso"
    },
    {
     "id": "torta-de-morango-com-chocolate-s-acucar-montada-na-hora-5",
-    "nome": "Torta de Morango com Chocolate s/ Açúcar (montada na Hora)",
-    "desc": "Massa de torta com farinha de amêndoas, leite condensado da casa (adoçado com stevia), geleia de morango, morangos e chocolate ao leite . Sem açúcar e sem trigo.\nObs: montada na hora",
+    "nome": "Torta de Morango com Chocolate sem Açúcar (montada na hora)",
+    "desc": "Massa de torta com farinha de amêndoas, leite condensado da casa (adoçado com stevia), geleia de morango, morangos e chocolate ao leite. Sem açúcar e sem trigo.\nObs: montada na hora",
     "preco": 22.4,
     "foto": "torta-de-morango-com-chocolate-s-acucar-montada-na-hora"
    },
    {
     "id": "bolo-gelado-de-doce-de-leite-5",
     "nome": "Bolo Gelado de Doce de Leite",
-    "desc": "Bolo gelado com massa adoçada com açúcar demerara orgânico, com calda de leite condensado da casa sem açúcar e recheado com doce de leite da casa sem açúcar. SEM TRIGO E SEM LACTOSE.",
+    "desc": "Bolo gelado com massa adoçada com açúcar demerara orgânico, com calda de leite condensado da casa sem açúcar e recheado com doce de leite da casa sem açúcar. Sem trigo e sem lactose.",
     "preco": 17.5,
     "foto": "bolo-gelado-de-doce-de-leite"
    },
    {
     "id": "bolo-de-maca-com-farofa-rustica-de-amendoas-c-creme-ingles-5",
-    "nome": "Bolo de Maca com Farofa Rustica de Amendoas C Creme Inglês",
-    "desc": "Bolo sem trigo de maçãcom farofa rústica de amêndoas com creme inglês",
+    "nome": "Bolo de Maçã com Farofa Rústica de Amêndoas com Creme Inglês",
+    "desc": "Bolo sem trigo de maçã com farofa rústica de amêndoas com creme inglês",
     "preco": 17.8,
     "foto": "bolo-de-maca-com-farofa-rustica-de-amendoas-c-creme-ingles"
    },
@@ -429,7 +429,7 @@ window.ECO_MENU = [
    {
     "id": "brooklyn-cookie-5",
     "nome": "Brooklyn Cookie",
-    "desc": "Cookie com Gotas de chocolate , macia\nPor dentro e crocante por fora. Sem trigo e adoçada com açúcar de coco e demerara.",
+    "desc": "Cookie com gotas de chocolate, macia por dentro e crocante por fora. Sem trigo e adoçada com açúcar de coco e demerara.",
     "preco": 14.9,
     "foto": "brooklyn-cookie"
    },
@@ -450,22 +450,22 @@ window.ECO_MENU = [
   "itens": [
    {
     "id": "capuccino-italiano-6",
-    "nome": "Capuccino Italiano",
+    "nome": "Cappuccino Italiano",
     "desc": "Espresso, leite vaporizado, pitada de canela e cacau. Não adoçado.",
     "preco": 15.9,
     "foto": "capuccino-italiano"
    },
    {
     "id": "capuccino-com-creme-de-avela-sem-acucar-6",
-    "nome": "Capuccino com Creme de Avelã sem Açúcar",
-    "desc": "Creme de avelã sem açúcar, espresso e leite Xando vaporizado",
+    "nome": "Cappuccino com Creme de Avelã sem Açúcar",
+    "desc": "Creme de avelã sem açúcar, espresso e leite Xandô vaporizado",
     "preco": 22.4,
     "foto": "capuccino-com-creme-de-avela-sem-acucar"
    },
    {
     "id": "mocha-de-chocolate-sem-acucar-6",
     "nome": "Mocha de Chocolate sem Açúcar",
-    "desc": "Espresso, chocolate ao leite sem açúcar e leite Xando vaporizado.",
+    "desc": "Espresso, chocolate ao leite sem açúcar e leite Xandô vaporizado.",
     "preco": 28.6,
     "foto": "mocha-de-chocolate-sem-acucar"
    },
@@ -513,7 +513,7 @@ window.ECO_MENU = [
    },
    {
     "id": "capuccino-proteico-6",
-    "nome": "Capuccino Proteico",
+    "nome": "Cappuccino Proteico",
     "desc": "É a mistura cremosa de café, cacau vermelho e o leite vaporizado Xandô tipo A, e você escolhe 13 g de proteína de Whey Concentrado de chocolate branco ou 15g de proteína de whey Isolado natural.",
     "preco": 13.5,
     "foto": "capuccino-proteico"
@@ -536,14 +536,14 @@ window.ECO_MENU = [
    {
     "id": "espresso-simples-20",
     "nome": "Espresso Simples",
-    "desc": "Café espresso gourmet produzido com grãos de alta qualidade proporcionando uma crema perfeita e sabor incomparável.\n100% Arábica. Torra media. 60ml",
+    "desc": "Café espresso gourmet produzido com grãos de alta qualidade proporcionando uma crema perfeita e sabor incomparável.\n100% Arábica. Torra média. 60ml",
     "preco": 7.9,
     "foto": "espresso-simples"
    },
    {
     "id": "espresso-duplo-20",
     "nome": "Espresso Duplo",
-    "desc": "Café espresso duplo(120 ml ) gourmet produzido com grãos de alta qualidade proporcionando uma crema perfeita e sabor incomparável.\n100% Arábica. Torra media.",
+    "desc": "Café espresso duplo (120 ml) gourmet produzido com grãos de alta qualidade proporcionando uma crema perfeita e sabor incomparável.\n100% Arábica. Torra média.",
     "preco": 10.9,
     "foto": "espresso-duplo"
    },
@@ -556,15 +556,15 @@ window.ECO_MENU = [
    },
    {
     "id": "cafe-gourmet-clever-20",
-    "nome": "Cafe Gourmet Clever",
-    "desc": "Café Clever consiste em um método de extração por infusão de 150ml em um coador com a capacidade de bloquear a passagem imediata da agua, permitindo que em 2 minutos aconteça a retirada dos óleos, ácidos e cafeína do pó. Este café gourmet vem de Jacutinga MG da Sítio Pedra Branca. 100% Arábica e torra media.",
+    "nome": "Café Gourmet Clever",
+    "desc": "Café Clever consiste em um método de extração por infusão de 150ml em um coador com a capacidade de bloquear a passagem imediata da água, permitindo que em 2 minutos aconteça a retirada dos óleos, ácidos e cafeína do pó. Este café gourmet vem de Jacutinga MG do Sítio Pedra Branca. 100% Arábica e torra média.",
     "preco": 12,
     "foto": "cafe-gourmet-clever"
    },
    {
     "id": "cafe-especial-descafeinado-unique-20",
-    "nome": "Cafe Especial Descafeinado Unique",
-    "desc": "Café Unique descafeinado da variedade Icatu de torra média e nota 84 com secagem natural e produzido pela família Bontempo na Cidade de Carmo de Paranaíba-MG no Cerrado Mineiro. Doçura 3, Acidez 1, Corpo 4, Amargor 2, aroma suave e sabor encorpado com notas de chocolate meio amargo. cafeína eliminada a base de água ( swiss water process) e sem produtos químicos. 100 Arábica.",
+    "nome": "Café Especial Descafeinado Unique",
+    "desc": "Café Unique descafeinado da variedade Icatu de torra média e nota 84 com secagem natural e produzido pela família Bontempo na Cidade de Carmo de Paranaíba-MG no Cerrado Mineiro. Doçura 3, Acidez 1, Corpo 4, Amargor 2, aroma suave e sabor encorpado com notas de chocolate meio amargo. Cafeína eliminada à base de água (Swiss Water Process) e sem produtos químicos. 100% Arábica.",
     "preco": 18,
     "foto": "cafe-especial-descafeinado-unique"
    },
@@ -584,7 +584,7 @@ window.ECO_MENU = [
    },
    {
     "id": "cafe-especial-unique-escolha-sua-variedade-20",
-    "nome": "Café Especial Unique (escolha Sua Variedade)",
+    "nome": "Café Especial Unique (escolha sua variedade)",
     "desc": "Escolha entre as variedades do café especial da Unique, símbolo da mais alta qualidade, moído na hora e coado na mesa. 150ml de bebida.",
     "preco": 15,
     "foto": "cafe-especial-unique-escolha-sua-variedade"
@@ -592,13 +592,13 @@ window.ECO_MENU = [
    {
     "id": "cafes-microlote-exoticos-unique-especial-20",
     "nome": "Cafés Microlote Exóticos Unique Especial",
-    "desc": "VERIFIQUE A DISPONIBLIDADE. Edições muito limitadas de Café Unique Especial nota mínima de 88. Alguns sabores disponíveis conforme a colheita do ano: mel de laranjeira, calda de pudim, licor de avelã, jaboticaba, frutas vermelhas, bala de caramelo, bala de cereja dentre outros,",
+    "desc": "Verifique a disponibilidade. Edições muito limitadas de Café Unique Especial nota mínima de 88. Alguns sabores disponíveis conforme a colheita do ano: mel de laranjeira, calda de pudim, licor de avelã, jaboticaba, frutas vermelhas, bala de caramelo, bala de cereja dentre outros.",
     "preco": 19,
     "foto": "cafes-microlote-exoticos-unique-especial"
    },
    {
     "id": "unique-organico-especial-20",
-    "nome": "Unique Organico Especial",
+    "nome": "Unique Orgânico Especial",
     "desc": "Aroma doce e intenso, notas de caramelo, capim limão e acidez cítrica de laranja madura.",
     "preco": 18,
     "foto": "unique-organico-especial"
@@ -614,21 +614,21 @@ window.ECO_MENU = [
    {
     "id": "matchanilla-26",
     "nome": "Matchanilla",
-    "desc": "Matchá, leite e xarope de baunilha da casa. O matchá usado nesta bebida é importado do Japão da regiao de Shizuoka.",
+    "desc": "Matchá, leite e xarope de baunilha da casa. O matchá usado nesta bebida é importado do Japão da região de Shizuoka.",
     "preco": 21,
     "foto": "matchanilla"
    },
    {
     "id": "matcha-pro-26",
     "nome": "Matchá Pro",
-    "desc": "Matchá proteico com água de coco e leite de castanha de coco. O matchá usado nesta bebida é importado do Japão da regiao de Shizuoka.",
+    "desc": "Matchá proteico com água de coco e leite de castanha de coco. O matchá usado nesta bebida é importado do Japão da região de Shizuoka.",
     "preco": 27,
     "foto": "matcha-pro"
    },
    {
     "id": "berry-matcha-latte-26",
     "nome": "Berry Matchá Latte",
-    "desc": "Geleia de frutas vermelhas da casa, matchá, leite e nuvem de frutas vermelhas. O matchá usado nesta bebida é importado do Japão da regiao de Shizuoka.",
+    "desc": "Geleia de frutas vermelhas da casa, matchá, leite e nuvem de frutas vermelhas. O matchá usado nesta bebida é importado do Japão da região de Shizuoka.",
     "preco": 28,
     "foto": "berry-matcha-latte"
    }
@@ -642,7 +642,7 @@ window.ECO_MENU = [
   "itens": [
    {
     "id": "cinnamon-iced-coffee-nao-adocado-7",
-    "nome": "Cinnamon Iced Coffee (não Adoçado)",
+    "nome": "Cinnamon Iced Coffee (não adoçado)",
     "desc": "Café gelado com leite, cacau, canela, gelo e com espuma de leite gelado (não é adoçado)",
     "preco": 13.9,
     "foto": "cinnamon-iced-coffee-nao-adocado"
@@ -656,14 +656,14 @@ window.ECO_MENU = [
    },
    {
     "id": "salted-cream-coffee-sem-acucar-7",
-    "nome": "Salted Cream Coffee sem Acúcar",
-    "desc": "Bebida cremosa à base de café com leite condensado da casa, leite, gelo e pitada de flor de sal.\nAdoçada com stévia",
+    "nome": "Salted Cream Coffee sem Açúcar",
+    "desc": "Bebida cremosa à base de café com leite condensado da casa, leite, gelo e pitada de flor de sal.\nAdoçada com stevia",
     "preco": 16,
     "foto": "salted-cream-coffee-sem-acucar"
    },
    {
     "id": "deleite-gelado-sem-acucar-7",
-    "nome": "Deleite Gelado sem Acúcar",
+    "nome": "Deleite Gelado sem Açúcar",
     "desc": "Doce de leite da casa sem açúcar, espresso, leite gelado, gelo, e espuma de doce de leite.\nAdoçado com stevia",
     "preco": 18.5,
     "foto": "deleite-gelado-sem-acucar"
@@ -671,14 +671,14 @@ window.ECO_MENU = [
    {
     "id": "supermocha-lingua-de-gato-7",
     "nome": "Supermocha Língua de Gato",
-    "desc": "SUPERCOFFE ® língua de gato batido com leite e creme de leite fresco. Com gelo e sem açúcar.",
+    "desc": "Supercoffee® língua de gato batido com leite e creme de leite fresco. Com gelo e sem açúcar.",
     "preco": 28.5,
     "foto": "supermocha-lingua-de-gato"
    },
    {
     "id": "capuccino-gelado-sem-acucar-7",
-    "nome": "Capuccino Gelado sem Acúcar",
-    "desc": "Clássico com nosso toque. Bebida cremosa com espresso, leite condensado da casa, leite bem gelado. \nAdoçado com stevia.",
+    "nome": "Cappuccino Gelado sem Açúcar",
+    "desc": "Clássico com nosso toque. Bebida cremosa com espresso, leite condensado da casa, leite bem gelado.\nAdoçado com stevia.",
     "preco": 21.5,
     "foto": "capuccino-gelado-sem-acucar"
    },
@@ -692,7 +692,7 @@ window.ECO_MENU = [
    {
     "id": "sucha-de-hibisco-e-maca-7",
     "nome": "Suchá de Hibisco e Maçã",
-    "desc": "Chá de hibisco e suco de maçã . Sem açúcar.",
+    "desc": "Chá de hibisco e suco de maçã. Sem açúcar.",
     "preco": 15.2,
     "foto": "sucha-de-hibisco-e-maca"
    },
@@ -728,7 +728,7 @@ window.ECO_MENU = [
    {
     "id": "smoothie-frutas-vermelhas-8",
     "nome": "Smoothie Frutas Vermelhas",
-    "desc": "Bebida vegetal A Tal da Castanha, frutas vermelhas, banana e whey Dux baunilha . 19g de proteína.",
+    "desc": "Bebida vegetal A Tal da Castanha, frutas vermelhas, banana e whey Dux baunilha. 19g de proteína.",
     "preco": 28.7,
     "foto": "smoothie-frutas-vermelhas"
    },
@@ -741,7 +741,7 @@ window.ECO_MENU = [
    },
    {
     "id": "smoothie-frutas-vermelhas-c-colageno-8",
-    "nome": "Smoothie Frutas Vermelhas c/ Colágeno",
+    "nome": "Smoothie Frutas Vermelhas com Colágeno",
     "desc": "Bebida vegetal A Tal da Castanha, frutas vermelhas, banana e colágeno Pura vida.\nSem lactose. 15 g de proteína.",
     "preco": 32.5,
     "foto": "smoothie-frutas-vermelhas-c-colageno"
@@ -756,7 +756,7 @@ window.ECO_MENU = [
    {
     "id": "nutellino-proteico-8",
     "nome": "Nutellino Proteico",
-    "desc": "Capuccino proteico gelado de chocotella Adatogen. 18g de proteína.",
+    "desc": "Cappuccino proteico gelado de chocotella Adatogen. 18g de proteína.",
     "preco": 35.8,
     "foto": "nutellino-proteico"
    }
@@ -771,14 +771,14 @@ window.ECO_MENU = [
    {
     "id": "supercoffee-22",
     "nome": "Supercoffee",
-    "desc": "1 dose de Supercoffee ® com 100 ml de água quente.\nEscolha seu sabor preferido: Lajotinha, \nChoconilla, Doce de leite, Vanilla Latte ou Língua de gato",
+    "desc": "1 dose de Supercoffee® com 100 ml de água quente.\nEscolha seu sabor preferido: Lajotinha,\nChoconilla, Doce de leite, Vanilla Latte ou Língua de gato",
     "preco": 9.95,
     "foto": "supercoffee"
    },
    {
     "id": "supercoffee-com-leite-22",
     "nome": "Supercoffee com Leite",
-    "desc": "1 sache de Supercoffee com 100 ml de leite quente. Escolha seu sabor preferido entre Lajotinha, Choconilla, Lingua de Gato, Vanila Latte e Doce de Leite",
+    "desc": "1 sachê de Supercoffee com 100 ml de leite quente. Escolha seu sabor preferido entre Lajotinha, Choconilla, Língua de Gato, Vanilla Latte e Doce de Leite",
     "preco": 12.95,
     "foto": "supercoffee-com-leite"
    }
@@ -807,7 +807,7 @@ window.ECO_MENU = [
    {
     "id": "suco-de-frutas-vermelhas-17",
     "nome": "Suco de Frutas Vermelhas",
-    "desc": "Suco de frutas vermelhas e maça. Aproximadamente 440 ML.",
+    "desc": "Suco de frutas vermelhas e maçã. Aproximadamente 440 ml.",
     "preco": 22,
     "foto": "suco-de-frutas-vermelhas"
    }
@@ -821,7 +821,7 @@ window.ECO_MENU = [
   "itens": [
    {
     "id": "parfait-de-iogurte-para-levar-12",
-    "nome": "Parfait de Iogurte (para Levar)",
+    "nome": "Parfait de Iogurte (para levar)",
     "desc": "Camada de geleia de frutas vermelhas da casa sem açúcar, iogurte feito na casa com leite tipo A Xandô e granola da casa adoçada com mel e açúcar de coco.",
     "preco": 20.1,
     "foto": "parfait-de-iogurte-para-levar"
@@ -829,7 +829,7 @@ window.ECO_MENU = [
    {
     "id": "pudim-de-chia-e-aveia-12",
     "nome": "Pudim de Chia e Aveia",
-    "desc": "Um mix de chia, aveia, iogurte da casa (produzido com leite tipo A Xandô) e mel, com com uma porção de frutas frescas da estação.",
+    "desc": "Um mix de chia, aveia, iogurte da casa (produzido com leite tipo A Xandô) e mel, com uma porção de frutas frescas da estação.",
     "preco": 15,
     "foto": "pudim-de-chia-e-aveia"
    },
@@ -857,14 +857,14 @@ window.ECO_MENU = [
    {
     "id": "leite-condensado-da-casa-150-g-12",
     "nome": "Leite Condensado da Casa 150 g",
-    "desc": "Leite Condensado da casa. zero lactose e adoçado com stevia",
+    "desc": "Leite condensado da casa. Zero lactose e adoçado com stevia",
     "preco": 32,
     "foto": "leite-condensado-da-casa-150-g"
    },
    {
     "id": "geleia-de-frutasvermelhas-200g-12",
     "nome": "Geleia de Frutas Vermelhas 200 g",
-    "desc": "Geleia de frutas vermelhas adoçada com suco de maça",
+    "desc": "Geleia de frutas vermelhas adoçada com suco de maçã",
     "preco": 31,
     "foto": "geleia-de-frutasvermelhas-200g"
    },
@@ -878,14 +878,14 @@ window.ECO_MENU = [
    {
     "id": "doce-de-leite-da-casa-150-g-12",
     "nome": "Doce de Leite da Casa 150 g",
-    "desc": "Doce leite sem açúcar e sem lactose, adoçado com stevia.",
+    "desc": "Doce de leite sem açúcar e sem lactose, adoçado com stevia.",
     "preco": 32,
     "foto": "doce-de-leite-da-casa-150-g"
    },
    {
     "id": "pesto-vegano-de-manjericao-170g-12",
     "nome": "Pesto Vegano de Manjericão 170 g",
-    "desc": "Pesto vegano de manjericão produzido na casa com azeite de oliva extra virgem , manjericão, amêndoas e pimenta do reino.",
+    "desc": "Pesto vegano de manjericão produzido na casa com azeite de oliva extra virgem, manjericão, amêndoas e pimenta do reino.",
     "preco": 39,
     "foto": "pesto-vegano-de-manjericao-170g"
    },
@@ -927,8 +927,8 @@ window.ECO_MENU = [
    },
    {
     "id": "bombom-pao-de-mel-arvore-13",
-    "nome": "Bombom Pao de Mel Arvore",
-    "desc": "Bombom pão de mel natalino. Zero açúcar. \nMassa do pão de mel contém mel.",
+    "nome": "Bombom Pão de Mel Árvore",
+    "desc": "Bombom pão de mel natalino. Zero açúcar.\nMassa do pão de mel contém mel.",
     "preco": 21.5,
     "foto": "bombom-pao-de-mel-arvore"
    }
@@ -942,14 +942,14 @@ window.ECO_MENU = [
   "itens": [
    {
     "id": "agua-sem-gas-10",
-    "nome": "Agua sem Gas",
+    "nome": "Água sem Gás",
     "desc": "",
     "preco": 4.9,
     "foto": "agua-sem-gas"
    },
    {
     "id": "agua-com-gas-10",
-    "nome": "Agua com Gas",
+    "nome": "Água com Gás",
     "desc": "",
     "preco": 4.9,
     "foto": "agua-com-gas"
