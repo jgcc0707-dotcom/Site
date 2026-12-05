@@ -136,6 +136,7 @@ body:not(.ready) .hero-stage>*{opacity:0;transform:translateY(60px) scale(.92)}
 .ficha div:nth-child(odd){border-right:1px solid var(--line)}
 .ficha div:nth-child(even){padding-left:20px}
 .ficha dt{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ficha div.full{grid-column:1/-1;border-right:0;padding-left:0}
 .ficha dd{margin:0;font:600 19px/1.3 var(--serif);color:var(--coffee)}
 .ess-media{position:relative;min-height:560px}
 .ess-media figure{margin:0;position:absolute;overflow:hidden;box-shadow:var(--shadow)}
