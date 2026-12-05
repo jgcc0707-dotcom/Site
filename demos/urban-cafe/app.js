@@ -1,0 +1,303 @@
+(() => {
+'use strict';
+const C = window.URBAN, MENU = window.URBAN_MENU;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const img = f => `img/menu/${f}.webp`;
+const priceHtml = i => `<span class="price">${i.aPartir ? '<small>a partir de</small>' : ''}${brl(i.preco)}</span>`;
+const ALL = MENU.flatMap(c => c.itens.map(i => ({ ...i, cat: c })));
+const byId = Object.fromEntries(ALL.map(i => [i.id, i]));
+const waLink = txt => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}` : '';
+const fullAddr = `${C.endereco.rua}, ${C.endereco.cidade}, ${C.endereco.cep}`;
+const mapsSearch = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Urban Café, ' + fullAddr);
+const mapsRoute = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(fullAddr);
+
+/* ---------- loader ---------- */
+const ready = () => document.body.classList.add('ready');
+addEventListener('load', () => setTimeout(ready, RM ? 0 : 450));
+setTimeout(ready, 2600);
+
+/* ---------- header / drawer / nav ---------- */
+const top = $('#top');
+const onScroll = () => top.classList.toggle('scrolled', scrollY > 30);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+const burger = $('#burger'), drawer = $('#drawer');
+const setDrawer = open => {
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  drawer.hidden = !open; document.body.style.overflow = open ? 'hidden' : '';
+  $$('a', drawer).forEach((a, k) => a.style.setProperty('--i', k));
+};
+burger.addEventListener('click', () => setDrawer(drawer.hidden));
+drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) setDrawer(false); });
+
+const navLinks = $$('.nav a');
+const navIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('main > section[id]').forEach(s => navIO.observe(s));
+
+/* ---------- reveal ---------- */
+const revIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px' });
+const observeRv = root => $$('.rv:not(.in)', root).forEach(el => revIO.observe(el));
+observeRv(document);
+
+/* ---------- hero depth + parallax ---------- */
+const stage = $('#heroStage'), layers = $$('[data-depth]', stage), pars = $$('.par');
+let mx = 0, my = 0, cx = 0, cy = 0;
+if (!RM) {
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+  }, { passive: true });
+  const tick = () => {
+    cx += (mx - cx) * .06; cy += (my - cy) * .06;
+    const sy = scrollY;
+    if (document.body.classList.contains('ready') && sy < innerHeight * 1.2) {
+      layers.forEach(l => {
+        const d = +l.dataset.depth;
+        l.style.transform = `translate3d(${(-cx * 26 * d).toFixed(2)}px, ${(-cy * 20 * d - sy * .12 * d).toFixed(2)}px, 0)`;
+      });
+    }
+    pars.forEach(p => {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      const c = (r.top + r.height / 2 - innerHeight / 2);
+      p.style.transform = `translate3d(0, ${(c * +p.dataset.speed).toFixed(1)}px, 0)`;
+    });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ---------- horários / aberto agora ---------- */
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const nowSP = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), m: +p.hour * 60 + +p.minute };
+};
+const toMin = s => { const [h, m] = s.split(':'); return +h * 60 + +m; };
+const fmtH = s => s.replace(':00', 'h').replace(':', 'h');
+const status = () => {
+  const { d, m } = nowSP(), h = C.horarios[d];
+  if (h && m >= toMin(h[0]) && m < toMin(h[1])) return { open: true, txt: `Aberto agora · até ${fmtH(h[1])}` };
+  if (d === 1) return { open: false, unknown: true, txt: 'Segunda: horário não informado' };
+  for (let k = 0; k < 7; k++) {
+    const dd = (d + k) % 7, hh = C.horarios[dd];
+    if (!hh) continue;
+    if (k === 0 && m >= toMin(hh[0])) continue;
+    const quando = k === 0 ? 'hoje' : k === 1 ? 'amanhã' : DIAS[dd].toLowerCase();
+    return { open: false, txt: `Fechado agora · abre ${quando} às ${fmtH(hh[0])}` };
+  }
+  return { open: false, txt: '' };
+};
+const renderHours = () => {
+  const { d } = nowSP(), st = status();
+  const order = [2, 3, 4, 5, 6, 0, 1];
+  $('#hoursTable').innerHTML = '<tbody>' + order.map(k => {
+    const h = C.horarios[k];
+    return `<tr class="${k === d ? 'today' : ''}"><td>${DIAS[k]}</td>${h ? `<td>${fmtH(h[0])} às ${fmtH(h[1])}</td>` : '<td class="na">Não informado</td>'}</tr>`;
+  }).join('') + '</tbody>';
+  const n = $('#nowStatus'); n.textContent = st.txt; n.className = 'now ' + (st.open ? 'open' : st.unknown ? '' : 'closed');
+  const eb = $('#statusHero');
+  if (st.open) { eb.textContent = 'Aberto agora · Presidente Prudente'; eb.parentElement.classList.add('open'); }
+  else { eb.textContent = 'Presidente Prudente · SP'; eb.parentElement.classList.remove('open'); }
+};
+renderHours(); setInterval(renderHours, 60000);
+
+/* ---------- textos editáveis ---------- */
+if (C.historia) $('#historia').textContent = C.historia;
+$('#addrRua').textContent = C.endereco.rua; $('#addrCid').textContent = C.endereco.cidade; $('#addrCep').textContent = C.endereco.cep;
+$('#igPosts').textContent = C.instagramNumeros.posts; $('#igFol').textContent = C.instagramNumeros.seguidores;
+$('#btnRota').href = mapsRoute; $('#btnMaps').href = mapsSearch; $('#btnMaps2').href = mapsSearch;
+$('#ano').textContent = new Date().getFullYear();
+if (C.whatsapp) { const f = $('#fabWa'); f.href = waLink('Olá, Urban Café!'); f.hidden = false; }
+
+/* ---------- mapa (iframe carregado só quando visível) ---------- */
+if (!window.URBAN_PREVIEW) {
+  const mapIO = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return; mapIO.disconnect();
+    const f = document.createElement('iframe');
+    f.title = 'Mapa: Urban Café, ' + fullAddr; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.src = 'https://www.google.com/maps?q=' + encodeURIComponent(fullAddr) + '&output=embed';
+    $('#mapBox').appendChild(f);
+  }, { rootMargin: '300px' });
+  mapIO.observe($('#mapBox'));
+}
+
+/* ---------- marquee ---------- */
+const mqTxt = MENU.filter(c => c.grupo !== 'destaque').map(c => `<span>${esc(c.nome)}</span>`).join('');
+$('#mq').innerHTML = mqTxt + mqTxt;
+
+/* ---------- destaques ---------- */
+const dest = MENU.find(c => c.grupo === 'destaque');
+$('#destRail').innerHTML = dest.itens.map(i => `
+  <button class="dcard" data-item="${i.id}" aria-label="${esc(i.nome)} — ver detalhes">
+    <div class="ph"><img loading="lazy" src="${img(i.foto)}" alt="${esc(i.nome)}"></div>
+    <div class="tx"><h3>${esc(i.nome)}</h3><p>${esc(i.desc)}</p>${priceHtml(i)}</div>
+  </button>`).join('');
+const rail = $('#destRail');
+const step = () => ($('.dcard', rail)?.offsetWidth || 300) + 22;
+$('#destPrev').onclick = () => rail.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' });
+$('#destNext').onclick = () => rail.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' });
+
+/* ---------- experiência ---------- */
+const EXP = [
+  ['e1', 'cafe-da-manha', 'salada-de-frutas', 'Café da manhã', 'Bolinhos, frutas e o primeiro café'],
+  ['e2', 'cafes', 'latte', 'Cafés & lattes', 'Espresso moído na hora'],
+  ['e3', 'urbanccino-cafe', 'caramelo-cafe', 'Urbanccinos', 'Gelados com chantilly'],
+  ['e4', 'toasts', 'pesto-toast', 'Toasts & chapa', 'Para comer sem pressa'],
+  ['e5', 'sobremesas', 'cheesecake-de-frutas-vermelhas', 'Sobremesas', 'A última colherada']
+];
+const expFoto = id => byId[id]?.foto || MENU.find(c => c.id === id)?.itens.find(i => i.foto)?.foto;
+$('#expGrid').innerHTML = EXP.map(([cls, cat, f, t, s], k) => {
+  const ph = byId[f]?.foto || expFoto(cat);
+  return `<a class="exp ${cls} rv" style="--d:${k * .08}s" href="#cat-${cat}" data-cat="${cat}">
+    <img loading="lazy" src="${img(ph)}" alt="">
+    <span class="cap"><b>${t}</b><span>${s}</span></span></a>`;
+}).join('');
+observeRv($('#expGrid'));
+$('#expGrid').addEventListener('click', e => {
+  const a = e.target.closest('[data-cat]'); if (!a) return;
+  e.preventDefault(); resetMenu(false); goCat(a.dataset.cat);
+});
+
+/* ---------- cardápio ---------- */
+let grupo = 'todos', q = '';
+const menuEl = $('#menu'), catNav = $('#catNav');
+const hl = (s, words) => {
+  let out = esc(s); if (!words.length) return out;
+  const n = norm(out);
+  // mark matches preserving original accents
+  const ranges = [];
+  words.forEach(w => { let i = n.indexOf(w); while (i > -1) { ranges.push([i, i + w.length]); i = n.indexOf(w, i + w.length); } });
+  if (!ranges.length) return out;
+  ranges.sort((a, b) => a[0] - b[0]);
+  let res = '', last = 0;
+  ranges.forEach(([a, b]) => { if (a < last) return; res += out.slice(last, a) + '<mark>' + out.slice(a, b) + '</mark>'; last = b; });
+  return res + out.slice(last);
+};
+const renderMenu = () => {
+  const words = norm(q.trim()).split(/\s+/).filter(Boolean);
+  let total = 0, html = '', nav = '';
+  MENU.forEach(c => {
+    if (grupo !== 'todos' && c.grupo !== grupo && !(grupo === 'gelado' && c.id === 'especial-primavera-2026')) return;
+    const its = c.itens.filter(i => !words.length || words.every(w => norm(i.nome + ' ' + i.desc + ' ' + c.nome).includes(w)));
+    if (!its.length) return;
+    total += its.length;
+    const ph = its.filter(i => i.foto), np = its.filter(i => !i.foto);
+    nav += `<a href="#cat-${c.id}" data-c="${c.id}">${esc(c.nome)}</a>`;
+    html += `<section class="mcat" id="cat-${c.id}" aria-labelledby="h-${c.id}">
+      <div class="mcat-h"><h3 id="h-${c.id}">${esc(c.nome)}</h3><span>${its.length} ${its.length > 1 ? 'itens' : 'item'}</span></div>
+      ${ph.length ? `<div class="grid">${ph.map(i => `
+        <button class="mi" data-item="${i.id}" aria-label="${esc(i.nome)}, ${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)} — ver detalhes">
+          <span class="ph"><img loading="lazy" src="${img(i.foto)}" alt="" width="320" height="320"></span>
+          <span class="tx"><h4>${hl(i.nome, words)}</h4>${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}${priceHtml(i)}</span>
+        </button>`).join('')}</div>` : ''}
+      ${np.length ? `<div class="list">${np.map(i => `
+        <button class="lr" data-item="${i.id}" aria-label="${esc(i.nome)}, ${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)} — ver detalhes">
+          <h4>${hl(i.nome, words)}</h4>${priceHtml(i)}${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}
+        </button>`).join('')}</div>` : ''}
+    </section>`;
+  });
+  menuEl.innerHTML = html; catNav.innerHTML = nav;
+  $('#menuEmpty').hidden = total > 0;
+  $('#menuCount').textContent = total ? `${total} ${total > 1 ? 'itens' : 'item'}${words.length || grupo !== 'todos' ? ' encontrados' : ' no cardápio'}` : '';
+  $$('.mcat', menuEl).forEach(s => catIO.observe(s));
+};
+const catIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  $$('a', catNav).forEach(a => {
+    const on = a.dataset.c === e.target.id.slice(4); a.classList.toggle('on', on);
+    if (on) catNav.scrollTo({ left: a.offsetLeft - 20, behavior: RM ? 'auto' : 'smooth' });
+  });
+}), { rootMargin: '-30% 0px -65% 0px' });
+const goCat = id => { const s = $('#cat-' + id); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
+catNav.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); goCat(a.dataset.c); });
+
+let qT;
+const qIn = $('#q'), qClear = $('#qClear');
+qIn.addEventListener('input', () => {
+  qClear.hidden = !qIn.value; clearTimeout(qT);
+  qT = setTimeout(() => { q = qIn.value; renderMenu(); }, 140);
+});
+qClear.addEventListener('click', () => { qIn.value = ''; q = ''; qClear.hidden = true; renderMenu(); qIn.focus(); });
+const setGrupo = g => {
+  grupo = g;
+  $$('#filters .chip').forEach(b => { const on = b.dataset.g === g; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+};
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  setGrupo(b.dataset.g); renderMenu();
+  const t = $('#menuTools').getBoundingClientRect().top;
+  if (t < 0) $('#menuTools').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+});
+const resetMenu = (render = true) => { qIn.value = ''; q = ''; qClear.hidden = true; setGrupo('todos'); renderMenu(); };
+$('#resetMenu').addEventListener('click', () => resetMenu());
+renderMenu();
+
+/* ---------- item dialog ---------- */
+const dlg = $('#itemDlg');
+const openItem = id => {
+  const i = byId[id]; if (!i) return;
+  const wl = waLink(`Olá, Urban Café! Gostaria de pedir: ${i.nome}`);
+  $('#dlgBody').className = 'dlg-body' + (i.foto ? '' : ' nophoto');
+  $('#dlgBody').innerHTML = `
+    ${i.foto ? `<div class="dlg-ph"><img src="${img(i.foto)}" alt="${esc(i.nome)}"></div>` : ''}
+    <div class="dlg-tx">
+      <p class="kicker">${esc(i.cat.nome)}</p>
+      <h3 id="dlgTitle">${esc(i.nome)}</h3>
+      ${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
+      ${priceHtml(i)}
+      ${i.aPartir ? '<p class="fine">Valor inicial: o item tem opções de tamanho ou adicionais no cardápio online.</p>' : ''}
+      <div class="dlg-actions">
+        <a class="btn btn-rose" href="${C.cardapioOnline}" target="_blank" rel="noopener">Pedir no cardápio online</a>
+        ${wl ? `<a class="btn btn-ghost" href="${wl}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>` : ''}
+      </div>
+      <p class="fine">Pedidos online para retirada na loja.</p>
+    </div>`;
+  dlg.showModal();
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-item]'); if (b) openItem(b.dataset.item);
+  if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
+});
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+/* ---------- galeria + lightbox ---------- */
+const GAL = ['pink-coffee', 'pesto-toast', 'cafe-para-coar-na-mesa', 'iced-morango', 'cappuccino-com-nutella', 'panqueca-frutas-vermelhas',
+  'chocolate-nutella', 'suchas', 'croque-monsieur', 'pink-pancake', 'nutella-mocha', 'cheesecake-de-frutas-vermelhas',
+  'ovos-cremosos-caprese', 'mate-mel-e-limao', 'brownie-especial-urban', 'affogato-especial', 'salada-de-frutas', 'tortinha-banoffee']
+  .map(id => byId[id]).filter(i => i && i.foto);
+$('#gal').innerHTML = GAL.map((i, k) => `<button class="gi" data-g="${k}" aria-label="Ampliar foto: ${esc(i.nome)}"><img loading="lazy" src="${img(i.foto)}" alt="${esc(i.nome)}"><span>${esc(i.nome)}</span></button>`).join('');
+const lb = $('#lb'); let gk = 0;
+const showG = k => { gk = (k + GAL.length) % GAL.length; const i = GAL[gk]; $('#lbImg').src = img(i.foto); $('#lbImg').alt = i.nome; $('#lbCap').textContent = i.nome; };
+$('#gal').addEventListener('click', e => { const b = e.target.closest('.gi'); if (!b) return; showG(+b.dataset.g); lb.showModal(); });
+$('#lbPrev').onclick = () => showG(gk - 1); $('#lbNext').onclick = () => showG(gk + 1);
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showG(gk - 1); if (e.key === 'ArrowRight') showG(gk + 1); });
+let tx0 = null;
+lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) showG(gk + (dx < 0 ? 1 : -1)); tx0 = null; });
+
+/* ---------- instagram ---------- */
+$('#igGrid').innerHTML = ['iced-matcha', 'pink-matcha', 'latte', 'banana-toast', 'berry-iced-matcha', 'tortinha-de-chocolate-com-frutas-vermelhas']
+  .map(id => byId[id]).filter(i => i && i.foto).slice(0, 6).map(i => `<img loading="lazy" src="${img(i.foto)}" alt="">`).join('');
+
+/* ---------- contato ---------- */
+const cards = [];
+if (C.whatsapp) cards.push(['WhatsApp', 'Fale com a equipe', waLink('Olá, Urban Café!'), 'Conversar']);
+if (C.telefone) cards.push(['Telefone', C.telefone, 'tel:' + C.telefone.replace(/\D/g, ''), 'Ligar']);
+if (C.email) cards.push(['E-mail', C.email, 'mailto:' + C.email, 'Escrever']);
+cards.push(['Instagram', '@' + C.instagram + ' · mensagens pelo direct', 'https://ig.me/m/' + C.instagram, 'Enviar mensagem']);
+cards.push(['Cardápio online', 'Peça para retirar na loja', C.cardapioOnline, 'Fazer pedido']);
+cards.push(['Linktree', 'Todos os links oficiais', C.linktree, 'Abrir']);
+$('#ctCards').innerHTML = cards.map(([t, s, h, a]) => `<a class="ct" href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}><i>${a}</i><b>${t}</b><span>${esc(s)}</span></a>`).join('');
+})();
