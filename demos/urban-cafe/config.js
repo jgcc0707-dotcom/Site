@@ -44,7 +44,16 @@ window.URBAN = {
   /* Avaliações do Google: cole aqui somente avaliações reais, copiadas do Google.
      Exemplo: { nome: 'Nome como aparece no Google', estrelas: 5, quando: 'há 2 meses', texto: '...' }
      Enquanto a lista estiver vazia, o site mostra só a nota e os botões para o Google. */
-  avaliacoes: [],
+  avaliacoes: [
+    { nome: 'Nátaly Marys', estrelas: 5, quando: '2 meses atrás', detalhes: 'Comida: 5 | Serviço: 5 | Ambiente: 5',
+      texto: 'Tem meu coração todinho! Ambiente, comida, atendimento, preço, qualidade. Tudo sempre muito bom.' },
+    { nome: 'Caroline de Fátima Lopes Martins', estrelas: 5, quando: '2 anos atrás', detalhes: 'Comida: 5 | Serviço: 5 | Ambiente: 5',
+      texto: 'O lugar é uma graça! Tem bastante opções de doces e salgados; além dos cafés e sucos! Recomendo muito e com toda certeza, voltaria. O atendimento é bom, nota 10.' },
+    { nome: 'Barbara W', estrelas: 5, quando: '3 anos atrás', detalhes: 'Comida: 5 | Serviço: 5 | Ambiente: 5',
+      texto: 'Eu sempre vou e amo! Sou cliente fiel! Tudo bem feito, rápido e ótimo atendimento. Além de todos os pedidos sempre serem muito gostosos 👏' },
+    { nome: 'André', estrelas: 5, quando: '6 anos atrás',
+      texto: 'Excelente atendimento e ótima localização. Provamos alguns pratos, incluindo os ovos mexidos com torradas, a torta de limão e a palha italiana (que é um doce brasileiro), muito bem preparados. O cardápio é bem variado, entre vários tipos de cafés e smoothies, doces e salgados.\nVale a visita!' }
+  ],
 
   /* Texto institucional: deixe vazio até a casa enviar a história oficial. */
   historia: ''

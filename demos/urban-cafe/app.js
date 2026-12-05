@@ -401,8 +401,9 @@ const st = n => '★'.repeat(Math.round(n || 5)) + '☆'.repeat(5 - Math.round(n
 $('#revList').innerHTML = revs.map((r, k) => `
   <figure class="rev rv" style="--d:${k * .07}s">
     <p class="rev-st" aria-label="${r.estrelas || 5} de 5 estrelas">${st(r.estrelas)}</p>
-    <blockquote>“${esc(r.texto)}”</blockquote>
-    <figcaption><b>${esc(r.nome || '')}</b>${r.quando ? `<span>${esc(r.quando)} · Google</span>` : '<span>Google</span>'}</figcaption>
+    <blockquote>${esc(r.texto).replace(/\n/g, '<br>')}</blockquote>
+    ${r.detalhes ? `<p class="rev-det">${esc(r.detalhes)}</p>` : ''}
+    <figcaption><span class="rev-av" aria-hidden="true">${esc((r.nome || '?').trim()[0])}</span><span class="rev-who"><b>${esc(r.nome || '')}</b><span>${r.quando ? esc(r.quando) + ' · ' : ''}Google</span></span></figcaption>
   </figure>`).join('');
 $('#revList').hidden = !revs.length;
 observeRv($('#revList'));
