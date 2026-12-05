@@ -19,7 +19,8 @@ window.URBAN = {
 
   /* WhatsApp oficial: preencha só com números, com DDI e DDD. Ex.: '5518999999999'.
      Enquanto vazio, os botões de WhatsApp não aparecem. */
-  whatsapp: '',
+  // Número exibido no perfil do Urban Café no Google (+55 18 99777-9344). CONFIRMAR com a loja que é o WhatsApp de pedidos.
+  whatsapp: '5518997779344',
   telefone: '',
   email: '',
 

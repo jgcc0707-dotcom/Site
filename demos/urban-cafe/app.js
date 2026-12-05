@@ -185,14 +185,20 @@ const renderMenu = () => {
     html += `<section class="mcat" id="cat-${c.id}" aria-labelledby="h-${c.id}">
       <div class="mcat-h"><h3 id="h-${c.id}">${esc(c.nome)}</h3><span>${its.length} ${its.length > 1 ? 'itens' : 'item'}</span></div>
       ${ph.length ? `<div class="grid">${ph.map(i => `
-        <button class="mi" data-item="${i.id}" aria-label="${esc(i.nome)}, ${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)} — ver detalhes">
-          <span class="ph"><img loading="lazy" src="${img(i.foto)}" alt="" width="320" height="320"></span>
-          <span class="tx"><h4>${hl(i.nome, words)}</h4>${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}${priceHtml(i)}</span>
-        </button>`).join('')}</div>` : ''}
+        <div class="mi-w">
+          <button class="mi" data-item="${i.id}" aria-label="${esc(i.nome)}, ${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)} — ver detalhes">
+            <span class="ph"><img loading="lazy" src="${img(i.foto)}" alt="" width="320" height="320"></span>
+            <span class="tx"><h4>${hl(i.nome, words)}</h4>${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}${priceHtml(i)}</span>
+          </button>
+          <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola">+</button>
+        </div>`).join('')}</div>` : ''}
       ${np.length ? `<div class="list">${np.map(i => `
-        <button class="lr" data-item="${i.id}" aria-label="${esc(i.nome)}, ${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)} — ver detalhes">
-          <h4>${hl(i.nome, words)}</h4>${priceHtml(i)}${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}
-        </button>`).join('')}</div>` : ''}
+        <div class="lr-w">
+          <button class="lr" data-item="${i.id}" aria-label="${esc(i.nome)}, ${i.aPartir ? 'a partir de ' : ''}${brl(i.preco)} — ver detalhes">
+            <h4>${hl(i.nome, words)}</h4>${priceHtml(i)}${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}
+          </button>
+          <button class="add add-sm" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola">+</button>
+        </div>`).join('')}</div>` : ''}
     </section>`;
   });
   menuEl.innerHTML = html; catNav.innerHTML = nav;
@@ -233,9 +239,10 @@ renderMenu();
 
 /* ---------- item dialog ---------- */
 const dlg = $('#itemDlg');
+let dlgQty = 1;
 const openItem = id => {
   const i = byId[id]; if (!i) return;
-  const wl = waLink(`Olá, Urban Café! Gostaria de pedir: ${i.nome}`);
+  dlgQty = 1;
   $('#dlgBody').className = 'dlg-body' + (i.foto ? '' : ' nophoto');
   $('#dlgBody').innerHTML = `
     ${i.foto ? `<div class="dlg-ph"><img src="${img(i.foto)}" alt="${esc(i.nome)}"></div>` : ''}
@@ -244,19 +251,124 @@ const openItem = id => {
       <h3 id="dlgTitle">${esc(i.nome)}</h3>
       ${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
       ${priceHtml(i)}
-      ${i.aPartir ? '<p class="fine">Valor inicial: o item tem opções de tamanho ou adicionais no cardápio online.</p>' : ''}
+      ${i.aPartir ? '<p class="fine">Item com opções (tamanho, leite ou adicionais): escreva sua escolha na observação. O valor final é confirmado pela loja.</p>' : ''}
+      <label class="fld"><span>Observação (opcional)</span>
+        <textarea id="dlgObs" rows="2" maxlength="140" placeholder="${i.aPartir ? 'Ex.: tamanho, tipo de leite, cobertura…' : 'Ex.: sem chantilly, leite sem lactose…'}"></textarea></label>
       <div class="dlg-actions">
-        <a class="btn btn-rose" href="${C.cardapioOnline}" target="_blank" rel="noopener">Pedir no cardápio online</a>
-        ${wl ? `<a class="btn btn-ghost" href="${wl}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>` : ''}
+        <div class="qty" role="group" aria-label="Quantidade">
+          <button type="button" data-q="-1" aria-label="Diminuir">−</button><output id="dlgQ">1</output><button type="button" data-q="1" aria-label="Aumentar">+</button>
+        </div>
+        <button class="btn btn-rose grow" id="dlgAdd" data-id="${i.id}">Adicionar · <span id="dlgTot">${brl(i.preco)}</span></button>
       </div>
-      <p class="fine">Pedidos online para retirada na loja.</p>
+      <p class="fine">Retirada na loja · pagamento na retirada (PIX, dinheiro, crédito ou débito).</p>
     </div>`;
   dlg.showModal();
 };
+$('#dlgBody').addEventListener('click', e => {
+  const q = e.target.closest('[data-q]');
+  if (q) {
+    dlgQty = Math.max(1, Math.min(30, dlgQty + +q.dataset.q));
+    $('#dlgQ').textContent = dlgQty;
+    $('#dlgTot').textContent = brl(byId[$('#dlgAdd').dataset.id].preco * dlgQty);
+  }
+  const a = e.target.closest('#dlgAdd');
+  if (a) { addToBag(a.dataset.id, dlgQty, $('#dlgObs').value.trim()); dlg.close(); }
+});
 document.addEventListener('click', e => {
+  const ad = e.target.closest('[data-add]');
+  if (ad) { addToBag(ad.dataset.add, 1, ''); ad.classList.remove('pop'); void ad.offsetWidth; ad.classList.add('pop'); return; }
   const b = e.target.closest('[data-item]'); if (b) openItem(b.dataset.item);
   if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
+  if (e.target.closest('[data-open-bag]')) { e.preventDefault(); openBag(); }
 });
+
+/* ---------- sacola / pedido ---------- */
+const PAGTOS = ['PIX / Transferência', 'Dinheiro', 'Crédito', 'Débito'];
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('urban-bag') || '[]').filter(l => byId[l.id]); } catch (e) { bag = []; }
+const saveBag = () => { try { localStorage.setItem('urban-bag', JSON.stringify(bag)); } catch (e) {} };
+const bagCount = () => bag.reduce((s, l) => s + l.q, 0);
+const bagTotal = () => bag.reduce((s, l) => s + byId[l.id].preco * l.q, 0);
+const hasVar = () => bag.some(l => byId[l.id].aPartir);
+const toast = msg => {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.classList.remove('show'); }, 2200);
+};
+function addToBag(id, q, obs) {
+  const l = bag.find(x => x.id === id && x.obs === obs);
+  if (l) l.q += q; else bag.push({ id, q, obs });
+  saveBag(); renderBag(); toast(`${byId[id].nome} adicionado à sacola`);
+}
+const bagBar = $('#bagBar'), bagDlg = $('#bagDlg');
+function renderBag() {
+  const n = bagCount(), tot = bagTotal();
+  bagBar.hidden = !n;
+  document.body.classList.toggle('has-bag', !!n);
+  $('#bagN').textContent = n; $('#bagT').textContent = brl(tot);
+  $$('[data-bag-count]').forEach(el => { el.textContent = n; el.hidden = !n; });
+  $('#bagItems').innerHTML = bag.length ? bag.map((l, k) => {
+    const i = byId[l.id];
+    return `<li class="bl">
+      ${i.foto ? `<img src="${img(i.foto)}" alt="" width="64" height="64">` : '<span class="bl-ph" aria-hidden="true">✦</span>'}
+      <div class="bl-tx"><b>${esc(i.nome)}</b>${l.obs ? `<small>Obs.: ${esc(l.obs)}</small>` : ''}
+        <span class="price">${i.aPartir ? '<small>a partir de</small>' : ''}${brl(i.preco * l.q)}</span></div>
+      <div class="qty qty-sm" role="group" aria-label="Quantidade de ${esc(i.nome)}">
+        <button type="button" data-bq="${k}" data-d="-1" aria-label="${l.q === 1 ? 'Remover' : 'Diminuir'} ${esc(i.nome)}">${l.q === 1 ? '×' : '−'}</button><output>${l.q}</output><button type="button" data-bq="${k}" data-d="1" aria-label="Aumentar ${esc(i.nome)}">+</button>
+      </div></li>`;
+  }).join('') : '<li class="bag-empty">Sua sacola está vazia. <a href="#cardapio" data-close>Ver cardápio</a></li>';
+  $('#bagTotal').innerHTML = (hasVar() ? '<small>a partir de</small> ' : '') + brl(tot);
+  $('#bagVarNote').hidden = !hasVar();
+  $('#bagForm').hidden = !bag.length;
+}
+$('#bagItems').addEventListener('click', e => {
+  const b = e.target.closest('[data-bq]'); if (!b) return;
+  const l = bag[+b.dataset.bq]; l.q += +b.dataset.d;
+  if (l.q < 1) bag.splice(+b.dataset.bq, 1);
+  saveBag(); renderBag();
+});
+function openBag() {
+  const st = status();
+  $('#bagStatus').textContent = st.open ? st.txt : (st.txt ? st.txt + '. Você pode enviar o pedido e a loja confirma quando abrir.' : '');
+  $('#bagStatus').className = 'bag-status ' + (st.open ? 'open' : 'closed');
+  renderBag(); bagDlg.showModal();
+}
+$('#bagBar').addEventListener('click', openBag);
+$$('[data-bagcta]').forEach(a => a.addEventListener('click', e => { if (bag.length) { e.preventDefault(); openBag(); } }));
+$$('input[name=pg]').forEach(r => r.addEventListener('change', () => { $('#trocoW').hidden = $('input[name=pg]:checked').value !== 'Dinheiro'; }));
+$('#bagForm').addEventListener('input', () => { $('#bagErr').hidden = true; });
+$('#bagClear').addEventListener('click', () => { bag = []; saveBag(); renderBag(); });
+const orderText = f => {
+  const L = ['*Pedido pelo site — Urban Café*', ''];
+  bag.forEach(l => { const i = byId[l.id]; L.push(`${l.q}x ${i.nome} — ${i.aPartir ? 'a partir de ' : ''}${brl(i.preco * l.q)}`); if (l.obs) L.push(`   Obs.: ${l.obs}`); });
+  L.push('', `*Total: ${hasVar() ? 'a partir de ' : ''}${brl(bagTotal())}*`);
+  if (hasVar()) L.push('_(itens com opções: valor final a confirmar)_');
+  L.push('', '*Retirada na loja*', `${C.endereco.rua} — ${C.endereco.cidade}`);
+  L.push(`Horário de retirada: ${f.hora || 'assim que possível'}`);
+  L.push(`Pagamento na retirada: ${f.pg}${f.pg === 'Dinheiro' && f.troco ? ` (troco para ${f.troco})` : ''}`);
+  L.push('', `Nome: ${f.nome}`);
+  if (f.tel) L.push(`Telefone: ${f.tel}`);
+  if (f.obs) L.push(`Observações: ${f.obs}`);
+  return L.join('\n');
+};
+$('#bagForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(e.target), f = Object.fromEntries(fd.entries());
+  const err = $('#bagErr');
+  if (!f.nome || !f.nome.trim()) { err.textContent = 'Informe seu nome para a retirada.'; err.hidden = false; $('#fNome').focus(); return; }
+  if (!f.pg) { err.textContent = 'Escolha a forma de pagamento.'; err.hidden = false; $('input[name=pg]').focus(); return; }
+  err.hidden = true;
+  const txt = orderText(f);
+  if (C.whatsapp) {
+    window.open(waLink(txt), '_blank', 'noopener');
+    $('#bagDone').hidden = false;
+  } else {
+    // sem WhatsApp configurado: copia o pedido e abre o cardápio online oficial
+    try { navigator.clipboard.writeText(txt); } catch (x) {}
+    window.open(C.cardapioOnline, '_blank', 'noopener');
+  }
+});
+$('#bagSend').textContent = C.whatsapp ? 'Enviar pedido pelo WhatsApp' : 'Finalizar no cardápio online';
+renderBag();
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 /* ---------- galeria + lightbox ---------- */

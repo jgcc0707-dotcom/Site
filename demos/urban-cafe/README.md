@@ -9,3 +9,7 @@ Site estático (HTML/CSS/JS, sem build). Abra `index.html` ou publique a pasta.
 
 Pendências com a casa: WhatsApp/telefone oficiais, horário de segunda-feira, texto “Nossa essência” oficial (campo `historia`).
 O cardápio Saipos mostra “Rua Rio Claro, 10”; o site usa o endereço informado (Av. Quatorze de Setembro, 1350) — confirmar.
+
+## Pedidos pelo site
+Sacola com quantidade e observação por item → checkout (retirada na loja; nome, horário, pagamento na retirada: PIX/transferência, dinheiro, crédito ou débito — conforme o cardápio online oficial) → mensagem pronta no WhatsApp `config.whatsapp`.
+O número configurado é o que aparece no perfil do Google (+55 18 99777-9344): confirmar com a loja. Se `whatsapp` ficar vazio, o botão finaliza no cardápio online (Saipos) e copia o pedido.

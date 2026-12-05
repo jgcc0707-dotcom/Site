@@ -43,7 +43,7 @@
     <a href="#galeria">Galeria</a>
     <a href="#visite">Visite</a>
   </nav>
-  <a class="btn btn-sm btn-rose top-cta" href="https://urbancafe.saipos.com/" target="_blank" rel="noopener">Pedir online</a>
+  <a class="btn btn-sm btn-rose top-cta" href="#cardapio" data-bagcta>Fazer pedido <span class="badge" data-bag-count hidden>0</span></a>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
 </header>
 
@@ -59,7 +59,7 @@
     <a href="#visite">Localização & horários</a>
     <a href="#contato">Contato</a>
   </nav>
-  <a class="btn btn-rose" href="https://urbancafe.saipos.com/" target="_blank" rel="noopener">Pedir online · retirada</a>
+  <a class="btn btn-rose" href="#cardapio">Fazer pedido · retirada</a>
 </div>
 
 <main id="conteudo">
@@ -157,7 +157,7 @@
         <p class="kicker rv">Cardápio</p>
         <h2 id="card-t" class="h2 rv">Escolha o seu <em>momento</em>.</h2>
       </div>
-      <a class="btn btn-ghost rv" href="https://urbancafe.saipos.com/" target="_blank" rel="noopener">Pedir no cardápio online ↗</a>
+      <button class="btn btn-ghost rv" data-open-bag>Minha sacola <span class="badge" data-bag-count hidden>0</span></button>
     </div>
 
     <div class="menu-tools" id="menuTools">
@@ -179,7 +179,12 @@
     <p class="menu-count" id="menuCount" aria-live="polite"></p>
     <div id="menu"></div>
     <p class="menu-empty" id="menuEmpty" hidden>Nada encontrado. <button class="link" id="resetMenu">Limpar busca e filtros</button></p>
-    <p class="fine menu-fine">Preços e itens conforme cardápio online oficial; podem mudar sem aviso. Itens “a partir de” têm opções de tamanho ou adicionais. Pedidos online para retirada na loja.</p>
+    <div class="how rv" aria-label="Como pedir">
+      <div><b>1</b><p><strong>Escolha</strong> no cardápio e toque em + para adicionar à sacola.</p></div>
+      <div><b>2</b><p><strong>Informe</strong> seu nome, horário de retirada e forma de pagamento.</p></div>
+      <div><b>3</b><p><strong>Envie</strong> o pedido e retire na loja. Pagamento na retirada: PIX, dinheiro, crédito ou débito.</p></div>
+    </div>
+    <p class="fine menu-fine">Preços e itens conforme cardápio online oficial; podem mudar sem aviso. Itens “a partir de” têm opções de tamanho ou adicionais. Pedidos somente para retirada na loja.</p>
   </div>
 </section>
 
@@ -312,6 +317,55 @@
   <button class="dlg-x" data-close aria-label="Fechar">×</button>
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
+
+<button class="bag-bar" id="bagBar" hidden aria-label="Abrir sacola">
+  <span class="bag-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><i id="bagN">0</i></span>
+  <span class="bag-lbl">Ver sacola</span><b id="bagT">R$ 0,00</b>
+</button>
+
+<dialog class="sheet bag" id="bagDlg" aria-labelledby="bagTitle">
+  <button class="dlg-x" data-close aria-label="Fechar">×</button>
+  <div class="bag-in">
+    <p class="kicker">Retirada na loja</p>
+    <h3 id="bagTitle">Sua sacola</h3>
+    <p class="bag-status" id="bagStatus"></p>
+    <ul class="bag-items" id="bagItems"></ul>
+    <div class="bag-sum"><span>Total</span><b id="bagTotal">R$ 0,00</b></div>
+    <p class="fine" id="bagVarNote" hidden>Itens “a partir de” têm opções; o valor final é confirmado pela loja.</p>
+    <form id="bagForm" novalidate>
+      <fieldset>
+        <legend>Retirada</legend>
+        <p class="pick"><b>Retirada na loja</b><br>Av. Quatorze de Setembro, 1350 — Presidente Prudente</p>
+        <div class="row2">
+          <label class="fld"><span>Seu nome *</span><input id="fNome" name="nome" autocomplete="name" required maxlength="60"></label>
+          <label class="fld"><span>Telefone (opcional)</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></label>
+        </div>
+        <label class="fld"><span>Horário de retirada</span>
+          <select name="hora"><option value="">Assim que possível</option><option>Em 30 minutos</option><option>Em 1 hora</option><option>Em 2 horas</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Pagamento na retirada *</legend>
+        <div class="pays">
+          <label><input type="radio" name="pg" value="PIX / Transferência"><span>PIX / Transferência</span></label>
+          <label><input type="radio" name="pg" value="Dinheiro"><span>Dinheiro</span></label>
+          <label><input type="radio" name="pg" value="Crédito"><span>Crédito</span></label>
+          <label><input type="radio" name="pg" value="Débito"><span>Débito</span></label>
+        </div>
+        <label class="fld" id="trocoW" hidden><span>Troco para (opcional)</span><input name="troco" inputmode="decimal" placeholder="Ex.: R$ 50" maxlength="12"></label>
+      </fieldset>
+      <label class="fld"><span>Observações do pedido (opcional)</span><textarea name="obs" rows="2" maxlength="200"></textarea></label>
+      <p class="bag-err" id="bagErr" role="alert" hidden></p>
+      <div class="bag-actions">
+        <button type="submit" class="btn btn-rose grow" id="bagSend">Enviar pedido</button>
+        <button type="button" class="btn btn-ghost" id="bagClear">Esvaziar</button>
+      </div>
+      <p class="fine bag-done" id="bagDone" hidden>Pedido aberto no WhatsApp. É só tocar em enviar — a loja confirma por lá.</p>
+      <p class="fine">Prefere o sistema da loja? <a href="https://urbancafe.saipos.com/" target="_blank" rel="noopener">Peça pelo cardápio online ↗</a></p>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <dialog class="lightbox" id="lb" aria-label="Foto ampliada">
   <button class="dlg-x" data-close aria-label="Fechar">×</button>
