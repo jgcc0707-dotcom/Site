@@ -114,7 +114,7 @@ body:not(.ready) .hero-stage>*{opacity:0}
 .d1 img{width:100%;height:100%;object-fit:cover}
 .seal{width:150px;height:150px;left:18%;top:-2%;z-index:5;transition-delay:1s;border-radius:50%;background:var(--paper);box-shadow:var(--shadow)}
 .seal svg{position:relative;z-index:2;width:100%;height:100%;fill:var(--coffee);animation:spin 18s linear infinite}
-.seal text{font:700 13.5px var(--sans);letter-spacing:3.4px}
+.seal text{font:700 13px var(--sans);letter-spacing:2.9px}
 .seal img{position:absolute;inset:30px;width:90px;height:90px;border-radius:50%;box-shadow:0 8px 20px -8px rgba(140,74,82,.6)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .stage-note{bottom:-26px;left:0;margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
