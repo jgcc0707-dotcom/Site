@@ -7,22 +7,24 @@ const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' 
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const img = f => `img/menu/${f}.webp`;
+const priceHtml = i => `<span class="price">${brl(i.preco)}</span>`;
 
-/* tags derivadas só do texto oficial (nome + descrição) */
+/* filtros derivados apenas do texto oficial (nome + descrição) */
 const TAGS = [
-  ['sem-acucar', 'Sem açúcar', /sem (adicao de )?acucar|s\/ acucar|zero acucar|sem nenhum tipo de acucar|sem acucares|sem adicao de acucares/],
+  ['sem-acucar', 'Sem açúcar', /sem (adicao de )?acucar|s\/ acucar|zero acucar|sem nenhum tipo de acucar|sem adicao de acucares/],
   ['sem-trigo', 'Sem trigo', /sem trigo|sem gluten/],
   ['sem-lactose', 'Sem lactose', /sem lactose|zero lactose/],
   ['proteico', 'Proteico', /protei|whey/],
   ['vegano', 'Vegano', /vegan/]
 ];
-const ALL = MENU.flatMap(c => c.items.map(i => {
-  const t = norm(i.n + ' ' + i.d);
+const tagName = Object.fromEntries(TAGS.map(([k, n]) => [k, n]));
+const ALL = MENU.flatMap(c => c.itens.map(i => {
+  const t = norm(i.nome + ' ' + i.desc);
   return { ...i, cat: c, tags: TAGS.filter(([, , re]) => re.test(t)).map(([k]) => k) };
 }));
 const byId = Object.fromEntries(ALL.map(i => [i.id, i]));
-const byImg = Object.fromEntries(ALL.filter(i => i.img).map(i => [i.img, i]));
-const tagName = Object.fromEntries(TAGS.map(([k, n]) => [k, n]));
+const byFoto = Object.fromEntries(ALL.filter(i => i.foto).map(i => [i.foto, i]));
+const tagHtml = i => i.tags.length ? `<span class="tagl">${i.tags.map(t => `<span>${tagName[t]}</span>`).join('')}</span>` : '';
 
 const waLink = txt => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}` : '';
 const fullAddr = `${C.endereco.rua}, ${C.endereco.cidade}, ${C.endereco.cep}`;
@@ -30,16 +32,22 @@ const geoQ = C.geo ? `${C.geo.lat},${C.geo.lng}` : fullAddr;
 const mapsSearch = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Eco Café, ' + fullAddr);
 const mapsRoute = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(geoQ);
 
+/* ---------- loader ---------- */
+const ready = () => document.body.classList.add('ready');
+const T0 = performance.now(), MIN_LOADER = RM ? 0 : 3200;
+addEventListener('load', () => setTimeout(ready, Math.max(0, MIN_LOADER - (performance.now() - T0))));
+setTimeout(ready, 5500);
+
 /* ---------- header / drawer / nav ---------- */
 const top = $('#top');
-const onScroll = () => top.classList.toggle('scrolled', scrollY > 20);
+const onScroll = () => top.classList.toggle('scrolled', scrollY > 30);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const burger = $('#burger'), drawer = $('#drawer');
 const setDrawer = open => {
   burger.setAttribute('aria-expanded', String(open));
   burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   drawer.hidden = !open; document.body.style.overflow = open ? 'hidden' : '';
-  $$('nav a', drawer).forEach((a, k) => a.style.setProperty('--i', k));
+  $$('a', drawer).forEach((a, k) => a.style.setProperty('--i', k));
 };
 burger.addEventListener('click', () => setDrawer(drawer.hidden));
 drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
@@ -56,6 +64,21 @@ const revIO = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '0px 0px -8% 0px' });
 const observeRv = root => $$('.rv:not(.in)', root).forEach(el => revIO.observe(el));
 observeRv(document);
+
+/* ---------- parallax suave (fora do início) ---------- */
+const pars = $$('.par');
+if (!RM) {
+  const tick = () => {
+    pars.forEach(p => {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      const c = (r.top + r.height / 2 - innerHeight / 2);
+      p.style.transform = `translate3d(0, ${(c * +p.dataset.speed).toFixed(1)}px, 0)`;
+    });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 
 /* ---------- horários / aberto agora ---------- */
 const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -85,8 +108,8 @@ const renderHours = () => {
     return `<tr class="${k === d ? 'today' : ''}"><td>${DIAS[k]}</td>${h ? `<td>${fmtH(h[0])} às ${fmtH(h[1])}</td>` : '<td class="na">Fechado</td>'}</tr>`;
   }).join('') + '</tbody>';
   const n = $('#nowStatus'); n.textContent = st.txt; n.className = 'now ' + (st.open ? 'open' : 'closed');
-  const eb = $('#heroStatus');
-  eb.textContent = st.open ? 'Aberto agora · dentro do Eco Market' : 'Dentro do Eco Market · Presidente Prudente';
+  const eb = $('#statusHero');
+  eb.textContent = st.open ? 'Aberto agora · Eco Market' : 'Dentro do Eco Market';
   eb.parentElement.classList.toggle('open', st.open);
 };
 renderHours(); setInterval(renderHours, 60000);
@@ -96,25 +119,19 @@ if (C.historia) $('#historia').textContent = C.historia;
 $('#addrRua').textContent = C.endereco.rua; $('#addrComp').textContent = C.endereco.complemento;
 $('#addrCid').textContent = C.endereco.cidade; $('#addrCep').textContent = C.endereco.cep;
 $('#igPosts').textContent = C.instagramNumeros.posts; $('#igFol').textContent = C.instagramNumeros.seguidores;
-['#igBtn', '#igGrid', '#footIg'].forEach(s => $(s).href = C.instagramUrl);
-$('#footMenu').href = C.cardapioOnline;
-$('#btnRota').href = mapsRoute; $('#mapLink').href = mapsSearch; $('#gLink').href = mapsSearch;
+$('#igBtn').href = C.instagramUrl; $('#igGrid').href = C.instagramUrl;
+$('#btnRota').href = mapsRoute; $('#btnMaps').href = mapsSearch; $('#btnMaps2').href = mapsSearch;
 $('#ano').textContent = new Date().getFullYear();
 if (C.ifood) { $('#ifoodBtn').href = C.ifood; $('#ifoodBtn').hidden = false; }
 if (C.whatsapp) {
-  $$('[data-wa]').forEach(a => a.href = waLink('Olá, Eco Café! Gostaria de fazer um pedido.'));
-  $('#footTel').textContent = 'WhatsApp ' + C.telefoneExibicao;
+  const hi = waLink('Olá, Eco Café! Gostaria de fazer um pedido.');
+  $('#ctaWa').href = hi; $('#footWa').href = hi;
   const f = $('#fabWa'); f.href = waLink('Olá, Eco Café!'); f.hidden = false;
-} else $$('[data-wa]').forEach(a => a.hidden = true);
+} else { $('#ctaWa').href = '#cardapio'; $('#ctaWa').removeAttribute('target'); $('#footWa').hidden = true; }
+const av = $('#aviso');
+if (window.ECO_AVISO) av.textContent = window.ECO_AVISO.replace(/\s*\n\s*-?\s*/g, ' — ').replace(/^(.)(.*)$/s, (m, a, b) => a + b.toLowerCase()); else av.hidden = true;
 
-/* ---------- números do hero (calculados do cardápio) ---------- */
-$('#fItens').textContent = ALL.length;
-$('#fSemAcucar').textContent = ALL.filter(i => i.tags.includes('sem-acucar')).length;
-$('#fSemTrigo').textContent = ALL.filter(i => /sem trigo/.test(norm(i.d))).length;
-$('#fSemAcucar').nextElementSibling.textContent = 'itens sem açúcar na descrição';
-$('#fSemTrigo').nextElementSibling.textContent = 'com massa ou pão sem trigo';
-
-/* ---------- mapa ---------- */
+/* ---------- mapa (iframe só quando visível) ---------- */
 if (!window.ECO_PREVIEW) {
   const mapIO = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return; mapIO.disconnect();
@@ -127,25 +144,37 @@ if (!window.ECO_PREVIEW) {
 }
 
 /* ---------- faixa ---------- */
-const STRIP = ['Pão de fermentação natural', 'Ovos caipiras e orgânicos', 'Massa de waffle sem trigo', 'Doces sem açúcar', 'Café especial Unique', 'Matchás gelados', 'Smoothies proteicos', 'Brunch a qualquer hora'];
-const sTxt = STRIP.map(s => `<span>${s}</span>`).join('');
-$('#strip').innerHTML = sTxt + sTxt;
+const mqTxt = ['Pão de fermentação natural', 'Ovos caipiras e orgânicos', 'Massa de waffle sem trigo', 'Doces sem açúcar', 'Café especial Unique', 'Matchás gelados', 'Brunch a qualquer hora']
+  .map(s => `<span>${s}</span>`).join('');
+$('#mq').innerHTML = mqTxt + mqTxt;
+
+/* ---------- destaques ---------- */
+const DEST = ['waffle-de-frutas', 'ricota-eggs', 'berry-matcha-latte', 'quarteco', 'pistache-iced-latte-gelado', 'croque-madame',
+  'torta-de-morango-com-chocolate-s-acucar-montada-na-hora', 'avotoast', 'smoothie-frutas-vermelhas', 'bolo-pao-de-mel-montado-na-hora'].map(f => byFoto[f]).filter(Boolean);
+$('#destRail').innerHTML = DEST.map(i => `
+  <button class="dcard" data-item="${i.id}" aria-label="${esc(i.nome)} — ver detalhes">
+    <div class="ph"><img loading="lazy" src="${img(i.foto)}" alt="${esc(i.nome)}"></div>
+    <div class="tx"><h3>${esc(i.nome)}</h3><p>${esc(i.desc)}</p>${priceHtml(i)}</div>
+  </button>`).join('');
+const rail = $('#destRail');
+const step = () => ($('.dcard', rail)?.offsetWidth || 300) + 22;
+$('#destPrev').onclick = () => rail.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' });
+$('#destNext').onclick = () => rail.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' });
 
 /* ---------- experiência ---------- */
 const EXP = [
-  ['brunch-a-qualquer-hora', 'ovos-cremosos', 'Brunch a qualquer hora', 'Ovos caipiras e orgânicos, omeletes, torta de frango com massa sem trigo e salada.'],
-  ['toasts', 'avotoast', 'Toasts & sanduíches', 'Pão de fermentação natural e brioche: avotoast, ricota eggs, pastrami e os croques clássicos.'],
-  ['waffles', 'waffle-de-frutas', 'Waffles', 'Massa sem trigo — do Waffle Eco ao Quarteco — e o waffle de pão de queijo da casa.'],
-  ['cafes', 'espresso-nevado', 'Cafés & matchás', 'Espresso, café coado no Clever, cafés especiais Unique e matchás gelados.'],
-  ['sobremesas', 'brownie-belga-cremoso', 'Doces', 'Bolos, tortas montadas na hora, cookies e brownies — muitos sem açúcar refinado.'],
-  ['tambem-para-levar', 'pudim-de-chia-e-aveia', 'Para levar', 'Doce de leite, brigadeiro, geleia e pesto da casa, em potes para levar.']
+  ['e1', 'brunch-a-qualquer-hora', 'ovos-cremosos', 'Brunch a qualquer hora', 'Ovos caipiras e orgânicos'],
+  ['e2', 'matchas-gelados', 'berry-matcha-latte', 'Matchás gelados', 'Matchá, leite e frutas vermelhas'],
+  ['e3', 'waffles', 'waffle-de-frutas', 'Waffles', 'Massa sem trigo'],
+  ['e4', 'toasts', 'avotoast', 'Toasts', 'Pão de fermentação natural'],
+  ['e5', 'sobremesas', 'brownie-belga-cremoso', 'Sobremesas', 'Bolos, tortas e cookies']
 ];
-$('#expGrid').innerHTML = EXP.map(([cat, ph, t, s], k) => {
+$('#expGrid').innerHTML = EXP.map(([cls, cat, f, t, s], k) => {
   const c = MENU.find(x => x.id === cat); if (!c) return '';
-  const p = byImg[ph] ? ph : c.items.find(i => i.img)?.img;
-  return `<a class="exp-card rv" style="--d:${(k % 3) * .08}s" href="#cat-${cat}" data-cat="${cat}">
-    <span class="ph"><img loading="lazy" src="${img(p)}" alt="" width="400" height="300"></span>
-    <span class="tx"><span class="num">${c.items.length} itens</span><h3>${t}</h3><p>${s}</p><span class="go">Ver no cardápio <svg><use href="#i-arrow"/></svg></span></span></a>`;
+  const ph = byFoto[f] ? f : c.itens.find(i => i.foto)?.foto;
+  return `<a class="exp ${cls} rv" style="--d:${k * .08}s" href="#cat-${cat}" data-cat="${cat}">
+    <img loading="lazy" src="${img(ph)}" alt="">
+    <span class="cap"><b>${t}</b><span>${s}</span></span></a>`;
 }).join('');
 observeRv($('#expGrid'));
 $('#expGrid').addEventListener('click', e => {
@@ -154,14 +183,9 @@ $('#expGrid').addEventListener('click', e => {
 });
 
 /* ---------- cardápio ---------- */
-$('#aviso').textContent = (window.ECO_AVISO || '').replace(/\s*\n\s*-?\s*/g, ' — ').replace(/^(.)(.*)$/, (m, a, b) => a + b.toLowerCase()).replace('celíacos', 'celíacos');
-if (!window.ECO_AVISO) $('#aviso').hidden = true;
 let grupo = 'todos', q = '', tag = '';
 const menuEl = $('#menu'), catNav = $('#catNav');
-$('#tags').innerHTML = '<span class="sr">Filtrar pela descrição do cardápio:</span>' + TAGS.map(([k, n]) => {
-  const c = ALL.filter(i => i.tags.includes(k)).length;
-  return `<button class="chip" data-t="${k}" aria-pressed="false"><svg><use href="#i-leaf"/></svg>${n} <small>${c}</small></button>`;
-}).join('');
+$('#tags').innerHTML = TAGS.map(([k, n]) => `<button class="chip" data-t="${k}" aria-pressed="false">${n}<small>${ALL.filter(i => i.tags.includes(k)).length}</small></button>`).join('');
 const hl = (s, words) => {
   const out = esc(s); if (!words.length) return out;
   const n = norm(out), ranges = [];
@@ -172,32 +196,32 @@ const hl = (s, words) => {
   ranges.forEach(([a, b]) => { if (a < last) return; res += out.slice(last, a) + '<mark>' + out.slice(a, b) + '</mark>'; last = b; });
   return res + out.slice(last);
 };
-const priceHtml = i => `<span class="price">${brl(i.p)}</span>`;
 const renderMenu = () => {
   const words = norm(q.trim()).split(/\s+/).filter(Boolean);
   let total = 0, html = '', nav = '';
   MENU.forEach(c => {
-    if (grupo !== 'todos' && c.g !== grupo) return;
-    const its = ALL.filter(i => i.cat === c && (!tag || i.tags.includes(tag)) && (!words.length || words.every(w => norm(i.n + ' ' + i.d + ' ' + c.n).includes(w))));
+    if (grupo !== 'todos' && c.grupo !== grupo) return;
+    const its = ALL.filter(i => i.cat === c && (!tag || i.tags.includes(tag)) && (!words.length || words.every(w => norm(i.nome + ' ' + i.desc + ' ' + c.nome).includes(w))));
     if (!its.length) return;
     total += its.length;
-    const ph = its.filter(i => i.img), np = its.filter(i => !i.img);
-    nav += `<a href="#cat-${c.id}" data-c="${c.id}">${esc(c.n)}</a>`;
+    const ph = its.filter(i => i.foto), np = its.filter(i => !i.foto);
+    nav += `<a href="#cat-${c.id}" data-c="${c.id}">${esc(c.nome)}</a>`;
     html += `<section class="mcat" id="cat-${c.id}" aria-labelledby="h-${c.id}">
-      <div class="mcat-h"><div><h3 id="h-${c.id}">${esc(c.n)}</h3>${c.note ? `<span class="note">${esc(c.note)}</span>` : ''}</div><span>${its.length} ${its.length > 1 ? 'itens' : 'item'}</span></div>
+      <div class="mcat-h"><div><h3 id="h-${c.id}">${esc(c.nome)}</h3>${c.nota ? `<span class="note">${esc(c.nota)}</span>` : ''}</div><span>${its.length} ${its.length > 1 ? 'itens' : 'item'}</span></div>
       ${ph.length ? `<div class="grid">${ph.map(i => `
         <div class="mi-w">
-          <button class="mi" data-item="${i.id}" aria-label="${esc(i.n)}, ${brl(i.p)} — ver detalhes">
-            <span class="ph"><img loading="lazy" src="${img(i.img)}" alt="" width="300" height="225"></span>
-            <span class="tx"><h4>${hl(i.n, words)}</h4>${i.d ? `<p>${hl(i.d, words)}</p>` : ''}
-              ${i.tags.length ? `<span class="tagl">${i.tags.map(t => `<span>${tagName[t]}</span>`).join('')}</span>` : ''}${priceHtml(i)}</span>
+          <button class="mi" data-item="${i.id}" aria-label="${esc(i.nome)}, ${brl(i.preco)} — ver detalhes">
+            <span class="ph"><img loading="lazy" src="${img(i.foto)}" alt="" width="300" height="300"></span>
+            <span class="tx"><h4>${hl(i.nome, words)}</h4>${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}${tagHtml(i)}${priceHtml(i)}</span>
           </button>
-          <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.n)} à sacola">+</button>
+          <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola">+</button>
         </div>`).join('')}</div>` : ''}
       ${np.length ? `<div class="list">${np.map(i => `
         <div class="lr-w">
-          <button class="lr" data-item="${i.id}" aria-label="${esc(i.n)}, ${brl(i.p)} — ver detalhes"><h4>${hl(i.n, words)}</h4>${priceHtml(i)}</button>
-          <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.n)} à sacola">+</button>
+          <button class="lr" data-item="${i.id}" aria-label="${esc(i.nome)}, ${brl(i.preco)} — ver detalhes">
+            <h4>${hl(i.nome, words)}</h4>${priceHtml(i)}${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}
+          </button>
+          <button class="add add-sm" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola">+</button>
         </div>`).join('')}</div>` : ''}
     </section>`;
   });
@@ -213,10 +237,9 @@ const catIO = new IntersectionObserver(es => es.forEach(e => {
     const on = a.dataset.c === e.target.id.slice(4); a.classList.toggle('on', on);
     if (on) catNav.scrollTo({ left: a.offsetLeft - 20, behavior: RM ? 'auto' : 'smooth' });
   });
-}), { rootMargin: '-35% 0px -60% 0px' });
+}), { rootMargin: '-30% 0px -65% 0px' });
 const goCat = id => { const s = $('#cat-' + id); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 catNav.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); goCat(a.dataset.c); });
-const toTools = () => { if ($('#menuTools').getBoundingClientRect().top < 0) $('#menu').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 
 let qT;
 const qIn = $('#q'), qClear = $('#qClear');
@@ -227,6 +250,7 @@ qIn.addEventListener('input', () => {
 qClear.addEventListener('click', () => { qIn.value = ''; q = ''; qClear.hidden = true; renderMenu(); qIn.focus(); });
 const setGrupo = g => { grupo = g; $$('#filters .chip').forEach(b => { const on = b.dataset.g === g; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
 const setTag = t => { tag = t; $$('#tags .chip').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+const toTools = () => { if ($('#menuTools').getBoundingClientRect().top < 0) $('#menuTools').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 $('#filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; setGrupo(b.dataset.g); renderMenu(); toTools(); });
 $('#tags').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; setTag(tag === b.dataset.t ? '' : b.dataset.t); renderMenu(); toTools(); });
 const resetMenu = () => { qIn.value = ''; q = ''; qClear.hidden = true; setGrupo('todos'); setTag(''); renderMenu(); };
@@ -239,24 +263,25 @@ let dlgQty = 1;
 const openItem = id => {
   const i = byId[id]; if (!i) return;
   dlgQty = 1;
-  $('#dlgBody').className = 'dlg-body' + (i.img ? '' : ' nophoto');
+  $('#dlgBody').className = 'dlg-body' + (i.foto ? '' : ' nophoto');
   $('#dlgBody').innerHTML = `
-    ${i.img ? `<div class="dlg-ph"><img src="${img(i.img)}" alt="${esc(i.n)}"></div>` : ''}
+    ${i.foto ? `<div class="dlg-ph"><img src="${img(i.foto)}" alt="${esc(i.nome)}"></div>` : ''}
     <div class="dlg-tx">
-      <p class="kicker">${esc(i.cat.n)}</p>
-      <h3 id="dlgTitle">${esc(i.n)}</h3>
-      ${i.d ? `<p>${esc(i.d).replace(/\n/g, '<br>')}</p>` : ''}
-      ${i.tags.length ? `<span class="tagl">${i.tags.map(t => `<span>${tagName[t]}</span>`).join('')}</span>` : ''}
+      <p class="kicker">${esc(i.cat.nome)}</p>
+      <h3 id="dlgTitle">${esc(i.nome)}</h3>
+      ${i.desc ? `<p>${esc(i.desc).replace(/\n/g, '<br>')}</p>` : ''}
+      ${tagHtml(i)}
       ${priceHtml(i)}
-      ${i.cat.note ? `<p class="fine">${esc(i.cat.note)}.</p>` : ''}
+      ${i.cat.nota ? `<p class="fine">${esc(i.cat.nota)}.</p>` : ''}
       <label class="fld"><span>Observação (opcional)</span>
         <textarea id="dlgObs" rows="2" maxlength="140" placeholder="Ex.: sabor, variedade, sem algum ingrediente…"></textarea></label>
       <div class="dlg-actions">
         <div class="qty" role="group" aria-label="Quantidade">
           <button type="button" data-q="-1" aria-label="Diminuir">−</button><output id="dlgQ">1</output><button type="button" data-q="1" aria-label="Aumentar">+</button>
         </div>
-        <button class="btn btn-dark grow" id="dlgAdd" data-id="${i.id}">Adicionar · <span id="dlgTot">${brl(i.p)}</span></button>
+        <button class="btn btn-rose grow" id="dlgAdd" data-id="${i.id}">Adicionar · <span id="dlgTot">${brl(i.preco)}</span></button>
       </div>
+      <p class="fine">Retirada na loja ou entrega · a loja confirma pelo WhatsApp.</p>
     </div>`;
   dlg.showModal();
 };
@@ -265,7 +290,7 @@ $('#dlgBody').addEventListener('click', e => {
   if (qb) {
     dlgQty = Math.max(1, Math.min(30, dlgQty + +qb.dataset.q));
     $('#dlgQ').textContent = dlgQty;
-    $('#dlgTot').textContent = brl(byId[$('#dlgAdd').dataset.id].p * dlgQty);
+    $('#dlgTot').textContent = brl(byId[$('#dlgAdd').dataset.id].preco * dlgQty);
   }
   const a = e.target.closest('#dlgAdd');
   if (a) { addToBag(a.dataset.id, dlgQty, $('#dlgObs').value.trim()); dlg.close(); }
@@ -283,7 +308,7 @@ let bag = [];
 try { bag = JSON.parse(localStorage.getItem('eco-bag') || '[]').filter(l => byId[l.id]); } catch (e) { bag = []; }
 const saveBag = () => { try { localStorage.setItem('eco-bag', JSON.stringify(bag)); } catch (e) {} };
 const bagCount = () => bag.reduce((s, l) => s + l.q, 0);
-const bagTotal = () => bag.reduce((s, l) => s + byId[l.id].p * l.q, 0);
+const bagTotal = () => bag.reduce((s, l) => s + byId[l.id].preco * l.q, 0);
 const toast = msg => {
   const t = $('#toast'); t.textContent = msg; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200);
@@ -291,22 +316,22 @@ const toast = msg => {
 function addToBag(id, q, obs) {
   const l = bag.find(x => x.id === id && x.obs === obs);
   if (l) l.q += q; else bag.push({ id, q, obs });
-  saveBag(); renderBag(); toast(`${byId[id].n} adicionado à sacola`);
+  saveBag(); renderBag(); toast(`${byId[id].nome} adicionado à sacola`);
 }
-const bagDlg = $('#bagDlg');
+const bagBar = $('#bagBar'), bagDlg = $('#bagDlg');
 function renderBag() {
   const n = bagCount(), tot = bagTotal();
-  $('#bagBar').hidden = !n;
+  bagBar.hidden = !n;
   document.body.classList.toggle('has-bag', !!n);
   $('#bagN').textContent = n; $('#bagT').textContent = brl(tot);
   $$('[data-bag-count]').forEach(el => { el.textContent = n; el.hidden = !n; });
   $('#bagItems').innerHTML = bag.length ? bag.map((l, k) => {
     const i = byId[l.id];
     return `<li class="bl">
-      ${i.img ? `<img src="${img(i.img)}" alt="" width="58" height="58">` : '<span class="bl-ph" aria-hidden="true"><svg><use href="#i-leaf"/></svg></span>'}
-      <div class="bl-tx"><b>${esc(i.n)}</b>${l.obs ? `<small>Obs.: ${esc(l.obs)}</small>` : ''}<span class="price">${brl(i.p * l.q)}</span></div>
-      <div class="qty qty-sm" role="group" aria-label="Quantidade de ${esc(i.n)}">
-        <button type="button" data-bq="${k}" data-d="-1" aria-label="${l.q === 1 ? 'Remover' : 'Diminuir'} ${esc(i.n)}">${l.q === 1 ? '×' : '−'}</button><output>${l.q}</output><button type="button" data-bq="${k}" data-d="1" aria-label="Aumentar ${esc(i.n)}">+</button>
+      ${i.foto ? `<img src="${img(i.foto)}" alt="" width="64" height="64">` : '<span class="bl-ph" aria-hidden="true">✦</span>'}
+      <div class="bl-tx"><b>${esc(i.nome)}</b>${l.obs ? `<small>Obs.: ${esc(l.obs)}</small>` : ''}<span class="price">${brl(i.preco * l.q)}</span></div>
+      <div class="qty qty-sm" role="group" aria-label="Quantidade de ${esc(i.nome)}">
+        <button type="button" data-bq="${k}" data-d="-1" aria-label="${l.q === 1 ? 'Remover' : 'Diminuir'} ${esc(i.nome)}">${l.q === 1 ? '×' : '−'}</button><output>${l.q}</output><button type="button" data-bq="${k}" data-d="1" aria-label="Aumentar ${esc(i.nome)}">+</button>
       </div></li>`;
   }).join('') : '<li class="bag-empty">Sua sacola está vazia. <a href="#cardapio" data-close>Ver cardápio</a></li>';
   $('#bagTotal').textContent = brl(tot);
@@ -325,22 +350,24 @@ function openBag() {
   $('#bagDone').hidden = true;
   renderBag(); bagDlg.showModal();
 }
-$('#bagBar').addEventListener('click', openBag);
+bagBar.addEventListener('click', openBag);
+$$('[data-bagcta]').forEach(a => a.addEventListener('click', e => { if (bag.length) { e.preventDefault(); openBag(); } }));
 const syncMode = () => {
   const ent = $('input[name=modo]:checked').value === 'Entrega';
-  $('#endW').hidden = !ent; $('#entregaNote').hidden = !ent;
+  $('#endW').hidden = !ent; $('#entregaNote').hidden = !ent; $('#pickBox').hidden = ent;
 };
 $$('input[name=modo]').forEach(r => r.addEventListener('change', syncMode));
 $('#bagForm').addEventListener('input', () => { $('#bagErr').hidden = true; });
 $('#bagClear').addEventListener('click', () => { bag = []; saveBag(); renderBag(); });
 const orderText = f => {
   const L = ['*Pedido pelo site — Eco Café*', ''];
-  bag.forEach(l => { const i = byId[l.id]; L.push(`${l.q}x ${i.n} — ${brl(i.p * l.q)}`); if (l.obs) L.push(`   Obs.: ${l.obs}`); });
+  bag.forEach(l => { const i = byId[l.id]; L.push(`${l.q}x ${i.nome} — ${brl(i.preco * l.q)}`); if (l.obs) L.push(`   Obs.: ${l.obs}`); });
   L.push('', `*Total dos itens: ${brl(bagTotal())}*`);
-  if (f.modo === 'Entrega') L.push('', '*Entrega*', `Endereço: ${f.end}`, '_(taxa e prazo a confirmar)_');
-  else L.push('', '*Retirada na loja*', `${C.endereco.rua} (${C.endereco.complemento})`);
-  L.push(`Horário desejado: ${f.hora || 'assim que possível'}`);
+  if (f.modo === 'Entrega') L.push('', '*Entrega*', `Endereço: ${f.end}`, '_(taxa e prazo a confirmar com a loja)_');
+  else L.push('', '*Retirada na loja*', `${C.endereco.rua} — ${C.endereco.complemento}`);
+  L.push(`Horário: ${f.hora || 'assim que possível'}`);
   L.push('', `Nome: ${f.nome}`);
+  if (f.tel) L.push(`Telefone: ${f.tel}`);
   if (f.obs) L.push(`Observações: ${f.obs}`);
   L.push('', 'Forma de pagamento: a combinar.');
   return L.join('\n');
@@ -359,13 +386,13 @@ renderBag();
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 /* ---------- galeria + lightbox ---------- */
-const GAL = ['waffle-de-frutas', 'avotoast', 'berry-matcha-latte', 'toast-caprese', 'quarteco', 'pistache-iced-latte-gelado',
-  'croque-madame', 'smoothie-frutas-vermelhas', 'ricota-eggs', 'torta-de-morango-com-chocolate-s-acucar-montada-na-hora', 'mocha-gelado-da-eco',
-  'omelete-e-salada', 'bolo-pao-de-mel-montado-na-hora', 'capuccino-italiano', 'banana-toast', 'parfait-de-iogurte', 'panqueca-kids', 'suco-verde']
-  .map(k => byImg[k]).filter(Boolean);
-$('#gal').innerHTML = GAL.map((i, k) => `<button class="gi" data-g="${k}" aria-label="Ampliar foto: ${esc(i.n)}"><img loading="lazy" src="${img(i.img)}" alt="${esc(i.n)}"><span>${esc(i.n)}</span></button>`).join('');
+const GAL = ['waffle-de-frutas', 'toast-caprese', 'berry-matcha-latte', 'quarteco', 'pistache-iced-latte-gelado', 'ricota-eggs',
+  'croque-madame', 'smoothie-frutas-vermelhas', 'omelete-e-salada', 'torta-de-morango-com-chocolate-s-acucar-montada-na-hora', 'mocha-gelado-da-eco',
+  'banana-toast', 'bolo-pao-de-mel-montado-na-hora', 'capuccino-italiano', 'parfait-de-iogurte', 'panqueca-kids', 'suco-verde', 'dueco']
+  .map(f => byFoto[f]).filter(Boolean);
+$('#gal').innerHTML = GAL.map((i, k) => `<button class="gi" data-g="${k}" aria-label="Ampliar foto: ${esc(i.nome)}"><img loading="lazy" src="${img(i.foto)}" alt="${esc(i.nome)}"><span>${esc(i.nome)}</span></button>`).join('');
 const lb = $('#lb'); let gk = 0;
-const showG = k => { gk = (k + GAL.length) % GAL.length; const i = GAL[gk]; $('#lbImg').src = img(i.img); $('#lbImg').alt = i.n; $('#lbCap').textContent = i.n; };
+const showG = k => { gk = (k + GAL.length) % GAL.length; const i = GAL[gk]; $('#lbImg').src = img(i.foto); $('#lbImg').alt = i.nome; $('#lbCap').textContent = i.nome; };
 $('#gal').addEventListener('click', e => { const b = e.target.closest('.gi'); if (!b) return; showG(+b.dataset.g); lb.showModal(); });
 $('#lbPrev').onclick = () => showG(gk - 1); $('#lbNext').onclick = () => showG(gk + 1);
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showG(gk - 1); if (e.key === 'ArrowRight') showG(gk + 1); });
@@ -373,13 +400,35 @@ let tx0 = null;
 lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) showG(gk + (dx < 0 ? 1 : -1)); tx0 = null; });
 
+/* ---------- avaliações (somente reais, coladas em config.js) ---------- */
+const G = C.google || {};
+if (G.nota) {
+  $('#gNota').textContent = G.nota.toLocaleString('pt-BR', { minimumFractionDigits: 1 });
+  $('#gStars').style.setProperty('--p', (G.nota / 5 * 100) + '%');
+  $('#gNumW').hidden = false; $('.rev-lbl').textContent = 'Nota no Google';
+}
+$('#gVer').href = G.url || mapsSearch; $('#gAvaliar').href = G.url || mapsSearch;
+const revs = (C.avaliacoes || []).filter(r => r && r.texto);
+const st = n => '★'.repeat(Math.round(n || 5)) + '☆'.repeat(5 - Math.round(n || 5));
+$('#revList').innerHTML = revs.map((r, k) => `
+  <figure class="rev rv" style="--d:${k * .07}s">
+    <p class="rev-st" aria-label="${r.estrelas || 5} de 5 estrelas">${st(r.estrelas)}</p>
+    <blockquote>${esc(r.texto).replace(/\n/g, '<br>')}</blockquote>
+    ${r.detalhes ? `<p class="rev-det">${esc(r.detalhes)}</p>` : ''}
+    <figcaption><span class="rev-av" aria-hidden="true">${esc((r.nome || '?').trim()[0])}</span><span class="rev-who"><b>${esc(r.nome || '')}</b><span>${r.quando ? esc(r.quando) + ' · ' : ''}${esc(r.fonte || 'Google')}</span></span></figcaption>
+  </figure>`).join('');
+$('#revList').hidden = !revs.length;
+observeRv($('#revList'));
+
 /* ---------- instagram ---------- */
 $('#igGrid').innerHTML = ['berry-matcha-latte', 'avotoast', 'waffle-eco', 'brownie-belga-cremoso', 'chocolate-quente-cremoso', 'toast-de-bacon-e-ovos']
-  .map(k => byImg[k]).filter(Boolean).map(i => `<img loading="lazy" src="${img(i.img)}" alt="">`).join('');
+  .map(f => byFoto[f]).filter(Boolean).map(i => `<img loading="lazy" src="${img(i.foto)}" alt="">`).join('');
 
-/* ---------- avaliações (somente reais, coladas em config.js) ---------- */
-const revs = (C.avaliacoes || []).filter(r => r && r.texto);
-$('#revList').innerHTML = revs.map(r => `<figure class="rev"><p aria-label="${r.estrelas || 5} de 5 estrelas">${'★'.repeat(r.estrelas || 5)}</p>
-  <blockquote>${esc(r.texto).replace(/\n/g, '<br>')}</blockquote><figcaption>${esc(r.nome)}${r.quando ? ' · ' + esc(r.quando) : ''} · ${esc(r.fonte || 'Google')}</figcaption></figure>`).join('');
-$('#revList').hidden = !revs.length;
+/* ---------- contato ---------- */
+const cards = [];
+if (C.whatsapp) cards.push(['WhatsApp', C.telefoneExibicao + ' · pedidos e dúvidas', waLink('Olá, Eco Café!'), 'Conversar']);
+cards.push(['Instagram', '@' + C.instagram + ' · mensagens pelo direct', 'https://ig.me/m/' + C.instagram, 'Enviar mensagem']);
+cards.push(['Cardápio online', 'Sistema oficial de pedidos da loja', C.cardapioOnline, 'Abrir']);
+if (C.ifood) cards.push(['iFood', 'Delivery pelo aplicativo', C.ifood, 'Pedir']);
+$('#ctCards').innerHTML = cards.map(([t, s, h, a]) => `<a class="ct" href="${h}" target="_blank" rel="noopener"><i>${a}</i><b>${t}</b><span>${esc(s)}</span></a>`).join('');
 })();

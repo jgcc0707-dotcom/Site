@@ -38,6 +38,9 @@ window.ECO = {
   },
   feriados: ['08:00', '12:00'],
 
+  /* Google: preencha a nota e o link do perfil só com dados reais do Google. */
+  google: { nota: null, url: '' },
+
   /* Avaliações: cole somente avaliações reais, copiadas da fonte, sem alterar o texto.
      Ex.: { nome: 'Nome como aparece', estrelas: 5, quando: 'há 2 meses', fonte: 'Google', texto: '...' }
      Enquanto vazio, o site mostra só o botão para ver as avaliações no Google. */
