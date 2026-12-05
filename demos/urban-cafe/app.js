@@ -49,23 +49,10 @@ const revIO = new IntersectionObserver(es => es.forEach(e => {
 const observeRv = root => $$('.rv:not(.in)', root).forEach(el => revIO.observe(el));
 observeRv(document);
 
-/* ---------- hero depth + parallax ---------- */
-const stage = $('#heroStage'), layers = $$('[data-depth]', stage), pars = $$('.par');
-let mx = 0, my = 0, cx = 0, cy = 0;
+/* ---------- parallax suave (fora do início; as fotos do início ficam paradas) ---------- */
+const pars = $$('.par');
 if (!RM) {
-  addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
-  }, { passive: true });
   const tick = () => {
-    cx += (mx - cx) * .06; cy += (my - cy) * .06;
-    const sy = scrollY;
-    if (document.body.classList.contains('ready') && sy < innerHeight * 1.2) {
-      layers.forEach(l => {
-        const d = +l.dataset.depth;
-        l.style.transform = `translate3d(${(-cx * 26 * d).toFixed(2)}px, ${(-cy * 20 * d - sy * .12 * d).toFixed(2)}px, 0)`;
-      });
-    }
     pars.forEach(p => {
       const r = p.getBoundingClientRect();
       if (r.bottom < -100 || r.top > innerHeight + 100) return;
@@ -286,6 +273,25 @@ lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showG(gk - 1); 
 let tx0 = null;
 lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) showG(gk + (dx < 0 ? 1 : -1)); tx0 = null; });
+
+/* ---------- avaliações Google ---------- */
+const G = C.google || {};
+if (G.nota) {
+  $('#gNota').textContent = G.nota.toLocaleString('pt-BR', { minimumFractionDigits: 1 });
+  $('#gStars').style.setProperty('--p', (G.nota / 5 * 100) + '%');
+  $('#gStars').parentElement.setAttribute('aria-label', `Nota ${G.nota} de 5 no Google`);
+}
+$('#gVer').href = G.url || mapsSearch; $('#gAvaliar').href = G.url || mapsSearch;
+const revs = (C.avaliacoes || []).filter(r => r && r.texto);
+const st = n => '★'.repeat(Math.round(n || 5)) + '☆'.repeat(5 - Math.round(n || 5));
+$('#revList').innerHTML = revs.map((r, k) => `
+  <figure class="rev rv" style="--d:${k * .07}s">
+    <p class="rev-st" aria-label="${r.estrelas || 5} de 5 estrelas">${st(r.estrelas)}</p>
+    <blockquote>“${esc(r.texto)}”</blockquote>
+    <figcaption><b>${esc(r.nome || '')}</b>${r.quando ? `<span>${esc(r.quando)} · Google</span>` : '<span>Google</span>'}</figcaption>
+  </figure>`).join('');
+$('#revList').hidden = !revs.length;
+observeRv($('#revList'));
 
 /* ---------- instagram ---------- */
 $('#igGrid').innerHTML = ['iced-matcha', 'pink-matcha', 'latte', 'banana-toast', 'berry-iced-matcha', 'tortinha-de-chocolate-com-frutas-vermelhas']

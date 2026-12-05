@@ -34,6 +34,17 @@ window.URBAN = {
     6: ['09:00', '19:00']
   },
 
+  /* Google — nota conforme o perfil do Urban Café no Google Maps */
+  google: {
+    nota: 4.7,
+    url: 'https://maps.google.com/?cid=3776117296416794656'
+  },
+
+  /* Avaliações do Google: cole aqui somente avaliações reais, copiadas do Google.
+     Exemplo: { nome: 'Nome como aparece no Google', estrelas: 5, quando: 'há 2 meses', texto: '...' }
+     Enquanto a lista estiver vazia, o site mostra só a nota e os botões para o Google. */
+  avaliacoes: [],
+
   /* Texto institucional: deixe vazio até a casa enviar a história oficial. */
   historia: ''
 };
