@@ -17,8 +17,10 @@ const mapsRoute = 'https://www.google.com/maps/dir/?api=1&destination=' + encode
 
 /* ---------- loader ---------- */
 const ready = () => document.body.classList.add('ready');
-addEventListener('load', () => setTimeout(ready, RM ? 0 : 450));
-setTimeout(ready, 2600);
+/* tela de carregamento: fica no mínimo 3,2 s e some devagar */
+const T0 = performance.now(), MIN_LOADER = RM ? 0 : 3200;
+addEventListener('load', () => setTimeout(ready, Math.max(0, MIN_LOADER - (performance.now() - T0))));
+setTimeout(ready, 5500);
 
 /* ---------- header / drawer / nav ---------- */
 const top = $('#top');
