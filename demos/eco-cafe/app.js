@@ -155,8 +155,8 @@ const DEST = ['waffle-de-frutas', 'ricota-eggs', 'berry-matcha-latte', 'quarteco
   'torta-de-morango-com-chocolate-s-acucar-montada-na-hora', 'avotoast', 'smoothie-frutas-vermelhas', 'bolo-pao-de-mel-montado-na-hora'].map(f => byFoto[f]).filter(Boolean);
 $('#destRail').innerHTML = DEST.map(i => `
   <button class="dcard" data-item="${i.id}" aria-label="${esc(i.nome)} — ver detalhes">
-    <div class="ph"><img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 80vw, 360px" alt="${esc(i.nome)}"></div>
-    <div class="tx"><h3>${esc(i.nome)}</h3><p>${esc(i.desc)}</p>${priceHtml(i)}</div>
+    <span class="ph"><img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 80vw, 360px" alt="${esc(i.nome)}"></span>
+    <span class="tx"><span class="t">${esc(i.nome)}</span><span class="d">${esc(i.desc)}</span>${priceHtml(i)}</span>
   </button>`).join('');
 const rail = $('#destRail');
 const step = () => ($('.dcard', rail)?.offsetWidth || 300) + 22;
@@ -214,14 +214,14 @@ const renderMenu = () => {
         <div class="mi-w">
           <button class="mi" data-item="${i.id}" aria-label="${esc(i.nome)}, ${brl(i.preco)} — ver detalhes">
             <span class="ph"><img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 50vw, 290px" alt="" width="600" height="800"></span>
-            <span class="tx"><h4>${hl(i.nome, words)}</h4>${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}${tagHtml(i)}${priceHtml(i)}</span>
+            <span class="tx"><span class="t">${hl(i.nome, words)}</span>${i.desc ? `<span class="d">${hl(i.desc, words)}</span>` : ''}${tagHtml(i)}${priceHtml(i)}</span>
           </button>
           <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola"><span aria-hidden="true">+</span><b>Adicionar</b></button>
         </div>`).join('')}</div>` : ''}
       ${np.length ? `<div class="list">${np.map(i => `
         <div class="lr-w">
           <button class="lr" data-item="${i.id}" aria-label="${esc(i.nome)}, ${brl(i.preco)} — ver detalhes">
-            <h4>${hl(i.nome, words)}</h4>${priceHtml(i)}${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}
+            <span class="t">${hl(i.nome, words)}</span>${priceHtml(i)}${i.desc ? `<span class="d">${hl(i.desc, words)}</span>` : ''}
           </button>
           <button class="add add-sm" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola"><span aria-hidden="true">+</span><b>Adicionar</b></button>
         </div>`).join('')}</div>` : ''}
@@ -432,7 +432,6 @@ $('#igGrid').innerHTML = ['berry-matcha-latte', 'avotoast', 'waffle-eco', 'brown
 const cards = [];
 if (C.whatsapp) cards.push(['WhatsApp', C.telefoneExibicao + ' · pedidos e dúvidas', waLink('Olá, Eco Café!'), 'Conversar']);
 cards.push(['Instagram', '@' + C.instagram + ' · mensagens pelo direct', 'https://ig.me/m/' + C.instagram, 'Enviar mensagem']);
-cards.push(['Cardápio online', 'Sistema oficial de pedidos da loja', C.cardapioOnline, 'Abrir']);
 if (C.ifood) cards.push(['iFood', 'Delivery pelo aplicativo', C.ifood, 'Pedir']);
 $('#ctCards').innerHTML = cards.map(([t, s, h, a]) => `<a class="ct" href="${h}" target="_blank" rel="noopener"><i>${a}</i><b>${t}</b><span>${esc(s)}</span></a>`).join('');
 })();

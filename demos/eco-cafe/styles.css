@@ -152,14 +152,14 @@ body:not(.ready) .hero-stage>*{opacity:0}
 .sec-tools{display:flex;gap:10px}
 .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100% - 1200px)/2)) 30px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.dcard{flex:0 0 clamp(260px,28vw,360px);scroll-snap-align:start;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(30,42,32,.55);cursor:pointer;border:0;padding:0;text-align:left;transition:transform .5s var(--ease),box-shadow .5s;transform-style:preserve-3d}
+.dcard{flex:0 0 clamp(260px,28vw,360px);scroll-snap-align:start;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(30,42,32,.55);cursor:pointer;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;transition:transform .5s var(--ease),box-shadow .5s;transform-style:preserve-3d}
 .dcard:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 40px 70px -30px rgba(30,42,32,.6)}
-.dcard .ph{aspect-ratio:4/5;overflow:hidden;background:var(--blush-2)}
+.dcard .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--blush-2)}
 .dcard img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .dcard:hover img{transform:scale(1.06)}
-.dcard .tx{padding:22px 22px 24px}
-.dcard h3{font:600 26px/1.1 var(--serif);margin:0 0 8px;color:var(--coffee)}
-.dcard p{margin:0 0 16px;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dcard .tx{display:block;padding:22px 22px 24px}
+.dcard .t{display:block;font:600 26px/1.1 var(--serif);margin:0 0 8px;color:var(--coffee)}
+.dcard .d{margin:0 0 16px;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .price{font:600 17px/1 var(--sans);color:var(--rose-d)}
 .price small{font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 
@@ -212,14 +212,14 @@ body:not(.ready) .hero-stage>*{opacity:0}
 .mi .ph::after{content:"Ver detalhes";position:absolute;right:12px;bottom:12px;background:rgba(251,249,244,.92);color:var(--coffee);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:99px;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
 .mi:hover .ph::after{opacity:1;transform:none}
 .mi .tx{padding:14px 4px 0}
-.mi h4{font:600 20px/1.2 var(--serif);margin:0 0 6px;color:var(--coffee)}
-.mi p{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mi .t{display:block;font:600 20px/1.2 var(--serif);margin:0 0 6px;color:var(--coffee)}
+.mi .d{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mi .price{font-size:15px}
 .list{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 40px}
 .lr{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px dashed var(--line);background:none;border-top:0;border-left:0;border-right:0;text-align:left;cursor:pointer}
-.lr:hover h4{color:var(--rose-d)}
-.lr h4{font:600 19px/1.25 var(--serif);margin:0;color:var(--coffee);transition:color .3s}
-.lr p{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.lr:hover .t{color:var(--rose-d)}
+.lr .t{display:block;font:600 19px/1.25 var(--serif);margin:0;color:var(--coffee);transition:color .3s}
+.lr .d{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
 .lr .price{align-self:center;font-size:15px}
 .menu-empty{text-align:center;padding:60px 0;font-size:18px;color:var(--muted)}
 .menu-fine{margin-top:50px;text-align:center}
@@ -466,8 +466,8 @@ dialog::backdrop{background:rgba(20,22,19,.55);backdrop-filter:blur(6px)}
   .ficha div:nth-child(odd){border-right:0}
   .ficha div:nth-child(even){padding-left:0}
   .grid{grid-template-columns:1fr 1fr;gap:16px 12px}
-  .mi h4{font-size:17px}
-  .mi p{display:none}
+  .mi .t{font-size:17px}
+  .mi .d{display:none}
   .list{grid-template-columns:1fr}
   .cat-nav{top:60px}
   .dlg-body{grid-template-columns:1fr}
@@ -532,3 +532,4 @@ body.in-menu .fab-wa{opacity:0;pointer-events:none;transform:scale(.6)}
   .mi .price{padding-right:46px}
   .cat-nav{top:58px}
 }
+.ct-cards{max-width:760px;margin-inline:auto}
