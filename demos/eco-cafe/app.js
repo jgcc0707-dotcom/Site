@@ -36,9 +36,11 @@ const mapsRoute = 'https://www.google.com/maps/dir/?api=1&destination=' + encode
 
 /* ---------- loader ---------- */
 const ready = () => document.body.classList.add('ready');
-const T0 = performance.now(), MIN_LOADER = RM ? 0 : 3200;
+let seen = false; try { seen = !!sessionStorage.getItem('eco-seen'); sessionStorage.setItem('eco-seen', '1'); } catch (e) {}
+const T0 = performance.now(), MIN_LOADER = RM || seen ? 0 : 1800;
+if (seen) document.body.classList.add('fast');
 addEventListener('load', () => setTimeout(ready, Math.max(0, MIN_LOADER - (performance.now() - T0))));
-setTimeout(ready, 5500);
+setTimeout(ready, seen ? 1200 : 2600);
 
 /* ---------- header / drawer / nav ---------- */
 const top = $('#top');
@@ -185,6 +187,18 @@ $('#expGrid').addEventListener('click', e => {
 });
 
 /* ---------- cardápio ---------- */
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('eco-bag') || '[]').filter(l => byId[l.id]); } catch (e) { bag = []; }
+const qtyOf = id => bag.reduce((s, l) => s + (l.id === id ? l.q : 0), 0);
+function syncAdds() {
+  $$('[data-add]').forEach(b => {
+    const n = qtyOf(b.dataset.add), nome = byId[b.dataset.add].nome;
+    b.classList.toggle('in', n > 0);
+    if (n) b.dataset.n = n; else delete b.dataset.n;
+    $('b', b).textContent = n ? `${n} na sacola` : 'Adicionar';
+    b.setAttribute('aria-label', n ? `Adicionar mais um ${nome} (${n} na sacola)` : `Adicionar ${nome} à sacola`);
+  });
+}
 let grupo = 'todos', q = '', tag = '';
 const menuEl = $('#menu'), catNav = $('#catNav');
 $('#tags').innerHTML = TAGS.map(([k, n]) => `<button class="chip" data-t="${k}" aria-pressed="false">${n}<small>${ALL.filter(i => i.tags.includes(k)).length}</small></button>`).join('');
@@ -232,6 +246,7 @@ const renderMenu = () => {
   const filt = words.length || grupo !== 'todos' || tag;
   $('#menuCount').textContent = total ? `${total} ${total > 1 ? 'itens' : 'item'}${filt ? ' encontrados' : ' no cardápio'}${tag ? ` · “${tagName[tag]}” conforme a descrição oficial` : ''}` : '';
   $$('.mcat', menuEl).forEach(s => catIO.observe(s));
+  syncAdds();
 };
 const catIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -286,9 +301,32 @@ const openItem = id => {
         <button class="btn btn-rose grow" id="dlgAdd" data-id="${i.id}">Adicionar · <span id="dlgTot">${brl(i.preco)}</span></button>
       </div>
       <p class="fine">Retirada na loja ou entrega · a loja confirma pelo WhatsApp.</p>
+      <button type="button" class="share" id="dlgShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Compartilhar este item</button>
+      ${sug(i)}
     </div>`;
-  dlg.showModal();
+  $('#dlgBody').scrollTop = 0; dlg.scrollTop = 0;
+  try { history.replaceState(null, '', '#item-' + i.id); } catch (e) {}
+  if (!dlg.open) dlg.showModal();
 };
+/* sugestões: outros itens com foto da mesma categoria (depois, do mesmo grupo) */
+const sug = i => {
+  const pool = [...ALL.filter(x => x.cat === i.cat), ...ALL.filter(x => x.cat !== i.cat && x.cat.grupo === i.cat.grupo)]
+    .filter(x => x.foto && x.id !== i.id && x.foto !== i.foto);
+  const seenF = new Set(), out = [];
+  for (const x of pool) { if (seenF.has(x.foto)) continue; seenF.add(x.foto); out.push(x); if (out.length === 3) break; }
+  return out.length ? `<div class="sug"><p class="kicker">Também no cardápio</p><div class="sug-row">${out.map(x =>
+    `<button type="button" class="sug-i" data-item="${x.id}" aria-label="${esc(x.nome)}, ${brl(x.preco)} — ver detalhes"><img src="${img(x.foto)}" alt="" loading="lazy" width="600" height="800"><span>${esc(x.nome)}</span><b>${brl(x.preco)}</b></button>`).join('')}</div></div>` : '';
+};
+dlg.addEventListener('close', () => { if (/^#item-/.test(location.hash)) try { history.replaceState(null, '', '#cardapio'); } catch (e) {} });
+const shareItem = async id => {
+  const i = byId[id], url = location.href.split('#')[0] + '#item-' + id;
+  const data = { title: `${i.nome} · Eco Café`, text: `${i.nome} — ${brl(i.preco)} no Eco Café`, url };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link do item copiado'); }
+  catch (e) { prompt('Copie o link do item:', url); }
+};
+const fromHash = () => { const m = location.hash.match(/^#item-(.+)$/); if (m && byId[decodeURIComponent(m[1])]) openItem(decodeURIComponent(m[1])); };
+addEventListener('hashchange', fromHash);
 $('#dlgBody').addEventListener('click', e => {
   const qb = e.target.closest('[data-q]');
   if (qb) {
@@ -296,6 +334,7 @@ $('#dlgBody').addEventListener('click', e => {
     $('#dlgQ').textContent = dlgQty;
     $('#dlgTot').textContent = brl(byId[$('#dlgAdd').dataset.id].preco * dlgQty);
   }
+  if (e.target.closest('#dlgShare')) { shareItem($('#dlgAdd').dataset.id); return; }
   const a = e.target.closest('#dlgAdd');
   if (a) { addToBag(a.dataset.id, dlgQty, $('#dlgObs').value.trim()); dlg.close(); }
 });
@@ -308,8 +347,6 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- sacola / pedido ---------- */
-let bag = [];
-try { bag = JSON.parse(localStorage.getItem('eco-bag') || '[]').filter(l => byId[l.id]); } catch (e) { bag = []; }
 const saveBag = () => { try { localStorage.setItem('eco-bag', JSON.stringify(bag)); } catch (e) {} };
 const bagCount = () => bag.reduce((s, l) => s + l.q, 0);
 const bagTotal = () => bag.reduce((s, l) => s + byId[l.id].preco * l.q, 0);
@@ -340,6 +377,7 @@ function renderBag() {
   }).join('') : '<li class="bag-empty">Sua sacola está vazia. <a href="#cardapio" data-close>Ver cardápio</a></li>';
   $('#bagTotal').textContent = brl(tot);
   $('#bagForm').hidden = !bag.length;
+  syncAdds();
 }
 $('#bagItems').addEventListener('click', e => {
   const b = e.target.closest('[data-bq]'); if (!b) return;
@@ -352,10 +390,27 @@ function openBag() {
   $('#bagStatus').textContent = st.open ? st.txt : (st.txt ? st.txt + '. Você pode enviar o pedido e a loja responde quando abrir.' : '');
   $('#bagStatus').className = 'bag-status ' + (st.open ? 'open' : 'closed');
   $('#bagDone').hidden = true;
+  fillCli(); setHoras(st);
   renderBag(); bagDlg.showModal();
 }
 bagBar.addEventListener('click', openBag);
 $$('[data-bagcta]').forEach(a => a.addEventListener('click', e => { if (bag.length) { e.preventDefault(); openBag(); } }));
+const fillCli = () => {
+  let c = null; try { c = JSON.parse(localStorage.getItem('eco-cli') || 'null'); } catch (e) {}
+  if (!c) return;
+  const F = $('#bagForm').elements;
+  ['nome', 'tel', 'end'].forEach(k => { if (F[k] && !F[k].value && c[k]) F[k].value = c[k]; });
+  const r = $(`input[name=modo][value="${c.modo}"]`); if (r && !F.nome.dataset.filled) { r.checked = true; syncMode(); }
+  F.nome.dataset.filled = '1';
+};
+/* fora do horário, "em 30 minutos" não faz sentido */
+const setHoras = st => {
+  const o = $('#bagForm').elements.hora.options[0];
+  o.textContent = st.open ? 'Assim que possível' : 'Quando a loja abrir';
+  const sel = $('#bagForm').elements.hora;
+  [...sel.options].slice(1).forEach(x => { x.hidden = x.disabled = !st.open; });
+  if (sel.selectedOptions[0]?.disabled) sel.value = '';
+};
 const syncMode = () => {
   const ent = $('input[name=modo]:checked').value === 'Entrega';
   $('#endW').hidden = !ent; $('#entregaNote').hidden = !ent; $('#pickBox').hidden = ent;
@@ -369,7 +424,7 @@ const orderText = f => {
   L.push('', `*Total dos itens: ${brl(bagTotal())}*`);
   if (f.modo === 'Entrega') L.push('', '*Entrega*', `Endereço: ${f.end}`, '_(taxa e prazo a confirmar com a loja)_');
   else L.push('', '*Retirada na loja*', `${C.endereco.rua} — ${C.endereco.complemento}`);
-  L.push(`Horário: ${f.hora || 'assim que possível'}`);
+  L.push(`Horário: ${f.hora || (status().open ? 'assim que possível' : 'quando a loja abrir')}`);
   L.push('', `Nome: ${f.nome}`);
   if (f.tel) L.push(`Telefone: ${f.tel}`);
   if (f.obs) L.push(`Observações: ${f.obs}`);
@@ -383,10 +438,12 @@ $('#bagForm').addEventListener('submit', e => {
   if (f.modo === 'Entrega' && !(f.end || '').trim()) { err.textContent = 'Informe o endereço de entrega.'; err.hidden = false; $('#fEnd').focus(); return; }
   if (!(f.nome || '').trim()) { err.textContent = 'Informe seu nome.'; err.hidden = false; $('#fNome').focus(); return; }
   err.hidden = true;
+  try { localStorage.setItem('eco-cli', JSON.stringify({ nome: f.nome, tel: f.tel || '', end: f.end || '', modo: f.modo })); } catch (e) {}
   window.open(waLink(orderText(f)), '_blank', 'noopener');
   $('#bagDone').hidden = false;
 });
 renderBag();
+fromHash();
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 /* ---------- galeria + lightbox ---------- */
