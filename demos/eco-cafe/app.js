@@ -216,14 +216,14 @@ const renderMenu = () => {
             <span class="ph"><img loading="lazy" src="${img(i.foto)}" ${srcset(i.foto)} sizes="(max-width:640px) 50vw, 290px" alt="" width="600" height="800"></span>
             <span class="tx"><h4>${hl(i.nome, words)}</h4>${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}${tagHtml(i)}${priceHtml(i)}</span>
           </button>
-          <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola">+</button>
+          <button class="add" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola"><span aria-hidden="true">+</span><b>Adicionar</b></button>
         </div>`).join('')}</div>` : ''}
       ${np.length ? `<div class="list">${np.map(i => `
         <div class="lr-w">
           <button class="lr" data-item="${i.id}" aria-label="${esc(i.nome)}, ${brl(i.preco)} — ver detalhes">
             <h4>${hl(i.nome, words)}</h4>${priceHtml(i)}${i.desc ? `<p>${hl(i.desc, words)}</p>` : ''}
           </button>
-          <button class="add add-sm" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola">+</button>
+          <button class="add add-sm" data-add="${i.id}" aria-label="Adicionar ${esc(i.nome)} à sacola"><span aria-hidden="true">+</span><b>Adicionar</b></button>
         </div>`).join('')}</div>` : ''}
     </section>`;
   });
@@ -258,6 +258,8 @@ $('#tags').addEventListener('click', e => { const b = e.target.closest('.chip');
 const resetMenu = () => { qIn.value = ''; q = ''; qClear.hidden = true; setGrupo('todos'); setTag(''); renderMenu(); };
 $('#resetMenu').addEventListener('click', resetMenu);
 renderMenu();
+/* botão flutuante do WhatsApp sai de cima dos botões enquanto o cardápio está na tela */
+new IntersectionObserver(es => document.body.classList.toggle('in-menu', es[0].isIntersecting), { rootMargin: '-80px 0px -120px 0px' }).observe($('#cardapio'));
 
 /* ---------- item ---------- */
 const dlg = $('#itemDlg');
