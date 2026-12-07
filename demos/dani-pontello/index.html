@@ -73,15 +73,20 @@
       <div class="scene" id="scene">
         <img class="sc-fac" id="scFac" src="img/e-fachada-rua.webp" srcset="img/e-fachada-rua-720.webp 720w, img/e-fachada-rua.webp 1464w, img/e-fachada-rua-2k.webp 2400w" sizes="(max-width: 760px) 110vw, 170vw" width="1464" height="2048" alt="" fetchpriority="high">
         <div class="sc-door">
-          <div class="sc-int"><img id="scInt" src="img/i-sala.webp" srcset="img/i-sala-720.webp 720w, img/i-sala.webp 2048w" sizes="100vw" width="2048" height="1536" alt=""></div>
+          <div class="sc-int"><img id="scInt" src="img/i-recepcao.webp" srcset="img/i-recepcao-720.webp 720w, img/i-recepcao.webp 1600w" sizes="100vw" width="1600" height="1066" alt=""></div>
           <div class="sc-glow" id="scGlow"></div>
         </div>
         <div class="leaf leaf-l" id="leafL"><img alt=""></div>
         <div class="leaf leaf-r" id="leafR"><img alt=""></div>
       </div>
     </div>
-    <div class="layer l-in" id="lIn" aria-hidden="true">
-      <img src="img/i-sala.webp" srcset="img/i-sala-720.webp 720w, img/i-sala.webp 2048w" sizes="100vw" width="2048" height="1536" alt="">
+    <div class="tour" id="tour" aria-hidden="true">
+      <div class="room" data-m="30% 50%" data-o="64% 44%"><img src="img/i-recepcao.webp" srcset="img/i-recepcao-720.webp 720w, img/i-recepcao.webp 1600w" sizes="100vw" width="1600" height="1066" alt="" loading="eager" decoding="async"></div>
+      <div class="room" data-m="56% 50%" data-o="80% 52%"><img src="img/i-estudio.webp" srcset="img/i-estudio-720.webp 720w, img/i-estudio.webp 2048w" sizes="100vw" width="2048" height="1536" alt="" loading="lazy" decoding="async"></div>
+      <div class="room" data-m="45% 50%" data-o="54% 50%"><img src="img/i-sala.webp" srcset="img/i-sala-720.webp 720w, img/i-sala.webp 2048w" sizes="100vw" width="2048" height="1536" alt="" loading="lazy" decoding="async"></div>
+      <div class="room" data-m="48% 50%" data-o="72% 40%"><img src="img/t-estetica.webp" srcset="img/t-estetica-720.webp 720w, img/t-estetica.webp 2048w" sizes="100vw" width="2048" height="1366" alt="" loading="lazy" decoding="async"></div>
+      <div class="room" data-m="64% 50%" data-o="36% 38%"><img src="img/t-cilios.webp" srcset="img/t-cilios-720.webp 720w, img/t-cilios.webp 2048w" sizes="100vw" width="2048" height="1364" alt="" loading="lazy" decoding="async"></div>
+      <div class="room" data-m="74% 50%" data-o="70% 50%"><img src="img/t-equipe.webp" srcset="img/t-equipe-720.webp 720w, img/t-equipe.webp 2048w" sizes="100vw" width="2048" height="1364" alt="" loading="lazy" decoding="async"></div>
     </div>
     <div class="shade" aria-hidden="true"></div>
 
@@ -93,15 +98,44 @@
         <a class="lnk" href="#espaco">Conhecer o espaço</a>
       </div>
     </div>
-    <div class="intro-tx tx-b">
-      <p class="kick"><span class="kick-l"></span>Por dentro do estúdio</p>
-      <p class="h-xl">Um ambiente pensado <em>para você.</em></p>
-      <p class="sub">Conforto, acolhimento e segurança em cada atendimento.</p>
+    <div class="tour-caps" id="tourCaps" aria-hidden="true">
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>01 · Recepção</p>
+        <p class="h-l">Ampla, moderna <em>e aconchegante.</em></p>
+        <p class="sub">É aqui que você chega. A assistente Renata Moura confirma seu horário pelo WhatsApp.</p>
+      </div>
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>02 · Estúdio da Dani</p>
+        <p class="h-l">Micropigmentação <em>e remoção a laser.</em></p>
+        <p class="sub">Sobrancelhas, olhos e lábios, além da remoção de micropigmentação e tatuagem antigas.</p>
+      </div>
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>03 · Sala de micropigmentação</p>
+        <p class="h-l">Estrutura <em>completa.</em></p>
+        <p class="sub">Macas, espelhos e equipamentos de última geração. É também onde acontecem os cursos para iniciantes, com certificado.</p>
+      </div>
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>04 · Sala de estética</p>
+        <p class="h-l">Estética <em>facial e corporal.</em></p>
+        <p class="sub">Com a esteticista Jéssica Alvares: limpeza de pele, massagem, rejuvenescimento, clareamento e depilação.</p>
+      </div>
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>05 · Sala de cílios</p>
+        <p class="h-l">Lash <em>lifting.</em></p>
+        <p class="sub">Com a lash designer Karine Freire: os cílios naturais ganham curvatura e ficam mais alongados.</p>
+      </div>
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>06 · A equipe</p>
+        <p class="h-l">Agora é <em>com você.</em></p>
+        <p class="sub">Dani Pontello e equipe, na Av. Pedro de Toledo, 358.</p>
+        <div class="cta-row"><a class="btn-gold" href="#agendar" tabindex="-1">Agendar horário <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+      </div>
     </div>
+    <ol class="tour-map" id="tourMap" aria-hidden="true"><li><i></i><span>Recepção</span></li><li><i></i><span>Estúdio da Dani</span></li><li><i></i><span>Sala de micropigmentação</span></li><li><i></i><span>Sala de estética</span></li><li><i></i><span>Sala de cílios</span></li><li><i></i><span>A equipe</span></li></ol>
 
     <div class="hud" aria-hidden="true"><div class="hud-in" id="hud">
       <span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span>
-      <p class="hud-rec"><i></i>REC</p>
+      <p class="hud-rec"><i></i>REC</p><p class="hud-loc" id="hudLoc">Externa · Fachada</p>
       <p class="hud-tc" id="hudTc">00:00:00:00</p>
       <span class="hud-x"></span>
     </div></div>
@@ -174,6 +208,14 @@
       <figure class="esp-c wide">
         <div class="esp-img"><img src="img/i-estudio-720.webp" srcset="img/i-estudio-720.webp 720w, img/i-estudio.webp 2048w" sizes="(max-width: 760px) 86vw, 46vw" width="2048" height="1536" alt="A Dani no estúdio, com as salas de atendimento ao fundo" loading="lazy"></div>
         <figcaption><span>04</span>Estrutura completa</figcaption>
+      </figure>
+      <figure class="esp-c wide">
+        <div class="esp-img"><img src="img/t-estetica-720.webp" srcset="img/t-estetica-720.webp 720w, img/t-estetica.webp 2048w" sizes="(max-width: 760px) 86vw, 46vw" width="2048" height="1366" alt="Sala de estética com maca rosa e a esteticista Jéssica Alvares" loading="lazy"></div>
+        <figcaption><span>05</span>Sala de estética</figcaption>
+      </figure>
+      <figure class="esp-c wide">
+        <div class="esp-img"><img src="img/t-cilios-720.webp" srcset="img/t-cilios-720.webp 720w, img/t-cilios.webp 2048w" sizes="(max-width: 760px) 86vw, 46vw" width="2048" height="1364" alt="Sala de cílios com a lash designer Karine Freire" loading="lazy"></div>
+        <figcaption><span>06</span>Sala de cílios</figcaption>
       </figure>
       <div class="esp-c esp-map">
         <div class="map"><iframe id="map" title="Mapa: Av. Pedro de Toledo, 358, Marília – SP" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>

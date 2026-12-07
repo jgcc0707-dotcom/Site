@@ -109,8 +109,9 @@ $$('main > section[id]').forEach(s => navIO.observe(s));
 /* ---------- entrada: drone desce pela fachada, a porta abre e ele entra ---------- */
 const IW = 1464, IH = 2048;                      /* tamanho da cena = foto da fachada */
 const cam = $('#cam'), scene = $('#scene'), fac = $('#scFac'), intImg = $('#scInt');
-const leafL = $('#leafL'), leafR = $('#leafR'), glow = $('#scGlow'), lIn = $('#lIn');
-const txA = $('.tx-a'), txB = $('.tx-b'), hud = $('#hud'), hudTc = $('#hudTc'), shade = $('.shade');
+const leafL = $('#leafL'), leafR = $('#leafR'), glow = $('#scGlow');
+const tour = $('#tour'), rooms = $$('.room'), roomImg = rooms.map(r => r.firstElementChild), caps = $$('#tourCaps .cap'), mapLi = $$('#tourMap li'), tourMap = $('#tourMap'), hudLoc = $('#hudLoc'), hudX = $('.hud-x');
+const txA = $('.tx-a'), hud = $('#hud'), hudTc = $('#hudTc'), shade = $('.shade');
 const fades = $$('.cue, .intro-addr, .intro-cred');
 const syncLeaves = () => { const src = fac.currentSrc || fac.src; $$('.leaf img').forEach(i => { if (i.src !== src) i.src = src; }); };
 if (fac.complete) syncLeaves(); fac.addEventListener('load', syncLeaves);
@@ -131,7 +132,45 @@ const keyframes = () => {
     C: { cx: .462, cy: .735, k: through, r: 0 } };
 };
 let pT = 0, pC = 0, camRaf = 0;
-const render = p => {
+const L1 = 2.8, NR = rooms.length, L2 = (NR - 1) * 1.05 + .7;      /* alturas de rolagem (em vh): drone + tour */
+const LOC = ['Externa · Fachada', 'Entrada', ...$$('#tourMap li span').map(x => 'Interna · ' + x.textContent)];
+let locNow = '';
+const placeRooms = () => { const mob = innerWidth < 761; rooms.forEach((r, i) => { roomImg[i].style.objectPosition = mob ? r.dataset.m : '50% 50%'; roomImg[i].style.transformOrigin = mob ? '50% 50%' : r.dataset.o; }); };
+placeRooms(); addEventListener('resize', placeRooms);
+const setLoc = t => { if (t !== locNow) { locNow = t; hudLoc.textContent = t; } };
+const renderTour = (q, enter0, mob) => {
+  const sway = Math.min(1, q * 3);
+  tour.style.transform = `translate3d(${(Math.sin(q * 4.2) * 9 * sway).toFixed(2)}px,${(Math.cos(q * 3.1) * 6 * sway).toFixed(2)}px,0) rotate(${(Math.sin(q * 2.6) * .5 * sway).toFixed(3)}deg)`;
+  let active = -1;
+  for (let i = 0; i < NR; i++) {
+    const en = i === 0 ? enter0 : eIO(seg(q, i - .55, i));          /* chegando na sala */
+    const lv = i === NR - 1 ? 0 : eIn(seg(q, i + .45, i + 1));     /* andando para a próxima */
+    const op = Math.min(en, 1 - seg(lv, .3, .95));
+    const r = rooms[i];
+    if (op <= 0) { if (r.style.visibility !== 'hidden') { r.style.visibility = 'hidden'; r.style.opacity = 0; } }
+    else {
+      r.style.visibility = 'visible'; r.style.opacity = op.toFixed(3);
+      const drift = c01((q - i + .55) / 1.55);
+      const k = (1.22 - .22 * en) * (1 + .045 * drift) * (1 + 1.1 * lv * lv);
+      roomImg[i].style.transform = `scale(${k.toFixed(4)})`;
+      if (!mob) roomImg[i].style.filter = `brightness(${(.7 + .12 * lv).toFixed(3)}) contrast(1.06) saturate(.9) blur(${(lv * 7 + (1 - en) * 4).toFixed(2)}px)`;
+    }
+    const c = i === 0 ? seg(enter0, .6, 1) * (1 - seg(q, .45, .7)) : seg(q, i - .25, i) * (i === NR - 1 ? 1 : 1 - seg(q, i + .45, i + .7));
+    const cp = caps[i];
+    cp.style.opacity = c.toFixed(3); cp.style.visibility = c > 0 ? 'visible' : 'hidden';
+    cp.style.transform = `translateY(${(30 * (1 - c)).toFixed(1)}px)`;
+    cp.classList.toggle('on', c > .5);
+    if (op > .5 && active < i) active = i;
+  }
+  const mo = enter0;
+  tourMap.style.opacity = mo.toFixed(3); tourMap.style.visibility = mo > 0 ? 'visible' : 'hidden';
+  const cur = Math.min(NR - 1, Math.floor(q + .5));
+  mapLi.forEach((li, i) => { li.classList.toggle('on', i === cur && enter0 > 0); li.classList.toggle('done', i < cur); });
+  return active;
+};
+const render = P => {
+  const p = c01(P * (L1 + L2) / L1), q = c01((P * (L1 + L2) - L1) / L2) * (NR - 1 + .5);
+  setLoc(p < .5 ? LOC[0] : p < .86 ? LOC[1] : LOC[2 + Math.min(NR - 1, Math.floor(q + .5))]);
   if (!KF) KF = keyframes();
   const { vw, vh, s0, A, B, C } = KF;
   const a = eS(seg(p, 0, .42)), c = eIn(seg(p, .55, .86)), d = eIO(seg(p, .34, .62));
@@ -152,17 +191,18 @@ const render = p => {
   leafL.firstElementChild.style.filter = lb; leafR.firstElementChild.style.filter = lb;
   glow.style.opacity = (d * (1 - c) * .85).toFixed(3);
   intImg.style.transform = `scale(${(1.4 - .4 * c).toFixed(4)})`;
-  /* dentro do estúdio */
-  const inO = seg(p, .8, .9);
-  lIn.style.opacity = inO; lIn.style.visibility = inO > 0 ? 'visible' : 'hidden';
+  /* tour pelos ambientes (q: 0 = recepção … N-1 = equipe) */
+  const enter0 = seg(p, .8, .9);
+  renderTour(q, enter0, vw < 761);
   const ta = seg(p, .03, .17);
   txA.style.opacity = 1 - ta; txA.style.transform = `translateY(${(-60 * ta).toFixed(1)}px)`; txA.style.visibility = ta >= 1 ? 'hidden' : '';
-  const tb = seg(p, .86, .95);
-  txB.style.opacity = tb; txB.style.transform = `translateY(${(40 * (1 - tb)).toFixed(1)}px)`; txB.style.visibility = tb > 0 ? 'visible' : 'hidden';
-  shade.style.opacity = Math.max(1 - a * .55, tb).toFixed(3);
+  shade.style.opacity = Math.max(1 - a * .55, seg(p, .86, .95)).toFixed(3);
   const fo = 1 - seg(p, 0, .07); fades.forEach(f => { f.style.opacity = fo; });
-  hud.style.opacity = (1 - seg(p, .74, .84)).toFixed(3);
-  const fr = Math.round(p * 14 * 24), ss = Math.floor(fr / 24);
+  /* o visor some só no vão da porta e volta dentro da clínica */
+  hud.style.opacity = (p < 1 ? 1 - seg(p, .74, .82) + seg(p, .9, .98) : 1 - seg(q, NR - 1.1, NR - .8)).toFixed(3);
+  hudLoc.style.opacity = seg(p, .05, .12).toFixed(3);
+  hudX.style.opacity = (.55 * (1 - seg(p, .8, .88))).toFixed(3);
+  const fr = Math.round((p * 14 + q * 6) * 24), ss = Math.floor(fr / 24);
   hudTc.textContent = `00:00:${pad(ss)}:${pad(fr % 24)}`;
 };
 const camLoop = () => {
@@ -175,7 +215,7 @@ addEventListener('resize', () => { KF = null; render(pC); });
 render(0);
 if (MOTION) {
   ST.create({
-    trigger: intro, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.8), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+    trigger: intro, start: 'top top', end: () => '+=' + Math.round(innerHeight * (L1 + L2)), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: s => { pT = s.progress; if (!camRaf) camRaf = requestAnimationFrame(camLoop); },
     onRefresh: () => { KF = null; render(pC); }
   });

@@ -55,3 +55,11 @@ Para editar dados, use `config.js`: telefones, números, procedimentos (com foto
 - Os títulos agora usam Playfair Display 500, e os textos ficaram mais claros e mais grossos para ganhar legibilidade.
 - `img/e-fachada-rua-2k.webp` é a versão de 2400px da fachada, usada no zoom do desktop.
 - Com `prefers-reduced-motion`, a cena fica parada e mostra o conteúdo direto.
+
+## Tour pelos ambientes (v3.2)
+
+- Quando o drone passa pela porta, a rolagem continua presa na tela e a câmera percorre a clínica por dentro: Recepção → Estúdio da Dani → Sala de micropigmentação → Sala de estética → Sala de cílios → Equipe.
+- Na passagem de uma sala para a outra, a câmera avança em direção à próxima sala com zoom e desfoque. O visor mostra o nome do ambiente e um mapa lateral marca o percurso (no celular vira uma barra de progresso, como nos stories).
+- Os textos das salas saíram da matéria do Marília Notícia (jun/2023): esteticista Jéssica Alvares (estética facial e corporal, limpeza de pele, massagem, rejuvenescimento, clareamento, depilação), lash designer Karine Freire (lash lifting), assistente Renata Moura e cursos para iniciantes com certificado.
+- Fotos novas: `img/t-estetica`, `img/t-cilios` e `img/t-equipe`, da mesma matéria, ampliadas com Real-ESRGAN. As salas de estética e de cílios também entraram na galeria “O espaço”.
+- **Confirmar com a Dani:** se a equipe de 2023 continua a mesma e se pode usar o nome e a foto da Jéssica e da Karine.
