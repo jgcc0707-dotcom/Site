@@ -37,19 +37,20 @@ window.SITE = {
     { pais: 'Argentina', flag: 'ar' }
   ],
 
-  /* Procedimentos exatamente como estão na bio. Sem preços: valores pelo WhatsApp. */
+  /* Fotos dos procedimentos: imagens ILUSTRATIVAS do Unsplash (licença gratuita), não são trabalhos da Dani.
+     Procedimentos exatamente como estão na bio. Sem preços: valores pelo WhatsApp. */
   procedimentos: [
-    { id: 'sobrancelhas', nome: 'Sobrancelhas', area: 'brow',
+    { id: 'sobrancelhas', nome: 'Sobrancelhas', area: 'brow', foto: 'img/p-sobrancelhas', w: 1200, h: 900, credito: 'Sum Sum / Unsplash',
       desc: 'Desenho e pigmentação dos fios para preencher falhas e definir o formato das sobrancelhas.' },
-    { id: 'olhos', nome: 'Olhos', area: 'eye',
+    { id: 'olhos', nome: 'Olhos', area: 'eye', foto: 'img/p-olhos', w: 800, h: 1200, credito: 'Taylor Heery / Unsplash',
       desc: 'Micropigmentação rente à linha dos cílios, para marcar o olhar sem depender da maquiagem.' },
-    { id: 'labios', nome: 'Lábios', area: 'lip',
+    { id: 'labios', nome: 'Lábios', area: 'lip', foto: 'img/p-labios', w: 1200, h: 800, credito: 'freestocks / Unsplash',
       desc: 'Pigmento nos lábios para devolver cor e contorno.' },
-    { id: 'capilar', nome: 'Micro capilar', area: 'hair',
+    { id: 'capilar', nome: 'Micro capilar', area: 'hair', foto: 'img/p-capilar', w: 800, h: 1200, credito: 'Sum Sum / Unsplash',
       desc: 'Pigmentação do couro cabeludo que imita os fios nas áreas de falha.' },
-    { id: 'areolas', nome: 'Reconstrução de aréolas', area: 'areola',
+    { id: 'areolas', nome: 'Reconstrução de aréolas', area: 'areola', foto: 'img/p-areolas', w: 1200, h: 800, credito: 'Look Studio / Unsplash',
       desc: 'Pigmentação que recria a cor e o formato da aréola.' },
-    { id: 'remocao', nome: 'Remoção a laser', area: 'laser',
+    { id: 'remocao', nome: 'Remoção a laser', area: 'laser', foto: 'img/p-laser', w: 900, h: 1200, credito: 'Sum Sum / Unsplash',
       desc: 'Laser para clarear ou remover uma micropigmentação antiga.' }
   ],
 

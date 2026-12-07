@@ -2,37 +2,27 @@
 
 Site estático (HTML, CSS e JS puros) para a Dani Pontello, micropigmentadora em Marília – SP.
 
-A identidade é nova e não repete a dos outros demos:
-- **Cores:** mármore claro, dourado do logo, nude das artes do Instagram e preto quente.
-- **Fontes:** Bodoni Moda nos títulos (didone, como o logo dourado dela) e Jost nos textos.
+**Versão 2:** segue o modelo de referência enviado pela cliente. Tem painéis arredondados azul-marinho e claros, cards de vidro fosco, botões em pílula creme com seta e uma barra de números no fim da seção "A profissional".
+- **Fontes:** Playfair Display nos títulos e Manrope no texto. Foram escolhidas por serem mais fortes e legíveis que as da versão 1. Os textos também ficaram maiores e com mais contraste.
+- **Cores:** azul-marinho profundo, creme e dourado claro.
 
-Para editar dados, use `config.js`: telefones, números das redes, procedimentos, dias de atendimento, perguntas e destaques.
+Para editar dados, use `config.js`: telefones, números das redes, procedimentos (com foto), dias de atendimento, perguntas e destaques.
 
 ## O que tem
-- **Abertura:** uma sobrancelha desenhada em dourado e a porcentagem real de carregamento.
-- **Barra no topo:** diz se hoje tem atendimento com hora marcada ou se é domingo (fechado), pelo horário de Brasília. Não mostra horas porque elas não foram informadas.
-- **Topo da página:**
-  - a frase da publicação fixada: "Quando o resultado começa na escolha da profissional."
-  - foto real dela com os troféus
-  - selo giratório "Premiação Holanda · Argentina · Campeã PMU"
-  - números reais: 50,9 mil seguidores, 100% recomendam (47 avaliações), 1.717 publicações, perfil verificado
-- **A Dani:** retrato em círculo, as premiações com as bandeiras da Holanda e da Argentina, e "Campeã PMU experiente".
-- **Procedimentos com mapa do rosto interativo:**
-  - Ao escolher sobrancelhas, olhos, lábios ou micro capilar, a área acende no desenho.
-  - "Reconstrução de aréolas" troca o desenho por um esquema próprio.
-  - "Remoção a laser" mostra linhas de varredura sobre as áreas.
-  - Cada procedimento tem um botão "Consultar valores", que abre o WhatsApp com uma mensagem pronta.
-- **Quem já passou por aqui:** 100% de recomendação no Facebook (47 avaliações) e os destaques do Instagram (treinos, Feedback, Areolas, Remoção).
-- **Dúvidas:**
-  - As perguntas que ela mesma publicou ("A nanocapilar fica artificial?", "A nanocapilar é cara?") levam ao Instagram, onde estão as respostas.
-  - O acordeão só tem respostas com fatos conhecidos: agendamento, WhatsApp da Renata, valores pelo WhatsApp, remoção e endereço.
-- **O espaço:**
-  - a frase do post fixado: "Um ambiente pensado para oferecer conforto, acolhimento e segurança"
-  - foto do Facebook
-  - mapa do Google sem chave de API e botão "Traçar rota"
-- **Agendamento em 4 passos:** procedimento, dia (segunda a sábado; domingo fechado), período e nome. Envia para o WhatsApp verificado da Renata, assistente.
-- **Efeitos no computador:** rolagem suave (Lenis), cursor com rótulos, botões magnéticos, parallax, títulos palavra por palavra e faixa que acelera com a rolagem.
-- **Celular:** barra fixa com Procedimentos, Endereço e Agendar.
+- **01 · Topo:**
+  - foto grande (ilustrativa) e a frase da publicação fixada "Quando o resultado começa na escolha da profissional"
+  - círculo de vidro com o retrato real da Dani
+  - card "Conheça o espaço" com a foto do estúdio
+  - status do dia, sem horas inventadas
+- **02 · Procedimentos:** carrossel com setas e arraste, com 6 cards de foto (todas marcadas "Ilustrativa"). Cada card tem descrição curta e "Consultar valores", que abre o WhatsApp com a mensagem pronta.
+- **03 · A profissional:**
+  - premiações Holanda e Argentina e ambiente acolhedor
+  - foto real com os troféus e destaque "A própria Dani em atendimento"
+  - barra de números: 50,9 mil seguidores, 100% recomendam (47 avaliações), 1.717 publicações e o card "Agende sua visita"
+- **04 · Dúvidas:** perguntas que a Dani publicou no Instagram, destaques do Instagram e acordeão só com fatos conhecidos, incluindo um aviso de que as fotos dos cards são ilustrativas.
+- **05 · O espaço:** frase da publicação, endereço, atendimento, telefones, mapa sem chave de API e botão "Traçar rota".
+- **06 · Agendamento em 4 passos:** procedimento (com miniatura), dia (segunda a sábado), período e nome. Envia para o WhatsApp da Renata.
+- **Celular:** barra fixa em pílula com Procedimentos, Endereço e Agendar.
 
 ## Fontes das informações (capturas de 07/12/2026)
 - **Instagram @danipontello_pmu (verificado):**
@@ -50,7 +40,16 @@ Para editar dados, use `config.js`: telefones, números das redes, procedimentos
   - segunda a sábado somente com hora marcada, domingo fechada
 
 ## Fotos
-Todas são da própria Dani, recortadas das capturas: troféus e atendimento do Instagram; retrato e estúdio do Facebook. Nenhuma é de banco de imagens.
+**Ilustrativas (Unsplash, licença gratuita), marcadas no site:**
+- Topo: Omid Armin.
+- Sobrancelhas, micro capilar e remoção a laser: Sum Sum.
+- Olhos: Taylor Heery.
+- Lábios: freestocks.
+- Aréolas: Look Studio.
+
+Elas NÃO são trabalhos da Dani. O ideal é trocar por fotos reais de antes e depois dela, com autorização das clientes.
+
+**Reais da Dani**, recortadas das capturas: troféus e atendimento do Instagram; retrato e estúdio do Facebook.
 - Como vieram de capturas de tela, foram ampliadas com Real-ESRGAN, misturadas com redimensionamento comum para não ficarem com textura artificial, e salvas em WebP (`img/`, com versões de 720px).
 - **Recomendação:** trocar pelos arquivos originais em alta assim que a cliente enviar.
 

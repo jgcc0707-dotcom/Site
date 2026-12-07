@@ -9,12 +9,11 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
 root.classList.add('js');
-if (FINE) root.classList.add('fine');
 
 /* ---------- abertura: o número acompanha o carregamento de verdade ---------- */
 let seen = false;
 try { seen = !!sessionStorage.getItem('dp-seen'); sessionStorage.setItem('dp-seen', '1'); } catch (e) {}
-const T0 = performance.now(), MIN_LOADER = RM || seen ? 0 : 1500;
+const T0 = performance.now(), MIN_LOADER = RM || seen ? 0 : 1400;
 let isReady = false;
 const ready = () => {
   if (isReady) return; isReady = true;
@@ -47,8 +46,7 @@ if (FINE && !RM && window.Lenis) {
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }
-const headerH = () => ($('#top')?.offsetHeight || 70);
-const goTo = t => { if (lenis) lenis.scrollTo(t, { offset: -headerH() + 1, duration: 1.4 }); else t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
+const goTo = t => { if (lenis) lenis.scrollTo(t, { offset: -84, duration: 1.4 }); else t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
@@ -76,17 +74,15 @@ $('#fab').href = wa(C.mensagemPadrao);
 const top = $('#top'), prog = $('#progress'), burger = $('#burger'), drawer = $('#drawer');
 const setDrawer = open => {
   burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  if (open) root.style.setProperty('--dt', Math.max(0, top.getBoundingClientRect().bottom) + 'px');
   drawer.hidden = !open; document.body.classList.toggle('menu-open', open); lockScroll(open);
 };
 burger.addEventListener('click', () => setDrawer(drawer.hidden));
 drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setDrawer(false); burger.focus(); } });
-matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setDrawer(false); });
+matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) setDrawer(false); });
 const navA = $$('.nav a');
-const navMap = { dani: 'dani', procedimentos: 'procedimentos', trabalho: 'procedimentos', duvidas: 'duvidas', espaco: 'espaco' };
 const navIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.hash === '#' + (navMap[e.target.id] || '-')));
+  if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
 
@@ -99,59 +95,54 @@ const nowSP = () => {
   return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), Y: +p.year, M: +p.month - 1, D: +p.day };
 };
 const renderStatus = () => {
-  const { d } = nowSP(), on = !!C.dias[d];
-  $('#tbStatus').innerHTML = `<span class="dot${on ? ' open' : ''}"></span><span></span>`;
-  $('#tbStatus').lastChild.textContent = on
+  const { d } = nowSP(), on = !!C.dias[d], el = $('#tbStatus');
+  el.innerHTML = `<span class="dot${on ? ' open' : ''}"></span><span></span>`;
+  el.lastChild.textContent = on
     ? `Hoje, ${DIAS[d].toLowerCase().replace('-feira', '')}: atendimento com hora marcada`
     : 'Domingo fechado · agende para segunda pelo WhatsApp';
 };
 renderStatus(); setInterval(renderStatus, 300000);
 
-/* ---------- faixa ---------- */
-const mqItems = C.procedimentos.map(p => `<span>${esc(p.nome)}</span><i></i>`).join('');
-$('#mq').innerHTML = `<div class="mq-set">${mqItems}</div><div class="mq-set">${mqItems}</div>`;
-
-/* ---------- procedimentos + mapa do rosto ---------- */
-const chart = $('#chart'), cap = $('#chartCap'), plist = $('#plist');
-plist.innerHTML = C.procedimentos.map((p, k) => `
-  <li class="p-it rv" style="--d:${k * 70}ms" data-a="${p.area}">
-    <button type="button" class="p-h" aria-expanded="${k === 0}" aria-controls="pb-${p.id}" id="ph-${p.id}">
-      <span class="p-n">${pad(k + 1)}</span><span class="p-name">${esc(p.nome)}</span><span class="p-pm" aria-hidden="true"></span>
-    </button>
-    <div class="p-b" id="pb-${p.id}" role="region" aria-labelledby="ph-${p.id}"${k === 0 ? '' : ' hidden'}>
-      <p>${esc(p.desc)}</p>
-      <a class="p-wa" href="${wa(msgProc(p))}" target="_blank" rel="noopener" data-cursor="WhatsApp">Consultar valores <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
-    </div>
+/* ---------- procedimentos: carrossel de cards com foto ---------- */
+const pic = (p, w) => `<img src="${p.foto}-720.webp" srcset="${p.foto}-720.webp 720w, ${p.foto}.webp ${p.w}w" sizes="${w}" width="${p.w}" height="${p.h}" alt="Imagem ilustrativa de ${esc(p.nome.toLowerCase())}" loading="lazy">`;
+const cards = $('#cards');
+cards.innerHTML = C.procedimentos.map((p, k) => `
+  <li class="card glass rv" style="--d:${k * 90}ms">
+    <div class="card-ph">${pic(p, '(max-width: 760px) 78vw, 290px')}<span class="card-n">${pad(k + 1)}</span><small>Ilustrativa</small></div>
+    <h3>${esc(p.nome)}</h3>
+    <p>${esc(p.desc)}</p>
+    <a href="${wa(msgProc(p))}" target="_blank" rel="noopener" aria-label="Consultar valores de ${esc(p.nome)} pelo WhatsApp"><span class="circ dark"><svg aria-hidden="true"><use href="#i-ar"/></svg></span>Consultar valores</a>
   </li>`).join('');
-const setArea = (li, fromHover) => {
-  const a = li.dataset.a, k = $$('.p-it', plist).indexOf(li);
-  chart.dataset.on = a;
-  cap.textContent = `${pad(k + 1)} · ${C.procedimentos[k].nome}`;
-  if (fromHover) return;
-  $$('.p-it', plist).forEach(o => {
-    const open = o === li;
-    o.classList.toggle('open', open);
-    $('.p-h', o).setAttribute('aria-expanded', String(open));
-    $('.p-b', o).hidden = !open;
-  });
+const carPrev = $('#carPrev'), carNext = $('#carNext'), carBar = $('#carBar');
+const step = () => { const c = cards.querySelector('.card'); return c ? c.offsetWidth + 18 : 300; };
+carPrev.onclick = () => cards.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' });
+carNext.onclick = () => cards.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' });
+const syncCar = () => {
+  const max = cards.scrollWidth - cards.clientWidth;
+  carPrev.disabled = cards.scrollLeft < 4; carNext.disabled = cards.scrollLeft > max - 4;
+  const vis = cards.clientWidth / cards.scrollWidth;
+  carBar.style.transform = `translateX(${(max > 0 ? cards.scrollLeft / max : 0) * (1 / vis - 1) * 100}%) scaleX(1)`;
+  carBar.style.width = `${vis * 100}%`;
 };
-let curLi = $('.p-it', plist);
-setArea(curLi);
-plist.addEventListener('click', e => { const b = e.target.closest('.p-h'); if (!b) return; curLi = b.parentElement; setArea(curLi); });
+cards.addEventListener('scroll', syncCar, { passive: true }); addEventListener('resize', syncCar); syncCar();
+/* arrastar com o mouse no computador */
 if (FINE) {
-  plist.addEventListener('pointerover', e => { const li = e.target.closest('.p-it'); if (li) setArea(li, true); });
-  plist.addEventListener('pointerleave', () => setArea(curLi, true));
+  let down = false, sx = 0, sl = 0, moved = false;
+  cards.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = cards.scrollLeft; cards.style.scrollSnapType = 'none'; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; cards.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; cards.style.scrollSnapType = ''; });
+  cards.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  cards.addEventListener('dragstart', e => e.preventDefault());
 }
-$$('.pin', chart).forEach(pin => { pin.style.cursor = 'pointer'; pin.addEventListener('click', () => { const li = $(`.p-it[data-a="${pin.dataset.a}"]`, plist); if (li) { curLi = li; setArea(li); } }); });
 
 /* ---------- destaques e perguntas do Instagram ---------- */
 const IG = `https://www.instagram.com/${C.instagram}/`;
-$('#hl').innerHTML = C.destaques.map((d, k) => `
-  <li style="--d:${k * 90}ms" class="rv"><a class="mag" href="${IG}" target="_blank" rel="noopener" data-cursor="Ver" aria-label="Destaque ${esc(d)} no Instagram">
+$('#hl').innerHTML = C.destaques.map(d => `
+  <li><a href="${IG}" target="_blank" rel="noopener" aria-label="Destaque ${esc(d)} no Instagram">
     <span class="hl-c"><svg aria-hidden="true"><use href="#hl-${d.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}"/></svg></span><span class="hl-t">${esc(d)}</span>
   </a></li>`).join('');
 $('#askIG').innerHTML = C.perguntasIG.map(q => `
-  <li><a href="${IG}" target="_blank" rel="noopener" data-cursor="Ver"><svg aria-hidden="true"><use href="#i-play"/></svg><span>${esc(q)}</span><u>Ver no Instagram</u></a></li>`).join('');
+  <li><a href="${IG}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span>${esc(q)}</span><u>Ver a resposta no Instagram</u></a></li>`).join('');
 
 /* ---------- mapa sem chave de API ---------- */
 const q = encodeURIComponent(C.mapaBusca);
@@ -163,8 +154,8 @@ const SERV = [...C.procedimentos, { id: 'orientacao', nome: 'Ainda não sei · q
 const W = { step: 1, serv: null, date: null, per: '' };
 const wiz = $('#wiz'), steps = $$('.wz', wiz), dots = $$('.wiz-dots li', wiz);
 const bNome = $('#bNome'), bBtn = $('#bBtn');
-$('#wzSvc').innerHTML = `<div class="wz-opts">${SERV.map((s, k) => `
-  <button type="button" class="wz-o" data-id="${s.id}" aria-pressed="false"><small>${s.id === 'orientacao' ? '?' : pad(k + 1)}</small><span>${esc(s.nome)}</span></button>`).join('')}</div>`;
+$('#wzSvc').innerHTML = `<div class="wz-opts">${SERV.map(s => `
+  <button type="button" class="wz-o" data-id="${s.id}" aria-pressed="false">${s.foto ? `<img src="${s.foto}-720.webp" alt="" width="50" height="50" loading="lazy">` : '<span class="q" aria-hidden="true">?</span>'}<span>${esc(s.nome)}</span></button>`).join('')}</div>`;
 const today = nowSP(), T = new Date(today.Y, today.M, today.D);
 let calY = today.Y, calM = today.M;
 const MAX_MONTHS = 3;
@@ -239,7 +230,7 @@ setStep(1);
 
 $('#ano').textContent = new Date().getFullYear();
 
-/* ---------- contadores ---------- */
+/* ---------- contador ---------- */
 const countUp = el => {
   const to = +el.dataset.count;
   if (RM || !to) { el.textContent = to; return; }
@@ -283,86 +274,36 @@ const splitWords = el => {
 if (!RM) $$('main h2').forEach(splitWords);
 
 /* ---------- efeitos de rolagem num laço só ---------- */
-const heroTx = $('.hero-tx'), heroSec = $('#inicio'), heroImg = $('.hero-frame img');
-const par = $$('.work-ph img, .space-ph img');
+const heroIn = $('.hero-in'), heroSec = $('#inicio'), heroImg = $('.hero-bg img');
 const heroFx = () => {
   if (RM || !isReady) return;
   const y = scrollY, hH = heroSec.offsetHeight;
   if (y < hH * 1.1) {
     const p = clamp(y / hH, 0, 1);
-    heroTx.style.transform = `translate3d(0,${(p * 70).toFixed(1)}px,0)`;
-    heroTx.style.opacity = (1 - p * 1.05).toFixed(3);
-    heroImg.style.transform = `scale(${(1.02 + p * .1).toFixed(4)})`;
+    heroIn.style.transform = `translate3d(0,${(p * 60).toFixed(1)}px,0)`;
+    heroIn.style.opacity = (1 - p * 1.1).toFixed(3);
+    heroImg.style.transform = `translate3d(0,${(p * 60).toFixed(1)}px,0) scale(${(1.04 + p * .06).toFixed(4)})`;
   }
-};
-const parFx = () => {
-  if (RM) return;
-  par.forEach(img => {
-    const r = img.parentElement.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-    img.style.transform = `translate3d(0,${(p * -26).toFixed(1)}px,0) scale(1.1)`;
-  });
 };
 let ticking = false;
 function onScroll() {
   top.classList.toggle('scrolled', scrollY > 40);
   const hh = root.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${hh > 0 ? Math.min(1, scrollY / hh) : 0})`;
-  heroFx(); parFx();
+  heroFx();
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
 onScroll();
 
-/* ---------- faixa que acelera com a rolagem ---------- */
-(() => {
-  const mq = $('#mq'), band = $('.marquee'); if (!mq || RM) return;
-  root.classList.add('mq-js');
-  let x = 0, last = scrollY, vel = 0, vis = true, setW = 0, lt = performance.now();
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(band);
-  const measure = () => { setW = mq.firstElementChild.offsetWidth; };
-  measure(); addEventListener('resize', measure); document.fonts?.ready.then(measure);
-  const loop = t => {
-    const dt = Math.min(64, t - lt); lt = t;
-    const d = scrollY - last; last = scrollY;
-    vel += (d - vel) * .12;
-    if (vis && setW) {
-      x -= (0.04 + Math.min(1.1, Math.abs(vel) * .02)) * dt * (vel < -0.5 ? -1 : 1);
-      if (x <= -setW) x += setW; if (x > 0) x -= setW;
-      mq.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
-    }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-})();
-
-/* ---------- mouse: cursor, ímã e profundidade do topo ---------- */
+/* ---------- profundidade suave no topo (computador) ---------- */
 if (FINE && !RM) {
-  const cur = $('#cur'), curT = $('#curT');
-  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, shown = false;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!shown) { shown = true; cx = mx; cy = my; cur.classList.add('on'); } }, { passive: true });
-  document.addEventListener('pointerleave', () => { cur.classList.remove('on'); shown = false; });
-  const loop = () => { cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`; requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
-  document.addEventListener('pointerover', e => {
-    const lab = e.target.closest('[data-cursor]'), hot = e.target.closest('a, button, input, label, summary, .pin');
-    cur.classList.toggle('lab', !!lab); cur.classList.toggle('hot', !lab && !!hot);
-    curT.textContent = lab ? lab.dataset.cursor : '';
-    cur.classList.toggle('light', !!e.target.closest('.cta, .book, .foot, .topbar'));
-  });
-  $$('.mag').forEach(el => {
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      el.style.translate = `${(dx * .2).toFixed(1)}px ${(dy * .28).toFixed(1)}px`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.translate = ''; });
-  });
-  const layers = $$('.hero [data-depth]'); let hx = 0, hy = 0, tx = 0, ty = 0;
+  const layers = [[$('.bubble'), -10], [$('.vcard'), -6]];
+  let hx = 0, hy = 0, tx = 0, ty = 0;
   heroSec.addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
   heroSec.addEventListener('pointerleave', () => { tx = ty = 0; });
   const hl = () => {
     hx += (tx - hx) * .06; hy += (ty - hy) * .06;
-    if (scrollY < heroSec.offsetHeight) layers.forEach(l => { const d = +l.dataset.depth; l.style.translate = `${(-hx * d).toFixed(2)}px ${(-hy * d).toFixed(2)}px`; });
+    if (scrollY < heroSec.offsetHeight) layers.forEach(([l, d]) => { l.style.translate = `${(hx * d).toFixed(2)}px ${(hy * d).toFixed(2)}px`; });
     requestAnimationFrame(hl);
   };
   requestAnimationFrame(hl);
@@ -373,9 +314,10 @@ const pending = new Set($$('.rv'));
 const show = el => { el.classList.add('in'); pending.delete(el); revIO.unobserve(el); };
 const revIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { rootMargin: '0px 0px -6% 0px' });
 pending.forEach(el => revIO.observe(el));
-const sweep = () => { pending.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+const sweep = () => { pending.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.left < innerWidth) show(el); }); };
 let sw = false;
 addEventListener('scroll', () => { if (!sw) { sw = true; setTimeout(() => { sw = false; sweep(); }, 200); } }, { passive: true });
+cards.addEventListener('scroll', () => setTimeout(sweep, 100), { passive: true });
 addEventListener('hashchange', () => setTimeout(sweep, 400));
 if (RM) [...pending].forEach(show);
 })();
