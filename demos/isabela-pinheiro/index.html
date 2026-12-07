@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Isabela Pinheiro Estética</title>
+<meta name="description" content="Isabela Pinheiro – Esteticista em Sousas, Campinas – SP. Estética facial e corporal com técnica e resultado, protocolos exclusivos e personalizados e PEIM (secagem de vasinhos). +5 anos cuidando de você. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#13201d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Isabela Pinheiro – Estética facial e corporal">
+<meta property="og:description" content="Estética facial e corporal com técnica e resultado. +5 anos cuidando de você em Sousas, Campinas. Agende pelo WhatsApp.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2313201d'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' fill='%239fd8c3' text-anchor='middle'%3EIP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&family=Allura&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/olho.webp">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(sessionStorage.getItem('ip-seen'))document.documentElement.classList.add('fast')}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"Isabela Pinheiro – Esteticista","description":"Estética facial e corporal com técnica e resultado. Protocolos exclusivos e personalizados.","telephone":"+55 19 98890-0317","image":"img/og.jpg",
+"address":{"@type":"PostalAddress","addressLocality":"Campinas","addressRegion":"SP","addressCountry":"BR"},"areaServed":"Sousas, Campinas – SP",
+"sameAs":["https://www.instagram.com/esteticaisabelapinheiro/","https://linktr.ee/estetica.isabelapinheiro"],
+"employee":{"@type":"Person","name":"Isabela Pinheiro","jobTitle":"Esteticista","alumniOf":"UNIP"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"12:00"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#tratamentos">Pular para os tratamentos</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <svg class="loader-line" viewBox="0 0 240 70"><path pathLength="1" d="M10 52C40 52 58 14 92 14c30 0 30 40 58 40 26 0 40-30 80-30"/></svg>
+    <p class="loader-s">Isabela</p>
+    <p class="loader-mark">PINHEIRO</p>
+    <p class="loader-sub">Estética facial e corporal</p>
+    <p class="loader-pct"><span id="ldPct">0</span>%</p>
+  </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="ptr" id="cur" aria-hidden="true"><span class="ptr-t" id="curT"></span></div>
+
+<div class="topbar">
+  <div class="tb-in">
+    <span class="tb-st" id="tbStatus"><span class="dot"></span><span>Sousas · Campinas – SP</span></span>
+    <span class="tb-x">Sousas · Campinas – SP</span>
+    <span class="tb-x">WhatsApp: responde rapidamente</span>
+    <a class="tb-ig" href="https://www.instagram.com/esteticaisabelapinheiro/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@esteticaisabelapinheiro</a>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="#inicio" aria-label="Isabela Pinheiro – Estética, início">
+      <span class="logo-s">Isabela</span>
+      <span class="logo-tx"><b>PINHEIRO</b><small>Estética facial e corporal</small></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre">Sobre</a><a href="#tratamentos">Tratamentos</a><a href="#resultados">Resultados</a><a href="#agendar">Agendar</a><a href="#horarios">Horários</a>
+    </nav>
+    <a class="pill wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><span class="pill-ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="tel">(19) 98890-0317</span></a>
+    <a class="mag btn btn-glow btn-sm wa-link top-cta" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Agendar horário <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <nav aria-label="Menu">
+      <a href="#sobre"><small>01</small>Sobre a Isabela</a><a href="#tratamentos"><small>02</small>Tratamentos</a><a href="#metodo"><small>03</small>Como funciona</a><a href="#resultados"><small>04</small>Resultados</a><a href="#depoimentos"><small>05</small>Depoimentos</a><a href="#agendar"><small>06</small>Agendamento</a><a href="#local"><small>07</small>Onde atendemos</a><a href="#horarios"><small>08</small>Horários e contato</a>
+    </nav>
+    <a class="mag btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero dk" id="inicio" aria-labelledby="heroTitle">
+  <span class="hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="grain"></i></span>
+  <div class="wrap hero-g">
+    <div class="hero-tx">
+      <p class="eyebrow up" style="--d:.1s"><span class="dot open"></span>Sousas · Campinas – SP</p>
+      <h1 id="heroTitle"><span class="ln"><span class="w" style="--d:.2s">Estética</span> <span class="w" style="--d:.28s">facial</span></span><span class="ln"><span class="w" style="--d:.36s">e</span> <span class="w" style="--d:.42s">corporal</span></span><span class="ln"><em class="w" style="--d:.56s">com técnica e resultado</em></span></h1>
+      <p class="lead up" style="--d:.7s">Protocolos exclusivos e personalizados, pensados especialmente para as necessidades de cada pessoa. <strong>+5 anos cuidando de você.</strong></p>
+      <div class="ctas up" style="--d:.85s">
+        <a class="mag btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Agende seu horário <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
+        <a class="btn-link" href="#tratamentos"><span class="ring"><svg aria-hidden="true"><use href="#i-ar"/></svg></span>Ver tratamentos</a>
+      </div>
+      <ul class="feats up" style="--d:1s">
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Protocolos personalizados</li>
+        <li><svg aria-hidden="true"><use href="#i-cap"/></svg>Formada pela UNIP</li>
+        <li><svg aria-hidden="true"><use href="#i-heart"/></svg>+5 anos de estética</li>
+      </ul>
+    </div>
+    <div class="hero-vis up" style="--d:.35s">
+      <figure class="arch" data-depth="10">
+        <img src="img/olho.webp" srcset="img/olho-720.webp 720w, img/olho.webp 1200w" sizes="(max-width: 640px) 80vw, 420px" width="1200" height="1353" alt="Close do olhar de uma cliente, publicado no perfil da Isabela" fetchpriority="high">
+        <figcaption>Foto: @esteticaisabelapinheiro</figcaption>
+      </figure>
+      <img class="hero-round" data-depth="26" src="img/isabela.webp" width="600" height="1256" alt="Isabela Pinheiro, esteticista">
+      <a class="seal" id="seal" data-depth="40" data-cursor="Sobre" href="#sobre" aria-label="Mais de 5 anos cuidando de você">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><text><textPath href="#sealPath" textLength="462" lengthAdjust="spacing">+5 ANOS CUIDANDO DE VOCÊ · SOUSAS · CAMPINAS · </textPath></text></svg>
+        <span class="seal-c"><b>5+</b><span>anos</span></span>
+      </a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#marquee" aria-label="Rolar para o conteúdo"><span></span></a>
+</section>
+
+<div class="mq-wrap" id="marquee" aria-hidden="true"><div class="marquee"><div class="mq-track" id="mq"></div></div></div>
+
+<!-- SOBRE -->
+<section class="pro dk" id="sobre" aria-labelledby="sobreTitle">
+  <div class="wrap pro-g">
+    <figure class="pro-ph rv">
+      <span class="pro-frame" aria-hidden="true"></span>
+      <img src="img/isabela.webp" width="600" height="1256" loading="lazy" alt="Isabela Pinheiro sorrindo">
+      <figcaption class="pro-sig">Isabela</figcaption>
+    </figure>
+    <div class="pro-tx rv">
+      <p class="eyebrow">Conheça a profissional</p>
+      <h2 id="sobreTitle">Prazer, <em>Isabela</em></h2>
+      <p class="role">Esteticista · Estética facial e corporal</p>
+      <p>Tenho 25 anos e atuo na área da estética há 5 anos em Sousas, Campinas. Sou formada em <strong>Estética e Cosmética pela UNIP</strong>.</p>
+      <blockquote>“Trabalho com protocolos exclusivos e personalizados, pensados especialmente para as necessidades de cada pessoa, garantindo resultados mais visíveis e reais.”</blockquote>
+      <ul class="checks">
+        <li>Estética e Cosmética · UNIP</li>
+        <li>Protocolos exclusivos</li>
+        <li>Atendimento personalizado</li>
+        <li>Estética facial e corporal</li>
+      </ul>
+    </div>
+    <ul class="stats rv">
+      <li><b><span data-count="5" id="sAnos">5</span><small>+</small></b><span>Anos na estética</span></li>
+      <li><b><span data-count="116" id="sPosts">116</span></b><span>Publicações no Instagram</span></li>
+      <li><b><span data-count="602" id="sFol">602</span></b><span>Seguidores no Instagram</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- TRATAMENTOS -->
+<section class="trats lt" id="tratamentos" aria-labelledby="tratTitle">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div>
+        <p class="eyebrow"><span class="num">01</span>Tratamentos</p>
+        <h2 id="tratTitle">Cuidado pensado para <em>você</em></h2>
+      </div>
+      <p class="sub">Estética facial e corporal com protocolos personalizados. Toque em um tratamento para conversar com a Isabela pelo WhatsApp.</p>
+    </div>
+    <div class="trat-g" id="tratGrid"></div>
+    <div class="catalog rv">
+      <span class="cat-ic" aria-hidden="true"><svg><use href="#i-ticket"/></svg></span>
+      <div class="cat-tx">
+        <h3>Valores e catálogo completo</h3>
+        <p>Cada protocolo é personalizado. Peça os valores pelo WhatsApp ou veja o destaque <b>“Catálogo”</b> no Instagram.</p>
+      </div>
+      <div class="cat-btns">
+        <a class="btn btn-dark wa-link" data-msg="catalogo" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Pedir o catálogo</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/esteticaisabelapinheiro/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Ver no Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="metodo dk" id="metodo" aria-labelledby="metTitle">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div>
+        <p class="eyebrow"><span class="num">02</span>Como funciona</p>
+        <h2 id="metTitle">Um protocolo <em>só seu</em></h2>
+      </div>
+      <p class="sub">Nada de pacote pronto: cada atendimento parte das suas necessidades.</p>
+    </div>
+    <ol class="met-g">
+      <li class="met rv" style="--d:0ms"><span class="met-n">01</span><svg class="met-ic" aria-hidden="true"><use href="#i-chat"/></svg><h3>Você conta o que procura</h3><p>Pelo WhatsApp, você fala sobre a sua pele, o seu corpo e o que deseja melhorar.</p></li>
+      <li class="met rv" style="--d:120ms"><span class="met-n">02</span><svg class="met-ic" aria-hidden="true"><use href="#i-spark"/></svg><h3>Protocolo personalizado</h3><p>A Isabela monta um protocolo exclusivo, pensado especialmente para as suas necessidades.</p></li>
+      <li class="met rv" style="--d:240ms"><span class="met-n">03</span><svg class="met-ic" aria-hidden="true"><use href="#i-heart"/></svg><h3>Resultados visíveis e reais</h3><p>É o objetivo de cada atendimento: técnica, cuidado e atenção a cada detalhe.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="res lt" id="resultados" aria-labelledby="resTitle">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div>
+        <p class="eyebrow"><span class="num">03</span>Resultados</p>
+        <h2 id="resTitle">Técnica que <em>aparece</em></h2>
+      </div>
+      <p class="sub">Imagens publicadas no perfil @esteticaisabelapinheiro. Toque para ampliar.</p>
+    </div>
+    <div class="res-g" id="resGrid"></div>
+    <p class="fine res-note">Os resultados variam de pessoa para pessoa.</p>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS / DESTAQUES -->
+<section class="dep lt" id="depoimentos" aria-labelledby="depTitle">
+  <div class="wrap dep-in rv">
+    <div class="dep-tx">
+      <p class="eyebrow"><span class="num">04</span>Depoimentos</p>
+      <h2 id="depTitle">Quem já passou por aqui <em>conta</em></h2>
+      <p class="sub">Os depoimentos das clientes ficam reunidos nos destaques do Instagram, junto com o catálogo e a pós-graduação.</p>
+      <a class="btn btn-dark" href="https://www.instagram.com/esteticaisabelapinheiro/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Ver os destaques</a>
+    </div>
+    <ul class="hl" id="hl"></ul>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="agendar dk" id="agendar" aria-labelledby="agTitle">
+  <div class="wrap ag-g">
+    <div class="ag-tx rv">
+      <p class="eyebrow"><span class="num">05</span>Agende seu horário</p>
+      <h2 id="agTitle">Seu momento de cuidado <em>começa aqui</em></h2>
+      <p class="lead">Escolha o tratamento, o dia e o período. A mensagem chega pronta no WhatsApp da Isabela.</p>
+      <ol class="steps">
+        <li><b>Escolha o tratamento, o dia e o período</b><span>O calendário segue o horário de atendimento.</span></li>
+        <li><b>Envie pelo WhatsApp</b><span>A mensagem vai pronta para (19) 98890-0317.</span></li>
+        <li><b>Confirmação</b><span>A Isabela confirma o horário por lá.</span></li>
+      </ol>
+    </div>
+    <form class="wiz rv" id="wiz" novalidate aria-labelledby="wzTitle">
+      <div class="wiz-top">
+        <h3 id="wzTitle"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar horário</h3>
+        <span class="wiz-n" id="wzLabel" aria-live="polite">Passo 1 de 4</span>
+      </div>
+      <div class="wiz-prog" aria-hidden="true"><i id="wzBar"></i></div>
+      <ol class="wiz-dots" aria-hidden="true"><li class="on">Tratamento</li><li>Dia</li><li>Período</li><li>Confirmar</li></ol>
+
+      <fieldset class="wz" data-step="1">
+        <legend>Qual tratamento você procura?</legend>
+        <div class="wz-svc" id="wzSvc"></div>
+      </fieldset>
+
+      <fieldset class="wz" data-step="2" hidden>
+        <legend>Qual dia você prefere?</legend>
+        <div class="cal" id="cal">
+          <div class="cal-h"><button type="button" class="cal-nav" id="calPrev" aria-label="Mês anterior">‹</button><b id="calM" aria-live="polite"></b><button type="button" class="cal-nav" id="calNext" aria-label="Próximo mês">›</button></div>
+          <div class="cal-w" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="cal-g" id="calG" role="grid"></div>
+          <div class="cal-leg"><span><i class="lg-ok"></i>Atendimento</span><span><i class="lg-half"></i>Só manhã (sábado)</span><span><i class="lg-off"></i>Fechado</span></div>
+        </div>
+        <button type="button" class="wz-skip">Ainda não sei o dia · pular</button>
+      </fieldset>
+
+      <fieldset class="wz" data-step="3" hidden>
+        <legend>Qual período?</legend>
+        <p class="wz-hint" id="wzDayHint"></p>
+        <div class="wz-per" id="wzPer">
+          <button type="button" data-per="Manhã"><svg aria-hidden="true"><use href="#i-sun"/></svg>Manhã</button>
+          <button type="button" data-per="Tarde"><svg aria-hidden="true"><use href="#i-sunset"/></svg>Tarde</button>
+          <button type="button" data-per="Sem preferência"><svg aria-hidden="true"><use href="#i-clock"/></svg>Sem preferência</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="wz" data-step="4" hidden>
+        <legend>Confira e envie</legend>
+        <label class="fld"><span class="sr">Seu nome</span><svg aria-hidden="true"><use href="#i-user"/></svg><input id="bNome" name="nome" autocomplete="name" maxlength="60" placeholder="Seu nome (opcional)"></label>
+        <dl class="wz-sum" id="wzSum"></dl>
+        <a class="mag btn btn-glow btn-full wa-link" id="bBtn" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</a>
+        <p class="fine">Abre o WhatsApp de <span class="tel">(19) 98890-0317</span> com a mensagem pronta. A Isabela confirma o horário por lá.</p>
+      </fieldset>
+
+      <div class="wz-nav">
+        <button type="button" class="wz-back" id="wzBack" hidden><svg aria-hidden="true"><use href="#i-ar"/></svg>Voltar</button>
+        <a class="wz-direct wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Prefiro conversar direto no WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ONDE ATENDEMOS -->
+<section class="local lt" id="local" aria-labelledby="locTitle">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div>
+        <p class="eyebrow"><span class="num">06</span>Onde atendemos</p>
+        <h2 id="locTitle">Em <em>Sousas</em>, Campinas</h2>
+      </div>
+      <p class="sub">O endereço completo é passado pelo WhatsApp.</p>
+    </div>
+    <div class="loc-g">
+      <div class="loc-card rv">
+        <span class="loc-pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+        <dl class="loc-dl">
+          <div><dt>Região</dt><dd>Sousas · Campinas – SP</dd></div>
+          <div><dt>Endereço completo</dt><dd>Consulte pelo WhatsApp</dd></div>
+          <div><dt>WhatsApp</dt><dd><span class="tel">(19) 98890-0317</span> <span class="tag">responde rapidamente</span></dd></div>
+        </dl>
+        <p class="now" id="nowLoc"></p>
+        <div class="loc-btns">
+          <a class="btn btn-dark wa-link" data-msg="endereco" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Pedir o endereço</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Sousas%2C%20Campinas%20-%20SP" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Ver a região no Maps</a>
+        </div>
+      </div>
+      <div class="map-card rv">
+        <iframe title="Mapa da região de Sousas, em Campinas – SP" src="https://www.google.com/maps?q=Sousas%2C%20Campinas%20-%20SP&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen=""></iframe>
+        <span class="map-tag">Região de Sousas · Campinas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS E CONTATO -->
+<section class="contato lt" id="horarios" aria-labelledby="ctTitle">
+  <div class="wrap ct-g">
+    <div class="hours-card rv">
+      <p class="eyebrow"><span class="num">07</span>Horários</p>
+      <h2 id="ctTitle">Quando <em>atendemos</em></h2>
+      <p class="now" id="now"></p>
+      <div class="hours-w"><table class="hours" id="hours"><caption class="sr">Horário de atendimento</caption></table></div>
+    </div>
+    <div class="ig-card rv" id="instagram">
+      <a class="ig-stack" href="https://www.instagram.com/esteticaisabelapinheiro/" target="_blank" rel="noopener" aria-label="Abrir o Instagram @esteticaisabelapinheiro">
+        <img src="img/peim-720.webp" alt="" loading="lazy" width="720" height="959">
+        <img src="img/isabela.webp" alt="" loading="lazy" width="600" height="1256">
+        <img src="img/olho-720.webp" alt="" loading="lazy" width="720" height="812">
+      </a>
+      <p class="eyebrow">Instagram</p>
+      <h3>@esteticaisabelapinheiro</h3>
+      <p>Beleza, cosméticos e cuidados pessoais. Acompanhe os resultados e as novidades.</p>
+      <dl class="ig-n"><div><dt id="igPosts">116</dt><dd>publicações</dd></div><div><dt id="igFol">602</dt><dd>seguidores</dd></div></dl>
+      <a class="btn btn-dark" href="https://www.instagram.com/esteticaisabelapinheiro/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- CHAMADA FINAL -->
+<section class="cta dk" aria-labelledby="ctaTitle">
+  <div class="wrap cta-in rv">
+    <p class="eyebrow">Isabela Pinheiro · Estética facial e corporal</p>
+    <h2 id="ctaTitle">+5 anos cuidando <em class="script">de você.</em></h2>
+    <a class="mag btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot dk">
+  <div class="wrap foot-g">
+    <div class="foot-brand">
+      <a class="logo logo-big" href="#inicio" aria-label="Isabela Pinheiro, voltar ao início">
+        <span class="logo-s">Isabela</span>
+        <span class="logo-tx"><b>PINHEIRO</b><small>Estética facial e corporal</small></span>
+      </a>
+      <p>Esteticista formada em Estética e Cosmética pela UNIP.<br>Sousas · Campinas – SP</p>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul class="foot-l">
+        <li><a class="wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">WhatsApp · <span class="tel">(19) 98890-0317</span></a></li>
+        <li><a href="https://www.instagram.com/esteticaisabelapinheiro/" target="_blank" rel="noopener">Instagram · @esteticaisabelapinheiro</a></li>
+        <li><a href="https://linktr.ee/estetica.isabelapinheiro" target="_blank" rel="noopener">Todos os links · Linktree</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Horários</h3>
+      <ul class="foot-l" id="footHours"></ul>
+    </div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Isabela Pinheiro</p>
+  <div class="wrap foot-b">
+    <p>© <span id="ano">2026</span> Isabela Pinheiro – Esteticista</p>
+    <p>Imagens publicadas em @esteticaisabelapinheiro.</p>
+    <a class="to-top" href="#inicio">Voltar ao topo <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Ações rápidas">
+  <a class="dock-main wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar</a>
+  <a href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Escolher dia</a>
+  <a href="https://www.instagram.com/esteticaisabelapinheiro/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+</nav>
+<a class="fab" id="fab" href="#agendar" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Agendar</span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="lb" id="lb" aria-label="Imagem ampliada">
+  <button class="lb-x" data-close aria-label="Fechar">×</button>
+  <button class="lb-n lb-prev" id="lbPrev" aria-label="Imagem anterior">‹</button>
+  <figure><img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-n lb-next" id="lbNext" aria-label="Próxima imagem">›</button>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4.5-7.5 8-7.5s7 2.5 8 7.5"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4.5M21.5 9.5V15"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L15.5 18H12"/><path d="M9.5 12.2s-2.6-1.5-2.6-3.2a1.4 1.4 0 0 1 2.6-.7 1.4 1.4 0 0 1 2.6.7c0 1.7-2.6 3.2-2.6 3.2z"/></g></symbol>
+  <symbol id="i-face" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6c-8-2-16 3-17 12-.6 5 1 8 .4 11-.4 2-2.4 3.4-1.4 5 1 1.4 3 .6 3.4 2 .6 2-.4 4 1.6 5 2.4 1.2 6-.6 7.6.6 1.4 1 .8 3.4.8 3.4"/><path d="M30 6c6 2 10 8 9.6 15-.4 6-4 9-4 13 0 3 2 5 3.4 8"/><path d="M19.5 20.5c1.4-1 3.4-1 4.6 0M17 31c1.6.6 3.4.6 4.8-.2"/><path d="M36 10l1-3 1 3 3 1-3 1-1 3-1-3-3-1z"/></g></symbol>
+  <symbol id="i-body" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4c0 6 1.6 9 1 14-.6 4-3.4 6-3.4 10.6 0 5 3.6 7 4.4 11.4.4 2.4 0 5-.6 7"/><path d="M31 4c0 6-1.6 9-1 14 .6 4 3.4 6 3.4 10.6 0 5-3.6 7-4.4 11.4-.4 2.4 0 5 .6 7"/><path d="M19 26c3 1.6 7 1.6 10 0"/><path d="M38 14l1-3 1 3 3 1-3 1-1 3-1-3-3-1z"/></g></symbol>
+  <symbol id="i-drop" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5s-12 13-12 22a12 12 0 0 0 24 0C36 18 24 5 24 5z"/><path d="M18 28c0 3.4 2.6 6 6 6"/><path d="M5 40c4-1 6-4 9-4M43 40c-4-1-6-4-9-4M14 44c3-2 6-3 10-3s7 1 10 3"/></g></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M12 8.2l.9 1.9 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 16a5.5 5.5 0 0 1 11 0"/><path d="M2.5 16h19M5 20h14M12 4v4M4.6 8.6l1.6 1.6M19.4 8.6l-1.6 1.6"/></g></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></g></symbol>
+  <symbol id="i-hl-cap" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 18 24 10l18 8-18 8z"/><path d="M14 22v8c3 3 6.4 4.4 10 4.4s7-1.4 10-4.4v-8M42 18v10"/><path d="M10 38h22M12 42h18"/></g></symbol>
+  <symbol id="i-hl-chat" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 10h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H18l-8 6v-6H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M19 24s-5-3-5-6.4A2.8 2.8 0 0 1 19 16a2.8 2.8 0 0 1 5 1.6C24 21 19 24 19 24z"/><path d="M38 18h2a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v5l-6-5h-6"/><circle cx="30" cy="31" r=".6" fill="currentColor"/><circle cx="34" cy="31" r=".6" fill="currentColor"/><circle cx="38" cy="31" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-hl-face" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M26 6c-7-1-13 4-13 11 0 4 1.6 6 1 9-.4 1.6-2 2.6-1.2 4 .8 1.2 2.4.6 2.8 1.8.4 1.8-.4 3.4 1.4 4.2 2 1 5-.4 6.4.6 1.2.8.6 3 .6 3"/><path d="M26 6c3 .6 6 3 7 6.4"/><path d="M28 16c4-1 7 1 8 4M30 24c3 3 3 8 1 12-2 4-1 7 0 8"/><path d="M38 10l.8-2.4.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8zM41 18l.5-1.4.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5z"/></g></symbol>
+  <symbol id="i-hl-ticket" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16l26-6 2 8a4 4 0 0 0 2 7.4l2 8-26 6-2-8a4 4 0 0 0-2-7.4z"/><path d="M18 20l1.4 2.8 3 .4-2.2 2 .6 3-2.8-1.4-2.6 1.6.4-3-2.2-2.2 3-.4z"/><path d="M33 22h9l2 20H30l1-8"/><path d="M35 22v-2a2.6 2.6 0 0 1 5 0v2"/><path d="M37 30l.8 1.6 1.8.2-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.2z"/></g></symbol>
+</svg>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
