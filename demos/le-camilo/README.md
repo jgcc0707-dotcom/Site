@@ -2,7 +2,24 @@
 
 Site estático (HTML, CSS e JS puros). Para editar dados, use `config.js`: contatos, endereço, horários, serviços, preços, galeria e espaço.
 
-Versão premium (v4), feita a partir do site publicado em le-camilo-clinic-compass.lovable.app. Ela inclui abertura animada, selo giratório do Google, faixa de serviços, destaques com foto, tabela de valores, galeria em mosaico, "Nosso espaço", passos do agendamento, localização, chamada final e rodapé assinado.
+Versão v5, feita a partir do site publicado em le-camilo-clinic-compass.lovable.app.
+
+## O que tem na v5
+- **Abertura:** mostra a porcentagem real de carregamento das fotos e fontes. Na segunda visita da mesma sessão, ela é pulada.
+- **Barra superior:** mostra se o espaço está aberto ou fechado agora, pelo horário de Brasília e pelos horários de `config.js`.
+- **Rolagem suave:** feita com a biblioteca Lenis, só em computador. Fica desligada no celular e para quem prefere menos movimento.
+- **Efeitos com o mouse:** cursor próprio com rótulos ("Ampliar", "Agendar"), botões magnéticos e profundidade nas camadas do topo.
+- **Efeitos de rolagem:** faixa de serviços que acelera com a rolagem e títulos que aparecem palavra por palavra.
+- **Galeria "Trabalhos":** fixa na tela e rola na horizontal no computador. No celular, é um carrossel de arrastar. Tem contador e barra de progresso.
+- **Agendamento em 4 passos:** serviço, dia, período e confirmação.
+  - O calendário segue os horários reais:
+    - domingo: fechado
+    - segunda: "horário a confirmar"
+    - dias passados: bloqueados
+  - No fim, abre o WhatsApp com a mensagem pronta.
+- **Barra de ações no celular:** Agendar, Escolher dia e Como chegar.
+- **Imagens responsivas:** versões de 720 px (`*-720.webp`) para celular.
+- **Acessibilidade:** navegação por teclado e foco visível, e os efeitos respeitam `prefers-reduced-motion`.
 
 ## Google Maps (não alterar)
 O `<iframe>` do mapa e o link "Abrir no Google Maps" estão em `index.html`, na seção `#localizacao`. Foram copiados sem nenhuma mudança do site do Lovable: mesmo `src`, `title`, `loading`, `referrerpolicy` e `allowfullscreen`.
@@ -28,6 +45,9 @@ Todas as imagens são fotos reais do perfil @lecamilomicro. Não há imagem ilus
 - Link do Facebook: preencha `facebookUrl` em `config.js` para virar link.
 - Fotos originais em alta resolução.
 - Logotipo em vetor: o do site é uma recriação tipográfica.
+
+## Bibliotecas
+- `vendor/lenis.min.js`: Lenis 1.1.13 (licença MIT, © darkroom.engineering), incluída localmente.
 
 ## Pré-visualização
 `preview.html` é gerado a partir de `index.html`, sem as metas de charset e viewport.

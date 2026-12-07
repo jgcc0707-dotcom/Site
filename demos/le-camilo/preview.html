@@ -32,10 +32,21 @@
     <svg class="loader-brow" viewBox="0 0 240 60"><path pathLength="1" d="M8 48C46 18 104 6 150 12c34 4 62 16 82 30"/></svg>
     <p class="loader-mark"><span>LÊ</span><i></i><span>CAMILO</span></p>
     <p class="loader-sub">Design e Micropigmentação</p>
+    <p class="loader-pct"><span id="ldPct">0</span>%</p>
   </div>
 </div>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
+<div class="ptr" id="cur" aria-hidden="true"><span class="ptr-t" id="curT"></span></div>
+
+<div class="topbar">
+  <div class="tb-in">
+    <span class="tb-st" id="tbStatus"><span class="dot"></span><span>Centro · Presidente Prudente – SP</span></span>
+    <span class="tb-x">R. Barão do Rio Branco, 481 (fundos) · Centro</span>
+    <span class="tb-x">Aceita Pix · Estacionamento na rua</span>
+    <a class="tb-ig" href="https://www.instagram.com/lecamilomicro/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@lecamilomicro</a>
+  </div>
+</div>
 
 <header class="top" id="top">
   <div class="top-in">
@@ -47,14 +58,14 @@
       <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#avaliacoes">Avaliações</a><a href="#localizacao">Localização</a>
     </nav>
     <a class="pill wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><span class="pill-ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="tel">(18) 98138-5523</span></a>
-    <a class="btn btn-glow btn-sm wa-link top-cta" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Agendar horário <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
+    <a class="mag btn btn-glow btn-sm wa-link top-cta" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Agendar horário <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
     <nav aria-label="Menu">
       <a href="#sobre"><small>01</small>Sobre</a><a href="#servicos"><small>02</small>Serviços e valores</a><a href="#trabalhos"><small>03</small>Trabalhos</a><a href="#espaco"><small>04</small>Nosso espaço</a><a href="#avaliacoes"><small>05</small>Avaliações</a><a href="#agendar"><small>06</small>Agendamento</a><a href="#localizacao"><small>07</small>Localização</a><a href="#contato"><small>08</small>Horários e contato</a>
     </nav>
-    <a class="btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+    <a class="mag btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
   </div>
 </header>
 
@@ -68,7 +79,7 @@
       <h1 id="heroTitle"><span class="ln"><span class="w" style="--d:.2s">Realce</span> <span class="w" style="--d:.28s">sua</span> <span class="w" style="--d:.36s">beleza</span></span><span class="ln"><em class="w it" style="--d:.5s">em cada detalhe</em></span></h1>
       <p class="lead up" style="--d:.7s">Beleza, naturalidade e precisão em cada procedimento. Descubra uma experiência de cuidado pensada para valorizar sua beleza.</p>
       <div class="ctas up" style="--d:.85s">
-        <a class="btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Agende seu horário <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
+        <a class="mag btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Agende seu horário <svg class="ar" aria-hidden="true"><use href="#i-ar"/></svg></a>
         <a class="btn-link" href="#servicos"><span class="ring"><svg aria-hidden="true"><use href="#i-ar"/></svg></span>Serviços e valores</a>
       </div>
       <ul class="feats up" style="--d:1s">
@@ -78,12 +89,12 @@
       </ul>
     </div>
     <div class="hero-vis up" style="--d:.35s">
-      <figure class="arch">
+      <figure class="arch" data-depth="10">
         <img src="img/hero.webp" width="900" height="1125" alt="Sobrancelha com micropigmentação feita pela Alessandra, vista de perto" fetchpriority="high">
         <figcaption>Foto: @lecamilomicro</figcaption>
       </figure>
-      <img class="hero-round" src="img/alessandra.webp" width="800" height="797" alt="Alessandra Camilo">
-      <a class="seal" id="seal" href="#avaliacoes" aria-label="Nota 5,0 no Google com 66 avaliações">
+      <img class="hero-round" data-depth="26" src="img/alessandra.webp" width="800" height="797" alt="Alessandra Camilo">
+      <a class="seal" id="seal" data-depth="40" data-cursor="Avaliações" href="#avaliacoes" aria-label="Nota 5,0 no Google com 66 avaliações">
         <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><text><textPath href="#sealPath" id="sealTx" textLength="462" lengthAdjust="spacing">NOTA 5,0 NO GOOGLE · 66 AVALIAÇÕES · </textPath></text></svg>
         <span class="seal-c"><b id="sealN">5,0</b><span aria-hidden="true">★★★★★</span></span>
       </a>
@@ -146,15 +157,18 @@
 
 <!-- TRABALHOS -->
 <section class="trabalhos lt" id="trabalhos" aria-labelledby="resTitle">
-  <div class="wrap">
-    <div class="sec-h rv">
-      <div>
-        <p class="eyebrow"><span class="num">02</span>Galeria</p>
-        <h2 id="resTitle">Trabalhos da <em>Alessandra</em></h2>
+  <div class="hs-sticky">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <div>
+          <p class="eyebrow"><span class="num">02</span>Galeria</p>
+          <h2 id="resTitle">Trabalhos da <em>Alessandra</em></h2>
+        </div>
+        <p class="sub">Fotos das publicações do perfil @lecamilomicro. Toque para ampliar.</p>
       </div>
-      <p class="sub">Fotos das publicações do perfil @lecamilomicro. Toque para ampliar.</p>
     </div>
-    <div class="gal" id="gal"></div>
+    <div class="hs-track" id="gal" tabindex="0" aria-label="Galeria de trabalhos"></div>
+    <div class="wrap hs-foot" aria-hidden="true"><span class="hs-bar"><i id="hsBar"></i></span><span class="hs-count" id="hsCount">01 / 05</span><span class="hs-tip">Role para ver</span></div>
   </div>
 </section>
 
@@ -207,23 +221,57 @@
       <h2 id="agTitle">Seu momento de cuidado <em>começa aqui</em></h2>
       <p class="lead">Escolha seu procedimento e entre em contato para agendar seu horário.</p>
       <ol class="steps">
-        <li><b>Escolha o serviço</b><span>Preencha os campos ao lado, se quiser.</span></li>
+        <li><b>Escolha o serviço, o dia e o período</b><span>Os dias seguem o horário de atendimento.</span></li>
         <li><b>Envie pelo WhatsApp</b><span>A mensagem já vai pronta para (18) 98138-5523.</span></li>
         <li><b>Confirmação</b><span>A Alessandra confirma o horário por lá.</span></li>
       </ol>
     </div>
-    <form class="book rv" id="book" novalidate>
-      <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar horário</h3>
-      <div class="f2">
-        <label class="fld"><span class="sr">Seu nome</span><svg aria-hidden="true"><use href="#i-user"/></svg><input id="bNome" name="nome" autocomplete="name" maxlength="60" placeholder="Seu nome"></label>
-        <label class="fld"><span class="sr">Serviço</span><svg aria-hidden="true"><use href="#i-list"/></svg><select id="bServ" name="servico"><option value="">Escolha o serviço</option></select></label>
-        <label class="fld"><span class="sr">Data de preferência</span><svg aria-hidden="true"><use href="#i-cal"/></svg><input id="bData" name="data" type="date"></label>
-        <label class="fld"><span class="sr">Período</span><svg aria-hidden="true"><use href="#i-clock"/></svg><select id="bPer" name="periodo"><option value="">Período de preferência</option><option>Manhã</option><option>Tarde</option></select></label>
+    <form class="wiz rv" id="wiz" novalidate aria-labelledby="wzTitle">
+      <div class="wiz-top">
+        <h3 id="wzTitle"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar horário</h3>
+        <span class="wiz-n" id="wzLabel" aria-live="polite">Passo 1 de 4</span>
       </div>
-      <p class="b-hint" id="bHint" hidden></p>
-      <div class="b-sum" id="bSum" hidden></div>
-      <a class="btn btn-glow btn-full wa-link" id="bBtn" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
-      <p class="fine">Abre o WhatsApp de <span class="tel">(18) 98138-5523</span> com a mensagem pronta. A Alessandra confirma o horário por lá.</p>
+      <div class="wiz-prog" aria-hidden="true"><i id="wzBar"></i></div>
+      <ol class="wiz-dots" aria-hidden="true"><li class="on">Serviço</li><li>Dia</li><li>Período</li><li>Confirmar</li></ol>
+
+      <fieldset class="wz" data-step="1">
+        <legend>Qual procedimento você quer agendar?</legend>
+        <div class="wz-svc" id="wzSvc"></div>
+      </fieldset>
+
+      <fieldset class="wz" data-step="2" hidden>
+        <legend>Qual dia você prefere?</legend>
+        <div class="cal" id="cal">
+          <div class="cal-h"><button type="button" class="cal-nav" id="calPrev" aria-label="Mês anterior">‹</button><b id="calM" aria-live="polite"></b><button type="button" class="cal-nav" id="calNext" aria-label="Próximo mês">›</button></div>
+          <div class="cal-w" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="cal-g" id="calG" role="grid"></div>
+          <div class="cal-leg"><span><i class="lg-ok"></i>Atendimento</span><span><i class="lg-tbc"></i>Horário a confirmar</span><span><i class="lg-off"></i>Fechado</span></div>
+        </div>
+        <button type="button" class="wz-skip" data-skip="2">Ainda não sei o dia · pular</button>
+      </fieldset>
+
+      <fieldset class="wz" data-step="3" hidden>
+        <legend>Qual período?</legend>
+        <p class="wz-hint" id="wzDayHint"></p>
+        <div class="wz-per" id="wzPer">
+          <button type="button" data-per="Manhã"><svg aria-hidden="true"><use href="#i-sun"/></svg>Manhã</button>
+          <button type="button" data-per="Tarde"><svg aria-hidden="true"><use href="#i-sunset"/></svg>Tarde</button>
+          <button type="button" data-per="Sem preferência"><svg aria-hidden="true"><use href="#i-clock"/></svg>Sem preferência</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="wz" data-step="4" hidden>
+        <legend>Confira e envie</legend>
+        <label class="fld"><span class="sr">Seu nome</span><svg aria-hidden="true"><use href="#i-user"/></svg><input id="bNome" name="nome" autocomplete="name" maxlength="60" placeholder="Seu nome (opcional)"></label>
+        <dl class="wz-sum" id="wzSum"></dl>
+        <a class="mag btn btn-glow btn-full wa-link" id="bBtn" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</a>
+        <p class="fine">Abre o WhatsApp de <span class="tel">(18) 98138-5523</span> com a mensagem pronta. A Alessandra confirma o horário por lá.</p>
+      </fieldset>
+
+      <div class="wz-nav">
+        <button type="button" class="wz-back" id="wzBack" hidden><svg aria-hidden="true"><use href="#i-ar"/></svg>Voltar</button>
+        <a class="wz-direct wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Prefiro conversar direto no WhatsApp</a>
+      </div>
     </form>
   </div>
 </section>
@@ -290,7 +338,7 @@
   <div class="wrap cta-in rv">
     <p class="eyebrow">Lê Camilo · Design e Micropigmentação</p>
     <h2 id="ctaTitle">O melhor para você, <em class="script">sempre.</em></h2>
-    <a class="btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+    <a class="mag btn btn-glow wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
   </div>
 </section>
 </main>
@@ -326,6 +374,11 @@
   </div>
 </footer>
 
+<nav class="dock" id="dock" aria-label="Ações rápidas">
+  <a class="dock-main wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar</a>
+  <a href="#agendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>Escolher dia</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=L%C3%AA%20Camilo%20Design%20e%20Micropigmenta%C3%A7%C3%A3o%2C%20R.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20481%2C%20Presidente%20Prudente" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
+</nav>
 <a class="fab" id="fab" href="#agendar" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Agendar</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -350,9 +403,12 @@
   <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></g></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 16a5.5 5.5 0 0 1 11 0"/><path d="M2.5 16h19M5 20h14M12 4v4M4.6 8.6l1.6 1.6M19.4 8.6l-1.6 1.6"/></g></symbol>
   <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></g></symbol>
 </svg>
 
+<script src="vendor/lenis.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

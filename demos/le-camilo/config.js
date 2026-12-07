@@ -33,9 +33,9 @@ window.LC = {
 
   /* Valores exatamente como na tabela de serviços enviada. */
   servicos: [
-    { id: 'design', grupo: 'Sobrancelhas', nome: 'Design de sobrancelhas', preco: 60, icone: 'brow', destaque: true, foto: 'img/cliente-resultado.webp',
+    { id: 'design', grupo: 'Sobrancelhas', nome: 'Design de sobrancelhas', preco: 60, icone: 'brow', destaque: true, foto: 'img/cliente-resultado.webp', fotoM: 'img/cliente-resultado-720.webp',
       desc: 'Desenho e modelagem das sobrancelhas de acordo com os traços do seu rosto.' },
-    { id: 'micro', grupo: 'Sobrancelhas', nome: 'Micropigmentação', preco: 700, icone: 'pen', destaque: true, foto: 'img/sobrancelha-resultado.webp',
+    { id: 'micro', grupo: 'Sobrancelhas', nome: 'Micropigmentação', preco: 700, icone: 'pen', destaque: true, foto: 'img/sobrancelha-resultado.webp', fotoM: 'img/sobrancelha-resultado-720.webp',
       desc: 'Pigmentação das sobrancelhas para preencher falhas e definir o desenho.' },
     { id: 'henna', grupo: 'Sobrancelhas', nome: 'Aplicação de henna', preco: 30, icone: 'drop',
       desc: 'Henna aplicada sobre o desenho para realçar a cor e o preenchimento.' },
@@ -70,14 +70,14 @@ window.LC = {
   /* Somente fotos reais publicadas no perfil @lecamilomicro. */
   galeria: [
     { src: 'img/res2.webp', w: 1000, h: 784, alt: 'Sobrancelha com micropigmentação, vista de perto', legenda: 'Micropigmentação' },
-    { src: 'img/sobrancelha-resultado.webp', w: 1440, h: 1024, alt: 'Close de sobrancelha com fios definidos', legenda: 'Design com fios definidos' },
+    { src: 'img/sobrancelha-resultado.webp', m: 'img/sobrancelha-resultado-720.webp', w: 1440, h: 1024, alt: 'Close de sobrancelha com fios definidos', legenda: 'Design com fios definidos' },
     { src: 'img/res1.webp', w: 1000, h: 1067, alt: 'Cliente sorrindo após a micropigmentação das sobrancelhas', legenda: 'Resultado natural' },
-    { src: 'img/cliente-resultado.webp', w: 1200, h: 1612, alt: 'Cliente sorrindo após o design de sobrancelhas', legenda: 'Design de sobrancelhas' },
-    { src: 'img/cliente-espelho.webp', w: 1440, h: 1260, alt: 'Cliente conferindo o resultado no espelho', legenda: 'Conferindo o resultado' }
+    { src: 'img/cliente-resultado.webp', m: 'img/cliente-resultado-720.webp', w: 1200, h: 1612, alt: 'Cliente sorrindo após o design de sobrancelhas', legenda: 'Design de sobrancelhas' },
+    { src: 'img/cliente-espelho.webp', m: 'img/cliente-espelho-720.webp', w: 1440, h: 1260, alt: 'Cliente conferindo o resultado no espelho', legenda: 'Conferindo o resultado' }
   ],
   espaco: [
-    { src: 'img/espaco-alessandra.webp', w: 1200, h: 1280, alt: 'Alessandra na sala de atendimento, com ring light e cadeira', legenda: 'Sala de atendimento' },
-    { src: 'img/cliente-maca.webp', w: 1200, h: 1320, alt: 'Cliente deitada na maca durante o atendimento', legenda: 'Maca de atendimento' },
+    { src: 'img/espaco-alessandra.webp', m: 'img/espaco-alessandra-720.webp', w: 1200, h: 1280, alt: 'Alessandra na sala de atendimento, com ring light e cadeira', legenda: 'Sala de atendimento' },
+    { src: 'img/cliente-maca.webp', m: 'img/cliente-maca-720.webp', w: 1200, h: 1320, alt: 'Cliente deitada na maca durante o atendimento', legenda: 'Maca de atendimento' },
     { src: 'img/alessandra.webp', w: 800, h: 797, alt: 'Alessandra no espaço, com a cadeira de atendimento ao fundo', legenda: 'Ambiente acolhedor' }
   ]
 };
