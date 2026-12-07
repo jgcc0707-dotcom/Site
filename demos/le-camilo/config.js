@@ -11,7 +11,11 @@ window.LC = {
   bioSite: 'https://bio.site/lecamilomicro',
   facebookNome: 'Alessandra Camilo',
   facebookUrl: '', // link do Facebook ainda não informado
-  localizacao: 'Região central da cidade',
+  localizacao: 'Centro · Presidente Prudente – SP',
+  /* Endereço e mapa exatamente como no site publicado no Lovable (não alterar o mapa). */
+  endereco: { rua: 'R. Barão do Rio Branco, 481', complemento: 'fundos', bairro: 'Centro', cidade: 'Presidente Prudente', uf: 'SP', cep: '19010-000' },
+  mapaEmbed: 'https://www.google.com/maps?q=L%C3%AA%20Camilo%20Design%20e%20Micropigmenta%C3%A7%C3%A3o%2C%20R.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20481%2C%20Presidente%20Prudente%20-%20SP&output=embed',
+  mapaLink: 'https://www.google.com/maps/search/?api=1&query=L%C3%AA%20Camilo%20Design%20e%20Micropigmenta%C3%A7%C3%A3o%2C%20R.%20Bar%C3%A3o%20do%20Rio%20Branco%2C%20481%2C%20Presidente%20Prudente',
   pagamento: ['Aceita Pix'],
   comodidades: ['Estacionamento na rua'],
   mensagemPadrao: 'Olá, Alessandra! Conheci seu site e gostaria de saber mais sobre os procedimentos e agendar um horário.',
@@ -29,9 +33,9 @@ window.LC = {
 
   /* Valores exatamente como na tabela de serviços enviada. */
   servicos: [
-    { id: 'design', grupo: 'Sobrancelhas', nome: 'Design de sobrancelhas', preco: 60, icone: 'brow', destaque: true,
+    { id: 'design', grupo: 'Sobrancelhas', nome: 'Design de sobrancelhas', preco: 60, icone: 'brow', destaque: true, foto: 'img/cliente-resultado.webp',
       desc: 'Desenho e modelagem das sobrancelhas de acordo com os traços do seu rosto.' },
-    { id: 'micro', grupo: 'Sobrancelhas', nome: 'Micropigmentação', preco: 700, icone: 'pen', destaque: true,
+    { id: 'micro', grupo: 'Sobrancelhas', nome: 'Micropigmentação', preco: 700, icone: 'pen', destaque: true, foto: 'img/sobrancelha-resultado.webp',
       desc: 'Pigmentação das sobrancelhas para preencher falhas e definir o desenho.' },
     { id: 'henna', grupo: 'Sobrancelhas', nome: 'Aplicação de henna', preco: 30, icone: 'drop',
       desc: 'Henna aplicada sobre o desenho para realçar a cor e o preenchimento.' },
@@ -65,7 +69,15 @@ window.LC = {
 
   /* Somente fotos reais publicadas no perfil @lecamilomicro. */
   galeria: [
-    { src: 'img/res2.webp', w: 1000, h: 784, alt: 'Sobrancelha com micropigmentação, vista de perto', legenda: 'Processos da micropigmentação' },
-    { src: 'img/res1.webp', w: 1000, h: 1067, alt: 'Cliente sorrindo durante o processo de micropigmentação das sobrancelhas', legenda: 'Processos da micropigmentação' }
+    { src: 'img/res2.webp', w: 1000, h: 784, alt: 'Sobrancelha com micropigmentação, vista de perto', legenda: 'Micropigmentação' },
+    { src: 'img/sobrancelha-resultado.webp', w: 1440, h: 1024, alt: 'Close de sobrancelha com fios definidos', legenda: 'Design com fios definidos' },
+    { src: 'img/res1.webp', w: 1000, h: 1067, alt: 'Cliente sorrindo após a micropigmentação das sobrancelhas', legenda: 'Resultado natural' },
+    { src: 'img/cliente-resultado.webp', w: 1200, h: 1612, alt: 'Cliente sorrindo após o design de sobrancelhas', legenda: 'Design de sobrancelhas' },
+    { src: 'img/cliente-espelho.webp', w: 1440, h: 1260, alt: 'Cliente conferindo o resultado no espelho', legenda: 'Conferindo o resultado' }
+  ],
+  espaco: [
+    { src: 'img/espaco-alessandra.webp', w: 1200, h: 1280, alt: 'Alessandra na sala de atendimento, com ring light e cadeira', legenda: 'Sala de atendimento' },
+    { src: 'img/cliente-maca.webp', w: 1200, h: 1320, alt: 'Cliente deitada na maca durante o atendimento', legenda: 'Maca de atendimento' },
+    { src: 'img/alessandra.webp', w: 800, h: 797, alt: 'Alessandra no espaço, com a cadeira de atendimento ao fundo', legenda: 'Ambiente acolhedor' }
   ]
 };

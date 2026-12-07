@@ -5,7 +5,22 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.documentElement.classList.add('js');
+const root = document.documentElement;
+root.classList.add('js');
+
+/* ---------- abertura (só na primeira visita da sessão) ---------- */
+let seen = false;
+try { seen = !!sessionStorage.getItem('lc-seen'); sessionStorage.setItem('lc-seen', '1'); } catch (e) {}
+const T0 = performance.now(), MIN_LOADER = RM || seen ? 0 : 1500;
+let isReady = false;
+const ready = () => {
+  if (isReady) return; isReady = true;
+  root.classList.add('ready');
+  const ld = $('#loader'); if (ld) setTimeout(() => ld.remove(), 900);
+};
+const kick = () => setTimeout(ready, Math.max(0, MIN_LOADER - (performance.now() - T0)));
+if (document.readyState === 'complete') kick(); else addEventListener('load', kick);
+setTimeout(ready, 3500); /* nunca prende a página se algo demorar a carregar */
 
 /* ---------- WhatsApp ---------- */
 const wa = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
@@ -13,77 +28,78 @@ const msgServ = s => `${C.mensagemPadrao}\n\nTenho interesse em: ${s.nome} (${br
 $$('.wa-link[data-msg="padrao"]').forEach(a => { a.href = wa(C.mensagemPadrao); });
 $('#fab').href = wa(C.mensagemPadrao);
 
-/* ---------- header, menu, navegação ---------- */
-const top = $('#top');
-const onScroll = () => top.classList.toggle('scrolled', scrollY > 10);
+/* ---------- header, progresso, menu ---------- */
+const top = $('#top'), prog = $('#progress');
+const onScroll = () => {
+  top.classList.toggle('scrolled', scrollY > 10);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+};
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const burger = $('#burger'), drawer = $('#drawer');
-const setDrawer = open => { burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); drawer.hidden = !open; };
+const setDrawer = open => { burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); drawer.hidden = !open; document.body.classList.toggle('menu-open', open); };
 burger.addEventListener('click', () => setDrawer(drawer.hidden));
 drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setDrawer(false); burger.focus(); } });
+matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setDrawer(false); });
 const navA = $$('.nav a');
-const navMap = { inicio: 'inicio', sobre: 'sobre', servicos: 'servicos', resultados: 'servicos', avaliacoes: 'avaliacoes', agendar: 'contato', contato: 'contato' };
+const navMap = { inicio: '', sobre: 'sobre', servicos: 'servicos', trabalhos: 'trabalhos', espaco: 'trabalhos', avaliacoes: 'avaliacoes', agendar: 'avaliacoes', localizacao: 'localizacao', contato: 'localizacao' };
 const navIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.hash === '#' + navMap[e.target.id]));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
 
-/* ---------- mapeamento do hero: etiquetas presas aos pontos da foto ---------- */
-const ph = $('.hero-ph'), IW = 1200, IH = 1746;
-const placeTags = () => {
-  const W = ph.clientWidth, H = ph.clientHeight, s = Math.max(W / IW, H / IH);
-  const ox = (W - IW * s) / 2, oy = (H - IH * s) / 2;
-  $$('.map-tags li').forEach(li => {
-    const [x, y] = li.dataset.p.split(',').map(Number), px = ox + x * s, py = oy + y * s;
-    const r = li.getBoundingClientRect(), side = li.dataset.s;
-    let lx = side === 'r' ? px + 16 : side === 'l' ? px - r.width - 16 : px - r.width / 2;
-    let ly = side === 't' ? py - r.height - 14 : py - r.height / 2;
-    lx = Math.max(8, Math.min(W - r.width - 8, lx)); ly = Math.max(8, Math.min(H - r.height - 8, ly));
-    li.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
-    li.hidden = px < 0 || px > W || py < 0 || py > H;
-  });
-};
-const phRO = new ResizeObserver(placeTags); phRO.observe(ph);
-document.fonts?.ready.then(placeTags);
+/* ---------- selo do Google e faixa de serviços ---------- */
+const GG = C.google || {};
+const nota = (GG.nota || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+$('#sealTx').textContent = `NOTA ${nota} NO GOOGLE · ${GG.total} AVALIAÇÕES · `;
+$('#sealN').textContent = nota;
+$('#seal').setAttribute('aria-label', `Nota ${nota} no Google com ${GG.total} avaliações`);
+const mqItems = C.servicos.map(s => `<span>${esc(s.nome)}</span><i></i>`).join('');
+$('#mq').innerHTML = `<div class="mq-set">${mqItems}</div><div class="mq-set">${mqItems}</div>`;
 
-/* ---------- serviços ---------- */
-const ICONS = {
-  brow: '<path d="M8 34c8-13 20-19 34-17 6 .8 10 3 14 6"/><path d="M8 34c10-6 24-9 48-11"/><path d="M14 46h36" stroke-dasharray="2 5"/>',
-  pen: '<path d="M44 8l12 12-28 28-14 2 2-14z"/><path d="M38 14l12 12"/><path d="M16 46l-6 8"/>',
-  drop: '<path d="M32 8c10 13 16 22 16 30a16 16 0 0 1-32 0c0-8 6-17 16-30z"/><path d="M25 40a8 8 0 0 0 7 7"/>',
-  tone: '<circle cx="22" cy="32" r="12"/><circle cx="42" cy="32" r="12"/><path d="M32 24.5a12 12 0 0 1 0 15"/>',
-  nose: '<path d="M30 10c-2 14-8 22-8 30 0 5 4 8 10 8s10-3 10-8"/><path d="M24 44c2 2 4 2 6 0M34 44c2 2 4 2 6 0"/>',
-  lip: '<path d="M10 34c8-8 14-10 22-4 8-6 14-4 22 4-8 9-15 12-22 12S18 43 10 34z"/><path d="M10 34h44"/><path d="M20 20h24" stroke-dasharray="2 5"/>',
-  face: '<path d="M32 8c-11 0-18 9-18 21 0 14 8 27 18 27s18-13 18-27C50 17 43 8 32 8z"/><path d="M24 30h4M36 30h4M28 44c3 2 5 2 8 0"/>',
-  nape: '<path d="M20 8c-6 10-6 24 0 32l4 16"/><path d="M44 8c6 10 6 24 0 32l-4 16"/><path d="M26 30c4 4 8 4 12 0" stroke-dasharray="2 4"/>'
-};
-$('#svcGrid').innerHTML = C.servicos.map((s, k) => `
-  <a class="svc rv${s.destaque ? ' feat' : ''}" style="transition-delay:${(k % 4) * 60}ms" id="svc-${s.id}" href="${wa(msgServ(s))}" target="_blank" rel="noopener" aria-label="${esc(s.nome)}, ${brl(s.preco)}. Agendar pelo WhatsApp">
-    <span class="svc-art"><span class="grp">${esc(s.grupo)}</span><svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[s.icone] || ''}</svg></span>
-    <div class="svc-b">
-      <div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p><span class="price">${brl(s.preco)}</span></div>
-      <span class="go" aria-hidden="true"><svg><use href="#i-ar"/></svg></span>
-    </div>
+/* ---------- serviços: destaques com foto + tabela de valores ---------- */
+const go = '<span class="go" aria-hidden="true"><svg><use href="#i-ar"/></svg></span>';
+$('#featGrid').innerHTML = C.servicos.filter(s => s.destaque).map((s, k) => `
+  <a class="feat rv" style="--d:${k * 120}ms" href="${wa(msgServ(s))}" target="_blank" rel="noopener" aria-label="${esc(s.nome)}, ${brl(s.preco)}. Agendar pelo WhatsApp">
+    <span class="feat-ph">${s.foto ? `<img src="${esc(s.foto)}" alt="" loading="lazy">` : ''}<span class="grp">${esc(s.grupo)}</span></span>
+    <span class="feat-b">
+      <span class="feat-n">0${k + 1}</span>
+      <h3>${esc(s.nome)}</h3>
+      <span class="feat-d">${esc(s.desc)}</span>
+      <span class="feat-f"><span class="price">${brl(s.preco)}</span><span class="feat-cta">Agendar ${go}</span></span>
+    </span>
   </a>`).join('');
+const grupos = [...new Set(C.servicos.map(s => s.grupo))];
+$('#menuCols').innerHTML = grupos.map(g => `
+  <div class="menu-col">
+    <h4>${esc(g)}</h4>
+    <ul>${C.servicos.filter(s => s.grupo === g).map(s => `
+      <li><a href="${wa(msgServ(s))}" target="_blank" rel="noopener" aria-label="${esc(s.nome)}, ${brl(s.preco)}. Agendar pelo WhatsApp">
+        <span class="mi-t"><b>${esc(s.nome)}</b><small>${esc(s.desc)}</small></span><span class="mi-p">${brl(s.preco)}</span>${go}
+      </a></li>`).join('')}
+    </ul>
+  </div>`).join('');
 
-/* ---------- galeria + lightbox ---------- */
-const G = C.galeria;
-$('#gal').innerHTML = G.map((g, k) => `
-  <button class="gi rv" data-g="${k}" aria-label="Ampliar foto: ${esc(g.alt)}">
+/* ---------- galerias + lightbox (trabalhos e espaço) ---------- */
+const G = [...C.galeria, ...(C.espaco || [])], nTrab = C.galeria.length;
+const tile = (g, k, cls = '') => `
+  <button class="gi rv ${cls}" data-g="${k}" aria-label="Ampliar foto: ${esc(g.alt)}">
     <img src="${esc(g.src)}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy">
-    <span class="cap">${esc(g.legenda)}</span>
-  </button>`).join('') + `
+    <span class="cap">${esc(g.legenda)}</span><span class="zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+  </button>`;
+$('#gal').innerHTML = C.galeria.map((g, k) => tile(g, k, 'g' + k)).join('') + `
   <a class="gi-more rv" href="https://www.instagram.com/${C.instagram}/" target="_blank" rel="noopener">
     <svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>
     <span><b>Mais trabalhos no Instagram</b><span>${esc(C.instagramNumeros.posts)} publicações em @${esc(C.instagram)}</span></span>
-    <u>Ver perfil →</u>
+    <u>Ver perfil <svg aria-hidden="true"><use href="#i-ar"/></svg></u>
   </a>`;
+$('#galEsp').innerHTML = (C.espaco || []).map((g, k) => tile(g, nTrab + k, 'e' + k)).join('');
 const lb = $('#lb'); let gk = 0;
-const showG = k => { gk = (k + G.length) % G.length; const g = G[gk]; $('#lbImg').src = g.src; $('#lbImg').alt = g.alt; $('#lbCap').textContent = `${g.legenda} · @${C.instagram}`; };
-$('#gal').addEventListener('click', e => { const b = e.target.closest('.gi'); if (!b) return; showG(+b.dataset.g); lb.showModal(); });
+const showG = k => { gk = (k + G.length) % G.length; const g = G[gk]; $('#lbImg').src = g.src; $('#lbImg').alt = g.alt; $('#lbCap').textContent = `${g.legenda} · ${gk + 1}/${G.length} · @${C.instagram}`; };
+const openG = e => { const b = e.target.closest('.gi'); if (!b) return; showG(+b.dataset.g); lb.showModal(); };
+$('#gal').addEventListener('click', openG); $('#galEsp').addEventListener('click', openG);
 $('#lbPrev').onclick = () => showG(gk - 1); $('#lbNext').onclick = () => showG(gk + 1);
-$('#lbPrev').hidden = $('#lbNext').hidden = G.length < 2;
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showG(gk - 1); if (e.key === 'ArrowRight') showG(gk + 1); });
 lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('[data-close]')) lb.close(); });
 let tx0 = null;
@@ -91,21 +107,20 @@ lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passiv
 lb.addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) showG(gk + (dx < 0 ? 1 : -1)); tx0 = null; });
 
 /* ---------- avaliações (reais, do Google) ---------- */
-const GG = C.google || {}, RV = (C.avaliacoes || []).filter(r => r && r.texto);
-const nota = (GG.nota || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-['gNota', 'sNota'].forEach(id => { $('#' + id).textContent = nota; });
-['gTot', 'sTot'].forEach(id => { $('#' + id).textContent = GG.total; });
-['gScore', 'gVer'].forEach(id => { $('#' + id).href = GG.url; });
+const RV = (C.avaliacoes || []).filter(r => r && r.texto);
+$('#gNota').textContent = nota; $('#gTot').textContent = GG.total;
+$('#gScore').href = GG.url;
 const ini = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-/* a primeira frase de cada comentário fica em negrito, como no modelo */
+/* a primeira frase de cada comentário fica em destaque */
 const lead = t => { const s = esc(t).replace(/\n/g, '<br>'); const m = s.match(/^(.+?[!.?])(\s|<br>)([\s\S]*)$/); return m ? `<b>${m[1]}</b>${m[2]}${m[3]}` : s; };
 $('#revs').innerHTML = RV.map(r => `
   <figure class="rev">
+    <span class="stars" aria-label="${r.estrelas} de 5 estrelas">${'★'.repeat(r.estrelas)}</span>
     <blockquote>${lead(r.texto)}</blockquote>
-    <figcaption><span class="av" aria-hidden="true">${esc(ini(r.nome))}</span><span><b>${esc(r.nome)}</b><span class="stars" aria-label="${r.estrelas} de 5 estrelas">${'★'.repeat(r.estrelas)}</span><small>${esc(r.quando)} · Google</small></span></figcaption>
+    <figcaption><span class="av" aria-hidden="true">${esc(ini(r.nome))}</span><span><b>${esc(r.nome)}</b><small>${esc(r.quando)} · Google</small></span></figcaption>
   </figure>`).join('');
 const revs = $('#revs');
-const revStep = dir => { const c = $('.rev', revs); revs.scrollBy({ left: dir * (c?.offsetWidth || 320), behavior: RM ? 'auto' : 'smooth' }); };
+const revStep = dir => { const c = $('.rev', revs); revs.scrollBy({ left: dir * ((c?.offsetWidth || 320) + 18), behavior: RM ? 'auto' : 'smooth' }); };
 $('#rvPrev').onclick = () => revStep(-1); $('#rvNext').onclick = () => revStep(1);
 revs.tabIndex = 0; revs.setAttribute('aria-label', 'Avaliações de clientes');
 revs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); revStep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); revStep(-1); } });
@@ -135,6 +150,7 @@ const status = () => {
   }
   return { open: false, txt: '' };
 };
+const setNow = (el, st) => { el.innerHTML = `<span class="dot${st.open ? ' open' : ''}"></span><span></span>`; el.lastChild.textContent = st.txt; };
 const renderHours = () => {
   const { d } = nowSP(), st = status();
   $('#hours').innerHTML = '<caption class="sr">Horário de atendimento</caption><tbody>' + [1, 2, 3, 4, 5, 6, 0].map(k => {
@@ -142,8 +158,8 @@ const renderHours = () => {
     const v = Array.isArray(h) ? `${fmtH(h[0])} às ${fmtH(h[1])}` : h === 'nao-informado' ? '<span class="na">Não informado</span>' : '<span class="na">Fechado</span>';
     return `<tr class="${k === d ? 'today' : ''}"><td>${DIAS[k]}${k === d ? '<span class="hj">hoje</span>' : ''}</td><td>${v}</td></tr>`;
   }).join('') + '</tbody>';
-  $('#now').innerHTML = `<span class="dot${st.open ? ' open' : ''}"></span><span></span>`;
-  $('#now span:last-child').textContent = st.txt;
+  setNow($('#now'), st); setNow($('#nowLoc'), st);
+  $('.hero .eyebrow .dot').classList.toggle('open', st.open);
 };
 renderHours(); setInterval(renderHours, 60000);
 $('#footHours').innerHTML = [
@@ -154,45 +170,94 @@ $('#footHours').innerHTML = [
 ].map(([d, v]) => `<li><span class="d">${d}</span>${v}</li>`).join('');
 
 /* ---------- agendamento: monta a mensagem do WhatsApp ---------- */
-const bServ = $('#bServ'), bData = $('#bData'), bNome = $('#bNome'), bPer = $('#bPer'), bHint = $('#bHint'), bBtn = $('#bBtn');
-bServ.insertAdjacentHTML('beforeend', C.servicos.map(s => `<option value="${s.id}">${esc(s.nome)} · ${brl(s.preco)}</option>`).join(''));
+const bServ = $('#bServ'), bData = $('#bData'), bNome = $('#bNome'), bPer = $('#bPer'), bHint = $('#bHint'), bBtn = $('#bBtn'), bSum = $('#bSum');
+bServ.insertAdjacentHTML('beforeend', grupos.map(g => `<optgroup label="${esc(g)}">${C.servicos.filter(s => s.grupo === g).map(s => `<option value="${s.id}">${esc(s.nome)} · ${brl(s.preco)}</option>`).join('')}</optgroup>`).join(''));
 const today = new Date(); const pad = n => String(n).padStart(2, '0');
 bData.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
 const parseDate = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
 const syncBook = () => {
   const s = C.servicos.find(x => x.id === bServ.value);
-  const L = [C.mensagemPadrao, ''];
+  const L = [C.mensagemPadrao, ''], sum = [];
   if (bNome.value.trim()) L.push(`Nome: ${bNome.value.trim()}`);
-  if (s) L.push(`Serviço: ${s.nome} (${brl(s.preco)})`);
+  if (s) { L.push(`Serviço: ${s.nome} (${brl(s.preco)})`); sum.push(['Serviço', s.nome], ['Valor', brl(s.preco)]); }
   let hint = '';
   if (bData.value) {
     const dt = parseDate(bData.value), wd = dt.getDay(), h = H[wd];
-    L.push(`Data de preferência: ${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}/${dt.getFullYear()} (${DIAS[wd].toLowerCase()})`);
+    const dtxt = `${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}/${dt.getFullYear()} (${DIAS[wd].toLowerCase()})`;
+    L.push(`Data de preferência: ${dtxt}`); sum.push(['Data', dtxt]);
     if (h === null) hint = 'Aos domingos não há atendimento. Escolha outro dia ou envie assim mesmo para combinar.';
     else if (h === 'nao-informado') hint = `O horário de ${DIAS[wd].toLowerCase()} não foi informado. A Alessandra confirma pelo WhatsApp.`;
     else if (Array.isArray(h)) hint = `${DIAS[wd]}: atendimento das ${fmtH(h[0])} às ${fmtH(h[1])}.`;
   }
-  if (bPer.value) L.push(`Período: ${bPer.value.toLowerCase()}`);
+  if (bPer.value) { L.push(`Período: ${bPer.value.toLowerCase()}`); sum.push(['Período', bPer.value]); }
   bHint.textContent = hint; bHint.hidden = !hint;
+  bSum.innerHTML = sum.map(([k, v]) => `<span><small>${esc(k)}</small>${esc(v)}</span>`).join(''); bSum.hidden = !sum.length;
   bBtn.href = wa(L.length > 2 ? L.join('\n') : C.mensagemPadrao);
 };
 $('#book').addEventListener('input', syncBook); $('#book').addEventListener('change', syncBook);
 $('#book').addEventListener('submit', e => e.preventDefault());
 syncBook();
 
+/* ---------- copiar endereço ---------- */
+const toast = $('#toast'); let tT;
+const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('on'), 2600); };
+const E = C.endereco, addr = `${E.rua} (${E.complemento}) · ${E.bairro}, ${E.cidade} – ${E.uf}, ${E.cep}`;
+$('#copyAddr').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(addr); say('Endereço copiado'); }
+  catch (e) { say(addr); }
+});
+
 /* ---------- textos ---------- */
 $('#igPosts').textContent = C.instagramNumeros.posts;
-$('#igFol').textContent = C.instagramNumeros.seguidores; $('#sFol').textContent = C.instagramNumeros.seguidores;
+$('#igFol').textContent = C.instagramNumeros.seguidores;
+$('#sNota').textContent = nota; $('#sTot').textContent = GG.total; $('#sFol').textContent = C.instagramNumeros.seguidores;
+$('#sNota').dataset.count = GG.nota; $('#sTot').dataset.count = GG.total;
+$('#sFol').dataset.count = String(C.instagramNumeros.seguidores).replace(/\D/g, '');
 if (C.facebookUrl) $('#fbItem').innerHTML = `<a href="${esc(C.facebookUrl)}" target="_blank" rel="noopener">Facebook · ${esc(C.facebookNome)}</a>`;
 $('#ano').textContent = new Date().getFullYear();
 
-/* ---------- botão flutuante some sobre o formulário ---------- */
-const fab = $('#fab');
-const fabIO = new IntersectionObserver(es => es.forEach(e => fab.classList.toggle('hide', e.isIntersecting)), { threshold: .3 });
-fabIO.observe($('#agendar'));
+/* ---------- contadores ---------- */
+const countUp = el => {
+  const to = +el.dataset.count, dec = +(el.dataset.dec || 0), fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  if (RM || !to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), D = 1400;
+  const f = t => { const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(dec ? +(to * e).toFixed(dec) : Math.round(to * e)); if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+};
+const cIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cIO.unobserve(e.target); } }), { threshold: .6 });
+$$('[data-count]').forEach(el => cIO.observe(el));
 
-/* ---------- entrada suave ---------- */
-const revIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
-$$('.rv').forEach(el => revIO.observe(el));
-if (RM) $$('.rv').forEach(el => el.classList.add('in'));
+/* ---------- botão flutuante some sobre o formulário e no topo ---------- */
+const fab = $('#fab'); let onBook = false, onHero = true;
+const syncFab = () => fab.classList.toggle('hide', onBook || onHero);
+new IntersectionObserver(es => es.forEach(e => { onBook = e.isIntersecting; syncFab(); }), { threshold: .3 }).observe($('#agendar'));
+new IntersectionObserver(es => es.forEach(e => { onHero = e.isIntersecting; syncFab(); }), { threshold: .35 }).observe($('#inicio'));
+
+/* ---------- parallax suave nas fotos ---------- */
+if (!RM) {
+  const par = $$('.feat-ph img, .esp-ph img');
+  let tick = false;
+  const run = () => {
+    tick = false;
+    par.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      img.style.transform = `translateY(${(p * -24).toFixed(1)}px) scale(1.08)`;
+    });
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  run();
+}
+
+/* ---------- entrada suave (com reserva: nada fica invisível) ---------- */
+const pending = new Set($$('.rv'));
+const show = el => { el.classList.add('in'); pending.delete(el); revIO.unobserve(el); };
+const revIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { rootMargin: '0px 0px -6% 0px' });
+pending.forEach(el => revIO.observe(el));
+const sweep = () => { pending.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+let sw = false;
+addEventListener('scroll', () => { if (!sw) { sw = true; setTimeout(() => { sw = false; sweep(); }, 200); } }, { passive: true });
+addEventListener('hashchange', () => setTimeout(sweep, 400));
+if (RM) [...pending].forEach(show);
 })();

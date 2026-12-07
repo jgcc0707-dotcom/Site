@@ -1,6 +1,11 @@
 # Lê Camilo – Design e Micropigmentação
 
-Site estático (HTML, CSS e JS puros). Para editar dados, use `config.js`: contatos, horários, serviços, preços e galeria.
+Site estático (HTML, CSS e JS puros). Para editar dados, use `config.js`: contatos, endereço, horários, serviços, preços, galeria e espaço.
+
+Versão premium (v4), feita a partir do site publicado em le-camilo-clinic-compass.lovable.app. Ela inclui abertura animada, selo giratório do Google, faixa de serviços, destaques com foto, tabela de valores, galeria em mosaico, "Nosso espaço", passos do agendamento, localização, chamada final e rodapé assinado.
+
+## Google Maps (não alterar)
+O `<iframe>` do mapa e o link "Abrir no Google Maps" estão em `index.html`, na seção `#localizacao`. Foram copiados sem nenhuma mudança do site do Lovable: mesmo `src`, `title`, `loading`, `referrerpolicy` e `allowfullscreen`.
 
 ## Fontes das informações
 - Briefing do cliente: textos, serviços e WhatsApp.
@@ -8,16 +13,20 @@ Site estático (HTML, CSS e JS puros). Para editar dados, use `config.js`: conta
 - Perfil do Instagram @lecamilomicro (captura de 07/12/2026): 960 publicações, 1.600 seguidores e a frase “Prazer, eu sou a Alessandra…”.
 - Perfil comercial do WhatsApp: horários, Pix e estacionamento na rua.
 - Google (capturas de 07/12/2026): nota 5,0, 66 avaliações e 5 comentários copiados sem edição.
+- Site do Lovable: endereço (R. Barão do Rio Branco, 481, fundos · Centro, Presidente Prudente – SP, 19010-000), mapa, fotos do espaço e legendas da galeria.
 
 ## Imagens
-- `img/hero-*.webp`: recorte da arte de divulgação, ampliado com Real-ESRGAN. Marcada como ilustrativa no site.
-- `img/alessandra.webp`, `img/res1.webp`, `img/res2.webp`: recortes de publicações reais do Instagram, ampliados. Convém substituir pelos arquivos originais em alta resolução.
+Todas as imagens são fotos reais do perfil @lecamilomicro. Não há imagem ilustrativa.
+- `img/hero.webp`: recorte de `res2.webp` para o arco do topo, ampliado com Real-ESRGAN.
+- `cliente-*.webp`, `espaco-alessandra.webp`, `sobrancelha-resultado.webp`: fotos do site do Lovable, ampliadas com Real-ESRGAN e misturadas com a foto original para manter a textura natural da pele.
+  - `cliente-resultado.webp` teve o topo recortado para tirar o texto do story.
+- `og.jpg`: recorte de `sobrancelha-resultado.webp`, usado na prévia de compartilhamento.
+- Convém trocar todas pelos arquivos originais em alta resolução.
 
 ## Pendências com a cliente
 - Horário de segunda-feira: o briefing diz "não informado". A captura do WhatsApp feita numa segunda (07/12/2026) mostra "Aberta agora 09:00–18:00". Se confirmar, troque `1: 'nao-informado'` por `1: ['09:00', '18:00']` em `config.js`.
 - Link do Facebook: preencha `facebookUrl` em `config.js` para virar link.
-- Endereço: não informado. O site diz só "Região central da cidade".
-- Fotos originais dos trabalhos, para ampliar a galeria.
+- Fotos originais em alta resolução.
 - Logotipo em vetor: o do site é uma recriação tipográfica.
 
 ## Pré-visualização
