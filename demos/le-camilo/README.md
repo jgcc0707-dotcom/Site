@@ -7,6 +7,7 @@ Site estático (HTML, CSS e JS puros). Para editar dados, use `config.js`: conta
 - Arte de serviços: preços. Os 8 valores estão iguais aos da arte.
 - Perfil do Instagram @lecamilomicro (captura de 07/12/2026): 960 publicações, 1.600 seguidores e a frase “Prazer, eu sou a Alessandra…”.
 - Perfil comercial do WhatsApp: horários, Pix e estacionamento na rua.
+- Google (capturas de 07/12/2026): nota 5,0, 66 avaliações e 5 comentários copiados sem edição.
 
 ## Imagens
 - `img/hero-*.webp`: recorte da arte de divulgação, ampliado com Real-ESRGAN. Marcada como ilustrativa no site.

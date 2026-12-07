@@ -47,6 +47,22 @@ window.LC = {
       desc: 'Remoção dos pelos da região da nuca.' }
   ],
 
+  /* Google: nota e total conforme o perfil em 07/12/2026. Comentários copiados sem edição. */
+  google: { nota: 5, total: 66, data: 'dezembro de 2026',
+    url: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Lê Camilo Design e Micropigmentação') },
+  avaliacoes: [
+    { nome: 'Wil Nascimento', estrelas: 5, quando: 'há um mês',
+      texto: 'Adorei o resultado das sobrancelhas! O atendimento foi maravilhoso, com muita atenção, cuidado e profissionalismo. Ela entende muito bem do público masculino e sabe deixar o resultado natural, respeitando o estilo de cada um. Recomendo demais! Virei cliente! 👏🏻👏' },
+    { nome: 'Giovana Galindo', estrelas: 5, quando: 'há 7 meses',
+      texto: 'O trabalho da Lê é maravilhoso! Eu adorei tudo: o resultado, atendimento e ambiente!' },
+    { nome: 'Lurian Rocha', estrelas: 5, quando: 'há 3 anos',
+      texto: 'Sou cliente há 6 anos, profissional excelente, sempre atende com muita simpatia, saio com as sobrancelhas bonitas e fora os altos papos kkkk confio e recomendo.' },
+    { nome: 'Luciana M Munhoz', estrelas: 5, quando: 'há 2 anos',
+      texto: 'Atendimento maravilhoso dessa thuca querida! Amo toda vez que vou renovar meu olhar, meu desenho de micro é Mara!\nE é claro, além de fazer terapia...kkkkk 😍🌹\nLê, é minha amiga do ❤️' },
+    { nome: 'Priscila Brunetti', estrelas: 5, quando: 'há 3 anos',
+      texto: 'tchuca maravilhosaaa amo seu trabalho , seu atendimento ❤️ voçê não é só uma ótima profissional mas também uma grande amiga.amo todos os procedimentos que ja fizemos 😊 comecei com o designer , fiz a coloração e também a micro 😍 sem falar dos horarios flexiveis 😘' }
+  ],
+
   /* Somente fotos reais publicadas no perfil @lecamilomicro. */
   galeria: [
     { src: 'img/res2.webp', w: 1000, h: 784, alt: 'Sobrancelha com micropigmentação, vista de perto', legenda: 'Processos da micropigmentação' },

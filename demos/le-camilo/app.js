@@ -105,6 +105,29 @@ let tx0 = null;
 lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) showG(gk + (dx < 0 ? 1 : -1)); tx0 = null; });
 
+/* ---------- avaliações (reais, do Google) ---------- */
+const GG = C.google || {}, RV = (C.avaliacoes || []).filter(r => r && r.texto);
+const nota = (GG.nota || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+['gNota', 'gNota0'].forEach(id => { $('#' + id).textContent = nota; });
+['gTot', 'gTot0'].forEach(id => { $('#' + id).textContent = GG.total; });
+['gScore', 'gVer'].forEach(id => { $('#' + id).href = GG.url; });
+if (!GG.nota) { $('.hero-rate').hidden = true; $('#gScore').hidden = true; }
+const ini = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+$('#revs').innerHTML = RV.map((r, k) => `
+  <figure class="rev${k === 0 ? ' first' : ''}">
+    <p class="stars" aria-label="${r.estrelas} de 5 estrelas">${'★'.repeat(r.estrelas)}${'☆'.repeat(5 - r.estrelas)}</p>
+    <blockquote>${esc(r.texto).replace(/\n/g, '<br>')}</blockquote>
+    <figcaption><span class="av" aria-hidden="true">${esc(ini(r.nome))}</span><span><b>${esc(r.nome)}</b><small>${esc(r.quando)} · Google</small></span></figcaption>
+  </figure>`).join('');
+$('#avaliacoes').hidden = !RV.length && !GG.nota;
+const revs = $('#revs');
+const revStep = dir => { const c = $('.rev', revs); revs.scrollBy({ left: dir * ((c?.offsetWidth || 320) + 20), behavior: RM ? 'auto' : 'smooth' }); };
+$('#rvPrev').onclick = () => revStep(-1); $('#rvNext').onclick = () => revStep(1);
+revs.tabIndex = 0; revs.setAttribute('aria-label', 'Avaliações de clientes');
+revs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); revStep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); revStep(-1); } });
+const syncRevNav = () => { $('#rvPrev').disabled = revs.scrollLeft < 8; $('#rvNext').disabled = revs.scrollLeft + revs.clientWidth > revs.scrollWidth - 8; };
+revs.addEventListener('scroll', syncRevNav, { passive: true }); new ResizeObserver(syncRevNav).observe(revs);
+
 /* ---------- agendamento ---------- */
 $('#pick').innerHTML = C.servicos.map(s => `<label><input type="checkbox" value="${s.id}" id="pk-${s.id}"><span>${esc(s.nome)}</span></label>`).join('');
 const syncAg = () => {
