@@ -111,40 +111,10 @@ body.menu-open .top{background:var(--bk)}
 .stage{position:absolute;inset:0}
 .layer{position:absolute;inset:0;overflow:hidden}
 .layer>img{display:block;width:100%;height:100%;object-fit:cover}
-.tour{position:absolute;inset:-3%;transform-origin:50% 50%}
+.tour{position:absolute;inset:0}
 .room{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;will-change:opacity}
 .room img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform;filter:brightness(.7) contrast(1.06) saturate(.9);backface-visibility:hidden}
-/* câmera do drone: a cena tem o tamanho da foto da fachada e é movida/ampliada pelo JS */
-.cam{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
-.scene{position:absolute;left:0;top:0;width:1464px;height:2048px;transform-origin:0 0;perspective:2200px;perspective-origin:46% 72%;backface-visibility:hidden}
-.sc-fac{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.82) contrast(1.06) saturate(.86)}
-.sc-door{position:absolute;left:25.3%;top:52%;width:41.6%;height:43.5%;overflow:hidden;
-  clip-path:polygon(10.8% .5%,96.2% 0%,100% 100%,45% 85.7%,0% 83.7%);background:#0c0b0a}
-.sc-int{position:absolute;inset:0;overflow:hidden}
-.sc-int img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform-origin:50% 55%;filter:brightness(.95) contrast(1.05) saturate(.9)}
-.sc-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(70% 60% at 50% 55%,rgba(255,226,170,.55),rgba(255,226,170,0) 70%);mix-blend-mode:screen}
-.leaf{position:absolute;inset:0;pointer-events:none}
-.leaf img{width:100%;height:100%;filter:brightness(.82) contrast(1.06) saturate(.86)}
-.leaf-l{clip-path:polygon(29.8% 52.2%,45.8% 52.2%,44% 89.3%,25.3% 88.4%);transform-origin:27.5% 70%}
-.leaf-r{clip-path:polygon(45.8% 52.2%,65.3% 52%,66.9% 95.5%,44% 89.3%);transform-origin:66.1% 72%}
-html:not(.js) .scene{width:100%;height:100%}
-html:not(.js) .sc-fac{object-fit:cover}
-html:not(.js) .sc-door,html:not(.js) .leaf,html:not(.js) .hud{display:none}
-/* visor do drone */
-.hud{position:absolute;z-index:2;inset:clamp(88px,12vh,112px) clamp(16px,3vw,40px) clamp(22px,4vh,40px);pointer-events:none}
-.hud-in{position:absolute;inset:0}
-.hc{position:absolute;width:30px;height:30px;border:solid rgba(242,236,227,.75);border-width:0}
-.hc.tl{left:0;top:0;border-width:1.5px 0 0 1.5px}.hc.tr{right:0;top:0;border-width:1.5px 1.5px 0 0}
-.hc.bl{left:0;bottom:0;border-width:0 0 1.5px 1.5px}.hc.br{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
-.hud-rec,.hud-tc{position:absolute;top:12px;margin:0;font:800 12px/1 var(--sans);letter-spacing:.18em;color:var(--iv);text-shadow:0 1px 8px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
-.hud-rec{left:44px;display:flex;align-items:center;gap:8px}
-.hud-rec i{width:9px;height:9px;border-radius:50%;background:#e5483b;box-shadow:0 0 10px #e5483b;animation:rec 1.2s steps(2) infinite}
-@keyframes rec{50%{opacity:.15}}
-.hud-tc{right:44px}
-.hud-loc{position:absolute;left:50%;top:12px;margin:0;transform:translateX(-50%);font:800 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l);text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
-.hud-x{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;opacity:.55}
-.hud-x::before,.hud-x::after{content:"";position:absolute;background:var(--iv)}
-.hud-x::before{left:50%;top:0;bottom:0;width:1px}.hud-x::after{top:50%;left:0;right:0;height:1px}
+.l-fac img{object-position:50% 30%;transform-origin:46% 72%;will-change:transform;filter:brightness(.82) contrast(1.06) saturate(.86)}
 .shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(10,9,8,.9) 0%,rgba(10,9,8,.62) 38%,rgba(10,9,8,.12) 72%,rgba(10,9,8,.3) 100%),
   linear-gradient(0deg,rgba(10,9,8,.95) 0%,rgba(10,9,8,0) 42%),
@@ -180,16 +150,14 @@ html:not(.js) .sc-door,html:not(.js) .leaf,html:not(.js) .hud{display:none}
 /* entrada depois da abertura */
 .js .tx-a .kick,.js .tx-a .cta-row,.js .intro-addr,.js .cue,.js .intro-cred{opacity:0;transform:translateY(18px)}
 .js .tx-a .ln>span{transform:translateY(112%)}
-.js .cam{opacity:0;transform:scale(1.12)}
-.js .hud{opacity:0}
+.js .l-fac{opacity:0;transform:scale(1.12)}
 .js.go .tx-a .ln>span{transform:none;transition:transform 1.5s var(--ease)}
 .js.go .tx-a .ln:nth-child(2)>span{transition-delay:.12s}
 .js.go .tx-a .ln:nth-child(3)>span{transition-delay:.24s}
 .js.go .tx-a .kick,.js.go .tx-a .cta-row,.js.go .intro-addr,.js.go .cue,.js.go .intro-cred{opacity:1;transform:none;transition:opacity 1.2s var(--ease) .5s,transform 1.2s var(--ease) .5s}
 .js.go .tx-a .cta-row{transition-delay:.7s}
 .js.go .intro-addr,.js.go .cue,.js.go .intro-cred{transition-delay:1s}
-.js.go .cam{opacity:1;transform:none;transition:opacity 1.2s var(--ease),transform 2.8s var(--ease)}
-.js.go .hud{opacity:1;transition:opacity 1.4s var(--ease) 1.2s}
+.js.go .l-fac{opacity:1;transform:none;transition:opacity 1.2s var(--ease),transform 2.8s var(--ease)}
 
 /* ---------- revelações ---------- */
 .js .rv{opacity:0;transform:translateY(28px)}
@@ -434,17 +402,14 @@ details[open] .acc-b{animation:up .7s var(--ease)}
   .kick{font-size:11px;letter-spacing:.24em;margin-bottom:20px}
   .kick-l{width:30px}
   .shade{background:linear-gradient(0deg,rgba(10,9,8,.98) 0%,rgba(10,9,8,.9) 30%,rgba(10,9,8,.55) 52%,rgba(10,9,8,.08) 74%,rgba(10,9,8,.5) 100%)}
-  .hud{inset:84px 12px 18px}
-  .hud-rec,.hud-tc{font-size:11px;top:10px}
-  .hud-rec{left:38px}.hud-tc{right:38px}
   .intro-tx{left:20px;right:20px;bottom:96px;max-width:none}
+  .l-fac img{object-position:47% 50%}
   .cta-row{gap:16px 26px;margin-top:30px}
   .btn-gold,.btn-wa{height:56px;padding:0 24px}
   .intro-addr{left:20px;right:auto;bottom:30px;font-size:10.5px;letter-spacing:.16em}
   .tour-caps{left:20px;right:20px;width:auto;bottom:64px}
   .cap .sub{margin-top:16px;font-size:16.5px}
   .cap .cta-row{margin-top:22px}
-  .hud-loc{top:auto;bottom:14px;font-size:10px;letter-spacing:.2em}
   .tour-map{right:auto;left:20px;top:auto;bottom:auto;top:118px;transform:none;display:flex;gap:5px;width:calc(100% - 40px)}
   .tour-map li{flex:1;height:2px;gap:0;background:rgba(242,236,227,.25);overflow:hidden}
   .tour-map li span,.tour-map li i,.tour-map li::after{display:none}
@@ -471,5 +436,5 @@ details[open] .acc-b{animation:up .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
   .grain{animation:none}
-  .js .rv,.js .sp .w>span,.js .tx-a .ln>span,.js .tx-a .kick,.js .tx-a .cta-row,.js .intro-addr,.js .cue,.js .intro-cred,.js .cam,.js .hud{opacity:1;transform:none}
+  .js .rv,.js .sp .w>span,.js .tx-a .ln>span,.js .tx-a .kick,.js .tx-a .cta-row,.js .intro-addr,.js .cue,.js .intro-cred,.js .l-fac{opacity:1;transform:none}
 }

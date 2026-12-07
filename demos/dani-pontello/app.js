@@ -106,122 +106,61 @@ const navIO = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
 
-/* ---------- entrada: drone desce pela fachada, a porta abre e ele entra ---------- */
-const IW = 1464, IH = 2048;                      /* tamanho da cena = foto da fachada */
-const cam = $('#cam'), scene = $('#scene'), fac = $('#scFac'), intImg = $('#scInt');
-const leafL = $('#leafL'), leafR = $('#leafR'), glow = $('#scGlow');
-const tour = $('#tour'), rooms = $$('.room'), roomImg = rooms.map(r => r.firstElementChild), caps = $$('#tourCaps .cap'), mapLi = $$('#tourMap li'), tourMap = $('#tourMap'), hudLoc = $('#hudLoc'), hudX = $('.hud-x');
-const txA = $('.tx-a'), hud = $('#hud'), hudTc = $('#hudTc'), shade = $('.shade');
-const fades = $$('.cue, .intro-addr, .intro-cred');
-const syncLeaves = () => { const src = fac.currentSrc || fac.src; $$('.leaf img').forEach(i => { if (i.src !== src) i.src = src; }); };
-if (fac.complete) syncLeaves(); fac.addEventListener('load', syncLeaves);
+/* ---------- entrada: fachada com transição para dentro e tour pelos ambientes ---------- */
+const facImg = $('#lFac img'), rooms = $$('.room'), roomImg = rooms.map(r => r.firstElementChild);
+const caps = $$('#tourCaps .cap'), mapLi = $$('#tourMap li'), tourMap = $('#tourMap');
+const txA = $('.tx-a'), fades = $$('.cue, .intro-addr, .intro-cred');
 const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const seg = (p, a, b) => c01((p - a) / (b - a));
-const lerp = (a, b, t) => a + (b - a) * t;
-const eIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const eIn = t => t * t * t;
 const eS = t => -(Math.cos(Math.PI * t) - 1) / 2;
-let KF = null;
-const keyframes = () => {
-  const vw = intro.clientWidth, vh = intro.clientHeight, s0 = Math.max(vw / IW, vh / IH), mob = vw < 761;
-  const door = Math.max(1.06, (.8 * vh / (.415 * IH)) / s0);
-  const through = 1.14 * Math.max(vw / (.416 * IW), vh / (.435 * IH)) / s0;
-  return { vw, vh, s0,
-    A: { cx: mob ? .47 : .5, cy: mob ? .5 : .3, k: 1, r: -2.4 },
-    B: { cx: .462, cy: .715, k: door, r: 0 },
-    C: { cx: .462, cy: .735, k: through, r: 0 } };
-};
-let pT = 0, pC = 0, camRaf = 0;
-const L1 = 2.8, NR = rooms.length, L2 = (NR - 1) * 1.05 + .7;      /* alturas de rolagem (em vh): drone + tour */
-const LOC = ['Externa · Fachada', 'Entrada', ...$$('#tourMap li span').map(x => 'Interna · ' + x.textContent)];
-let locNow = '';
-const placeRooms = () => { const mob = innerWidth < 761; rooms.forEach((r, i) => { roomImg[i].style.objectPosition = mob ? r.dataset.m : '50% 50%'; roomImg[i].style.transformOrigin = mob ? '50% 50%' : r.dataset.o; }); };
+const L1 = 1.3, NR = rooms.length, L2 = (NR - 1) + .6;          /* alturas de rolagem (em vh): fachada + salas */
+const placeRooms = () => { const mob = innerWidth < 761; rooms.forEach((r, i) => { roomImg[i].style.objectPosition = mob ? r.dataset.m : '50% 50%'; }); };
 placeRooms(); addEventListener('resize', placeRooms);
-const setLoc = t => { if (t !== locNow) { locNow = t; hudLoc.textContent = t; } };
-const renderTour = (q, enter0, mob) => {
-  const sway = Math.min(1, q * 3);
-  tour.style.transform = `translate3d(${(Math.sin(q * 4.2) * 9 * sway).toFixed(2)}px,${(Math.cos(q * 3.1) * 6 * sway).toFixed(2)}px,0) rotate(${(Math.sin(q * 2.6) * .5 * sway).toFixed(3)}deg)`;
-  let active = -1;
-  for (let i = 0; i < NR; i++) {
-    const en = i === 0 ? enter0 : eIO(seg(q, i - .55, i));          /* chegando na sala */
-    const lv = i === NR - 1 ? 0 : eIn(seg(q, i + .45, i + 1));     /* andando para a próxima */
-    const op = Math.min(en, 1 - seg(lv, .3, .95));
-    const r = rooms[i];
-    if (op <= 0) { if (r.style.visibility !== 'hidden') { r.style.visibility = 'hidden'; r.style.opacity = 0; } }
-    else {
-      r.style.visibility = 'visible'; r.style.opacity = op.toFixed(3);
-      const drift = c01((q - i + .55) / 1.55);
-      const k = (1.22 - .22 * en) * (1 + .045 * drift) * (1 + 1.1 * lv * lv);
-      roomImg[i].style.transform = `scale(${k.toFixed(4)})`;
-      if (!mob) roomImg[i].style.filter = `brightness(${(.7 + .12 * lv).toFixed(3)}) contrast(1.06) saturate(.9) blur(${(lv * 7 + (1 - en) * 4).toFixed(2)}px)`;
-    }
-    const c = i === 0 ? seg(enter0, .6, 1) * (1 - seg(q, .45, .7)) : seg(q, i - .25, i) * (i === NR - 1 ? 1 : 1 - seg(q, i + .45, i + .7));
-    const cp = caps[i];
-    cp.style.opacity = c.toFixed(3); cp.style.visibility = c > 0 ? 'visible' : 'hidden';
-    cp.style.transform = `translateY(${(30 * (1 - c)).toFixed(1)}px)`;
-    cp.classList.toggle('on', c > .5);
-    if (op > .5 && active < i) active = i;
-  }
-  const mo = enter0;
-  tourMap.style.opacity = mo.toFixed(3); tourMap.style.visibility = mo > 0 ? 'visible' : 'hidden';
-  const cur = Math.min(NR - 1, Math.floor(q + .5));
-  mapLi.forEach((li, i) => { li.classList.toggle('on', i === cur && enter0 > 0); li.classList.toggle('done', i < cur); });
-  return active;
-};
 const render = P => {
   const p = c01(P * (L1 + L2) / L1), q = c01((P * (L1 + L2) - L1) / L2) * (NR - 1 + .5);
-  setLoc(p < .5 ? LOC[0] : p < .86 ? LOC[1] : LOC[2 + Math.min(NR - 1, Math.floor(q + .5))]);
-  if (!KF) KF = keyframes();
-  const { vw, vh, s0, A, B, C } = KF;
-  const a = eS(seg(p, 0, .42)), c = eIn(seg(p, .55, .86)), d = eIO(seg(p, .34, .62));
-  let cx = lerp(A.cx, B.cx, a), cy = lerp(A.cy, B.cy, a), k = lerp(A.k, B.k, a);
-  cx = lerp(cx, C.cx, c); cy = lerp(cy, C.cy, c); k = lerp(k, C.k, c);
-  const sc = s0 * k, hx = vw / (2 * IW * sc), hy = vh / (2 * IH * sc);
-  cx = Math.min(Math.max(cx, hx), 1 - hx); cy = Math.min(Math.max(cy, hy), 1 - hy);
-  /* balanço leve de drone, que some quando ele estabiliza na porta */
-  const w = (1 - a * .7) * (1 - c);
-  const dx = Math.sin(p * 21 + 1) * 5 * w, dy = Math.cos(p * 16) * 4 * w;
-  const roll = lerp(A.r, 0, a) * (1 - c) + Math.sin(p * 12) * .4 * w;
-  scene.style.transform = `translate3d(${(vw / 2 - cx * IW * sc + dx).toFixed(2)}px,${(vh / 2 - cy * IH * sc + dy).toFixed(2)}px,0) scale(${sc.toFixed(5)})`;
-  cam.style.rotate = `${roll.toFixed(3)}deg`; cam.style.scale = (1 + Math.abs(roll) * .036).toFixed(4);
-  /* porta de vidro abrindo para dentro */
-  leafL.style.transform = `rotateY(${(-d * 80).toFixed(2)}deg)`;
-  leafR.style.transform = `rotateY(${(d * 80).toFixed(2)}deg)`;
-  const lb = `brightness(${(.82 - d * .32).toFixed(3)}) contrast(1.06) saturate(.86)`;
-  leafL.firstElementChild.style.filter = lb; leafR.firstElementChild.style.filter = lb;
-  glow.style.opacity = (d * (1 - c) * .85).toFixed(3);
-  intImg.style.transform = `scale(${(1.4 - .4 * c).toFixed(4)})`;
-  /* tour pelos ambientes (q: 0 = recepção … N-1 = equipe) */
-  const enter0 = seg(p, .8, .9);
-  renderTour(q, enter0, vw < 761);
-  const ta = seg(p, .03, .17);
-  txA.style.opacity = 1 - ta; txA.style.transform = `translateY(${(-60 * ta).toFixed(1)}px)`; txA.style.visibility = ta >= 1 ? 'hidden' : '';
-  shade.style.opacity = Math.max(1 - a * .55, seg(p, .86, .95)).toFixed(3);
-  const fo = 1 - seg(p, 0, .07); fades.forEach(f => { f.style.opacity = fo; });
-  /* o visor some só no vão da porta e volta dentro da clínica */
-  hud.style.opacity = (p < 1 ? 1 - seg(p, .74, .82) + seg(p, .9, .98) : 1 - seg(q, NR - 1.1, NR - .8)).toFixed(3);
-  hudLoc.style.opacity = seg(p, .05, .12).toFixed(3);
-  hudX.style.opacity = (.55 * (1 - seg(p, .8, .88))).toFixed(3);
-  const fr = Math.round((p * 14 + q * 6) * 24), ss = Math.floor(fr / 24);
-  hudTc.textContent = `00:00:${pad(ss)}:${pad(fr % 24)}`;
+  /* fachada: aproximação lenta e dissolve na recepção */
+  facImg.style.transform = `scale(${(1 + .12 * eS(p)).toFixed(4)})`;
+  const ta = seg(p, .03, .3);
+  txA.style.opacity = 1 - ta; txA.style.transform = `translateY(${(-40 * ta).toFixed(1)}px)`; txA.style.visibility = ta >= 1 ? 'hidden' : '';
+  const fo = 1 - seg(p, 0, .1); fades.forEach(f => { f.style.opacity = fo; });
+  const enter0 = eS(seg(p, .4, .95));
+  /* salas: transição cruzada com leve aproximação */
+  for (let i = 0; i < NR; i++) {
+    const en = i === 0 ? enter0 : eS(seg(q, i - .5, i));
+    const lv = i === NR - 1 ? 0 : seg(q, i + .5, i + 1);
+    const op = i === NR - 1 ? en : Math.min(en, 1 - seg(q, i + .75, i + 1));
+    const r = rooms[i];
+    if (op <= 0) { if (r.style.visibility !== 'hidden') { r.style.visibility = 'hidden'; r.style.opacity = 0; } continue; }
+    r.style.visibility = 'visible'; r.style.opacity = op.toFixed(3);
+    roomImg[i].style.transform = `scale(${((1.06 - .06 * en) + .05 * lv).toFixed(4)})`;
+  }
+  for (let i = 0; i < NR; i++) {
+    const c = i === 0 ? seg(enter0, .6, 1) * (1 - seg(q, .4, .6)) : seg(q, i - .3, i - .05) * (i === NR - 1 ? 1 : 1 - seg(q, i + .4, i + .6));
+    const cp = caps[i];
+    cp.style.opacity = c.toFixed(3); cp.style.visibility = c > 0 ? 'visible' : 'hidden';
+    cp.style.transform = `translateY(${(24 * (1 - c)).toFixed(1)}px)`;
+    cp.classList.toggle('on', c > .5);
+  }
+  tourMap.style.opacity = enter0.toFixed(3); tourMap.style.visibility = enter0 > 0 ? 'visible' : 'hidden';
+  const cur = Math.min(NR - 1, Math.floor(q + .5));
+  mapLi.forEach((li, i) => { li.classList.toggle('on', i === cur && enter0 > 0); li.classList.toggle('done', i < cur); });
 };
+let pT = 0, pC = 0, camRaf = 0;
 const camLoop = () => {
   pC += (pT - pC) * (FINE ? .2 : .14);
   if (Math.abs(pT - pC) < .0004) pC = pT;
   render(pC);
   camRaf = pC !== pT ? requestAnimationFrame(camLoop) : 0;
 };
-addEventListener('resize', () => { KF = null; render(pC); });
 render(0);
 if (MOTION) {
   ST.create({
     trigger: intro, start: 'top top', end: () => '+=' + Math.round(innerHeight * (L1 + L2)), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: s => { pT = s.progress; if (!camRaf) camRaf = requestAnimationFrame(camLoop); },
-    onRefresh: () => { KF = null; render(pC); }
+    onRefresh: () => render(pC)
   });
 }
 
-/* ---------- 01 · luz que acende sobre a Dani ---------- */
 const spot = $('#spot');
 if (MOTION) {
   G.fromTo(spot, { '--r': '0%' }, { '--r': '170%', ease: 'none', scrollTrigger: { trigger: spot, start: 'top 80%', end: 'bottom 45%', scrub: 1.2 } });

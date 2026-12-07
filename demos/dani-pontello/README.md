@@ -49,17 +49,16 @@ Para editar dados, use `config.js`: telefones, números, procedimentos (com foto
 - Fontes Cormorant Garamond e Manrope (Google Fonts, OFL).
 
 
-## Abertura com drone (v3.1)
+## Abertura (v3.3)
 
-- A abertura simula um drone filmando: a câmera desce pela fachada real, a porta de vidro abre para dentro e a câmera entra na sala (`#cam`, `#scene`, `.leaf-l/.leaf-r` em app.js/styles.css). Tem HUD com REC e timecode.
-- Os títulos agora usam Playfair Display 500, e os textos ficaram mais claros e mais grossos para ganhar legibilidade.
-- `img/e-fachada-rua-2k.webp` é a versão de 2400px da fachada, usada no zoom do desktop.
-- Com `prefers-reduced-motion`, a cena fica parada e mostra o conteúdo direto.
+- A pedido da cliente, a animação do drone com a porta abrindo foi retirada. Agora a fachada real aproxima devagar e dissolve na recepção, e as salas trocam com transição cruzada e uma leve aproximação.
+- Os títulos usam Playfair Display 500, e os textos ficaram mais claros e mais grossos.
+- Com `prefers-reduced-motion`, a fachada fica parada e o conteúdo aparece direto.
 
 ## Tour pelos ambientes (v3.2)
 
-- Quando o drone passa pela porta, a rolagem continua presa na tela e a câmera percorre a clínica por dentro: Recepção → Estúdio da Dani → Sala de micropigmentação → Sala de estética → Sala de cílios → Equipe.
-- Na passagem de uma sala para a outra, a câmera avança em direção à próxima sala com zoom e desfoque. O visor mostra o nome do ambiente e um mapa lateral marca o percurso (no celular vira uma barra de progresso, como nos stories).
+- Depois da fachada, a rolagem continua presa na tela e passa pelos ambientes: Recepção → Estúdio da Dani → Sala de micropigmentação → Sala de estética → Sala de cílios → Equipe.
+- Um mapa lateral marca o percurso (no celular vira uma barra de progresso, como nos stories).
 - Os textos das salas saíram da matéria do Marília Notícia (jun/2023): esteticista Jéssica Alvares (estética facial e corporal, limpeza de pele, massagem, rejuvenescimento, clareamento, depilação), lash designer Karine Freire (lash lifting), assistente Renata Moura e cursos para iniciantes com certificado.
 - Fotos novas: `img/t-estetica`, `img/t-cilios` e `img/t-equipe`, da mesma matéria, ampliadas com Real-ESRGAN. As salas de estética e de cílios também entraram na galeria “O espaço”.
 - **Confirmar com a Dani:** se a equipe de 2023 continua a mesma e se pode usar o nome e a foto da Jéssica e da Karine.
