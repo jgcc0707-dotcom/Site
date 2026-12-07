@@ -1,4 +1,5 @@
-/* Dados do site. Tudo aqui saiu das capturas do Instagram, Facebook e WhatsApp.
+/* Dados do site. Tudo aqui saiu das capturas do Instagram, Facebook e WhatsApp
+   e da matéria do Marília Notícia sobre o novo espaço (27/06/2023).
    Itens marcados com null ainda não foram confirmados e ficam fora da página. */
 window.SITE = {
   nome: 'Dani Pontello',
@@ -37,21 +38,22 @@ window.SITE = {
     { pais: 'Argentina', flag: 'ar' }
   ],
 
-  /* Fotos dos procedimentos: imagens ILUSTRATIVAS do Unsplash (licença gratuita), não são trabalhos da Dani.
+  /* Fotos dos procedimentos. "real: true" = foto de divulgação do estúdio (Marília Notícia, 2023).
+     As demais são ILUSTRATIVAS do Unsplash e ficam marcadas assim na página.
      Procedimentos exatamente como estão na bio. Sem preços: valores pelo WhatsApp. */
   procedimentos: [
-    { id: 'sobrancelhas', nome: 'Sobrancelhas', area: 'brow', foto: 'img/p-sobrancelhas', w: 1200, h: 900, credito: 'Sum Sum / Unsplash',
-      desc: 'Desenho e pigmentação dos fios para preencher falhas e definir o formato das sobrancelhas.' },
-    { id: 'olhos', nome: 'Olhos', area: 'eye', foto: 'img/p-olhos', w: 800, h: 1200, credito: 'Taylor Heery / Unsplash',
+    { id: 'sobrancelhas', nome: 'Sobrancelhas', foto: 'img/r-sobr-depois', w: 1600, h: 799, real: true, pos: '50% 50%', credito: 'Divulgação / Marília Notícia',
+      desc: 'Desenho e pigmentação fio a fio para preencher falhas e definir o formato das sobrancelhas.' },
+    { id: 'olhos', nome: 'Olhos', foto: 'img/p-olhos', w: 800, h: 1200, credito: 'Taylor Heery / Unsplash',
       desc: 'Micropigmentação rente à linha dos cílios, para marcar o olhar sem depender da maquiagem.' },
-    { id: 'labios', nome: 'Lábios', area: 'lip', foto: 'img/p-labios', w: 1200, h: 800, credito: 'freestocks / Unsplash',
+    { id: 'labios', nome: 'Lábios', foto: 'img/p-labios', w: 1200, h: 800, credito: 'freestocks / Unsplash',
       desc: 'Pigmento nos lábios para devolver cor e contorno.' },
-    { id: 'capilar', nome: 'Micro capilar', area: 'hair', foto: 'img/p-capilar', w: 800, h: 1200, credito: 'Sum Sum / Unsplash',
+    { id: 'capilar', nome: 'Micro capilar', foto: 'img/p-capilar', w: 800, h: 1200, credito: 'Sum Sum / Unsplash',
       desc: 'Pigmentação do couro cabeludo que imita os fios nas áreas de falha.' },
-    { id: 'areolas', nome: 'Reconstrução de aréolas', area: 'areola', foto: 'img/p-areolas', w: 1200, h: 800, credito: 'Look Studio / Unsplash',
+    { id: 'areolas', nome: 'Reconstrução de aréolas', foto: 'img/p-areolas', w: 1200, h: 800, credito: 'Look Studio / Unsplash',
       desc: 'Pigmentação que recria a cor e o formato da aréola.' },
-    { id: 'remocao', nome: 'Remoção a laser', area: 'laser', foto: 'img/p-laser', w: 900, h: 1200, credito: 'Sum Sum / Unsplash',
-      desc: 'Laser para clarear ou remover uma micropigmentação antiga.' }
+    { id: 'remocao', nome: 'Remoção a laser', foto: 'img/p-laser', w: 900, h: 1200, credito: 'Sum Sum / Unsplash',
+      desc: 'Laser para clarear ou remover micropigmentação e tatuagem antigas.' }
   ],
 
   /* Perguntas que a própria Dani publicou no Instagram. As respostas ficam lá. */

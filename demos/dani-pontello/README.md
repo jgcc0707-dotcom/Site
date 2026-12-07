@@ -2,66 +2,48 @@
 
 Site estático (HTML, CSS e JS puros) para a Dani Pontello, micropigmentadora em Marília – SP.
 
-**Versão 2:** segue o modelo de referência enviado pela cliente. Tem painéis arredondados azul-marinho e claros, cards de vidro fosco, botões em pílula creme com seta e uma barra de números no fim da seção "A profissional".
-- **Fontes:** Playfair Display nos títulos e Manrope no texto. Foram escolhidas por serem mais fortes e legíveis que as da versão 1. Os textos também ficaram maiores e com mais contraste.
-- **Cores:** azul-marinho profundo, creme e dourado claro.
+**Versão 3:** inspirada no "After" do vídeo de referência — fundo preto, marfim e dourado, títulos finos com itálico, granulação de filme e animações presas à rolagem (GSAP ScrollTrigger + Lenis). Nada do site de referência foi copiado: textos, fotos e marca são da Dani.
+- **Fontes:** Cormorant Garamond nos títulos e Manrope no texto.
+- **Cores:** preto quente `#0a0908`, marfim `#f2ece3` e dourado `#c9a96e` (o mesmo tom das letras da fachada).
 
-Para editar dados, use `config.js`: telefones, números das redes, procedimentos (com foto), dias de atendimento, perguntas e destaques.
+Para editar dados, use `config.js`: telefones, números, procedimentos (com foto e marcação real/ilustrativa) e dias de atendimento.
 
 ## O que tem
-Versão enxuta: poucas informações em cada tela.
-- **Abertura:** tela de carregamento mais lenta (cerca de 3,6 s), aparece em toda visita.
-- **01 · Topo:**
-  - foto grande (ilustrativa) e a frase da publicação fixada "Quando o resultado começa na escolha da profissional"
-  - frase curta, botão de agendar e círculo de vidro com o retrato real da Dani
-- **02 · Procedimentos:** carrossel com setas e arraste, com 6 cards de foto (todas marcadas "Ilustrativa"). Cada card tem descrição curta e "Consultar valores", que abre o WhatsApp com a mensagem pronta.
-- **03 · A profissional:**
-  - foto real com os troféus e uma frase sobre as premiações (Holanda e Argentina)
-  - barra de números: 50,9 mil seguidores, 100% recomendam (47 avaliações) e 1.717 publicações
-- **04 · Dúvidas:** acordeão só com fatos conhecidos, incluindo um aviso de que as fotos dos cards são ilustrativas, e link para o Instagram.
-- **05 · O espaço:** endereço, dias de atendimento, mapa sem chave de API e botão "Traçar rota". Os telefones ficam no rodapé.
-- **06 · Agendamento em 4 passos:** procedimento (com miniatura), dia (segunda a sábado), período e nome. Envia para o WhatsApp da Renata.
-- **Celular:** barra fixa em pílula com Procedimentos, Endereço e Agendar.
+- **Abertura:** lenta de propósito (cerca de 3,6 s), com a sobrancelha dourada sendo desenhada e a porcentagem do carregamento real.
+- **Entrada (presa à rolagem):** começa na fachada real; ao rolar, a câmera se aproxima da porta e passa para a sala de micropigmentação, trocando "Quando o resultado começa na escolha da profissional" por "Um ambiente pensado para você".
+- **01 · A profissional:** foto real da Dani que acende como um holofote ao rolar (e acompanha o mouse). Top 5 no Mundial da Holanda (2022), premiação Argentina, certificado Sviato Academy.
+- **02 · Procedimentos:** no computador a seção fica presa e a rolagem passa de procedimento em procedimento; no celular é por toque. Cada foto diz se é "Foto real" ou "Ilustrativa".
+- **03 · O espaço:** corredor horizontal com fachada, recepção, sala de micropigmentação, estúdio e mapa escuro com "Traçar rota".
+- **Números:** 50,9 mil, 1.717, 100% (47 avaliações) e Top 5.
+- **04 · Resultados:** antes e depois arrastável (mouse, dedo e teclado) de sobrancelhas e de remoção de tatuagem após 7 sessões.
+- **05 · Dúvidas** e **06 · Agendamento em 4 passos** (procedimento, dia, período e nome) que envia a mensagem pronta para o WhatsApp da Renata.
+- Com "reduzir movimento" ligado no aparelho, nada fica preso nem animado.
 
-## Fontes das informações (capturas de 07/12/2026)
-- **Instagram @danipontello_pmu (verificado):**
-  - 1.717 publicações, 50,9 mil seguidores
-  - bio: "Premiação Holanda / Argentina", "Campeã PMU experiente", "Sobrancelhas/Olhos/Lábios/Remoção a laser/Micro Capilar e Reconstrução de Areolas"
-  - Linktree: linktr.ee/danipontellopmu
-  - destaques: treinos, Feedback, Areolas, Remoção
-  - publicações fixadas: "Quando o resultado começa na escolha da profissional", "Garanta seu atendimento exclusivo: (14) 99800-8020" e "Nosso espaço está localizado na Av. Pedro de Toledo, 358…"
-- **Facebook "Dani Pontello – Micropigmentação e Remoção Marília 014 998008020/997758283":**
-  - 10 mil seguidores
-  - recomendado por 100% (47 avaliações)
-  - Av. Pedro de Toledo, 358
-- **WhatsApp "Renata Assistente." (verificado):**
-  - (14) 99800-8020, "Responde rapidamente"
-  - segunda a sábado somente com hora marcada, domingo fechada
+## Fontes das informações
+- **Instagram @danipontello_pmu, Facebook e WhatsApp "Renata Assistente."** (capturas de 07/12/2026): números, bio, endereço, telefones e "segunda a sábado somente com hora marcada".
+- **Marília Notícia, 27/06/2023 — "Em novo espaço, Dani Pontello oferece remoção a laser de micropigmentação e tatuagens":**
+  - novo endereço na Av. Pedro de Toledo, 358
+  - "mais de dez anos de experiência"
+  - certificado internacional da Sviato Academy
+  - "posição entre as cinco melhores no Campeonato Mundial de Micropigmentação realizado na Holanda" em 2022
+  - remoção a laser de micropigmentação e tatuagem
 
 ## Fotos
-**Ilustrativas (Unsplash, licença gratuita), marcadas no site:**
-- Topo: Omid Armin.
-- Sobrancelhas, micro capilar e remoção a laser: Sum Sum.
-- Olhos: Taylor Heery.
-- Lábios: freestocks.
-- Aréolas: Look Studio.
+**Reais, da matéria do Marília Notícia (2023):** fachada, recepção, sala de micropigmentação, a Dani no estúdio e os antes e depois.
+- Créditos: Samantha Ciuffa/Marília Notícia e Iago/Divulgação; resultados: Divulgação.
+- As fotos menores foram ampliadas com Real-ESRGAN e misturadas com redimensionamento comum para não ficarem com textura artificial.
+- **Antes de publicar:** confirmar com a Dani se pode usar essas fotos (ou pedir os arquivos originais a ela). As fotos da equipe de 2023 não foram usadas, porque não se sabe se a equipe ainda é a mesma.
 
-Elas NÃO são trabalhos da Dani. O ideal é trocar por fotos reais de antes e depois dela, com autorização das clientes.
-
-**Reais da Dani**, recortadas das capturas: troféus e atendimento do Instagram; retrato e estúdio do Facebook.
-- Como vieram de capturas de tela, foram ampliadas com Real-ESRGAN, misturadas com redimensionamento comum para não ficarem com textura artificial, e salvas em WebP (`img/`, com versões de 720px).
-- **Recomendação:** trocar pelos arquivos originais em alta assim que a cliente enviar.
+**Ilustrativas (Unsplash), marcadas no site:** olhos (Taylor Heery), lábios (freestocks), micro capilar e remoção a laser (Sum Sum), aréolas (Look Studio).
 
 ## O que NÃO foi inventado (pendente com a cliente)
-- **Horário de atendimento:** só se sabe "segunda a sábado, somente com hora marcada". O site não mostra horas.
-- **Valores:** não há preços. Todos os botões pedem valores pelo WhatsApp.
-- **Depoimentos escritos:** não há textos de clientes. O site usa o índice público de 100% (47 avaliações) e aponta para o destaque "Feedback".
-- **Detalhes das premiações:** ano, evento e categoria não aparecem nas capturas. O site diz apenas "Premiação Holanda", "Premiação Argentina" e "Campeã PMU experiente".
-- **Endereço da página do Facebook:** `facebook: null` em `config.js`. Quando tiver o link, dá para acrescentá-lo no rodapé.
-- **Segundo telefone (14) 99775-8283:** aparece só como ligação, porque não se sabe se tem WhatsApp.
-- **Logo:** é uma versão tipográfica (o "Dani" em itálico dourado com "Pontello · Micropigmentação"). Trocar pelo arquivo vetorial original.
-- **Linktree:** o domínio é bloqueado no ambiente de testes, então o conteúdo não foi conferido.
+- **Horário:** só "segunda a sábado, somente com hora marcada". O site não mostra horas.
+- **Valores:** sem preços; tudo pelo WhatsApp.
+- **Depoimentos escritos:** não há. O site usa o índice público de 100% (47 avaliações).
+- **Premiação Argentina:** sem ano nem evento nas fontes.
+- **Segundo telefone (14) 99775-8283:** só como ligação.
+- **Logo:** versão tipográfica; trocar pelo vetor original.
 
-## Créditos
-- Lenis 1.1.13 (MIT), em `vendor/`.
-- Fontes Bodoni Moda e Jost (Google Fonts, OFL).
+## Créditos técnicos
+- GSAP 3.12.5 e ScrollTrigger (licença padrão gratuita da GreenSock) e Lenis 1.1.13 (MIT), em `vendor/`.
+- Fontes Cormorant Garamond e Manrope (Google Fonts, OFL).
