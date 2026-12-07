@@ -111,12 +111,14 @@ body.menu-open .top{background:var(--bk)}
 .stage{position:absolute;inset:0}
 .layer{position:absolute;inset:0;overflow:hidden}
 .layer>img{display:block;width:100%;height:100%;object-fit:cover}
-.tour{position:absolute;inset:0}
+.tour{position:absolute;inset:0;z-index:1}
 .room{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;will-change:opacity}
-.room img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform;filter:brightness(.7) contrast(1.06) saturate(.9);backface-visibility:hidden}
-.l-fac img{object-position:50% 30%;transform-origin:46% 72%;will-change:transform;filter:brightness(.82) contrast(1.06) saturate(.86)}
-.shade{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(90deg,rgba(10,9,8,.9) 0%,rgba(10,9,8,.62) 38%,rgba(10,9,8,.12) 72%,rgba(10,9,8,.3) 100%),
+.room img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform;filter:brightness(.9) contrast(1.04) saturate(.96);backface-visibility:hidden}
+.l-fac img{object-position:50% 30%;transform-origin:46% 74%;will-change:transform,filter;filter:brightness(.86) contrast(1.06) saturate(.9)}
+/* vinheta de lente, bem leve */
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)}
+.shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(90deg,rgba(10,9,8,.78) 0%,rgba(10,9,8,.46) 34%,rgba(10,9,8,0) 62%),
   linear-gradient(0deg,rgba(10,9,8,.95) 0%,rgba(10,9,8,0) 42%),
   linear-gradient(180deg,rgba(10,9,8,.6) 0%,rgba(10,9,8,0) 22%)}
 .intro-tx{position:absolute;z-index:3;left:var(--gut);bottom:clamp(96px,15vh,160px);max-width:min(900px,86vw)}
@@ -401,7 +403,7 @@ details[open] .acc-b{animation:up .7s var(--ease)}
   .h-l{font-size:clamp(34px,9.4vw,48px)}
   .kick{font-size:11px;letter-spacing:.24em;margin-bottom:20px}
   .kick-l{width:30px}
-  .shade{background:linear-gradient(0deg,rgba(10,9,8,.98) 0%,rgba(10,9,8,.9) 30%,rgba(10,9,8,.55) 52%,rgba(10,9,8,.08) 74%,rgba(10,9,8,.5) 100%)}
+  .shade{background:linear-gradient(0deg,rgba(10,9,8,.98) 0%,rgba(10,9,8,.9) 30%,rgba(10,9,8,.55) 52%,rgba(10,9,8,0) 74%,rgba(10,9,8,.35) 100%)}
   .intro-tx{left:20px;right:20px;bottom:96px;max-width:none}
   .l-fac img{object-position:47% 50%}
   .cta-row{gap:16px 26px;margin-top:30px}

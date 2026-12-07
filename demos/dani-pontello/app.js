@@ -106,56 +106,95 @@ const navIO = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
 
-/* ---------- entrada: fachada com transição para dentro e tour pelos ambientes ---------- */
+/* ---------- entrada: fachada → porta → salas, com cortes de vídeo ----------
+   A rolagem escolhe a cena e move a câmera devagar dentro dela (gimbal).
+   A troca entre cenas é cronometrada (~1 s), como um corte de edição: nunca
+   fica uma foto “fantasma” sobre a outra quando a rolagem para no meio. */
 const facImg = $('#lFac img'), rooms = $$('.room'), roomImg = rooms.map(r => r.firstElementChild);
 const caps = $$('#tourCaps .cap'), mapLi = $$('#tourMap li'), tourMap = $('#tourMap');
 const txA = $('.tx-a'), fades = $$('.cue, .intro-addr, .intro-cred');
 const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const seg = (p, a, b) => c01((p - a) / (b - a));
 const eS = t => -(Math.cos(Math.PI * t) - 1) / 2;
-const L1 = 1.3, NR = rooms.length, L2 = (NR - 1) + .6;          /* alturas de rolagem (em vh): fachada + salas */
+const NR = rooms.length, LF = 1.1, LR = 1, LEND = .5;        /* alturas de rolagem (em vh) */
+const LT = LF + NR * LR + LEND - LR;
+/* pan de cada sala: de onde a câmera parte e para onde vai (em % da largura/altura) */
+const PAN = rooms.map(r => (r.dataset.pan || '2 0 -2 0').split(' ').map(Number));
 const placeRooms = () => { const mob = innerWidth < 761; rooms.forEach((r, i) => { roomImg[i].style.objectPosition = mob ? r.dataset.m : '50% 50%'; }); };
 placeRooms(); addEventListener('resize', placeRooms);
+
+let scene = -1;                                        /* -1 = fachada, 0..NR-1 = salas */
+const layerOf = i => i < 0 ? facImg : rooms[i];
+const capOf = i => i < 0 ? txA : caps[i];
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+rooms.forEach(r => { r.style.opacity = 0; show(r, false); });
+caps.forEach(c => { c.style.opacity = 0; show(c, false); });
+if (MOTION) G.set(facImg, { filter: 'brightness(.86) contrast(1.06) saturate(.9) blur(0px)' });
+/* depois do corte, só a cena atual fica visível (vale também para rolagens rápidas) */
+const settle = to => rooms.forEach((r, k) => { if (k !== to) { G.killTweensOf(r); G.set(r, { opacity: 0 }); show(r, false); } });
+
+const cut = (from, to, instant) => {
+  const fwd = to > from, d = instant ? 0 : 1;
+  const out = layerOf(from), inn = layerOf(to), outImg = from < 0 ? facImg : roomImg[from], inImg = to < 0 ? facImg : roomImg[to];
+  G.killTweensOf([out, inn, outImg, inImg, capOf(from), capOf(to)]);
+  /* cena que sai: a câmera continua andando para frente e a imagem se apaga */
+  if (from >= 0 || to >= 0) {
+    show(inn, true);
+    G.set(inn, { zIndex: 2 }); G.set(out, { zIndex: 1 });
+    if (from < 0) {
+      /* atravessando a porta de vidro: avança na porta e escurece */
+      G.to(facImg, { scale: 1.55, filter: 'brightness(.25) contrast(1.06) saturate(.86) blur(3px)', duration: 1.1 * d, ease: 'power2.in' });
+    } else if (to < 0) {
+      G.fromTo(facImg, { scale: 1.4, filter: 'brightness(.3) contrast(1.06) saturate(.86) blur(2px)' }, { scale: 1, filter: 'brightness(.86) contrast(1.06) saturate(.9) blur(0px)', duration: 1.1 * d, ease: 'power3.out' });
+    } else {
+      G.to(outImg, { scale: fwd ? 1.09 : .97, xPercent: fwd ? -2.5 : 2.5, duration: .9 * d, ease: 'power2.in' });
+    }
+    if (to >= 0) {
+      G.fromTo(inn, { opacity: 0 }, { opacity: 1, duration: (from < 0 ? .8 : .55) * d, delay: (from < 0 ? .45 : .12) * d, ease: 'power1.inOut',
+        onComplete: () => settle(to) });
+      G.fromTo(inImg, { scale: fwd ? 1.07 : .96, xPercent: fwd ? 2.5 : -2.5 }, { scale: 1, xPercent: 0, duration: 1.3 * d, delay: (from < 0 ? .4 : .1) * d, ease: 'power3.out' });
+    } else {
+      G.to(out, { opacity: 0, duration: .7 * d, ease: 'power1.inOut', onComplete: () => settle(-1) });
+    }
+  }
+  /* legenda: a antiga sai rápido, a nova sobe depois do corte */
+  const co = capOf(from), ci = capOf(to);
+  caps.forEach(c => { if (c !== co && c !== ci) { G.killTweensOf(c); G.set(c, { opacity: 0 }); show(c, false); c.classList.remove('on'); } });
+  if (from >= 0) G.to(co, { opacity: 0, y: -14, duration: .35 * d, ease: 'power1.in', onComplete: () => { show(co, false); co.classList.remove('on'); } });
+  else G.to(txA, { opacity: 0, y: -30, duration: .45 * d, ease: 'power1.in', onComplete: () => show(txA, false) });
+  show(ci, true);
+  if (to >= 0) { ci.classList.add('on'); G.fromTo(ci, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .9 * d, delay: .55 * d, ease: 'power3.out' }); }
+  else G.fromTo(txA, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8 * d, delay: .3 * d, ease: 'power3.out' });
+  G.to(tourMap, { autoAlpha: to >= 0 ? 1 : 0, duration: .6 * d, delay: to >= 0 ? .5 * d : 0 });
+  mapLi.forEach((li, k) => { li.classList.toggle('on', k === to); li.classList.toggle('done', k < to); });
+};
+
 const render = P => {
-  const p = c01(P * (L1 + L2) / L1), q = c01((P * (L1 + L2) - L1) / L2) * (NR - 1 + .5);
-  /* fachada: aproximação lenta e dissolve na recepção */
-  facImg.style.transform = `scale(${(1 + .12 * eS(p)).toFixed(4)})`;
-  const ta = seg(p, .03, .3);
-  txA.style.opacity = 1 - ta; txA.style.transform = `translateY(${(-40 * ta).toFixed(1)}px)`; txA.style.visibility = ta >= 1 ? 'hidden' : '';
-  const fo = 1 - seg(p, 0, .1); fades.forEach(f => { f.style.opacity = fo; });
-  const enter0 = eS(seg(p, .4, .95));
-  /* salas: transição cruzada com leve aproximação */
+  const x = P * LT;
+  const want = x < LF * .8 ? -1 : Math.min(NR - 1, Math.floor((x - LF * .8) / LR));
+  if (want !== scene) { const f = scene; scene = want; cut(f, want, !MOTION); }
+  /* gimbal: a câmera desliza devagar dentro da cena atual (propriedades independentes de transform) */
+  const pf = seg(x, 0, LF * .8);
+  facImg.style.translate = `0 ${(-2.5 * eS(pf)).toFixed(3)}%`;
+  facImg.style.scale = (1 + .2 * eS(pf)).toFixed(4);
+  fades.forEach(f => { f.style.opacity = 1 - seg(x, 0, .12); });
   for (let i = 0; i < NR; i++) {
-    const en = i === 0 ? enter0 : eS(seg(q, i - .5, i));
-    const lv = i === NR - 1 ? 0 : seg(q, i + .5, i + 1);
-    const op = i === NR - 1 ? en : Math.min(en, 1 - seg(q, i + .75, i + 1));
-    const r = rooms[i];
-    if (op <= 0) { if (r.style.visibility !== 'hidden') { r.style.visibility = 'hidden'; r.style.opacity = 0; } continue; }
-    r.style.visibility = 'visible'; r.style.opacity = op.toFixed(3);
-    roomImg[i].style.transform = `scale(${((1.06 - .06 * en) + .05 * lv).toFixed(4)})`;
+    const u = c01((x - LF * .8 - i * LR) / LR), [x0, y0, x1, y1] = PAN[i];
+    roomImg[i].style.translate = `${(x0 + (x1 - x0) * u).toFixed(3)}% ${(y0 + (y1 - y0) * u).toFixed(3)}%`;
+    roomImg[i].style.scale = (1.07 + .04 * u).toFixed(4);
   }
-  for (let i = 0; i < NR; i++) {
-    const c = i === 0 ? seg(enter0, .6, 1) * (1 - seg(q, .4, .6)) : seg(q, i - .3, i - .05) * (i === NR - 1 ? 1 : 1 - seg(q, i + .4, i + .6));
-    const cp = caps[i];
-    cp.style.opacity = c.toFixed(3); cp.style.visibility = c > 0 ? 'visible' : 'hidden';
-    cp.style.transform = `translateY(${(24 * (1 - c)).toFixed(1)}px)`;
-    cp.classList.toggle('on', c > .5);
-  }
-  tourMap.style.opacity = enter0.toFixed(3); tourMap.style.visibility = enter0 > 0 ? 'visible' : 'hidden';
-  const cur = Math.min(NR - 1, Math.floor(q + .5));
-  mapLi.forEach((li, i) => { li.classList.toggle('on', i === cur && enter0 > 0); li.classList.toggle('done', i < cur); });
 };
 let pT = 0, pC = 0, camRaf = 0;
 const camLoop = () => {
-  pC += (pT - pC) * (FINE ? .2 : .14);
-  if (Math.abs(pT - pC) < .0004) pC = pT;
+  pC += (pT - pC) * (FINE ? .16 : .12);
+  if (Math.abs(pT - pC) < .0003) pC = pT;
   render(pC);
   camRaf = pC !== pT ? requestAnimationFrame(camLoop) : 0;
 };
 render(0);
 if (MOTION) {
   ST.create({
-    trigger: intro, start: 'top top', end: () => '+=' + Math.round(innerHeight * (L1 + L2)), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+    trigger: intro, start: 'top top', end: () => '+=' + Math.round(innerHeight * LT), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: s => { pT = s.progress; if (!camRaf) camRaf = requestAnimationFrame(camLoop); },
     onRefresh: () => render(pC)
   });
