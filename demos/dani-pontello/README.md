@@ -9,18 +9,17 @@ Site estático (HTML, CSS e JS puros) para a Dani Pontello, micropigmentadora em
 Para editar dados, use `config.js`: telefones, números das redes, procedimentos (com foto), dias de atendimento, perguntas e destaques.
 
 ## O que tem
+Versão enxuta: poucas informações em cada tela.
+- **Abertura:** tela de carregamento mais lenta (cerca de 3,6 s), aparece em toda visita.
 - **01 · Topo:**
   - foto grande (ilustrativa) e a frase da publicação fixada "Quando o resultado começa na escolha da profissional"
-  - círculo de vidro com o retrato real da Dani
-  - card "Conheça o espaço" com a foto do estúdio
-  - status do dia, sem horas inventadas
+  - frase curta, botão de agendar e círculo de vidro com o retrato real da Dani
 - **02 · Procedimentos:** carrossel com setas e arraste, com 6 cards de foto (todas marcadas "Ilustrativa"). Cada card tem descrição curta e "Consultar valores", que abre o WhatsApp com a mensagem pronta.
 - **03 · A profissional:**
-  - premiações Holanda e Argentina e ambiente acolhedor
-  - foto real com os troféus e destaque "A própria Dani em atendimento"
-  - barra de números: 50,9 mil seguidores, 100% recomendam (47 avaliações), 1.717 publicações e o card "Agende sua visita"
-- **04 · Dúvidas:** perguntas que a Dani publicou no Instagram, destaques do Instagram e acordeão só com fatos conhecidos, incluindo um aviso de que as fotos dos cards são ilustrativas.
-- **05 · O espaço:** frase da publicação, endereço, atendimento, telefones, mapa sem chave de API e botão "Traçar rota".
+  - foto real com os troféus e uma frase sobre as premiações (Holanda e Argentina)
+  - barra de números: 50,9 mil seguidores, 100% recomendam (47 avaliações) e 1.717 publicações
+- **04 · Dúvidas:** acordeão só com fatos conhecidos, incluindo um aviso de que as fotos dos cards são ilustrativas, e link para o Instagram.
+- **05 · O espaço:** endereço, dias de atendimento, mapa sem chave de API e botão "Traçar rota". Os telefones ficam no rodapé.
 - **06 · Agendamento em 4 passos:** procedimento (com miniatura), dia (segunda a sábado), período e nome. Envia para o WhatsApp da Renata.
 - **Celular:** barra fixa em pílula com Procedimentos, Endereço e Agendar.
 

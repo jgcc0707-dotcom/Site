@@ -11,33 +11,31 @@ const root = document.documentElement;
 root.classList.add('js');
 
 /* ---------- abertura: o número acompanha o carregamento de verdade ---------- */
-let seen = false;
-try { seen = !!sessionStorage.getItem('dp-seen'); sessionStorage.setItem('dp-seen', '1'); } catch (e) {}
-const T0 = performance.now(), MIN_LOADER = RM || seen ? 0 : 1400;
+const T0 = performance.now(), MIN_LOADER = RM ? 0 : 3600;
 let isReady = false;
 const ready = () => {
   if (isReady) return; isReady = true;
   root.classList.add('ready');
-  const ld = $('#loader'); if (ld) setTimeout(() => ld.remove(), 1000);
+  const ld = $('#loader'); if (ld) setTimeout(() => ld.remove(), 1700);
   onScroll();
 };
 (() => {
   const pct = $('#ldPct');
-  if (!pct || seen || RM) return;
+  if (!pct || RM) return;
   const imgs = $$('.hero img'), total = imgs.length + 1; let done = 0, shown = 0;
   const bump = () => { done++; };
   imgs.forEach(i => { if (i.complete) bump(); else { i.addEventListener('load', bump, { once: true }); i.addEventListener('error', bump, { once: true }); } });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(bump);
   const tick = () => {
     const tgt = Math.min(done / total, (performance.now() - T0) / MIN_LOADER) * 100;
-    shown += (tgt - shown) * .16; pct.textContent = pad(Math.round(shown));
+    shown += (tgt - shown) * .07; pct.textContent = pad(Math.round(shown));
     if (!isReady) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 })();
 const kick = () => setTimeout(ready, Math.max(0, MIN_LOADER - (performance.now() - T0)));
 if (document.readyState === 'complete') kick(); else addEventListener('load', kick);
-setTimeout(ready, 3800);
+setTimeout(ready, 7000);
 
 /* ---------- rolagem suave no computador ---------- */
 let lenis = null;
@@ -94,14 +92,6 @@ const nowSP = () => {
     .formatToParts(new Date()).map(x => [x.type, x.value]));
   return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), Y: +p.year, M: +p.month - 1, D: +p.day };
 };
-const renderStatus = () => {
-  const { d } = nowSP(), on = !!C.dias[d], el = $('#tbStatus');
-  el.innerHTML = `<span class="dot${on ? ' open' : ''}"></span><span></span>`;
-  el.lastChild.textContent = on
-    ? `Hoje, ${DIAS[d].toLowerCase().replace('-feira', '')}: atendimento com hora marcada`
-    : 'Domingo fechado · agende para segunda pelo WhatsApp';
-};
-renderStatus(); setInterval(renderStatus, 300000);
 
 /* ---------- procedimentos: carrossel de cards com foto ---------- */
 const pic = (p, w) => `<img src="${p.foto}-720.webp" srcset="${p.foto}-720.webp 720w, ${p.foto}.webp ${p.w}w" sizes="${w}" width="${p.w}" height="${p.h}" alt="Imagem ilustrativa de ${esc(p.nome.toLowerCase())}" loading="lazy">`;
@@ -137,12 +127,6 @@ if (FINE) {
 
 /* ---------- destaques e perguntas do Instagram ---------- */
 const IG = `https://www.instagram.com/${C.instagram}/`;
-$('#hl').innerHTML = C.destaques.map(d => `
-  <li><a href="${IG}" target="_blank" rel="noopener" aria-label="Destaque ${esc(d)} no Instagram">
-    <span class="hl-c"><svg aria-hidden="true"><use href="#hl-${d.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}"/></svg></span><span class="hl-t">${esc(d)}</span>
-  </a></li>`).join('');
-$('#askIG').innerHTML = C.perguntasIG.map(q => `
-  <li><a href="${IG}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span>${esc(q)}</span><u>Ver a resposta no Instagram</u></a></li>`).join('');
 
 /* ---------- mapa sem chave de API ---------- */
 const q = encodeURIComponent(C.mapaBusca);
@@ -297,7 +281,7 @@ onScroll();
 
 /* ---------- profundidade suave no topo (computador) ---------- */
 if (FINE && !RM) {
-  const layers = [[$('.bubble'), -10], [$('.vcard'), -6]];
+  const layers = [[$('.bubble'), -10]];
   let hx = 0, hy = 0, tx = 0, ty = 0;
   heroSec.addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
   heroSec.addEventListener('pointerleave', () => { tx = ty = 0; });
