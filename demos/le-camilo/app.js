@@ -9,9 +9,7 @@ document.documentElement.classList.add('js');
 
 /* ---------- WhatsApp ---------- */
 const wa = txt => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
-const msgServ = list => list.length
-  ? `${C.mensagemPadrao}\n\nTenho interesse em: ${list.map(s => `${s.nome} (${brl(s.preco)})`).join(', ')}.`
-  : C.mensagemPadrao;
+const msgServ = s => `${C.mensagemPadrao}\n\nTenho interesse em: ${s.nome} (${brl(s.preco)}).`;
 $$('.wa-link[data-msg="padrao"]').forEach(a => { a.href = wa(C.mensagemPadrao); });
 $('#fab').href = wa(C.mensagemPadrao);
 
@@ -25,8 +23,9 @@ burger.addEventListener('click', () => setDrawer(drawer.hidden));
 drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setDrawer(false); burger.focus(); } });
 const navA = $$('.nav a');
+const navMap = { inicio: 'inicio', sobre: 'sobre', servicos: 'servicos', resultados: 'servicos', avaliacoes: 'avaliacoes', agendar: 'contato', contato: 'contato' };
 const navIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.hash === '#' + navMap[e.target.id]));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
 
@@ -39,7 +38,7 @@ const placeTags = () => {
     const [x, y] = li.dataset.p.split(',').map(Number), px = ox + x * s, py = oy + y * s;
     const r = li.getBoundingClientRect(), side = li.dataset.s;
     let lx = side === 'r' ? px + 16 : side === 'l' ? px - r.width - 16 : px - r.width / 2;
-    let ly = side === 't' ? py - r.height - 16 : py - r.height / 2;
+    let ly = side === 't' ? py - r.height - 14 : py - r.height / 2;
     lx = Math.max(8, Math.min(W - r.width - 8, lx)); ly = Math.max(8, Math.min(H - r.height - 8, ly));
     li.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
     li.hidden = px < 0 || px > W || py < 0 || py > H;
@@ -59,28 +58,14 @@ const ICONS = {
   face: '<path d="M32 8c-11 0-18 9-18 21 0 14 8 27 18 27s18-13 18-27C50 17 43 8 32 8z"/><path d="M24 30h4M36 30h4M28 44c3 2 5 2 8 0"/>',
   nape: '<path d="M20 8c-6 10-6 24 0 32l4 16"/><path d="M44 8c6 10 6 24 0 32l-4 16"/><path d="M26 30c4 4 8 4 12 0" stroke-dasharray="2 4"/>'
 };
-const card = (s, big) => `
-  <article class="svc rv${big ? ' big' : ''}${s.id === 'micro' ? ' dark' : ''}" id="svc-${s.id}">
-    ${s.id === 'design' ? '<span class="tag">Especialidade</span>' : ''}
-    <svg class="svc-ic" viewBox="0 0 64 64" aria-hidden="true">${ICONS[s.icone] || ''}</svg>
-    <h3>${esc(s.nome)}</h3>
-    <p>${esc(s.desc)}</p>
-    <div class="svc-f">
-      <span class="price">${brl(s.preco)}</span>
-      <a class="svc-a" href="${wa(msgServ([s]))}" target="_blank" rel="noopener" aria-label="Agendar ${esc(s.nome)} pelo WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Agendar</a>
+$('#svcGrid').innerHTML = C.servicos.map((s, k) => `
+  <a class="svc rv${s.destaque ? ' feat' : ''}" style="transition-delay:${(k % 4) * 60}ms" id="svc-${s.id}" href="${wa(msgServ(s))}" target="_blank" rel="noopener" aria-label="${esc(s.nome)}, ${brl(s.preco)}. Agendar pelo WhatsApp">
+    <span class="svc-art"><span class="grp">${esc(s.grupo)}</span><svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[s.icone] || ''}</svg></span>
+    <div class="svc-b">
+      <div><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p><span class="price">${brl(s.preco)}</span></div>
+      <span class="go" aria-hidden="true"><svg><use href="#i-ar"/></svg></span>
     </div>
-  </article>`;
-const grupos = [...new Set(C.servicos.map(s => s.grupo))];
-$('#groups').innerHTML = grupos.map(g => {
-  const its = C.servicos.filter(s => s.grupo === g);
-  const big = its.filter(s => s.destaque), rest = its.filter(s => !s.destaque);
-  const cls = n => n % 4 === 0 ? 'grid4' : 'grid2';
-  return `<div class="grp">
-    <div class="grp-h"><h3>${esc(g)}</h3><span></span><small>${its.length} serviços</small></div>
-    ${big.length ? `<div class="grid2">${big.map(s => card(s, true)).join('')}</div>` : ''}
-    ${rest.length ? `<div class="${cls(rest.length)}"${big.length ? ' style="margin-top:20px"' : ''}>${rest.map(s => card(s, false)).join('')}</div>` : ''}
-  </div>`;
-}).join('');
+  </a>`).join('');
 
 /* ---------- galeria + lightbox ---------- */
 const G = C.galeria;
@@ -108,37 +93,24 @@ lb.addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.cha
 /* ---------- avaliações (reais, do Google) ---------- */
 const GG = C.google || {}, RV = (C.avaliacoes || []).filter(r => r && r.texto);
 const nota = (GG.nota || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-['gNota', 'gNota0'].forEach(id => { $('#' + id).textContent = nota; });
-['gTot', 'gTot0'].forEach(id => { $('#' + id).textContent = GG.total; });
+['gNota', 'sNota'].forEach(id => { $('#' + id).textContent = nota; });
+['gTot', 'sTot'].forEach(id => { $('#' + id).textContent = GG.total; });
 ['gScore', 'gVer'].forEach(id => { $('#' + id).href = GG.url; });
-if (!GG.nota) { $('.hero-rate').hidden = true; $('#gScore').hidden = true; }
 const ini = n => n.trim().split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-$('#revs').innerHTML = RV.map((r, k) => `
-  <figure class="rev${k === 0 ? ' first' : ''}">
-    <p class="stars" aria-label="${r.estrelas} de 5 estrelas">${'★'.repeat(r.estrelas)}${'☆'.repeat(5 - r.estrelas)}</p>
-    <blockquote>${esc(r.texto).replace(/\n/g, '<br>')}</blockquote>
-    <figcaption><span class="av" aria-hidden="true">${esc(ini(r.nome))}</span><span><b>${esc(r.nome)}</b><small>${esc(r.quando)} · Google</small></span></figcaption>
+/* a primeira frase de cada comentário fica em negrito, como no modelo */
+const lead = t => { const s = esc(t).replace(/\n/g, '<br>'); const m = s.match(/^(.+?[!.?])(\s|<br>)([\s\S]*)$/); return m ? `<b>${m[1]}</b>${m[2]}${m[3]}` : s; };
+$('#revs').innerHTML = RV.map(r => `
+  <figure class="rev">
+    <blockquote>${lead(r.texto)}</blockquote>
+    <figcaption><span class="av" aria-hidden="true">${esc(ini(r.nome))}</span><span><b>${esc(r.nome)}</b><span class="stars" aria-label="${r.estrelas} de 5 estrelas">${'★'.repeat(r.estrelas)}</span><small>${esc(r.quando)} · Google</small></span></figcaption>
   </figure>`).join('');
-$('#avaliacoes').hidden = !RV.length && !GG.nota;
 const revs = $('#revs');
-const revStep = dir => { const c = $('.rev', revs); revs.scrollBy({ left: dir * ((c?.offsetWidth || 320) + 20), behavior: RM ? 'auto' : 'smooth' }); };
+const revStep = dir => { const c = $('.rev', revs); revs.scrollBy({ left: dir * (c?.offsetWidth || 320), behavior: RM ? 'auto' : 'smooth' }); };
 $('#rvPrev').onclick = () => revStep(-1); $('#rvNext').onclick = () => revStep(1);
 revs.tabIndex = 0; revs.setAttribute('aria-label', 'Avaliações de clientes');
 revs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); revStep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); revStep(-1); } });
 const syncRevNav = () => { $('#rvPrev').disabled = revs.scrollLeft < 8; $('#rvNext').disabled = revs.scrollLeft + revs.clientWidth > revs.scrollWidth - 8; };
 revs.addEventListener('scroll', syncRevNav, { passive: true }); new ResizeObserver(syncRevNav).observe(revs);
-
-/* ---------- agendamento ---------- */
-$('#pick').innerHTML = C.servicos.map(s => `<label><input type="checkbox" value="${s.id}" id="pk-${s.id}"><span>${esc(s.nome)}</span></label>`).join('');
-const syncAg = () => {
-  const sel = $$('#pick input:checked').map(i => C.servicos.find(s => s.id === i.value));
-  $('#agBtn').href = wa(msgServ(sel));
-  const sum = $('#agSum');
-  sum.hidden = !sel.length;
-  if (sel.length) sum.innerHTML = `<span>${sel.length} ${sel.length > 1 ? 'serviços escolhidos' : 'serviço escolhido'} · valores da tabela</span><b>${brl(sel.reduce((t, s) => t + s.preco, 0))}</b>`;
-};
-$('#pick').addEventListener('change', syncAg); syncAg();
-$('#agForm').addEventListener('submit', e => e.preventDefault());
 
 /* ---------- horários ---------- */
 const DIAS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -172,26 +144,51 @@ const renderHours = () => {
   }).join('') + '</tbody>';
   $('#now').innerHTML = `<span class="dot${st.open ? ' open' : ''}"></span><span></span>`;
   $('#now span:last-child').textContent = st.txt;
-  $('#stDot').className = 'dot' + (st.open ? ' open' : '');
-  $('#stTxt').textContent = st.txt || 'Atendimento com hora marcada';
 };
 renderHours(); setInterval(renderHours, 60000);
 $('#footHours').innerHTML = [
-  ['Seg', H[1] === 'nao-informado' ? 'não informado' : ''],
-  ['Ter a Sex', Array.isArray(H[2]) ? `${fmtH(H[2][0])} às ${fmtH(H[2][1])}` : ''],
+  ['Seg', H[1] === 'nao-informado' ? 'não informado' : Array.isArray(H[1]) ? `${fmtH(H[1][0])} às ${fmtH(H[1][1])}` : 'fechado'],
+  ['Ter a Sex', Array.isArray(H[2]) ? `${fmtH(H[2][0])} às ${fmtH(H[2][1])}` : 'fechado'],
   ['Sáb', Array.isArray(H[6]) ? `${fmtH(H[6][0])} às ${fmtH(H[6][1])}` : 'fechado'],
-  ['Dom', H[0] ? '' : 'fechado']
-].filter(([, v]) => v).map(([d, v]) => `<li><span class="d">${d}</span>${v}</li>`).join('');
+  ['Dom', Array.isArray(H[0]) ? `${fmtH(H[0][0])} às ${fmtH(H[0][1])}` : 'fechado']
+].map(([d, v]) => `<li><span class="d">${d}</span>${v}</li>`).join('');
+
+/* ---------- agendamento: monta a mensagem do WhatsApp ---------- */
+const bServ = $('#bServ'), bData = $('#bData'), bNome = $('#bNome'), bPer = $('#bPer'), bHint = $('#bHint'), bBtn = $('#bBtn');
+bServ.insertAdjacentHTML('beforeend', C.servicos.map(s => `<option value="${s.id}">${esc(s.nome)} · ${brl(s.preco)}</option>`).join(''));
+const today = new Date(); const pad = n => String(n).padStart(2, '0');
+bData.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+const parseDate = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+const syncBook = () => {
+  const s = C.servicos.find(x => x.id === bServ.value);
+  const L = [C.mensagemPadrao, ''];
+  if (bNome.value.trim()) L.push(`Nome: ${bNome.value.trim()}`);
+  if (s) L.push(`Serviço: ${s.nome} (${brl(s.preco)})`);
+  let hint = '';
+  if (bData.value) {
+    const dt = parseDate(bData.value), wd = dt.getDay(), h = H[wd];
+    L.push(`Data de preferência: ${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}/${dt.getFullYear()} (${DIAS[wd].toLowerCase()})`);
+    if (h === null) hint = 'Aos domingos não há atendimento. Escolha outro dia ou envie assim mesmo para combinar.';
+    else if (h === 'nao-informado') hint = `O horário de ${DIAS[wd].toLowerCase()} não foi informado. A Alessandra confirma pelo WhatsApp.`;
+    else if (Array.isArray(h)) hint = `${DIAS[wd]}: atendimento das ${fmtH(h[0])} às ${fmtH(h[1])}.`;
+  }
+  if (bPer.value) L.push(`Período: ${bPer.value.toLowerCase()}`);
+  bHint.textContent = hint; bHint.hidden = !hint;
+  bBtn.href = wa(L.length > 2 ? L.join('\n') : C.mensagemPadrao);
+};
+$('#book').addEventListener('input', syncBook); $('#book').addEventListener('change', syncBook);
+$('#book').addEventListener('submit', e => e.preventDefault());
+syncBook();
 
 /* ---------- textos ---------- */
-['igPosts', 'igPosts1'].forEach(id => { $('#' + id).textContent = C.instagramNumeros.posts; });
-['igFol', 'igFol1'].forEach(id => { $('#' + id).textContent = C.instagramNumeros.seguidores; });
+$('#igPosts').textContent = C.instagramNumeros.posts;
+$('#igFol').textContent = C.instagramNumeros.seguidores; $('#sFol').textContent = C.instagramNumeros.seguidores;
 if (C.facebookUrl) $('#fbItem').innerHTML = `<a href="${esc(C.facebookUrl)}" target="_blank" rel="noopener">Facebook · ${esc(C.facebookNome)}</a>`;
 $('#ano').textContent = new Date().getFullYear();
 
-/* ---------- botão flutuante some na seção de agendamento ---------- */
+/* ---------- botão flutuante some sobre o formulário ---------- */
 const fab = $('#fab');
-const fabIO = new IntersectionObserver(es => es.forEach(e => fab.classList.toggle('hide', e.isIntersecting)), { threshold: .25 });
+const fabIO = new IntersectionObserver(es => es.forEach(e => fab.classList.toggle('hide', e.isIntersecting)), { threshold: .3 });
 fabIO.observe($('#agendar'));
 
 /* ---------- entrada suave ---------- */
