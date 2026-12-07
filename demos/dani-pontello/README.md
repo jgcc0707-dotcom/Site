@@ -47,3 +47,11 @@ Para editar dados, use `config.js`: telefones, números, procedimentos (com foto
 ## Créditos técnicos
 - GSAP 3.12.5 e ScrollTrigger (licença padrão gratuita da GreenSock) e Lenis 1.1.13 (MIT), em `vendor/`.
 - Fontes Cormorant Garamond e Manrope (Google Fonts, OFL).
+
+
+## Abertura com drone (v3.1)
+
+- A abertura simula um drone filmando: a câmera desce pela fachada real, a porta de vidro abre para dentro e a câmera entra na sala (`#cam`, `#scene`, `.leaf-l/.leaf-r` em app.js/styles.css). Tem HUD com REC e timecode.
+- Os títulos agora usam Playfair Display 500, e os textos ficaram mais claros e mais grossos para ganhar legibilidade.
+- `img/e-fachada-rua-2k.webp` é a versão de 2400px da fachada, usada no zoom do desktop.
+- Com `prefers-reduced-motion`, a cena fica parada e mostra o conteúdo direto.

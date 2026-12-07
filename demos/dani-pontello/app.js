@@ -27,7 +27,7 @@ const ready = () => {
 (() => {
   const pct = $('#ldPct'), bar = $('#ldBar');
   if (!pct || RM) return;
-  const imgs = $$('.intro img'), total = imgs.length + 1; let done = 0, shown = 0;
+  const imgs = $$('.intro img[src]'), total = imgs.length + 1; let done = 0, shown = 0;
   const bump = () => { done++; };
   imgs.forEach(i => { if (i.complete) bump(); else { i.addEventListener('load', bump, { once: true }); i.addEventListener('error', bump, { once: true }); } });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(bump);
@@ -106,19 +106,79 @@ const navIO = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
 
-/* ---------- entrada: da fachada para dentro do estúdio ---------- */
+/* ---------- entrada: drone desce pela fachada, a porta abre e ele entra ---------- */
+const IW = 1464, IH = 2048;                      /* tamanho da cena = foto da fachada */
+const cam = $('#cam'), scene = $('#scene'), fac = $('#scFac'), intImg = $('#scInt');
+const leafL = $('#leafL'), leafR = $('#leafR'), glow = $('#scGlow'), lIn = $('#lIn');
+const txA = $('.tx-a'), txB = $('.tx-b'), hud = $('#hud'), hudTc = $('#hudTc'), shade = $('.shade');
+const fades = $$('.cue, .intro-addr, .intro-cred');
+const syncLeaves = () => { const src = fac.currentSrc || fac.src; $$('.leaf img').forEach(i => { if (i.src !== src) i.src = src; }); };
+if (fac.complete) syncLeaves(); fac.addEventListener('load', syncLeaves);
+const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const seg = (p, a, b) => c01((p - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eIn = t => t * t * t;
+const eS = t => -(Math.cos(Math.PI * t) - 1) / 2;
+let KF = null;
+const keyframes = () => {
+  const vw = intro.clientWidth, vh = intro.clientHeight, s0 = Math.max(vw / IW, vh / IH), mob = vw < 761;
+  const door = Math.max(1.06, (.8 * vh / (.415 * IH)) / s0);
+  const through = 1.14 * Math.max(vw / (.416 * IW), vh / (.435 * IH)) / s0;
+  return { vw, vh, s0,
+    A: { cx: mob ? .47 : .5, cy: mob ? .5 : .3, k: 1, r: -2.4 },
+    B: { cx: .462, cy: .715, k: door, r: 0 },
+    C: { cx: .462, cy: .735, k: through, r: 0 } };
+};
+let pT = 0, pC = 0, camRaf = 0;
+const render = p => {
+  if (!KF) KF = keyframes();
+  const { vw, vh, s0, A, B, C } = KF;
+  const a = eS(seg(p, 0, .42)), c = eIn(seg(p, .55, .86)), d = eIO(seg(p, .34, .62));
+  let cx = lerp(A.cx, B.cx, a), cy = lerp(A.cy, B.cy, a), k = lerp(A.k, B.k, a);
+  cx = lerp(cx, C.cx, c); cy = lerp(cy, C.cy, c); k = lerp(k, C.k, c);
+  const sc = s0 * k, hx = vw / (2 * IW * sc), hy = vh / (2 * IH * sc);
+  cx = Math.min(Math.max(cx, hx), 1 - hx); cy = Math.min(Math.max(cy, hy), 1 - hy);
+  /* balanço leve de drone, que some quando ele estabiliza na porta */
+  const w = (1 - a * .7) * (1 - c);
+  const dx = Math.sin(p * 21 + 1) * 5 * w, dy = Math.cos(p * 16) * 4 * w;
+  const roll = lerp(A.r, 0, a) * (1 - c) + Math.sin(p * 12) * .4 * w;
+  scene.style.transform = `translate3d(${(vw / 2 - cx * IW * sc + dx).toFixed(2)}px,${(vh / 2 - cy * IH * sc + dy).toFixed(2)}px,0) scale(${sc.toFixed(5)})`;
+  cam.style.rotate = `${roll.toFixed(3)}deg`; cam.style.scale = (1 + Math.abs(roll) * .036).toFixed(4);
+  /* porta de vidro abrindo para dentro */
+  leafL.style.transform = `rotateY(${(-d * 80).toFixed(2)}deg)`;
+  leafR.style.transform = `rotateY(${(d * 80).toFixed(2)}deg)`;
+  const lb = `brightness(${(.82 - d * .32).toFixed(3)}) contrast(1.06) saturate(.86)`;
+  leafL.firstElementChild.style.filter = lb; leafR.firstElementChild.style.filter = lb;
+  glow.style.opacity = (d * (1 - c) * .85).toFixed(3);
+  intImg.style.transform = `scale(${(1.4 - .4 * c).toFixed(4)})`;
+  /* dentro do estúdio */
+  const inO = seg(p, .8, .9);
+  lIn.style.opacity = inO; lIn.style.visibility = inO > 0 ? 'visible' : 'hidden';
+  const ta = seg(p, .03, .17);
+  txA.style.opacity = 1 - ta; txA.style.transform = `translateY(${(-60 * ta).toFixed(1)}px)`; txA.style.visibility = ta >= 1 ? 'hidden' : '';
+  const tb = seg(p, .86, .95);
+  txB.style.opacity = tb; txB.style.transform = `translateY(${(40 * (1 - tb)).toFixed(1)}px)`; txB.style.visibility = tb > 0 ? 'visible' : 'hidden';
+  shade.style.opacity = Math.max(1 - a * .55, tb).toFixed(3);
+  const fo = 1 - seg(p, 0, .07); fades.forEach(f => { f.style.opacity = fo; });
+  hud.style.opacity = (1 - seg(p, .74, .84)).toFixed(3);
+  const fr = Math.round(p * 14 * 24), ss = Math.floor(fr / 24);
+  hudTc.textContent = `00:00:${pad(ss)}:${pad(fr % 24)}`;
+};
+const camLoop = () => {
+  pC += (pT - pC) * (FINE ? .2 : .14);
+  if (Math.abs(pT - pC) < .0004) pC = pT;
+  render(pC);
+  camRaf = pC !== pT ? requestAnimationFrame(camLoop) : 0;
+};
+addEventListener('resize', () => { KF = null; render(pC); });
+render(0);
 if (MOTION) {
-  const tl = G.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: intro, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
+  ST.create({
+    trigger: intro, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.8), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+    onUpdate: s => { pT = s.progress; if (!camRaf) camRaf = requestAnimationFrame(camLoop); },
+    onRefresh: () => { KF = null; render(pC); }
   });
-  tl.to('.l-out img', { scale: 1.6, duration: 1 }, 0)
-    .to('.tx-a', { autoAlpha: 0, y: -70, duration: .3, ease: 'power1.in' }, .04)
-    .fromTo('.cue, .intro-addr, .intro-cred', { autoAlpha: 1 }, { autoAlpha: 0, duration: .15, immediateRender: false }, 0)
-    .fromTo('.l-in', { autoAlpha: 0, scale: 1.22 }, { autoAlpha: 1, scale: 1, duration: .62 }, .46)
-    .to('.l-out', { autoAlpha: 0, duration: .3 }, .6)
-    .fromTo('.tx-b', { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: .26, ease: 'power2.out' }, .8)
-    .to({}, { duration: .22 });
 }
 
 /* ---------- 01 · luz que acende sobre a Dani ---------- */

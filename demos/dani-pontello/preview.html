@@ -13,9 +13,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0908'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23c9a96e' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/e-fachada.webp" media="(min-width: 761px)">
-<link rel="preload" as="image" href="img/e-fachada-rua-720.webp" media="(max-width: 760px)">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/e-fachada-rua-2k.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="img/e-fachada-rua.webp" media="(max-width: 760px)">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"Dani Pontello Micropigmentação","description":"Micropigmentação de sobrancelhas, olhos e lábios, micro capilar, reconstrução de aréolas e remoção a laser.","telephone":"+55 14 99800-8020","image":"img/e-fachada.webp",
@@ -67,14 +67,19 @@
 <!-- ============ ENTRADA: de fora para dentro ============ -->
 <section class="intro" id="inicio" aria-label="Início">
   <div class="stage">
-    <div class="layer l-out" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 760px)" srcset="img/e-fachada-rua-720.webp 720w, img/e-fachada-rua.webp 1464w" sizes="100vw">
-        <img src="img/e-fachada.webp" srcset="img/e-fachada-720.webp 720w, img/e-fachada.webp 1600w" sizes="100vw" width="1600" height="1066" alt="" fetchpriority="high">
-      </picture>
+    <div class="cam" id="cam" aria-hidden="true">
+      <div class="scene" id="scene">
+        <img class="sc-fac" id="scFac" src="img/e-fachada-rua.webp" srcset="img/e-fachada-rua-720.webp 720w, img/e-fachada-rua.webp 1464w, img/e-fachada-rua-2k.webp 2400w" sizes="(max-width: 760px) 110vw, 170vw" width="1464" height="2048" alt="" fetchpriority="high">
+        <div class="sc-door">
+          <div class="sc-int"><img id="scInt" src="img/i-sala.webp" srcset="img/i-sala-720.webp 720w, img/i-sala.webp 2048w" sizes="100vw" width="2048" height="1536" alt=""></div>
+          <div class="sc-glow" id="scGlow"></div>
+        </div>
+        <div class="leaf leaf-l" id="leafL"><img alt=""></div>
+        <div class="leaf leaf-r" id="leafR"><img alt=""></div>
+      </div>
     </div>
-    <div class="layer l-in" aria-hidden="true">
-      <img src="img/i-sala.webp" srcset="img/i-sala-720.webp 720w, img/i-sala.webp 2048w" sizes="100vw" width="2048" height="1536" alt="" loading="eager">
+    <div class="layer l-in" id="lIn" aria-hidden="true">
+      <img src="img/i-sala.webp" srcset="img/i-sala-720.webp 720w, img/i-sala.webp 2048w" sizes="100vw" width="2048" height="1536" alt="">
     </div>
     <div class="shade" aria-hidden="true"></div>
 
@@ -92,8 +97,14 @@
       <p class="sub">Conforto, acolhimento e segurança em cada atendimento.</p>
     </div>
 
+    <div class="hud" aria-hidden="true"><div class="hud-in" id="hud">
+      <span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span>
+      <p class="hud-rec"><i></i>REC</p>
+      <p class="hud-tc" id="hudTc">00:00:00:00</p>
+      <span class="hud-x"></span>
+    </div></div>
     <p class="intro-addr"><svg aria-hidden="true"><use href="#i-pin"/></svg>Av. Pedro de Toledo, 358</p>
-    <p class="cue" aria-hidden="true"><span></span>Role para entrar</p>
+    <p class="cue" aria-hidden="true"><span></span>Role para o drone entrar</p>
     <p class="cred intro-cred">Fotos reais do espaço</p>
   </div>
 </section>
