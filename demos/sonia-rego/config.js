@@ -29,6 +29,16 @@ window.SITE = {
   mensagemPadrao: 'Olá, Dra. Sonia! Vim pelo site e gostaria de agendar uma avaliação.',
   /* 0 = domingo … 6 = sábado; [abre, fecha] em horas */
   horarios: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [9, 14]],
+  /* Aparece embaixo do preço, quando houver preço preenchido. */
+  precoNota: 'Valor de referência. O plano e o valor final são definidos na avaliação.',
+  /* TRATAMENTOS — aguardando confirmação da clínica.
+     Campos opcionais (só aparecem no site se forem preenchidos):
+       preco:   'R$ 000'          (aparece como "A partir de R$ 000")
+       duracao: '60 min'
+       sessoes: '4 a 6, com intervalo de 15 dias'
+     ativo: false  → o tratamento fica guardado aqui, mas não aparece no site.
+     Os itens com ativo:false vieram do perfil da Dra. no site do SPA Renata França;
+     é só confirmar com ela e trocar para ativo: true. */
   tratamentos: [
     { id: 'lifting', nome: 'Lifting facial sem cirurgia', tag: 'Protocolo exclusivo',
       desc: 'O protocolo exclusivo da Dra. Sonia Rego para rejuvenescer o rosto sem cirurgia e com naturalidade.' },
@@ -41,6 +51,16 @@ window.SITE = {
     { id: 'modeladora', nome: 'Modeladora · Método Renata França', tag: 'Corpo',
       desc: 'Técnica modeladora do Método Renata França, aplicada por terapeuta habilitada.' },
     { id: 'avancada', nome: 'Estética avançada', tag: 'Rosto e corpo',
-      desc: 'Biomedicina estética para rosto e corpo. Na avaliação, a Dra. indica o melhor caminho para você.' }
+      desc: 'Biomedicina estética para rosto e corpo. Na avaliação, a Dra. indica o melhor caminho para você.' },
+
+    /* — a confirmar (não aparecem no site enquanto ativo: false) — */
+    { id: 'microagulhamento', ativo: false, nome: 'Microagulhamento elétrico', tag: 'Rosto',
+      desc: 'Texto a confirmar com a Dra.' },
+    { id: 'intradermo', ativo: false, nome: 'Intradermoterapia pressurizada', tag: 'Rosto e corpo',
+      desc: 'Texto a confirmar com a Dra.' },
+    { id: 'tecar', ativo: false, nome: 'Tecarterapia · radiofrequência', tag: 'Rosto e corpo',
+      desc: 'Texto a confirmar com a Dra.' },
+    { id: 'fotobio', ativo: false, nome: 'Fotobiomodulação', tag: 'Rosto e corpo',
+      desc: 'Texto a confirmar com a Dra.' }
   ]
 };

@@ -214,7 +214,7 @@ $('#revLink').href = C.google;
 })();
 
 /* ---------- tratamentos ---------- */
-const TR = C.tratamentos;
+const TR = C.tratamentos.filter(t => t.ativo !== false);
 const list = $('#tratList'), card = $('#tratCard');
 list.innerHTML = TR.map((t, i) => `<li><button type="button" data-i="${i}" aria-pressed="false" aria-controls="tratCard"><small>${pad(i + 1)}</small><span class="tn">${esc(t.nome)}</span><span class="tt">${esc(t.tag)}</span></button></li>`).join('');
 let cur = -1;
@@ -224,6 +224,9 @@ const setTrat = i => {
   $$('button', list).forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
   $('#tcNum').textContent = pad(i + 1);
   $('#tcFig use').setAttribute('href', /corpo/i.test(t.tag) && !/rosto/i.test(t.tag) ? '#art-corpo' : '#art-rosto'); $('#tcTag').textContent = t.tag; $('#tcName').textContent = t.nome; $('#tcDesc').textContent = t.desc;
+  const meta = [['A partir de', t.preco], ['Duração', t.duracao], ['Sessões', t.sessoes]].filter(m => m[1]);
+  const mb = $('#tcMeta'); mb.hidden = !meta.length;
+  mb.innerHTML = meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + (t.preco && C.precoNota ? `<small style="flex-basis:100%">${esc(C.precoNota)}</small>` : '');
   $('#tcWa').href = wa(msgTrat(t));
   card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
 };

@@ -307,6 +307,11 @@ html:not(.js) .loader{display:none}
 .tc-tag{margin:0;font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rose-l)}
 .tc-name{margin:16px 0 0;font:600 clamp(28px,2.6vw,38px)/1.1 var(--serif)}
 .tc-desc{margin:16px 0 30px;color:rgba(246,239,233,.86);font-size:17px}
+.tc-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:-12px 0 30px;padding:18px 0 0;border-top:1px solid rgba(246,239,233,.16)}
+.tc-meta[hidden]{display:none}
+.tc-meta dt{font:800 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rose-l)}
+.tc-meta dd{margin:6px 0 0;font:600 20px/1.2 var(--serif);color:var(--bg)}
+.tc-meta small{display:block;margin-top:4px;font:500 12.5px/1.4 var(--sans);color:rgba(246,239,233,.7)}
 .trat-card .btn{background:var(--bg);color:var(--wine)}
 .trat-card .btn::before{background:var(--rose-l)}
 .trat-card.swap .tc-name,.trat-card.swap .tc-desc,.trat-card.swap .tc-tag{animation:swapIn .7s var(--ease)}
