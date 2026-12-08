@@ -1,0 +1,38 @@
+/* Dados da clínica — conferidos em:
+   · Instagram @dra.soniarego (bio, contadores e destaques, captura de tela enviada pelo cliente)
+   · linktr.ee/drasoniarego (WhatsApp, Clube VIP, link do endereço no Google Maps)
+   · Perfil da empresa no Google (horários, Pix, estacionamento — captura de tela)
+   · Facebook "Estética Sonia Rego" (endereço com sala, formação no IBMR – Barra da Tijuca)
+   · sparenatafranca.com · Encontre sua terapeuta (técnicas: drenagem e modeladora; e-mail)
+   Nada aqui foi inventado: o que não foi confirmado ficou de fora. */
+window.SITE = {
+  nome: 'Dra. Sonia Rego',
+  clinica: 'Estética Sonia Rego',
+  whatsapp: '5521972051575',
+  whatsappFmt: '(21) 97205-1575',
+  agendaLink: 'https://wa.me/message/CRMPV53SZ2EWH1',
+  clubeVip: 'https://chat.whatsapp.com/CvczLDHk1Q34rpN7zXfHZV',
+  instagram: 'https://www.instagram.com/dra.soniarego/',
+  email: 'rego.sonia@hotmail.com',
+  endereco: 'Rua Victor Civita, 66 · Ed. 4, sala 320',
+  bairro: 'Barra Olímpica · Barra da Tijuca, Rio de Janeiro – RJ',
+  rota: 'https://www.google.com/maps/dir/?api=1&destination=-22.9745524,-43.3675388',
+  mapa: 'https://www.google.com/maps?q=-22.9745524,-43.3675388&z=18&t=k&output=embed',
+  mensagemPadrao: 'Olá, Dra. Sonia! Vim pelo site e gostaria de agendar uma avaliação.',
+  /* 0 = domingo … 6 = sábado; [abre, fecha] em horas */
+  horarios: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [9, 14]],
+  tratamentos: [
+    { id: 'lifting', nome: 'Lifting facial sem cirurgia', tag: 'Protocolo exclusivo',
+      desc: 'O protocolo exclusivo da Dra. Sonia Rego para rejuvenescer o rosto sem cirurgia e com naturalidade.' },
+    { id: 'harmonizacao', nome: 'Harmonização facial', tag: 'Rosto',
+      desc: 'Planejamento individual para valorizar os traços, com resultado natural e sem exageros.' },
+    { id: 'bioestimulador', nome: 'Bioestimulador de colágeno', tag: 'Rosto',
+      desc: 'Estimula a produção natural de colágeno, com melhora gradual da firmeza e da qualidade da pele.' },
+    { id: 'drenagem', nome: 'Drenagem linfática · Método Renata França', tag: 'Corpo',
+      desc: 'A Dra. Sonia é terapeuta habilitada pelo Método Renata França.' },
+    { id: 'modeladora', nome: 'Modeladora · Método Renata França', tag: 'Corpo',
+      desc: 'Técnica modeladora do Método Renata França, aplicada por terapeuta habilitada.' },
+    { id: 'avancada', nome: 'Estética avançada', tag: 'Rosto e corpo',
+      desc: 'Biomedicina estética para rosto e corpo. Na avaliação, a Dra. indica o melhor caminho para você.' }
+  ]
+};
