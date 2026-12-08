@@ -56,3 +56,11 @@ Todas reais, mas **em baixa resolução**: recortadas da captura do Instagram (r
 ### Confirmar com a cliente
 - Em qual bloco/edifício do Rio Office Park fica a sala 320 (o Facebook diz "Ed. 4"; a foto do anúncio é do Bloco 5)
 - Fotos originais da fachada, da recepção e das salas de procedimento: com elas o tour pode ganhar mais ambientes, como o da Dani
+
+## Versão 4 · Mais fotos reais
+- Nova cena no tour: **Sala de procedimentos** (maca, mesa, bancada com pia, equipamentos). Foto publicada pela própria Dra. ("Sonia Rego Vasconcellos") na ficha do Google Maps, dez/2020, 1125×468, ampliada com Real-ESRGAN
+- Ficha do Google Maps: "Biomedicina Estética Dra. Sonia Rego", nota 5,0, Ed 4 · Rua Victor Civita, 66 · Sala 320 · CEP 22775-044 (confirma o Ed. 4 e o CEP do Google)
+- CRBM 60985: aparece na bio do Instagram (via resultado de busca). Confirmar com a cliente
+- O cadastro do SPA Renata França também lista: estética facial e corporal, microagulhamento elétrico, intradermoterapia pressurizada, tecarterapia/radiofrequência e fotobiomodulação (não incluídos nos tratamentos até a cliente confirmar)
+- Não foi possível baixar fotos do Instagram (bloqueado pelo controle de segurança deste ambiente) nem do Facebook (pede login). Não há reportagens sobre a clínica nos resultados de busca
+- A foto da sala é de 2020: confirmar se o ambiente continua igual

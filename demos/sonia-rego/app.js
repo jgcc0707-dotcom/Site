@@ -125,7 +125,7 @@ caps.forEach(c => { c.style.opacity = 0; show(c, false); });
 const FAC_ON = 'brightness(.86) contrast(1.05) saturate(.92)', FAC_OFF = 'brightness(.3) contrast(1.05) saturate(.86)';
 const settle = to => rooms.forEach((r, k) => { if (k !== to) { if (G) G.killTweensOf(r); r.style.opacity = 0; show(r, false); } });
 const cut = (from, to, instant) => {
-  cred.textContent = to < 0 ? 'Foto do prédio: Cushman & Wakefield' : 'Fotos: Instagram @dra.soniarego';
+  cred.textContent = to < 0 ? 'Foto do prédio: Cushman & Wakefield' : rooms[to].dataset.cred;
   mapLi.forEach((li, k) => { li.classList.toggle('on', k === to); li.classList.toggle('done', k < to); });
   if (!G) {   /* sem GSAP: troca direta */
     rooms.forEach((r, k) => { r.style.opacity = k === to ? 1 : 0; show(r, k === to); });
