@@ -106,20 +106,16 @@ const navIO = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
 
-/* ---------- entrada: fachada → porta → salas, com cortes de vídeo ----------
-   A rolagem escolhe a cena e move a câmera devagar dentro dela (gimbal).
-   A troca entre cenas é cronometrada (~1 s), como um corte de edição: nunca
-   fica uma foto “fantasma” sobre a outra quando a rolagem para no meio. */
+/* ---------- entrada: fachada → salas, fotos estáticas ----------
+   A rolagem escolhe a cena; a troca é cronometrada (~1 s), como um corte de
+   edição, e nunca fica uma foto sobre a outra se a rolagem parar no meio. */
 const facImg = $('#lFac img'), rooms = $$('.room'), roomImg = rooms.map(r => r.firstElementChild);
 const caps = $$('#tourCaps .cap'), mapLi = $$('#tourMap li'), tourMap = $('#tourMap');
 const txA = $('.tx-a'), fades = $$('.cue, .intro-addr, .intro-cred');
 const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const seg = (p, a, b) => c01((p - a) / (b - a));
-const eS = t => -(Math.cos(Math.PI * t) - 1) / 2;
 const NR = rooms.length, LF = 1.1, LR = 1, LEND = .5;        /* alturas de rolagem (em vh) */
 const LT = LF + NR * LR + LEND - LR;
-/* pan de cada sala: de onde a câmera parte e para onde vai (em % da largura/altura) */
-const PAN = rooms.map(r => (r.dataset.pan || '2 0 -2 0').split(' ').map(Number));
 const placeRooms = () => { const mob = innerWidth < 761; rooms.forEach((r, i) => { roomImg[i].style.objectPosition = mob ? r.dataset.m : '50% 50%'; }); };
 placeRooms(); addEventListener('resize', placeRooms);
 
@@ -129,30 +125,26 @@ const capOf = i => i < 0 ? txA : caps[i];
 const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
 rooms.forEach(r => { r.style.opacity = 0; show(r, false); });
 caps.forEach(c => { c.style.opacity = 0; show(c, false); });
-if (MOTION) G.set(facImg, { filter: 'brightness(.86) contrast(1.06) saturate(.9) blur(0px)' });
+if (MOTION) G.set(facImg, { filter: 'brightness(.86) contrast(1.06) saturate(.9)' });
 /* depois do corte, só a cena atual fica visível (vale também para rolagens rápidas) */
 const settle = to => rooms.forEach((r, k) => { if (k !== to) { G.killTweensOf(r); G.set(r, { opacity: 0 }); show(r, false); } });
 
 const cut = (from, to, instant) => {
-  const fwd = to > from, d = instant ? 0 : 1;
-  const out = layerOf(from), inn = layerOf(to), outImg = from < 0 ? facImg : roomImg[from], inImg = to < 0 ? facImg : roomImg[to];
-  G.killTweensOf([out, inn, outImg, inImg, capOf(from), capOf(to)]);
-  /* cena que sai: a câmera continua andando para frente e a imagem se apaga */
+  const d = instant ? 0 : 1, out = layerOf(from), inn = layerOf(to);
+  G.killTweensOf([out, inn, capOf(from), capOf(to)]);
+  /* troca simples: a cena nova aparece por cima, sem movimento na foto */
   if (from >= 0 || to >= 0) {
     show(inn, true);
     G.set(inn, { zIndex: 2 }); G.set(out, { zIndex: 1 });
     if (from < 0) {
-      /* atravessando a porta de vidro: avança na porta e escurece */
-      G.to(facImg, { scale: 1.55, filter: 'brightness(.25) contrast(1.06) saturate(.86) blur(3px)', duration: 1.1 * d, ease: 'power2.in' });
+      /* da fachada para dentro: a rua escurece e a recepção aparece */
+      G.to(facImg, { filter: 'brightness(.3) contrast(1.06) saturate(.86)', duration: 1 * d, ease: 'power1.inOut' });
     } else if (to < 0) {
-      G.fromTo(facImg, { scale: 1.4, filter: 'brightness(.3) contrast(1.06) saturate(.86) blur(2px)' }, { scale: 1, filter: 'brightness(.86) contrast(1.06) saturate(.9) blur(0px)', duration: 1.1 * d, ease: 'power3.out' });
-    } else {
-      G.to(outImg, { scale: fwd ? 1.09 : .97, xPercent: fwd ? -2.5 : 2.5, duration: .9 * d, ease: 'power2.in' });
+      G.fromTo(facImg, { filter: 'brightness(.3) contrast(1.06) saturate(.86)' }, { filter: 'brightness(.86) contrast(1.06) saturate(.9)', duration: 1 * d, ease: 'power1.inOut' });
     }
     if (to >= 0) {
       G.fromTo(inn, { opacity: 0 }, { opacity: 1, duration: (from < 0 ? .8 : .55) * d, delay: (from < 0 ? .45 : .12) * d, ease: 'power1.inOut',
         onComplete: () => settle(to) });
-      G.fromTo(inImg, { scale: fwd ? 1.07 : .96, xPercent: fwd ? 2.5 : -2.5 }, { scale: 1, xPercent: 0, duration: 1.3 * d, delay: (from < 0 ? .4 : .1) * d, ease: 'power3.out' });
     } else {
       G.to(out, { opacity: 0, duration: .7 * d, ease: 'power1.inOut', onComplete: () => settle(-1) });
     }
@@ -173,16 +165,7 @@ const render = P => {
   const x = P * LT;
   const want = x < LF * .8 ? -1 : Math.min(NR - 1, Math.floor((x - LF * .8) / LR));
   if (want !== scene) { const f = scene; scene = want; cut(f, want, !MOTION); }
-  /* gimbal: a câmera desliza devagar dentro da cena atual (propriedades independentes de transform) */
-  const pf = seg(x, 0, LF * .8);
-  facImg.style.translate = `0 ${(-2.5 * eS(pf)).toFixed(3)}%`;
-  facImg.style.scale = (1 + .2 * eS(pf)).toFixed(4);
   fades.forEach(f => { f.style.opacity = 1 - seg(x, 0, .12); });
-  for (let i = 0; i < NR; i++) {
-    const u = c01((x - LF * .8 - i * LR) / LR), [x0, y0, x1, y1] = PAN[i];
-    roomImg[i].style.translate = `${(x0 + (x1 - x0) * u).toFixed(3)}% ${(y0 + (y1 - y0) * u).toFixed(3)}%`;
-    roomImg[i].style.scale = (1.07 + .04 * u).toFixed(4);
-  }
 };
 let pT = 0, pC = 0, camRaf = 0;
 const camLoop = () => {

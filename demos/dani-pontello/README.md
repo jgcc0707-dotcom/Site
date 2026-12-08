@@ -52,7 +52,7 @@ Para editar dados, use `config.js`: telefones, números, procedimentos (com foto
 ## Abertura (v3.3)
 
 - A pedido da cliente, a animação do drone com a porta abrindo foi retirada.
-- Versão “mais realista”: a rolagem escolhe a cena e move a câmera devagar dentro dela, como um gimbal (`translate`/`scale` independentes). A troca entre cenas é um corte cronometrado de cerca de 1 s (GSAP), então nunca fica uma foto sobreposta à outra quando a rolagem para no meio. A fachada aproxima da porta de vidro, escurece e “atravessa” para a recepção. As fotos estão em cores naturais, com uma vinheta leve de lente.
+- Fotos estáticas, a pedido da cliente: nenhuma foto se mexe (sem zoom e sem pan). A rolagem só escolhe a cena. A troca é um corte cronometrado de cerca de 1 s (GSAP), então nunca fica uma foto sobreposta à outra se a rolagem parar no meio. Da fachada para a recepção, a rua escurece e a recepção aparece. As fotos estão em cores naturais, com uma vinheta leve de lente.
 - Os títulos usam Playfair Display 500, e os textos ficaram mais claros e mais grossos.
 - Com `prefers-reduced-motion`, a fachada fica parada e o conteúdo aparece direto.
 
