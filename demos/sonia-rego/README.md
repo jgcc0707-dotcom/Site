@@ -33,3 +33,16 @@ Todas reais, mas **em baixa resolução**: recortadas da captura do Instagram (r
 - Fotos originais e logo em vetor
 - Confirmar a lista de tratamentos e o texto de cada um
 - Confirmar qual número de WhatsApp usar: o do linktree, (21) 97205-1575, ou o do cadastro Renata França, (21) 99523-5232
+
+## Versão 2
+- Faixa de atendimento no topo, com status ao vivo ("Aberto agora · até 18h" ou "Fechado agora · abre amanhã às 9h"), endereço, WhatsApp e Instagram, e barra de progresso da leitura no menu
+- Início: cartão flutuante com o status do dia, selo reposicionado, fotos com leve profundidade na rolagem, indicação de rolagem e três credenciais no lugar do horário repetido
+- Novo manifesto: as palavras acendem conforme a pessoa rola
+- Tratamentos: ilustração em traço fino (rosto ou corpo) que se desenha a cada troca, contador 01/06 e setas de anterior/próximo
+- Como funciona: ícones para cada etapa
+- Resultados: a publicação aparece dentro de um celular, que inclina com o mouse
+- O espaço: botões de rota para Google Maps, Waze e Uber
+- Celular: barra fixa com Agendar, Como chegar e Instagram, no lugar do botão flutuante
+- Rodapé com assinatura grande e "Voltar ao topo"; textura sutil de papel no computador
+- SEO: perguntas frequentes em dados estruturados (FAQPage)
+- Foto da recepção com a cor corrigida, menos alaranjada

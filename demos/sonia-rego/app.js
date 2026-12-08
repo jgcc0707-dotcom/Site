@@ -10,6 +10,7 @@ const root = document.documentElement;
 const G = window.gsap, ST = window.ScrollTrigger;
 const MOTION = !RM && !!G && !!ST;
 root.classList.add('js');
+if (MOTION) root.classList.add('motion');
 if (MOTION) { G.registerPlugin(ST); ST.config({ ignoreMobileResize: true }); }
 
 /* ---------- abertura: a mandala se desenha enquanto a página carrega ---------- */
@@ -70,7 +71,7 @@ const MSG = {
 const msgTrat = t => `Olá, Dra. Sonia! Vim pelo site e tenho interesse em ${t.nome}. Pode me passar mais informações?`;
 $$('.wa-link[data-msg]').forEach(a => { a.href = wa(MSG[a.dataset.msg] || C.mensagemPadrao); });
 $('#vipLink').href = C.clubeVip;
-$('#route').href = C.rota;
+$('#route').href = C.rota; $('#mbRoute').href = C.rota; $('#waze').href = C.waze; $('#uber').href = C.uber;
 
 /* ---------- topo e menu ---------- */
 const top = $('#top'), burger = $('#burger'), menu = $('#menu'), hero = $('#inicio');
@@ -78,14 +79,17 @@ const setMenu = open => {
   burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   menu.hidden = !open; document.body.classList.toggle('menu-open', open); lockScroll(open);
   if (open) top.classList.remove('away');
+  syncFab();
 };
 burger.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); } });
 matchMedia('(min-width: 1181px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 let lastY = scrollY, ticking = false;
+const prog = $('#prog');
 const onScroll = () => {
   const y = scrollY;
+  prog.style.transform = `scaleX(${Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)})`;
   top.classList.toggle('solid', y > 40);
   if (menu.hidden) top.classList.toggle('away', y > innerHeight * 1.1 && y > lastY + 2);
   if (y < lastY - 2) top.classList.remove('away');
@@ -115,9 +119,17 @@ const renderHours = () => {
   const n = nowRio(), t = H[n.wd], open = !!t && n.h >= t[0] && n.h < t[1];
   $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<dt class="${d === n.wd ? 'today' : ''}">${CURTO[d]}</dt><dd class="${d === n.wd ? 'today' : ''}">${hTxt(H[d])}</dd>`).join('');
   const b = $('#openBadge'); b.textContent = open ? 'Aberto agora' : 'Fechado agora'; b.className = 'open ' + (open ? 'yes' : 'no');
-  const o = $('#openNow');
-  o.innerHTML = open ? `<i class="open-dot"></i>Aberto agora · até ${t[1]}h` : '<i class="open-dot closed-dot"></i>Seg a sex · 9h–18h';
-  $('#openSub').textContent = open ? 'Seg a sex 9h–18h · Sáb 9h–14h' : 'Sábado · 9h–14h';
+  /* próximo horário de abertura */
+  const NOME = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  let nxt = '';
+  if (!open) for (let k = 0; k < 8; k++) {
+    const d = (n.wd + k) % 7, h = H[d];
+    if (h && (k > 0 || n.h < h[0])) { nxt = `${k === 0 ? 'hoje' : k === 1 ? 'amanhã' : NOME[d]} às ${h[0]}h`; break; }
+  }
+  $('#utilOpen').innerHTML = `<i class="dot${open ? ' on' : ''}"></i>${open ? `Aberto agora · até ${t[1]}h` : `Fechado agora · abre ${nxt}`}<span class="util-h">&nbsp;&nbsp;·&nbsp;&nbsp;Seg a sex 9h–18h · Sáb 9h–14h</span>`;
+  $('#hcDot').className = 'hc-dot' + (open ? ' on' : '');
+  $('#hcT').textContent = open ? 'Aberto agora' : 'Fechado agora';
+  $('#hcS').textContent = open ? `Hoje até ${t[1]}h · Barra da Tijuca` : `Abre ${nxt}`;
 };
 renderHours(); setInterval(renderHours, 60000);
 
@@ -130,9 +142,9 @@ const setTrat = i => {
   if (i === cur) return; cur = i;
   const t = TR[i];
   $$('button', list).forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-  $('#tcNum').textContent = pad(i + 1); $('#tcTag').textContent = t.tag; $('#tcName').textContent = t.nome; $('#tcDesc').textContent = t.desc;
+  $('#tcNum').textContent = pad(i + 1);
+  $('#tcFig use').setAttribute('href', /corpo/i.test(t.tag) && !/rosto/i.test(t.tag) ? '#art-corpo' : '#art-rosto'); $('#tcTag').textContent = t.tag; $('#tcName').textContent = t.nome; $('#tcDesc').textContent = t.desc;
   $('#tcWa').href = wa(msgTrat(t));
-  $('.tc-art svg', card).style.transform = `rotate(${i * 45}deg)`;
   card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
 };
 list.addEventListener('click', e => {
@@ -141,6 +153,9 @@ list.addEventListener('click', e => {
   if (innerWidth <= 900) goTo(card);
 });
 if (FINE) list.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) setTrat(+b.dataset.i); });
+$('.tc-num').lastChild.textContent = '/ ' + pad(TR.length);
+$('#tcPrev').onclick = () => setTrat((cur + TR.length - 1) % TR.length);
+$('#tcNext').onclick = () => setTrat((cur + 1) % TR.length);
 setTrat(0);
 
 /* ---------- mapa (só carrega quando pedem ou quando chega perto) ---------- */
@@ -167,6 +182,11 @@ $$('[data-num]').forEach(el => { if (!RM) el.textContent = '0'; cIO.observe(el);
 /* ---------- linha do "como funciona" desenhada pela rolagem ---------- */
 if (MOTION) {
   G.to('#stepsPath', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.steps-g', start: 'top 80%', end: 'bottom 55%', scrub: .8 } });
+  /* fotos com profundidade leve */
+  G.fromTo('.arch-big img', { yPercent: -2, scale: 1.06 }, { yPercent: 3, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.fromTo('.arch-sm img', { yPercent: 0, scale: 1.08 }, { yPercent: -4, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.fromTo('.arch-dra img', { yPercent: -4, scale: 1.1 }, { yPercent: 4, scale: 1.1, ease: 'none', scrollTrigger: { trigger: '.dra', start: 'top bottom', end: 'bottom top', scrub: true } });
+  G.fromTo('.mani-m', { rotate: -30 }, { rotate: 30, ease: 'none', scrollTrigger: { trigger: '.mani', start: 'top bottom', end: 'bottom top', scrub: true } });
   G.fromTo('.vip-m', { rotate: -40 }, { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.vip', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 
@@ -262,7 +282,8 @@ $('#ano').textContent = n0.Y;
 
 /* ---------- botão flutuante ---------- */
 const fab = $('#fab'); let onBook = false, onHero = true, onFoot = false;
-const syncFab = () => fab.classList.toggle('hide', onBook || onHero || onFoot);
+const mbar = $('#mbar');
+const syncFab = () => { const h = onBook || onHero || onFoot; fab.classList.toggle('hide', h); mbar.classList.toggle('hide', h || !menu.hidden); };
 new IntersectionObserver(es => es.forEach(e => { onBook = e.isIntersecting; syncFab(); }), { threshold: .2 }).observe($('#agendar'));
 new IntersectionObserver(es => es.forEach(e => { onHero = e.isIntersecting; syncFab(); }), { threshold: .4 }).observe(hero);
 new IntersectionObserver(es => es.forEach(e => { onFoot = e.isIntersecting; syncFab(); }), { threshold: 0 }).observe($('.foot'));
@@ -291,6 +312,42 @@ const splitWords = el => {
   $$('.w', el).forEach(w => w.setAttribute('aria-hidden', 'true'));
 };
 $$('.sp').forEach(splitWords);
+
+/* ---------- manifesto: as palavras acendem com a rolagem ---------- */
+(() => {
+  const el = $('#maniT'); if (!el) return;
+  const label = el.textContent.replace(/\s+/g, ' ').trim();
+  const wrap = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(' ')); return; }
+        const w = document.createElement('span'); w.className = 'mw'; w.textContent = p; w.setAttribute('aria-hidden', 'true'); f.appendChild(w);
+      });
+      n.replaceWith(f);
+    } else if (n.nodeType === 1) wrap(n);
+  });
+  wrap(el); el.setAttribute('aria-label', label);
+  if (MOTION) G.to($$('.mw', el), { opacity: 1, stagger: .08, ease: 'none', scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 45%', scrub: .5 } });
+})();
+
+/* ---------- celular inclina com o mouse; botões magnéticos ---------- */
+if (FINE && !RM) {
+  const ph = $('#phone'), ra = $('.res-art');
+  ra.addEventListener('pointermove', e => {
+    const r = ra.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    ph.style.setProperty('--ry', `${(x * 16).toFixed(2)}deg`); ph.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+  });
+  ra.addEventListener('pointerleave', () => { ph.style.removeProperty('--ry'); ph.style.removeProperty('--rx'); });
+  $$('.hero .btn, .book-tx .btn, .vip .btn, .trat-card .btn').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .18).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
 
 /* ---------- revelação ao rolar ---------- */
 const rvIO = new IntersectionObserver(es => es.forEach(e => {

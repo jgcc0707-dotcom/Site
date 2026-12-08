@@ -34,6 +34,19 @@
   "sameAs": ["https://www.instagram.com/dra.soniarego/", "https://www.facebook.com/estetica.soniarego/", "https://linktr.ee/drasoniarego"]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "O lifting facial é uma cirurgia?", "acceptedAnswer": { "@type": "Answer", "text": "Não. É um protocolo de lifting facial sem cirurgia, criado pela Dra. Sonia Rego. Na avaliação, ela explica cada etapa e se ele é indicado para você." } },
+    { "@type": "Question", "name": "Como faço para agendar?", "acceptedAnswer": { "@type": "Answer", "text": "Pelo WhatsApp (21) 97205-1575, informando o tratamento, o dia e o período que você prefere." } },
+    { "@type": "Question", "name": "Qual é o horário de atendimento?", "acceptedAnswer": { "@type": "Answer", "text": "De segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 14h. Aos domingos o espaço fica fechado." } },
+    { "@type": "Question", "name": "Onde fica e tem estacionamento?", "acceptedAnswer": { "@type": "Answer", "text": "Na Rua Victor Civita, 66, Ed. 4, sala 320, na Barra Olímpica, Rio de Janeiro. Há estacionamento no local e também na rua." } },
+    { "@type": "Question", "name": "Quais formas de pagamento são aceitas?", "acceptedAnswer": { "@type": "Answer", "text": "A clínica aceita Pix. Cartão American Express não é aceito." } }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -47,6 +60,15 @@
 </div>
 
 <header class="top" id="top">
+  <div class="util" aria-label="Atendimento">
+    <span class="util-open" id="utilOpen"><i class="dot"></i>Seg a sex 9h–18h · Sáb 9h–14h</span>
+    <span class="util-r">
+      <a href="#espaco"><svg aria-hidden="true"><use href="#i-pin"/></svg>Rua Victor Civita, 66 · Barra</a>
+      <a class="wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(21) 97205-1575</a>
+      <a href="https://www.instagram.com/dra.soniarego/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@dra.soniarego</a>
+    </span>
+  </div>
+  <div class="bar">
   <a class="logo" href="#inicio" aria-label="Dra. Sonia Rego, voltar ao início">
     <svg class="logo-m" viewBox="0 0 120 120" aria-hidden="true"><use href="#mandala"/></svg>
     <span><b>Dra. Sonia Rego</b><small>Biomedicina Estética</small></span>
@@ -56,12 +78,14 @@
   </nav>
   <a class="btn-sm wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">Agendar avaliação</a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+  <i class="prog" id="prog" aria-hidden="true"></i>
 </header>
 <div class="menu" id="menu" hidden>
   <nav aria-label="Menu">
     <a href="#dra"><small>01</small>A Dra.</a><a href="#tratamentos"><small>02</small>Tratamentos</a><a href="#resultados"><small>03</small>Resultados</a><a href="#espaco"><small>04</small>O espaço</a><a href="#duvidas"><small>05</small>Dúvidas</a><a href="#agendar"><small>06</small>Agendar</a>
   </nav>
-  <p class="menu-f">Rua Victor Civita, 66 · Ed. 4, sala 320<br>Barra · Rio de Janeiro</p>
+  <div class="menu-f"><p>Rua Victor Civita, 66 · Ed. 4, sala 320<br>Barra Olímpica · Rio de Janeiro</p><a class="btn btn-wa wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a></div>
 </div>
 
 <main id="conteudo">
@@ -77,7 +101,8 @@
       <a class="lnk" href="#tratamentos">Ver tratamentos <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
     </div>
     <ul class="hero-facts hx" aria-label="Informações rápidas">
-      <li><b id="openNow">Seg a sex · 9h–18h</b><span id="openSub">Sábado · 9h–14h</span></li>
+      <li><b>Biomédica esteta</b><span>e citologista · IBMR</span></li>
+      <li><b>Método Renata França</b><span>Terapeuta habilitada</span></li>
       <li><b>Barra da Tijuca</b><span>Rua Victor Civita, 66</span></li>
     </ul>
   </div>
@@ -88,12 +113,17 @@
     <figure class="arch arch-sm">
       <img src="img/dra.webp" srcset="img/dra-720.webp 720w, img/dra.webp 1200w" sizes="(max-width: 900px) 40vw, 18vw" width="1200" height="1617" alt="Dra. Sonia Rego sorrindo, de blusa branca">
     </figure>
+    <div class="hero-card" id="heroCard">
+      <span class="hc-dot" id="hcDot"></span>
+      <div><b id="hcT">Seg a sex · 9h às 18h</b><small id="hcS">Sábado · 9h às 14h</small></div>
+    </div>
     <div class="seal" aria-hidden="true">
       <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
         <text><textPath href="#sealPath" textLength="486" lengthAdjust="spacing">Protocolo exclusivo · Dra. Sonia Rego ·</textPath></text></svg>
       <svg class="seal-m" viewBox="0 0 120 120"><use href="#mandala"/></svg>
     </div>
   </div>
+  <a class="cue" href="#manifesto" aria-label="Rolar para o conteúdo"><span></span>Role</a>
 </section>
 
 <div class="ribbon" aria-hidden="true">
@@ -102,6 +132,13 @@
     <span>Lifting facial sem cirurgia</span><i>✦</i><span>Harmonização facial</span><i>✦</i><span>Bioestimulador de colágeno</span><i>✦</i><span>Drenagem · Método Renata França</span><i>✦</i><span>Modeladora</span><i>✦</i><span>Estética avançada</span><i>✦</i>
   </div>
 </div>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="mani" id="manifesto" aria-label="Filosofia de trabalho">
+  <svg class="mani-m" viewBox="0 0 120 120" aria-hidden="true"><use href="#mandala"/></svg>
+  <p class="mani-t" id="maniT">Rejuvenescer não é mudar quem você é. É cuidar da pele e realçar os seus traços <em>com naturalidade</em>, sem cirurgia, com um plano pensado para o seu rosto.</p>
+  <p class="mani-s">Estética Sonia Rego · Barra da Tijuca</p>
+</section>
 
 <!-- ============ 01 · A DRA. ============ -->
 <section class="sec dra" id="dra">
@@ -136,11 +173,17 @@
   <div class="trat-g">
     <ol class="trat-list" id="tratList"></ol>
     <aside class="trat-card" id="tratCard" aria-live="polite">
-      <div class="tc-art" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#mandala"/></svg><span id="tcNum">01</span></div>
+      <div class="tc-art" aria-hidden="true">
+        <svg class="tc-fig" id="tcFig" viewBox="0 0 200 240"><use href="#art-rosto"/></svg>
+        <span class="tc-num"><b id="tcNum">01</b>/ 06</span>
+      </div>
       <p class="tc-tag" id="tcTag"></p>
       <h3 class="tc-name" id="tcName"></h3>
       <p class="tc-desc" id="tcDesc"></p>
-      <a class="btn wa-link" id="tcWa" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero saber mais</a>
+      <div class="tc-foot">
+        <a class="btn wa-link" id="tcWa" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero saber mais</a>
+        <div class="tc-nav"><button type="button" id="tcPrev" aria-label="Tratamento anterior"><svg aria-hidden="true"><use href="#i-ar"/></svg></button><button type="button" id="tcNext" aria-label="Próximo tratamento"><svg aria-hidden="true"><use href="#i-ar"/></svg></button></div>
+      </div>
     </aside>
   </div>
 </section>
@@ -153,9 +196,9 @@
   </header>
   <div class="steps-g">
     <svg class="steps-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path id="stepsPath" d="M0 10 H1000"/></svg>
-    <article class="step rv"><span class="step-n">1</span><h3>Avaliação</h3><p>Você conversa com a especialista, conta o que deseja e tira suas dúvidas.</p></article>
-    <article class="step rv"><span class="step-n">2</span><h3>Plano sob medida</h3><p>A Dra. indica o tratamento ou o protocolo mais adequado para o seu caso.</p></article>
-    <article class="step rv"><span class="step-n">3</span><h3>Naturalidade</h3><p>O objetivo é realçar a sua beleza, sem perder a sua expressão.</p></article>
+    <article class="step rv"><span class="step-n"><svg aria-hidden="true"><use href="#i-chat"/></svg><i>1</i></span><h3>Avaliação</h3><p>Você conversa com a especialista, conta o que deseja e tira suas dúvidas.</p></article>
+    <article class="step rv"><span class="step-n"><svg aria-hidden="true"><use href="#i-plan"/></svg><i>2</i></span><h3>Plano sob medida</h3><p>A Dra. indica o tratamento ou o protocolo mais adequado para o seu caso.</p></article>
+    <article class="step rv"><span class="step-n"><svg aria-hidden="true"><use href="#i-spark"/></svg><i>3</i></span><h3>Naturalidade</h3><p>O objetivo é realçar a sua beleza, sem perder a sua expressão.</p></article>
   </div>
 </section>
 
@@ -169,9 +212,17 @@
     <p class="note rv">Imagens publicadas pela Dra. Sonia Rego no Instagram. Os resultados variam de pessoa para pessoa.</p>
   </div>
   <div class="res-art">
-    <figure class="res-post clip">
-      <img src="img/resultado-720.webp" srcset="img/resultado-720.webp 720w, img/resultado.webp 1200w" sizes="(max-width: 900px) 86vw, 34vw" width="1200" height="1260" alt="Paciente com faixa de bioestimulador segurando o celular com a foto de antes; legenda Harmonização Facial, Dra. Sonia Rego" loading="lazy">
-    </figure>
+    <div class="phone-w rv"><div class="phone" id="phone">
+      <div class="ph-scr">
+        <div class="ph-st" aria-hidden="true"><b>9:41</b><span><i></i><i></i><i></i></span></div>
+        <div class="ph-head"><img class="ph-av" src="img/dra-720.webp" width="720" height="970" alt="" loading="lazy"><div><b>dra.soniarego</b><small>Biomedicina estética</small></div><span aria-hidden="true">•••</span></div>
+        <figure class="res-post">
+          <img src="img/resultado-720.webp" srcset="img/resultado-720.webp 720w, img/resultado.webp 1200w" sizes="(max-width: 900px) 80vw, 26vw" width="1200" height="1260" alt="Paciente com faixa de bioestimulador segurando o celular com a foto de antes; legenda Harmonização Facial, Dra. Sonia Rego" loading="lazy">
+        </figure>
+        <div class="ph-act" aria-hidden="true"><svg><use href="#i-heart"/></svg><svg><use href="#i-msg"/></svg><svg><use href="#i-send"/></svg><svg class="r"><use href="#i-save"/></svg></div>
+        <p class="ph-cap"><b>dra.soniarego</b> Harmonização facial</p>
+      </div>
+    </div></div>
     <div class="res-bubbles">
       <figure class="bub rv"><img src="img/destaque-resultados.webp" width="520" height="520" alt="Destaque Resultados do Instagram: antes e depois lado a lado" loading="lazy"><figcaption>Resultados</figcaption></figure>
       <figure class="bub rv"><img src="img/destaque-atendimento.webp" width="520" height="520" alt="Destaque do Instagram: a Dra. Sonia Rego em atendimento, de máscara" loading="lazy"><figcaption>Destaques</figcaption></figure>
@@ -198,7 +249,9 @@
       <div class="info rv">
         <svg aria-hidden="true"><use href="#i-pin"/></svg>
         <div><h3>Endereço</h3><p>Rua Victor Civita, 66 · Ed. 4, sala 320<br>Barra Olímpica, Rio de Janeiro – RJ</p>
-        <a class="lnk" id="route" href="#" target="_blank" rel="noopener">Traçar rota <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+        <div class="go-row" aria-label="Como chegar">
+          <a id="route" href="#" target="_blank" rel="noopener">Google Maps</a><a id="waze" href="#" target="_blank" rel="noopener">Waze</a><a id="uber" href="#" target="_blank" rel="noopener">Uber</a>
+        </div></div>
       </div>
       <div class="info rv">
         <svg aria-hidden="true"><use href="#i-clock"/></svg>
@@ -288,8 +341,15 @@
     <div><h3>Fale</h3><p><a class="wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener">WhatsApp (21) 97205-1575</a><br><a href="mailto:rego.sonia@hotmail.com">rego.sonia@hotmail.com</a><br><a href="https://www.instagram.com/dra.soniarego/" target="_blank" rel="noopener">@dra.soniarego</a></p></div>
     <div><h3>Horários</h3><p>Seg a sex · 9h às 18h<br>Sábado · 9h às 14h<br>Domingo · fechado</p></div>
   </div>
-  <p class="foot-c">© <span id="ano">2026</span> Dra. Sonia Rego. Fotos reproduzidas do Instagram @dra.soniarego e do linktr.ee/drasoniarego. Site de demonstração.</p>
+  <div class="foot-big" aria-hidden="true">Sonia Rego</div>
+  <p class="foot-c">© <span id="ano">2026</span> Dra. Sonia Rego. Fotos reproduzidas do Instagram @dra.soniarego e do linktr.ee/drasoniarego. Site de demonstração. <a class="to-top" href="#inicio">Voltar ao topo ↑</a></p>
 </footer>
+
+<nav class="mbar" id="mbar" aria-label="Ações rápidas">
+  <a class="wa-link mb-wa" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar</a>
+  <a id="mbRoute" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
+  <a href="https://www.instagram.com/dra.soniarego/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+</nav>
 
 <a class="fab wa-link hide" id="fab" data-msg="padrao" href="#agendar" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
@@ -305,6 +365,23 @@
     <g transform="rotate(270 60 60)"><path d="M60 50c-8-9-8-22 0-33 8 11 8 24 0 33z"/><path d="M60 41c-3-5-3-11 0-16 3 5 3 11 0 16z"/></g>
     <g transform="rotate(315 60 60)"><path d="M60 50c-8-9-8-22 0-33 8 11 8 24 0 33z"/><path d="M60 41c-3-5-3-11 0-16 3 5 3 11 0 16z"/></g>
     <circle cx="60" cy="60" r="52" stroke-dasharray="1.5 6"/></g></symbol>
+  <symbol id="art-rosto" viewBox="0 0 200 240"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M112 26C88 26 72 44 72 70C72 78 74 84 77 89C75 95 72 100 70 104C66 112 61 118 58 123C57 126 59 129 64 129C67 129 69 130 70 132C70 135 68 137 67 139C65 141 66 143 70 144C72 144.5 73 145 73 146C70 147 67 149 67 152C67 155 70 157 73 157C75 158 75 160 74 162C71 166 70 172 72 177C75 183 84 185 94 183C96 196 97 214 95 236"/>
+    <path pathLength="1" d="M112 26C146 24 168 52 166 92C165 116 156 134 142 146C134 154 132 190 140 236"/>
+    <path pathLength="1" d="M118 30C152 40 178 80 176 128C175 166 186 198 200 214"/>
+    <path pathLength="1" d="M80 96C84 99 89 99 93 96"/><path pathLength="1" d="M84 98.6l-1.4 3M88.5 99l.3 3"/>
+    <path pathLength="1" d="M124 104C132 98 142 106 138 118C136 124 130 126 127 122"/></g></symbol>
+  <symbol id="art-corpo" viewBox="0 0 200 240"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M24 70C46 60 66 56 78 48C82 40 82 30 82 20"/><path pathLength="1" d="M176 70C154 60 134 56 122 48C118 40 118 30 118 20"/>
+    <path pathLength="1" d="M62 84C68 106 74 122 72 142C70 162 58 182 56 222"/><path pathLength="1" d="M138 84C132 106 126 122 128 142C130 162 142 182 144 222"/>
+    <path pathLength="1" d="M86 64C91 66 96 66 98 63"/><path pathLength="1" d="M114 64C109 66 104 66 102 63"/><path pathLength="1" d="M100 152v6"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10l1.6 1.6 3-3M8.5 16h7"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7z"/><path d="M19 16c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9A8.4 8.4 0 0 1 20.5 11.5c0 1.6-.4 3-1.2 4.3l1.2 4.2-4.3-1.2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M21 3L10 13M21 3l-7 18-4-8-8-4z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h12v18l-6-5-6 5z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
   <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>

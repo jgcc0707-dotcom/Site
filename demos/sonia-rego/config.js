@@ -17,6 +17,8 @@ window.SITE = {
   endereco: 'Rua Victor Civita, 66 · Ed. 4, sala 320',
   bairro: 'Barra Olímpica · Barra da Tijuca, Rio de Janeiro – RJ',
   rota: 'https://www.google.com/maps/dir/?api=1&destination=-22.9745524,-43.3675388',
+  waze: 'https://waze.com/ul?ll=-22.9745524,-43.3675388&navigate=yes',
+  uber: 'https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Blatitude%5D=-22.9745524&dropoff%5Blongitude%5D=-43.3675388&dropoff%5Bnickname%5D=Est%C3%A9tica%20Sonia%20Rego',
   mapa: 'https://www.google.com/maps?q=-22.9745524,-43.3675388&z=18&t=k&output=embed',
   mensagemPadrao: 'Olá, Dra. Sonia! Vim pelo site e gostaria de agendar uma avaliação.',
   /* 0 = domingo … 6 = sábado; [abre, fecha] em horas */
