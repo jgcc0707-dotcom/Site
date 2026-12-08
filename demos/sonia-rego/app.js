@@ -203,6 +203,16 @@ const renderHours = () => {
 };
 renderHours(); setInterval(renderHours, 60000);
 
+/* ---------- avaliações do Google ---------- */
+$('#revLink').href = C.google;
+(() => {
+  const L = C.avaliacoes || [], box = $('#revList');
+  const star = '<svg><use href="#i-star"/></svg>';
+  box.innerHTML = L.length
+    ? L.map((r, i) => `<figure class="rv-card rv" style="--d:${Math.min(i, 5) * 90}ms"><span class="stars" aria-label="Nota ${r.nota} de 5">${star.repeat(r.nota)}</span><blockquote>${esc(r.texto)}</blockquote><figcaption><i aria-hidden="true">${esc(r.nome.trim()[0] || '')}</i><span><b>${esc(r.nome)}</b>${esc(r.quando || '')} · Google</span></figcaption></figure>`).join('')
+    : `<div class="rv-empty rv"><p class="g"><svg aria-hidden="true"><use href="#i-g"/></svg>Comentários das pacientes</p><h3>Leia o que dizem sobre a Dra. Sonia</h3><p>Os comentários ficam na ficha da clínica no Google, junto com a nota 5,0. Lá você também pode deixar a sua avaliação depois do atendimento.</p><a class="btn" href="${esc(C.google)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-g"/></svg>Abrir no Google</a></div>`;
+})();
+
 /* ---------- tratamentos ---------- */
 const TR = C.tratamentos;
 const list = $('#tratList'), card = $('#tratCard');

@@ -64,3 +64,9 @@ Todas reais, mas **em baixa resolução**: recortadas da captura do Instagram (r
 - O cadastro do SPA Renata França também lista: estética facial e corporal, microagulhamento elétrico, intradermoterapia pressurizada, tecarterapia/radiofrequência e fotobiomodulação (não incluídos nos tratamentos até a cliente confirmar)
 - Não foi possível baixar fotos do Instagram (bloqueado pelo controle de segurança deste ambiente) nem do Facebook (pede login). Não há reportagens sobre a clínica nos resultados de busca
 - A foto da sala é de 2020: confirmar se o ambiente continua igual
+
+## Versão 5
+- Fotos em retângulo (cantos de 6px), sem arcos nem círculos
+- Nova seção "Avaliações no Google": nota 5,0, link para a ficha no Google e espaço para os comentários
+- Os comentários entram em `config.js` → `avaliacoes` (nome abreviado, nota, quando, texto), copiados como estão no Google. Fica vazio até termos os textos reais: o Google Maps abre só em "visualização limitada" neste ambiente e a busca pede captcha
+- CRBM 60985 confirmado na bio do Instagram (citação do resultado de busca)

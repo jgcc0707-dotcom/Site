@@ -20,6 +20,12 @@ window.SITE = {
   waze: 'https://waze.com/ul?ll=-22.9745524,-43.3675388&navigate=yes',
   uber: 'https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Blatitude%5D=-22.9745524&dropoff%5Blongitude%5D=-43.3675388&dropoff%5Bnickname%5D=Est%C3%A9tica%20Sonia%20Rego',
   mapa: 'https://www.google.com/maps?q=-22.9745524,-43.3675388&z=18&t=k&output=embed',
+  google: 'https://www.google.com/maps/search/?api=1&query=Biomedicina%20Est%C3%A9tica%20Dra.%20Sonia%20Rego%2C%20Rua%20Victor%20Civita%2C%2066',
+  notaGoogle: '5,0',
+  /* Comentários reais do Google, copiados como estão (nome abreviado, nota, quando, texto).
+     Fica vazio até a clínica enviar: o site não inventa depoimentos.
+     Exemplo de formato: { nome: 'Ana P.', nota: 5, quando: 'há 2 meses', texto: '...' } */
+  avaliacoes: [],
   mensagemPadrao: 'Olá, Dra. Sonia! Vim pelo site e gostaria de agendar uma avaliação.',
   /* 0 = domingo … 6 = sábado; [abre, fecha] em horas */
   horarios: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [9, 14]],
