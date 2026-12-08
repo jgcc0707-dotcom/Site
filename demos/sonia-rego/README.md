@@ -70,3 +70,8 @@ Todas reais, mas **em baixa resolução**: recortadas da captura do Instagram (r
 - Nova seção "Avaliações no Google": nota 5,0, link para a ficha no Google e espaço para os comentários
 - Os comentários entram em `config.js` → `avaliacoes` (nome abreviado, nota, quando, texto), copiados como estão no Google. Fica vazio até termos os textos reais: o Google Maps abre só em "visualização limitada" neste ambiente e a busca pede captcha
 - CRBM 60985 confirmado na bio do Instagram (citação do resultado de busca)
+
+## v6 · leitura mais fácil
+- Serifada trocada de Cormorant Garamond para **Source Serif 4** (letra mais alta e traço mais firme; tamanho óptico automático).
+- Texto corrido 18px, textos secundários com mais contraste e rótulos em caixa-alta com no mínimo 12px e espaçamento menor.
+- Texto sobre as fotos do tour com sombra mais forte.
