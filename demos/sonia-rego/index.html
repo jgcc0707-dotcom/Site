@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/espaco.webp" imagesrcset="img/espaco-720.webp 720w, img/espaco.webp 1200w" imagesizes="(max-width: 900px) 92vw, 44vw">
+<link rel="preload" as="image" href="img/fachada.webp" imagesrcset="img/fachada-720.webp 960w, img/fachada.webp 2048w" imagesizes="100vw">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -48,7 +48,7 @@
 }
 </script>
 </head>
-<body>
+<body class="has-intro">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- abertura -->
@@ -90,40 +90,56 @@
 
 <main id="conteudo">
 
-<!-- ============ INÍCIO ============ -->
-<section class="hero" id="inicio" aria-label="Início">
-  <div class="hero-tx">
-    <p class="kick hx"><span class="kick-l"></span>Biomedicina Estética · Barra da Tijuca – RJ</p>
-    <h1 class="h-xl"><span class="ln"><span>Lifting facial</span></span><span class="ln"><span><em>sem cirurgia.</em></span></span></h1>
-    <p class="lead hx">Rejuvenesça com naturalidade com o protocolo exclusivo da Dra. Sonia Rego, biomédica esteta.</p>
-    <div class="cta-row hx">
-      <a class="btn wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-      <a class="lnk" href="#tratamentos">Ver tratamentos <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+<!-- ============ ENTRADA: de fora para dentro ============ -->
+<section class="intro" id="inicio" aria-label="Início">
+  <div class="stage">
+    <div class="layer l-fac" id="lFac" aria-hidden="true">
+      <img src="img/fachada.webp" srcset="img/fachada-720.webp 960w, img/fachada.webp 2048w" sizes="100vw" width="2048" height="1174" alt="" fetchpriority="high">
     </div>
-    <ul class="hero-facts hx" aria-label="Informações rápidas">
-      <li><b>Biomédica esteta</b><span>e citologista · IBMR</span></li>
-      <li><b>Método Renata França</b><span>Terapeuta habilitada</span></li>
-      <li><b>Barra da Tijuca</b><span>Rua Victor Civita, 66</span></li>
-    </ul>
-  </div>
-  <div class="hero-art">
-    <figure class="arch arch-big">
-      <img src="img/espaco.webp" srcset="img/espaco-720.webp 720w, img/espaco.webp 1200w" sizes="(max-width: 900px) 92vw, 44vw" width="1200" height="1612" alt="Recepção da Estética Sonia Rego, com parede de mármore rosé, mandala dourada e poltronas brancas" fetchpriority="high">
-    </figure>
-    <figure class="arch arch-sm">
-      <img src="img/dra.webp" srcset="img/dra-720.webp 720w, img/dra.webp 1200w" sizes="(max-width: 900px) 40vw, 18vw" width="1200" height="1617" alt="Dra. Sonia Rego sorrindo, de blusa branca">
-    </figure>
+    <div class="tour" id="tour" aria-hidden="true">
+      <div class="room" data-m="50% 30%" data-o="50% 32%"><img src="img/espaco.webp" srcset="img/espaco-720.webp 720w, img/espaco.webp 1200w" sizes="100vw" width="1200" height="1612" alt="" loading="eager" decoding="async"></div>
+      <div class="room" data-m="62% 40%" data-o="50% 30%"><img src="img/perfil.webp" srcset="img/perfil-720.webp 720w, img/perfil.webp 1400w" sizes="100vw" width="1400" height="1400" alt="" loading="lazy" decoding="async"></div>
+      <div class="room" data-m="46% 30%" data-o="50% 22%"><img src="img/dra.webp" srcset="img/dra-720.webp 720w, img/dra.webp 1200w" sizes="100vw" width="1200" height="1617" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="intro-tx tx-a">
+      <p class="kick"><span class="kick-l"></span>Biomedicina Estética · Barra da Tijuca – RJ</p>
+      <h1 class="h-xl"><span class="ln"><span>Lifting facial</span></span><span class="ln"><span><em>sem cirurgia.</em></span></span></h1>
+      <p class="sub">Rejuvenesça com naturalidade com o protocolo exclusivo da Dra. Sonia Rego, biomédica esteta.</p>
+      <div class="cta-row">
+        <a class="btn btn-light wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <a class="lnk" href="#dra">Conhecer a Dra. <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+      </div>
+    </div>
+    <div class="tour-caps" id="tourCaps" aria-hidden="true">
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>01 · Recepção</p>
+        <p class="h-l">Mármore rosé <em>e a mandala na entrada.</em></p>
+        <p class="sub">É aqui que você chega, na sala 320. A mandala na parede é a marca da Estética Sonia Rego.</p>
+      </div>
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>02 · Parede de certificados</p>
+        <p class="h-l">Formação <em>à vista.</em></p>
+        <p class="sub">Biomédica esteta e citologista, formada no IBMR – Barra da Tijuca, e terapeuta habilitada pelo Método Renata França.</p>
+      </div>
+      <div class="cap">
+        <p class="kick"><span class="kick-l"></span>03 · Atendimento</p>
+        <p class="h-l">Agora é <em>com você.</em></p>
+        <p class="sub">A Dra. Sonia Rego atende de segunda a sábado, na Rua Victor Civita, 66. Tudo começa pela avaliação.</p>
+        <div class="cta-row"><a class="btn btn-light wa-link" data-msg="padrao" href="#agendar" target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a></div>
+      </div>
+    </div>
+    <ol class="tour-map" id="tourMap" aria-hidden="true"><li><i></i><span>Recepção</span></li><li><i></i><span>Certificados</span></li><li><i></i><span>Atendimento</span></li></ol>
+
     <div class="hero-card" id="heroCard">
       <span class="hc-dot" id="hcDot"></span>
       <div><b id="hcT">Seg a sex · 9h às 18h</b><small id="hcS">Sábado · 9h às 14h</small></div>
     </div>
-    <div class="seal" aria-hidden="true">
-      <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-        <text><textPath href="#sealPath" textLength="486" lengthAdjust="spacing">Protocolo exclusivo · Dra. Sonia Rego ·</textPath></text></svg>
-      <svg class="seal-m" viewBox="0 0 120 120"><use href="#mandala"/></svg>
-    </div>
+    <p class="intro-addr"><svg aria-hidden="true"><use href="#i-pin"/></svg>Rio Office Park · Rua Victor Civita, 66</p>
+    <p class="cue" aria-hidden="true"><span></span>Role para conhecer o espaço</p>
+    <p class="intro-cred" id="introCred">Foto do prédio: Cushman &amp; Wakefield</p>
   </div>
-  <a class="cue" href="#manifesto" aria-label="Rolar para o conteúdo"><span></span>Role</a>
 </section>
 
 <div class="ribbon" aria-hidden="true">
@@ -239,11 +255,11 @@
   <div class="esp-g">
     <figure class="esp-in clip">
       <img src="img/espaco-720.webp" srcset="img/espaco-720.webp 720w, img/espaco.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" width="1200" height="1612" alt="Recepção com mármore rosé, a mandala e o nome Estética Sonia Rego na parede" loading="lazy">
-      <figcaption><span>Por dentro</span>Recepção da Estética Sonia Rego</figcaption>
+      <figcaption><span>Por dentro</span>Recepção da Estética Sonia Rego<small>Foto: Instagram @dra.soniarego</small></figcaption>
     </figure>
-    <figure class="esp-out clip">
-      <div class="map" id="map"><button type="button" class="map-load" id="mapLoad"><svg aria-hidden="true"><use href="#i-pin"/></svg>Ver o prédio no mapa (vista de satélite)</button></div>
-      <figcaption><span>Por fora</span>Vista de satélite da Rua Victor Civita, 66</figcaption>
+    <figure class="esp-fac clip">
+      <img src="img/fachada-720.webp" srcset="img/fachada-720.webp 960w, img/fachada.webp 2048w" sizes="(max-width: 900px) 92vw, 36vw" width="2048" height="1174" alt="Prédio do Rio Office Park, com fachada de vidro e brises brancos, na Rua Victor Civita, 66" loading="lazy">
+      <figcaption><span>Por fora</span>Rio Office Park · Rua Victor Civita, 66<small>Foto: Cushman &amp; Wakefield</small></figcaption>
     </figure>
     <div class="esp-info">
       <div class="info rv">
@@ -267,6 +283,10 @@
         <div><h3>Pagamento</h3><p>Aceita Pix.</p></div>
       </div>
     </div>
+    <figure class="esp-out clip">
+      <div class="map" id="map"><button type="button" class="map-load" id="mapLoad"><svg aria-hidden="true"><use href="#i-pin"/></svg>Ver o prédio no mapa (vista de satélite)</button></div>
+      <figcaption><span>Vista de satélite</span>O Rio Office Park, na Barra Olímpica</figcaption>
+    </figure>
   </div>
 </section>
 

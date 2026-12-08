@@ -46,3 +46,13 @@ Todas reais, mas **em baixa resolução**: recortadas da captura do Instagram (r
 - Rodapé com assinatura grande e "Voltar ao topo"; textura sutil de papel no computador
 - SEO: perguntas frequentes em dados estruturados (FAQPage)
 - Foto da recepção com a cor corrigida, menos alaranjada
+
+## Versão 3 · Tour do prédio para dentro (como o site da Dani)
+- A abertura agora é um tour em tela cheia, fixado na rolagem: começa na fachada do prédio e passa por Recepção → Parede de certificados → Atendimento, com legendas, mapa de etapas e cortes cronometrados (fotos estáticas, sem movimento)
+- Foto do prédio: anúncio da Cushman & Wakefield do "Rio Office Park – Bloco 5", Rua Victor Civita, 66 (CEP 22775-044). Ampliada com Real-ESRGAN, com crédito visível no site
+- Ambientes internos: fotos do Instagram e do linktree da Dra. (recepção, parede de certificados, retrato na sala)
+- "O espaço": recepção (por dentro), fachada (por fora) e vista de satélite em faixa larga
+
+### Confirmar com a cliente
+- Em qual bloco/edifício do Rio Office Park fica a sala 320 (o Facebook diz "Ed. 4"; a foto do anúncio é do Bloco 5)
+- Fotos originais da fachada, da recepção e das salas de procedimento: com elas o tour pode ganhar mais ambientes, como o da Dani

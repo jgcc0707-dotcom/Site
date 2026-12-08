@@ -26,7 +26,7 @@ const ready = () => {
 };
 (() => {
   const bar = $('#ldBar'); if (!bar || RM) return;
-  const imgs = $$('.hero img'), total = imgs.length + 1; let done = 0, shown = 0;
+  const imgs = $$('.intro img[src]'), total = imgs.length + 1; let done = 0, shown = 0;
   const bump = () => { done++; };
   imgs.forEach(i => { if (i.complete) bump(); else { i.addEventListener('load', bump, { once: true }); i.addEventListener('error', bump, { once: true }); } });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(bump);
@@ -102,6 +102,76 @@ const navIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main > section[id]').forEach(s => navIO.observe(s));
+
+
+/* ---------- entrada: prédio → recepção → certificados → atendimento ----------
+   A rolagem escolhe a cena; a troca é cronometrada (~1 s), como um corte de
+   edição, e nunca fica uma foto sobre a outra se a rolagem parar no meio. */
+const facImg = $('#lFac img'), rooms = $$('.room'), roomImg = rooms.map(r => r.firstElementChild);
+const caps = $$('#tourCaps .cap'), mapLi = $$('#tourMap li'), tourMap = $('#tourMap');
+const txA = $('.tx-a'), fades = $$('.cue, .intro-addr, .hero-card'), cred = $('#introCred');
+const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const seg = (p, a, b) => c01((p - a) / (b - a));
+const NR = rooms.length, LF = 1.1, LR = 1, LEND = .5;        /* alturas de rolagem (em telas) */
+const LT = LF + NR * LR + LEND - LR;
+const placeRooms = () => { const mob = innerWidth < 761; rooms.forEach((r, i) => { roomImg[i].style.objectPosition = mob ? r.dataset.m : r.dataset.o; }); };
+placeRooms(); addEventListener('resize', placeRooms);
+let scene = -1;                                        /* -1 = prédio, 0..NR-1 = ambientes */
+const layerOf = i => i < 0 ? facImg : rooms[i];
+const capOf = i => i < 0 ? txA : caps[i];
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+rooms.forEach(r => { r.style.opacity = 0; show(r, false); });
+caps.forEach(c => { c.style.opacity = 0; show(c, false); });
+const FAC_ON = 'brightness(.86) contrast(1.05) saturate(.92)', FAC_OFF = 'brightness(.3) contrast(1.05) saturate(.86)';
+const settle = to => rooms.forEach((r, k) => { if (k !== to) { if (G) G.killTweensOf(r); r.style.opacity = 0; show(r, false); } });
+const cut = (from, to, instant) => {
+  cred.textContent = to < 0 ? 'Foto do prédio: Cushman & Wakefield' : 'Fotos: Instagram @dra.soniarego';
+  mapLi.forEach((li, k) => { li.classList.toggle('on', k === to); li.classList.toggle('done', k < to); });
+  if (!G) {   /* sem GSAP: troca direta */
+    rooms.forEach((r, k) => { r.style.opacity = k === to ? 1 : 0; show(r, k === to); });
+    caps.forEach((c, k) => { c.style.opacity = k === to ? 1 : 0; show(c, k === to); c.classList.toggle('on', k === to); });
+    txA.style.opacity = to < 0 ? 1 : 0; show(txA, to < 0);
+    facImg.style.filter = to < 0 ? FAC_ON : FAC_OFF;
+    tourMap.style.opacity = to >= 0 ? 1 : 0; show(tourMap, to >= 0);
+    return;
+  }
+  const d = instant ? 0 : 1, out = layerOf(from), inn = layerOf(to);
+  G.killTweensOf([out, inn, capOf(from), capOf(to)]);
+  show(inn, true);
+  G.set(inn, { zIndex: 2 }); G.set(out, { zIndex: 1 });
+  if (from < 0) G.to(facImg, { filter: FAC_OFF, duration: 1 * d, ease: 'power1.inOut' });
+  else if (to < 0) G.fromTo(facImg, { filter: FAC_OFF }, { filter: FAC_ON, duration: 1 * d, ease: 'power1.inOut' });
+  if (to >= 0) G.fromTo(inn, { opacity: 0 }, { opacity: 1, duration: (from < 0 ? .8 : .55) * d, delay: (from < 0 ? .45 : .12) * d, ease: 'power1.inOut', onComplete: () => settle(to) });
+  else G.to(out, { opacity: 0, duration: .7 * d, ease: 'power1.inOut', onComplete: () => settle(-1) });
+  const co = capOf(from), ci = capOf(to);
+  caps.forEach(c => { if (c !== co && c !== ci) { G.killTweensOf(c); G.set(c, { opacity: 0 }); show(c, false); c.classList.remove('on'); } });
+  if (from >= 0) G.to(co, { opacity: 0, y: -14, duration: .35 * d, ease: 'power1.in', onComplete: () => { show(co, false); co.classList.remove('on'); } });
+  else G.to(txA, { opacity: 0, y: -30, duration: .45 * d, ease: 'power1.in', onComplete: () => show(txA, false) });
+  show(ci, true);
+  if (to >= 0) { ci.classList.add('on'); G.fromTo(ci, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .9 * d, delay: .55 * d, ease: 'power3.out' }); }
+  else G.fromTo(txA, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8 * d, delay: .3 * d, ease: 'power3.out' });
+  G.to(tourMap, { autoAlpha: to >= 0 ? 1 : 0, duration: .6 * d, delay: to >= 0 ? .5 * d : 0 });
+};
+const render = P => {
+  const x = P * LT;
+  const want = x < LF * .8 ? -1 : Math.min(NR - 1, Math.floor((x - LF * .8) / LR));
+  if (want !== scene) { const f = scene; scene = want; if (f !== want) cut(f, want, !MOTION); }
+  fades.forEach(f => { f.style.opacity = 1 - seg(x, 0, .12); });
+};
+let pT = 0, pC = 0, camRaf = 0;
+const camLoop = () => {
+  pC += (pT - pC) * (FINE ? .16 : .12);
+  if (Math.abs(pT - pC) < .0003) pC = pT;
+  render(pC);
+  camRaf = pC !== pT ? requestAnimationFrame(camLoop) : 0;
+};
+if (MOTION) {
+  ST.create({
+    trigger: hero, start: 'top top', end: () => '+=' + Math.round(innerHeight * LT), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+    onUpdate: s => { pT = s.progress; if (!camRaf) camRaf = requestAnimationFrame(camLoop); },
+    onRefresh: () => render(pC)
+  });
+}
 
 /* ---------- horário de funcionamento (hora do Rio) ---------- */
 const DIAS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -183,8 +253,6 @@ $$('[data-num]').forEach(el => { if (!RM) el.textContent = '0'; cIO.observe(el);
 if (MOTION) {
   G.to('#stepsPath', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.steps-g', start: 'top 80%', end: 'bottom 55%', scrub: .8 } });
   /* fotos com profundidade leve */
-  G.fromTo('.arch-big img', { yPercent: -2, scale: 1.06 }, { yPercent: 3, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  G.fromTo('.arch-sm img', { yPercent: 0, scale: 1.08 }, { yPercent: -4, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   G.fromTo('.arch-dra img', { yPercent: -4, scale: 1.1 }, { yPercent: 4, scale: 1.1, ease: 'none', scrollTrigger: { trigger: '.dra', start: 'top bottom', end: 'bottom top', scrub: true } });
   G.fromTo('.mani-m', { rotate: -30 }, { rotate: 30, ease: 'none', scrollTrigger: { trigger: '.mani', start: 'top bottom', end: 'bottom top', scrub: true } });
   G.fromTo('.vip-m', { rotate: -40 }, { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.vip', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -340,7 +408,7 @@ if (FINE && !RM) {
     ph.style.setProperty('--ry', `${(x * 16).toFixed(2)}deg`); ph.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
   });
   ra.addEventListener('pointerleave', () => { ph.style.removeProperty('--ry'); ph.style.removeProperty('--rx'); });
-  $$('.hero .btn, .book-tx .btn, .vip .btn, .trat-card .btn').forEach(b => {
+  $$('.intro .tx-a .btn, .book-tx .btn, .vip .btn, .trat-card .btn').forEach(b => {
     b.addEventListener('pointermove', e => {
       const r = b.getBoundingClientRect();
       b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .18).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px)`;
