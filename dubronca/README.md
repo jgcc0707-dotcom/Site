@@ -1,40 +1,41 @@
 # Site — Du Bronca Bar e Barbearia
 
-Site estático de uma página (HTML, CSS e JavaScript, sem dependências e sem build).
-Pode ser publicado em qualquer hospedagem estática: Vercel, Netlify, GitHub Pages ou servidor comum.
+Site estático de uma página: HTML, CSS e JavaScript puros, sem framework e sem etapa de build.
+Pode ser publicado em qualquer hospedagem estática (Vercel, Netlify, GitHub Pages ou servidor comum).
+
+Carregamento inicial ≈ 120 KB (HTML + CSS + JS + fontes + foto principal). Fotos abaixo da dobra
+carregam sob demanda e o mapa do Google só é carregado quando o visitante clica em "Ver mapa".
 
 ## Estrutura
 
 ```
 dubronca/
-├── index.html              conteúdo, SEO e dados estruturados (schema.org)
-├── assets/css/styles.css   identidade visual e layout responsivo
-├── assets/js/config.js     ← DADOS EDITÁVEIS: preços, profissionais, depoimentos, contatos
-├── assets/js/main.js       menu, animações, galeria, agendamento via WhatsApp, mapa
-├── assets/img/             fotos (WebP), logo, imagem de compartilhamento
-├── assets/fonts/           fontes locais (Oswald, Cormorant Garamond, Manrope — licença OFL)
+├── index.html        conteúdo, SEO, dados estruturados (schema.org) e serviços
+├── css/style.css     identidade visual e layout responsivo
+├── js/main.js        menu, animações, galeria, agendamento via WhatsApp, mapa
+├── img/              fotos em WebP (2 tamanhos cada), logo e ícones
+├── fonts/            Cormorant Garamond e Manrope (licença OFL)
 ├── robots.txt, sitemap.xml, site.webmanifest, favicon.png
 ```
 
-## Antes de publicar (pendências)
+## Fotos
 
-1. **Fotos reais.** As fotos atuais são provisórias (banco de imagens Unsplash, uso livre).
-   Substitua mantendo o mesmo nome de arquivo em `assets/img/`:
-   - `hero.webp` — foto principal (fachada ou salão, horizontal)
-   - `ambiente-1/2/3.webp` — ambiente da barbearia (seção Sobre)
-   - `servico-*.webp` — uma foto por serviço
-   - `galeria-01` a `galeria-10.webp` — cortes feitos na Du Bronca
-   - `agendamento.webp` — fundo da seção de agendamento
-   Formato recomendado: WebP, 1200–2400 px no lado maior.
-2. **Logo.** `logo-dubronca.png` foi recortado de um print do Instagram. Troque pelo arquivo original em alta resolução.
-3. **Preços.** Preencha `preco` em `assets/js/config.js`. Vazio = aparece "Consulte".
-4. **Profissionais e depoimentos.** Preencha as listas em `config.js` só com dados reais.
-   Vazias, o site mostra links para o Instagram e para as avaliações do Google.
-5. **Domínio.** Troque `SEU-DOMINIO` em `index.html`, `robots.txt` e `sitemap.xml` pelo endereço real.
-6. **Google.** Cadastre o site no Perfil da Empresa no Google e no Google Search Console.
+- **Reais da Du Bronca** (perfil da empresa no Google Maps): `fachada-*.webp` e `ambiente-bar-*.webp`.
+- **Provisórias** (Unsplash, licença livre para uso comercial): `hero-*`, `servico-*` e `galeria-*`.
+  Para trocar por fotos da casa, mantenha o mesmo nome de arquivo e proporção parecida.
+
+## Antes de publicar
+
+1. **Preços** — em `index.html`, troque "Sob consulta" em cada `<span class="price">`.
+2. **Equipe** — em `index.html`, seção `#equipe`, preencha nome, especialidades, texto e foto (instruções no comentário).
+3. **Depoimentos** — seção `#avaliacoes`. Os dois atuais são trechos reais de avaliações no Google; adicione outros só com autorização.
+4. **Nota do Google** — "4,6 · 274 avaliações" foi lida em dezembro de 2026; atualize quando mudar.
+5. **Domínio** — troque `SEU-DOMINIO.com.br` em `index.html`, `robots.txt` e `sitemap.xml`.
+6. **Logo** — `img/logo-256.*` foi recortado de um print do Instagram. Se possível, troque pelo arquivo original.
 
 ## Agendamento
 
-O formulário não reserva horário: ele monta uma mensagem com serviço, dia, horário e nome
-e abre o WhatsApp oficial (55 21 98154-7391). A confirmação é sempre feita pela barbearia.
-Domingos ficam bloqueados e os horários sugeridos seguem `horarios` em `config.js`.
+O formulário não reserva horário: monta uma mensagem com nome, serviço, dia e horário e abre o
+WhatsApp oficial (55 21 98154-7391). A confirmação é sempre feita pela barbearia.
+Domingo fica bloqueado; os horários seguem `HOURS` em `js/main.js` (seg–sex 9h–21h, sáb 9h–20h).
+Os serviços do formulário são lidos automaticamente dos cards da seção Serviços.
