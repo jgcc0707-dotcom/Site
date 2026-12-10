@@ -12,6 +12,7 @@
      selo       → etiqueta opcional, ex.: "Mais pedido". Produtos com
                   selo também aparecem em "Destaques".
      foto       → caminho da foto, ex.: "img/produtos/bolo.jpg"
+     tags       → (opcional) etiquetas, ex.: ["Sem glúten", "Vegano"]
      opcoes     → (opcional) tamanhos/variações com preço próprio:
                   opcoes: [
                     { nome: "P · 15 fatias", preco: "00,00" },
@@ -40,6 +41,15 @@ window.CARDAPIO = {
   taxaEntrega: "",      // ex.: "R$ 8,00" — vazio = "a combinar"
   pedidoMinimo: "",     // ex.: "50,00" — vazio = sem mínimo
   formasPagamento: [],  // ex.: ["Pix", "Cartão", "Dinheiro"] — vazio = não pergunta
+
+  /* Horários por dia, no formato "09:00-18:00". Dia vazio = fechado.
+     Com pelo menos um dia preenchido, o cardápio mostra "Aberto agora /
+     Fechado" e não deixa o cliente escolher um dia fechado para entrega. */
+  horarios: { dom: "", seg: "", ter: "", qua: "", qui: "", sex: "", sab: "" },
+
+  antecedenciaDias: 0,  // dias mínimos entre o pedido e a entrega (0 = mesmo dia)
+  linkCardapio: "",     // link público deste cardápio — ativa o botão "Compartilhar"
+  encomendaPersonalizada: true, // mostra o formulário de encomenda para festas
 
   categorias: [
     {
