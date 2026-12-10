@@ -2,6 +2,15 @@
 
 Cardápio digital da **Alecrin Doces Gourmet** (bolos e doces artesanais · Presidente Prudente – SP · somente delivery), feito principalmente para celular e pronto para compartilhar pelo WhatsApp e pelo Instagram.
 
+## Recursos
+
+- **Sacola de pedidos**: o cliente adiciona produtos, escolhe tamanho/opção, quantidade e observação.
+- **Pedido completo no WhatsApp**: itens, subtotal, nome, endereço, data desejada, pagamento e observações numa mensagem só.
+- **Busca** que ignora acentos, com atalho “Perguntar pelo WhatsApp” quando não encontra nada.
+- **Destaques da casa**: produtos com `selo` aparecem num carrossel.
+- **Configurações da loja** (`horario`, `antecedencia`, `taxaEntrega`, `pedidoMinimo`, `formasPagamento`): só aparecem quando preenchidas.
+- A sacola e os dados de entrega ficam salvos no aparelho do cliente.
+
 ## Arquivos
 
 | Arquivo | Para que serve |

@@ -67,6 +67,15 @@
       <div><label>WhatsApp (como aparece)</label><input type="text" id="whatsappExibicao"></div>
     </div>
     <label>Instagram (sem @)</label><input type="text" id="instagram">
+    <div class="row2">
+      <div><label>Horário de atendimento</label><input type="text" id="horario" placeholder="deixe vazio para não exibir"></div>
+      <div><label>Antecedência das encomendas</label><input type="text" id="antecedencia" placeholder="deixe vazio para não exibir"></div>
+    </div>
+    <div class="row2">
+      <div><label>Taxa de entrega</label><input type="text" id="taxaEntrega" placeholder="vazio = a combinar"></div>
+      <div><label>Pedido mínimo (R$)</label><input type="text" id="pedidoMinimo" placeholder="vazio = sem mínimo"></div>
+    </div>
+    <label>Formas de pagamento (separe por vírgula)</label><input type="text" id="formasPagamento" placeholder="vazio = não pergunta ao cliente">
     <div class="check"><input type="checkbox" id="modoModelo"><span><b>Mostrar espaços reservados</b><br><span style="color:var(--soft)">Desmarque quando o cardápio estiver pronto para os clientes: produtos sem nome deixam de aparecer.</span></span></div>
   </div>
 
@@ -98,7 +107,9 @@
     catch(e){ toast("Espaço do navegador cheio: use fotos menores ou baixe o arquivo."); }
   }
 
-  ["whatsapp","whatsappExibicao","instagram"].forEach(function(k){
+  $("formasPagamento").value = (data.formasPagamento || []).join(", ");
+  $("formasPagamento").addEventListener("input", function(){ data.formasPagamento = this.value.split(",").map(function(x){return x.trim();}).filter(Boolean); save(); });
+  ["whatsapp","whatsappExibicao","instagram","horario","antecedencia","taxaEntrega","pedidoMinimo"].forEach(function(k){
     $(k).value = data[k] || "";
     $(k).addEventListener("input", function(){ data[k] = this.value.trim().replace(/^@/,""); if(k==="whatsapp") data[k]=data[k].replace(/\D/g,""); save(); });
   });
@@ -122,7 +133,8 @@
             '<label>Descrição curta</label><textarea data-c="'+ci+'" data-p="'+pi+'" data-f="descricao">'+esc(p.descricao)+'</textarea>'+
             '<div class="row2"><div><label>Tamanho / quantidade</label><input type="text" data-c="'+ci+'" data-p="'+pi+'" data-f="tamanho" value="'+esc(p.tamanho)+'" placeholder="ex.: 1 kg · 15 fatias"></div>'+
             '<div><label>Preço (R$)</label><input type="text" inputmode="decimal" data-c="'+ci+'" data-p="'+pi+'" data-f="preco" value="'+esc(p.preco)+'" placeholder="ex.: 89,90"></div></div>'+
-            '<label>Selo (opcional)</label><input type="text" data-c="'+ci+'" data-p="'+pi+'" data-f="selo" value="'+esc(p.selo)+'" placeholder="ex.: Mais pedido">'+
+            '<label>Opções de tamanho (opcional · uma por linha: nome | preço)</label><textarea data-c="'+ci+'" data-p="'+pi+'" data-f="opcoesTxt" placeholder="P · 15 fatias | 00,00">'+esc((p.opcoes||[]).map(function(o){return o.nome+" | "+(o.preco||"");}).join("\n"))+'</textarea>'+
+            '<label>Selo (opcional · aparece em Destaques)</label><input type="text" data-c="'+ci+'" data-p="'+pi+'" data-f="selo" value="'+esc(p.selo)+'" placeholder="ex.: Mais pedido">'+
             '<label>Foto</label><div class="photo"><div class="pv" '+pv+'>'+(p.foto?'':'sem foto')+'</div><div>'+
               '<input type="file" accept="image/*" data-c="'+ci+'" data-p="'+pi+'" data-act="photo"><br>'+
               (p.foto?'<button class="btn-sm danger" style="margin-top:6px" data-act="nophoto" data-c="'+ci+'" data-p="'+pi+'">Tirar foto</button>':'')+
@@ -135,7 +147,9 @@
   $("cats").addEventListener("input", function(e){
     var t = e.target, f = t.dataset.f; if (!f) return;
     var cat = data.categorias[t.dataset.c];
-    if (t.dataset.p != null) cat.produtos[t.dataset.p][f] = t.value; else cat[f] = t.value;
+    if (f === "opcoesTxt") {
+      cat.produtos[t.dataset.p].opcoes = t.value.split("\n").map(function(l){ var a = l.split("|"); return {nome:(a[0]||"").trim(), preco:(a[1]||"").trim()}; }).filter(function(o){ return o.nome; });
+    } else if (t.dataset.p != null) cat.produtos[t.dataset.p][f] = t.value; else cat[f] = t.value;
     if (f === "nome" || f === "titulo") {
       var d = t.closest("details"), n = cat.produtos.filter(function(p){ return p.nome && p.nome.trim(); }).length;
       d.querySelector("summary h2").innerHTML = esc(cat.titulo)+'<span class="count">'+n+' produto(s)</span>';
