@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor do Cardápio · Alecrin</title>
+<link rel="icon" type="image/png" href="img/logo-alecrin.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#FBF7EF;--beige:#F3EADB;--gold:#C9A227;--gold-deep:#A27F14;--green:#3E5A33;--ink:#3A3226;--soft:#7A6E5D;--line:rgba(162,127,20,.25)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Jost,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 140px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  header img{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold)}
+  h1{font-family:"Cormorant Garamond",serif;font-size:30px;margin:0}
+  h2{font-family:"Cormorant Garamond",serif;font-size:26px;margin:0}
+  .help{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft);line-height:1.55}
+  .help ol{margin:6px 0 0;padding-left:20px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}
+  details.box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.box>summary::after{content:"▾";color:var(--gold-deep);font-size:20px}
+  details[open].box>summary::after{content:"▴"}
+  .count{font-size:12px;color:var(--soft);margin-left:8px;font-family:Jost}
+  label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-deep);margin:12px 0 4px}
+  input[type=text],textarea{width:100%;padding:11px 12px;border:1px solid #e3d6bb;border-radius:10px;font:inherit;font-size:16px;background:#fffdf8;color:var(--ink)}
+  textarea{min-height:64px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid rgba(201,162,39,.4);border-color:var(--gold)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .prod{border:1px dashed var(--line);border-radius:14px;padding:12px;margin-top:14px;background:var(--cream)}
+  .prod-top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+  .photo{display:flex;gap:12px;align-items:center;margin-top:8px}
+  .photo .pv{width:84px;height:84px;border-radius:12px;background:var(--beige) center/cover no-repeat;border:1px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:var(--soft);text-align:center}
+  button,.btn{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#fff;padding:9px 14px;font-size:14px;color:var(--ink)}
+  .btn-sm{padding:6px 11px;font-size:13px}
+  .danger{color:#a33;border-color:#e8c4c4}
+  .add{margin-top:12px;width:100%;border-style:dashed;color:var(--gold-deep);font-weight:600}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px}
+  .check input{width:20px;height:20px;margin-top:2px}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(251,247,239,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .bar .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+  .primary{flex:1;background:var(--green);color:#fff;border:0;font-weight:600;padding:14px}
+  .secondary{flex:1;padding:14px;font-weight:600;color:var(--green)}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="img/logo-alecrin.png" alt=""><div><h1>Editor do Cardápio</h1><div style="color:var(--soft);font-size:14px">Alecrin Doces Gourmet</div></div></header>
+
+  <div class="help">
+    <b>Como usar</b>
+    <ol>
+      <li>Preencha os produtos de cada categoria (nome, descrição, tamanho, preço e foto).</li>
+      <li>Toque em <b>Pré-visualizar</b> para ver como o cardápio vai ficar.</li>
+      <li>Toque em <b>Baixar arquivo</b> e substitua o arquivo <code>cardapio.js</code> do site pelo arquivo baixado.</li>
+    </ol>
+    <div style="margin-top:8px">Seu rascunho fica salvo automaticamente neste navegador.</div>
+  </div>
+
+  <div class="box">
+    <h2>Contato e opções</h2>
+    <div class="row2">
+      <div><label>WhatsApp (só números, com 55)</label><input type="text" id="whatsapp" inputmode="numeric"></div>
+      <div><label>WhatsApp (como aparece)</label><input type="text" id="whatsappExibicao"></div>
+    </div>
+    <label>Instagram (sem @)</label><input type="text" id="instagram">
+    <div class="check"><input type="checkbox" id="modoModelo"><span><b>Mostrar espaços reservados</b><br><span style="color:var(--soft)">Desmarque quando o cardápio estiver pronto para os clientes: produtos sem nome deixam de aparecer.</span></span></div>
+  </div>
+
+  <div id="cats"></div>
+  <p style="margin-top:22px;text-align:center"><button id="reset" class="btn-sm danger">Descartar rascunho e recarregar o arquivo original</button></p>
+</div>
+
+<div class="bar"><div class="in">
+  <button class="secondary" id="preview">Pré-visualizar</button>
+  <button class="primary" id="download">Baixar arquivo</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="cardapio.js"></script>
+<script>
+(function(){
+  var KEY = "alecrin-cardapio-rascunho";
+  var original = JSON.parse(JSON.stringify(window.CARDAPIO));
+  var data;
+  try { data = JSON.parse(localStorage.getItem(KEY)) || null; } catch(e) { data = null; }
+  if (!data) data = JSON.parse(JSON.stringify(original));
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); };
+  var toastT;
+  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove("on")},2200); }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch(e){ toast("Espaço do navegador cheio: use fotos menores ou baixe o arquivo."); }
+  }
+
+  ["whatsapp","whatsappExibicao","instagram"].forEach(function(k){
+    $(k).value = data[k] || "";
+    $(k).addEventListener("input", function(){ data[k] = this.value.trim().replace(/^@/,""); if(k==="whatsapp") data[k]=data[k].replace(/\D/g,""); save(); });
+  });
+  $("modoModelo").checked = !!data.modoModelo;
+  $("modoModelo").addEventListener("change", function(){ data.modoModelo = this.checked; save(); });
+
+  function render(){
+    var openIds = Array.prototype.map.call(document.querySelectorAll("details[open]"), function(d){ return d.dataset.i; });
+    $("cats").innerHTML = data.categorias.map(function(cat, ci){
+      var filled = cat.produtos.filter(function(p){ return p.nome && p.nome.trim(); }).length;
+      return '<details class="box" data-i="'+ci+'"'+(openIds.indexOf(String(ci))>-1?' open':'')+'><summary><h2>'+esc(cat.titulo)+'<span class="count">'+filled+' produto(s)</span></h2></summary>'+
+        '<label>Título da categoria</label><input type="text" data-c="'+ci+'" data-f="titulo" value="'+esc(cat.titulo)+'">'+
+        '<label>Frase da categoria</label><input type="text" data-c="'+ci+'" data-f="chamada" value="'+esc(cat.chamada)+'">'+
+        cat.produtos.map(function(p, pi){
+          var pv = p.foto ? 'style="background-image:url(\''+esc(p.foto)+'\')"' : '';
+          return '<div class="prod">'+
+            '<div class="prod-top"><span>Produto '+(pi+1)+'</span><span>'+
+              (pi>0?'<button class="btn-sm" data-act="up" data-c="'+ci+'" data-p="'+pi+'" title="Subir">↑</button> ':'')+
+              '<button class="btn-sm danger" data-act="del" data-c="'+ci+'" data-p="'+pi+'">Remover</button></span></div>'+
+            '<label>Nome</label><input type="text" data-c="'+ci+'" data-p="'+pi+'" data-f="nome" value="'+esc(p.nome)+'">'+
+            '<label>Descrição curta</label><textarea data-c="'+ci+'" data-p="'+pi+'" data-f="descricao">'+esc(p.descricao)+'</textarea>'+
+            '<div class="row2"><div><label>Tamanho / quantidade</label><input type="text" data-c="'+ci+'" data-p="'+pi+'" data-f="tamanho" value="'+esc(p.tamanho)+'" placeholder="ex.: 1 kg · 15 fatias"></div>'+
+            '<div><label>Preço (R$)</label><input type="text" inputmode="decimal" data-c="'+ci+'" data-p="'+pi+'" data-f="preco" value="'+esc(p.preco)+'" placeholder="ex.: 89,90"></div></div>'+
+            '<label>Selo (opcional)</label><input type="text" data-c="'+ci+'" data-p="'+pi+'" data-f="selo" value="'+esc(p.selo)+'" placeholder="ex.: Mais pedido">'+
+            '<label>Foto</label><div class="photo"><div class="pv" '+pv+'>'+(p.foto?'':'sem foto')+'</div><div>'+
+              '<input type="file" accept="image/*" data-c="'+ci+'" data-p="'+pi+'" data-act="photo"><br>'+
+              (p.foto?'<button class="btn-sm danger" style="margin-top:6px" data-act="nophoto" data-c="'+ci+'" data-p="'+pi+'">Tirar foto</button>':'')+
+            '</div></div></div>';
+        }).join("")+
+        '<button class="add" data-act="add" data-c="'+ci+'">+ Adicionar produto</button></details>';
+    }).join("");
+  }
+
+  $("cats").addEventListener("input", function(e){
+    var t = e.target, f = t.dataset.f; if (!f) return;
+    var cat = data.categorias[t.dataset.c];
+    if (t.dataset.p != null) cat.produtos[t.dataset.p][f] = t.value; else cat[f] = t.value;
+    if (f === "nome" || f === "titulo") {
+      var d = t.closest("details"), n = cat.produtos.filter(function(p){ return p.nome && p.nome.trim(); }).length;
+      d.querySelector("summary h2").innerHTML = esc(cat.titulo)+'<span class="count">'+n+' produto(s)</span>';
+    }
+    save();
+  });
+
+  $("cats").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    e.preventDefault();
+    var cat = data.categorias[b.dataset.c], pi = +b.dataset.p;
+    if (b.dataset.act === "add") cat.produtos.push({nome:"",descricao:"",tamanho:"",preco:"",selo:"",foto:""});
+    if (b.dataset.act === "del" && confirm("Remover este produto?")) cat.produtos.splice(pi,1);
+    if (b.dataset.act === "up") { var x = cat.produtos.splice(pi,1)[0]; cat.produtos.splice(pi-1,0,x); }
+    if (b.dataset.act === "nophoto") cat.produtos[pi].foto = "";
+    save(); render();
+  });
+
+  $("cats").addEventListener("change", function(e){
+    var t = e.target; if (t.dataset.act !== "photo" || !t.files[0]) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 900, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w,h));
+        var cv = document.createElement("canvas"); cv.width = Math.round(w*k); cv.height = Math.round(h*k);
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        data.categorias[t.dataset.c].produtos[t.dataset.p].foto = cv.toDataURL("image/jpeg", .8);
+        save(); render(); toast("Foto adicionada ✓");
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(t.files[0]);
+  });
+
+  $("preview").addEventListener("click", function(){ save(); window.open("index.html?preview=1", "_blank"); });
+
+  $("download").addEventListener("click", function(){
+    var header = "/* ALECRIN DOCES GOURMET — DADOS DO CARDÁPIO\n   Gerado pelo editor.html em " + new Date().toLocaleString("pt-BR") + ".\n   Substitua o cardapio.js do site por este arquivo. */\n\n";
+    var blob = new Blob([header + "window.CARDAPIO = " + JSON.stringify(data, null, 2) + ";\n"], {type:"text/javascript"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cardapio.js";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Arquivo cardapio.js baixado ✓");
+  });
+
+  $("reset").addEventListener("click", function(){
+    if (!confirm("Descartar todas as alterações do rascunho?")) return;
+    localStorage.removeItem(KEY); location.reload();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
