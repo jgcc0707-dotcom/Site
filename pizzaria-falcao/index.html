@@ -61,6 +61,11 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .stats b{display:block;font:600 22px/1.1 Oswald,sans-serif}
 .stats b span{color:var(--gold)}
 .stats small{color:var(--mut);font-size:12px}
+.pic{position:relative;justify-self:center;width:min(460px,100%);aspect-ratio:4/4.4;border-radius:24px;overflow:hidden;border:1px solid #ffffff1a;box-shadow:0 30px 60px #000a}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.pic .tagb{position:absolute;right:14px;top:14px;background:var(--red);color:#fff;border-radius:14px;padding:10px 14px;text-align:center;box-shadow:0 10px 24px #0007;transform:rotate(3deg)}
+.pic .tagb small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.pic .tagb b{font:700 26px/1 Oswald,sans-serif}
 .art{position:relative;justify-self:center;width:min(440px,88vw);aspect-ratio:1}
 .art .pz{width:100%;height:100%;filter:drop-shadow(0 30px 40px #000a);animation:spin 120s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -104,7 +109,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* destaques */
 .feat{display:grid;gap:12px;grid-template-columns:1fr;margin-top:14px}
 @media(min-width:760px){.feat{grid-template-columns:repeat(3,1fr)}}
-.fc{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));border-radius:var(--r);padding:14px;width:100%;transition:border-color .15s,transform .15s}
+.fc{position:relative;border-left:3px solid var(--red)!important;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));border-radius:var(--r);padding:14px;width:100%;transition:border-color .15s,transform .15s}
 .fc:hover{border-color:var(--line2);transform:translateY(-2px)}
 .fc svg.pz{width:92px;height:92px;flex:none;filter:drop-shadow(0 8px 12px #0008)}
 .fc b{font:600 19px/1.1 Oswald,sans-serif;text-transform:uppercase;display:block}
@@ -121,7 +126,7 @@ main{padding-bottom:120px}
 .grid{display:grid;gap:12px;grid-template-columns:1fr;margin-top:16px}
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1040px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.item{display:grid;grid-template-columns:1fr 96px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 16px;text-align:left;width:100%;transition:border-color .15s,background .15s}
+.item{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 16px;text-align:left;width:100%;transition:border-color .15s,background .15s}
 .item:hover{border-color:var(--line2);background:#252121}
 .item h3{margin:0;font-size:16px;font-weight:700;line-height:1.25}
 .item p{margin:5px 0 10px;color:var(--mut);font-size:13.5px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -133,7 +138,7 @@ main{padding-bottom:120px}
 .badge-s.v{background:#22b15222;color:#5fd68a}
 .thumb{position:relative;width:96px;height:96px}
 .thumb svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px #0009)}
-.thumb .plus{position:absolute;right:-4px;bottom:-4px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#151313;display:grid;place-items:center;box-shadow:0 4px 10px #0008;font-size:20px;font-weight:600;line-height:1}
+.item .plus{align-self:end;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#151313;display:grid;place-items:center;box-shadow:0 4px 10px #0008;font-size:20px;font-weight:600;line-height:1}
 .empty{color:var(--mut);padding:40px 0;text-align:center}
 
 /* confiança */
@@ -150,10 +155,11 @@ main{padding-bottom:120px}
 .rev blockquote{margin:10px 0 16px;font-size:15px;line-height:1.55;flex:1}
 .rev figcaption{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
 .rev figcaption i{width:32px;height:32px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--ink)}
-.info{display:grid;gap:18px;grid-template-columns:1fr;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
+.info{display:grid;gap:18px;grid-template-columns:1fr!important;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
 @media(min-width:820px){.info{grid-template-columns:1fr 1.1fr;padding:20px;gap:28px}}
 .info img{width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
 .info dl{margin:0;display:grid;gap:18px;align-content:start}
+@media(min-width:820px){.info dl{grid-template-columns:1fr 1fr}}
 .info dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .info dd{margin:5px 0 0;font-size:15px}
 .info dd a{color:var(--ink);text-decoration-color:var(--line2);text-underline-offset:3px}
@@ -208,7 +214,7 @@ textarea{resize:vertical;min-height:70px}
 .chead{padding:20px 20px 4px}
 .chead h3{margin:0}
 .lines{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.lines li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.lines li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .lines li svg{width:52px;height:52px}
 .lines b{display:block;font-size:14.5px;line-height:1.3}
 .lines small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
@@ -236,7 +242,7 @@ textarea{resize:vertical;min-height:70px}
   <div class="wrap hin">
     <div>
       <span class="status" id="status"><i></i><span>Verificando horário…</span></span>
-      <h1 class="ttl">A melhor pizza<br>da região, <em>na sua casa</em></h1>
+      <h1 class="ttl">A melhor pizza da região, <em>na sua casa</em></h1>
       <p class="lead">Pizzas bem recheadas, massa fina no ponto e <b>borda recheada em todas as tradicionais</b>. Monte seu pedido aqui e envie pelo WhatsApp.</p>
       <div class="cta">
         <a class="btn p" href="#cardapio">Fazer pedido<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -248,11 +254,7 @@ textarea{resize:vertical;min-height:70px}
         <div><b>18h</b><small>ter a dom</small></div>
       </div>
     </div>
-    <div class="art" aria-hidden="true">
-      <div id="heroPz" style="width:100%;height:100%"></div>
-      <div class="tagb"><small>Ter a qui e dom</small><b>R$ 40</b></div>
-      <div class="badge"><img src="logo.png" alt="" width="38" height="38" style="border-radius:50%"><div><span class="st">★★★★★</span><b>Pizza Falcão</b><small>a receita da casa</small></div></div>
-    </div>
+    <div class="pic"><img src="loja.jpg" alt="Fachada da Pizzaria Falcão Delivery, no Jd. Nova Esperança" width="750" height="930"><span class="tagb"><small>Ter a qui e dom</small><b>R$ 40</b></span></div>
   </div>
 </header>
 
@@ -318,8 +320,7 @@ textarea{resize:vertical;min-height:70px}
     <span class="eyebrow">Visite ou peça</span>
     <h2 class="ttl" id="ond">Onde estamos</h2>
     <div class="info">
-      <img src="loja.jpg" alt="Fachada da Pizzaria Falcão Delivery" loading="lazy" width="750" height="930">
-      <dl>
+      <dl class="dl2">
         <div><dt>Endereço</dt><dd>R. Segundo Sargento José Mendes Leal, 5-61<br>Jd. Nova Esperança · Bauru/SP · 17065-208<br><a href="https://www.google.com/maps/search/?api=1&query=Pizzaria+Falc%C3%A3o+Delivery+R.+Segundo+Sargento+Jos%C3%A9+Mendes+Leal+5-61+Bauru" target="_blank" rel="noopener">Ver no Google Maps →</a></dd></div>
         <div><dt>Pedidos</dt><dd><a href="https://wa.me/5514997674130" target="_blank" rel="noopener">(14) 99767-4130</a> · WhatsApp e telefone</dd></div>
         <div><dt>Horário</dt><dd><table class="hours" id="hours"></table></dd></div>
@@ -335,8 +336,7 @@ textarea{resize:vertical;min-height:70px}
 
 <dialog id="dItem" aria-labelledby="iT"><form class="sheet" id="fItem">
   <button class="x" type="button" data-close aria-label="Fechar">×</button>
-  <div class="ihero" id="iPz"></div>
-  <div class="pad">
+  <div class="pad" style="padding-top:22px;padding-right:64px">
     <span class="eyebrow" id="iCat"></span>
     <h3 class="ttl" id="iT"></h3>
     <p class="d" id="iD"></p>
@@ -454,91 +454,6 @@ const $=s=>document.querySelector(s);
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* ===== ilustração de pizza gerada pelos ingredientes ===== */
-function rng(seed){let h=1779033703^seed.length;for(const c of seed){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}
-  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
-function spots(r,n,R,minD,side){const pts=[];let tries=0;while(pts.length<n&&tries++<n*60){const a=r()*Math.PI*2,d=Math.sqrt(r())*R,x=50+Math.cos(a)*d,y=50+Math.sin(a)*d;
-  if(side==="L"&&x>49)continue;if(side==="R"&&x<51)continue;if(pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>minD))pts.push([x,y,r()*360])}return pts}
-const TOP={
- calabresa:(x,y,a)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#a8282a"/><circle cx="${x}" cy="${y}" r="3.6" fill="#c2403a"/><circle cx="${x-1.2}" cy="${y-.8}" r=".7" fill="#f0a08e"/><circle cx="${x+1.3}" cy="${y+.6}" r=".6" fill="#f0a08e"/><circle cx="${x+.2}" cy="${y+1.7}" r=".5" fill="#f0a08e"/>`,
- salame:(x,y)=>`<circle cx="${x}" cy="${y}" r="4.2" fill="#8e1f27"/><circle cx="${x-1}" cy="${y-1}" r=".7" fill="#f3c7bf"/><circle cx="${x+1.4}" cy="${y+.3}" r=".6" fill="#f3c7bf"/><circle cx="${x-.2}" cy="${y+1.6}" r=".5" fill="#f3c7bf"/>`,
- presunto:(x,y,a)=>`<rect x="${x-4}" y="${y-2.6}" width="8" height="5.2" rx="1.6" fill="#eaa5a2" transform="rotate(${a} ${x} ${y})"/>`,
- lombo:(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="4.4" ry="3" fill="#d39477" stroke="#b9765b" stroke-width=".6" transform="rotate(${a} ${x} ${y})"/>`,
- bacon:(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-3}" y="${y-1.4}" width="6" height="2.8" rx=".6" fill="#7e2418"/><rect x="${x-3}" y="${y-.3}" width="6" height=".7" fill="#e7b59a"/></g>`,
- frango:(x,y,a)=>`<path d="M${x-3} ${y} q1.5 -2.4 3.2 -1 q2.4 .2 2.6 1.8 q-1.6 2 -3.2 .9 q-2 .8 -2.6 -1.7Z" fill="#e6c08a" stroke="#c99a5e" stroke-width=".4" transform="rotate(${a} ${x} ${y})"/>`,
- atum:(x,y,a)=>`<path d="M${x-3} ${y+1} q1 -3 3 -2 q3 -1 3 1.5 q-2 2 -6 .5Z" fill="#c9a08c" stroke="#a97f6c" stroke-width=".4" transform="rotate(${a} ${x} ${y})"/>`,
- tomate:(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="#d8332a"/><circle cx="${x}" cy="${y}" r="2.6" fill="#ec6a52"/><circle cx="${x}" cy="${y}" r="1" fill="#f6c3a0"/>`,
- cebola:(x,y,a)=>`<path d="M${x-3.5} ${y} a3.5 3.5 0 0 1 7 0" fill="none" stroke="#f3e9f2" stroke-width="1.1" stroke-linecap="round" transform="rotate(${a} ${x} ${y})" opacity=".95"/>`,
- milho:(x,y)=>`<circle cx="${x}" cy="${y}" r="1.35" fill="#f6c431" stroke="#d9a313" stroke-width=".3"/>`,
- ervilha:(x,y)=>`<circle cx="${x}" cy="${y}" r="1.35" fill="#6aad4a" stroke="#4d8a33" stroke-width=".3"/>`,
- palmito:(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#f1e8c9" stroke="#d6c697" stroke-width=".6"/><circle cx="${x}" cy="${y}" r="1.2" fill="none" stroke="#d6c697" stroke-width=".4"/>`,
- catupiry:(x,y,a)=>`<path d="M${x-4} ${y} q2 -3 4 0 t4 0" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`,
- requeijao:(x,y,a)=>`<path d="M${x-3.5} ${y} q1.7 -2.6 3.5 0 t3.5 0" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`,
- creme:(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff8ec" opacity=".9"/>`,
- cheddar:(x,y,a)=>`<path d="M${x-4} ${y} q2 -3 4 0 t4 0" fill="none" stroke="#f08a12" stroke-width="2.4" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`,
- brocolis:(x,y)=>`<circle cx="${x-1.3}" cy="${y}" r="1.9" fill="#3d7d2a"/><circle cx="${x+1.3}" cy="${y-.4}" r="1.8" fill="#4b9234"/><circle cx="${x}" cy="${y-1.6}" r="1.7" fill="#2f6b20"/><rect x="${x-.6}" y="${y}" width="1.2" height="2.6" fill="#8fbf6a"/>`,
- champignon:(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-3.4} ${y} a3.4 3 0 0 1 6.8 0Z" fill="#cdb48e"/><rect x="${x-1}" y="${y}" width="2" height="2.4" rx=".6" fill="#e6d6b6"/></g>`,
- ovo:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4.2" ry="3.4" fill="#fffdf6"/><circle cx="${x+.4}" cy="${y-.2}" r="1.7" fill="#f7b91d"/>`,
- alho:(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="1.2" ry=".8" fill="#e6c07a" stroke="#b98a3e" stroke-width=".3" transform="rotate(${a} ${x} ${y})"/>`,
- manjericao:(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" fill="#2e7d32" transform="rotate(${a} ${x} ${y})"/><path d="M${x-2.6} ${y} h5.2" stroke="#59a85c" stroke-width=".35" transform="rotate(${a} ${x} ${y})"/>`,
- parmesao:(x,y)=>`<circle cx="${x}" cy="${y}" r=".7" fill="#fff6d8"/>`,
- gorgonzola:(x,y)=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#eef0ea"/><circle cx="${x+.4}" cy="${y-.3}" r=".6" fill="#6f8fa6"/>`,
- provolone:(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#f2c45a" opacity=".9"/>`,
- batata:(x,y,a)=>`<path d="M${x-2.5} ${y} h5" stroke="#f3c540" stroke-width=".8" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`,
- pimenta:(x,y)=>`<circle cx="${x}" cy="${y}" r=".6" fill="#e0261b"/>`,
- molhoesp:(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#d79d6a" opacity=".55"/>`,
- banana:(x,y)=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#f7eab0" stroke="#e1cc7a" stroke-width=".5"/><circle cx="${x}" cy="${y}" r=".8" fill="#d6b75a"/>`,
- granulado:(x,y,a)=>`<rect x="${x-1.1}" y="${y-.35}" width="2.2" height=".7" rx=".35" fill="#2a160c" transform="rotate(${a} ${x} ${y})"/>`,
- confete:(x,y,a)=>`<circle cx="${x}" cy="${y}" r="1.7" fill="${["#e53935","#fbc02d","#43a047","#1e88e5","#fb8c00","#8e24aa"][Math.floor(a)%6]}"/>`,
- morango:(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y+3.4} q-3.6 -2.6 -2.8 -5 q2.8 -1.2 5.6 0 q.8 2.4 -2.8 5Z" fill="#d81b3c"/><path d="M${x-1.8} ${y-1.6} q1.8 -1.2 3.6 0" stroke="#3f8b2b" stroke-width=".9" fill="none"/></g>`,
- coco:(x,y,a)=>`<rect x="${x-.9}" y="${y-.3}" width="1.8" height=".6" fill="#fffef8" transform="rotate(${a} ${x} ${y})"/>`,
- condensado:(x,y,a)=>`<path d="M${x-5} ${y} q2.5 -2 5 0 t5 0" fill="none" stroke="#fff6e3" stroke-width="1" stroke-linecap="round" opacity=".85" transform="rotate(${a} ${x} ${y})"/>`,
- canela:(x,y)=>`<circle cx="${x}" cy="${y}" r=".5" fill="#8a4b22"/>`,
- chocbranco:(x,y,a)=>`<path d="M${x-4.5} ${y} q2.2 -2.4 4.5 0 t4.5 0" fill="none" stroke="#fbf3e2" stroke-width="1.6" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`
-};
-/* [chave, regex, quantidade, distância mínima, camada] */
-const RULES=[
- ["molhoesp",/molho especial/,7,8,0],["provolone",/provolone/,6,9,0],["creme",/creme de leite/,8,7,0],
- ["presunto",/presunto/,7,10,1],["lombo",/lombo/,7,10,1],["calabresa",/calabresa/,8,10,1],["salame",/salame/,5,10,1],
- ["atum",/atum/,7,9,1],["frango",/frango/,10,7,1],["tomate",/tomate/,6,11,1],["palmito",/palmito/,6,8,1],["banana",/banana/,9,8,1],
- ["champignon",/champignon/,7,8,2],["brocolis",/brocolis/,7,9,2],["ovo",/ovo/,3,14,2],["morango",/morango/,9,8,2],
- ["bacon",/bacon/,8,7,2],["cebola",/cebola/,7,8,2],["gorgonzola",/gorgonzola/,7,8,2],
- ["catupiry",/catupiry/,6,11,3],["requeijao",/requeijao/,5,11,3],["cheddar",/cheddar/,5,11,3],["chocbranco",/chocolate branco/,6,10,3],
- ["milho",/milho/,26,3.2,4],["ervilha",/ervilha/,22,3.2,4],["alho",/alho/,22,3,4],["manjericao",/manjericao/,6,9,4],
- ["parmesao",/parmesao/,40,2,4],["batata",/batata palha/,40,2,4],["pimenta",/pimenta/,22,2.4,4],
- ["granulado",/granulado/,70,2.4,4],["confete",/confete/,28,3.6,4],["coco",/coco/,70,1.8,4],["condensado",/leite condensado/,5,12,4],["canela",/canela/,40,2,4]
-];
-function base(it){const t=it.t;if(it.cat==="doce"){if(/avela/.test(t))return"#4a2716";if(/chocolate ao leite|brigadeiro/.test(t))return"#5e331d";if(/chocolate branco/.test(t)&&!/banana/.test(t))return"#f1e6d0";return"#f4d98c"}return null}
-function toppings(it,side,uid){
-  const r=rng(it.n+side);let out=["","","","",""];
-  for(const [k,re,n,md,layer] of RULES){if(!re.test(it.t))continue;
-    for(const [x,y,a] of spots(r,side?Math.ceil(n/2):n,33,md,side))out[layer]+=TOP[k](+x.toFixed(1),+y.toFixed(1),Math.floor(a))}
-  let cheese="";
-  if(it.cat==="trad"||/mussarela/.test(it.t)){const b=base(it);
-    for(const [x,y] of spots(r,side?7:14,32,7,side))cheese+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2+r()*2.5).toFixed(1)}" fill="#fbe7a6" opacity=".7"/>`;
-    for(const [x,y] of spots(r,side?4:8,30,9,side))cheese+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+r()*1.4).toFixed(1)}" fill="#e5a14a" opacity=".45"/>`;}
-  return cheese+out.join("");
-}
-let UID=0;
-function pizza(a,b){
-  const id="p"+(UID++);const doceA=a.cat==="doce";
-  const fillFor=it=>it.cat==="doce"?(base(it)):"url(#ch"+id+")";
-  let body;
-  if(b){body=`<g clip-path="url(#L${id})"><circle cx="50" cy="50" r="38.5" fill="${fillFor(a)}"/>${toppings(a,"L")}</g><g clip-path="url(#R${id})"><circle cx="50" cy="50" r="38.5" fill="${fillFor(b)}"/>${toppings(b,"R")}</g><line x1="50" y1="11" x2="50" y2="89" stroke="#7a4a1c" stroke-width=".7" opacity=".6"/>`}
-  else body=`<circle cx="50" cy="50" r="38.5" fill="${fillFor(a)}"/>${toppings(a)}`;
-  const sauce=a.cat==="trad"?`<circle cx="50" cy="50" r="40" fill="#b8301f"/>`:"";
-  return `<svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><defs>
-<radialGradient id="cr${id}" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#f0b865"/><stop offset=".75" stop-color="#d48a3a"/><stop offset="1" stop-color="#9c5a22"/></radialGradient>
-<radialGradient id="ch${id}" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fbe0a0"/><stop offset=".8" stop-color="#f3c66e"/><stop offset="1" stop-color="#e3a248"/></radialGradient>
-<clipPath id="L${id}"><rect x="0" y="0" width="50" height="100"/></clipPath><clipPath id="R${id}"><rect x="50" y="0" width="50" height="100"/></clipPath></defs>
-<circle cx="50" cy="50" r="48.5" fill="url(#cr${id})"/>
-<circle cx="50" cy="50" r="44.2" fill="none" stroke="#f6d38f" stroke-width="3" opacity=".55"/>
-${[...Array(22)].map((_,i)=>{const ang=i/22*Math.PI*2;return `<circle cx="${(50+Math.cos(ang)*46).toFixed(1)}" cy="${(50+Math.sin(ang)*46).toFixed(1)}" r=".9" fill="#8a4c1a" opacity=".35"/>`}).join("")}
-${sauce}${body}
-<g stroke="#7a4a1c" stroke-width=".5" opacity=".35">${b?"":'<line x1="50" y1="11" x2="50" y2="89"/>'}<line x1="11" y1="50" x2="89" y2="50"/><line x1="22.4" y1="22.4" x2="77.6" y2="77.6"/><line x1="77.6" y1="22.4" x2="22.4" y2="77.6"/></g>
-</svg>`;
-}
-
 /* ===== horário (Brasília) ===== */
 const HOURS=[["Domingo",18,23],["Segunda",null],["Terça",18,23],["Quarta",18,23],["Quinta",18,23],["Sexta",18,23.5],["Sábado",18,23.5]];
 const NOW=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"})),DOW=NOW.getDay(),H=NOW.getHours()+NOW.getMinutes()/60;
@@ -552,7 +467,6 @@ const fmtH=h=>Math.floor(h)+"h"+(h%1?"30":"");
   $("#hours").innerHTML=[2,3,4,5,6,0,1].map(i=>{const [nm,o,c]=HOURS[i];return `<tr${i===DOW?' class="now"':''}><td>${nm}${i===DOW?" · hoje":""}</td><td>${o==null?"Fechado":fmtH(o)+" às "+fmtH(c)}</td></tr>`}).join("");
   if(promoToday)$("#promoToday").hidden=false;
   $("#promoChips").innerHTML=ITEMS.filter(i=>i.promo).map(i=>`<button type="button" data-open="${i.id}">${i.n}</button>`).join("");
-  $("#heroPz").innerHTML=pizza(ITEMS.find(i=>i.n==="Falcão"));
 })();
 
 /* ===== listagem ===== */
@@ -561,8 +475,8 @@ const priceHTML=it=>{const u=unit(it);return u<it.p?`<span class="price pr"><s>$
 const FILTERS=[["todos","Todos",()=>true],["promo","Promoção R$ 40",i=>i.promo],["veg","Sem carne",i=>i.veg],["catupiry","Com catupiry",i=>/catupiry/.test(i.t)],["frango","Com frango",i=>/frango/.test(i.t)],["doce","Doces",i=>i.cat==="doce"]];
 let filt="todos";
 $("#filters").innerHTML=FILTERS.map(([k,l,f])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}">${l}<span class="c">${ITEMS.filter(f).length}</span></button>`).join("");
-$("#feat").innerHTML=FEATURED.map(n=>{const i=ITEMS.find(x=>x.n===n);return `<button class="fc" data-open="${i.id}">${pizza(i)}<span><b>${i.n}</b><p>${i.d}</p><span class="pr">${brl(unit(i))}</span></span></button>`}).join("");
-const card=i=>`<button class="item" data-open="${i.id}"><div><h3>${i.n}</h3><p>${i.d}</p><div class="row">${priceHTML(i)}${i.promo?'<span class="badge-s">Promo R$40</span>':""}${i.veg?'<span class="badge-s v">Sem carne</span>':""}</div></div><div class="thumb">${pizza(i)}<span class="plus" aria-hidden="true">+</span></div></button>`;
+$("#feat").innerHTML=FEATURED.map(n=>{const i=ITEMS.find(x=>x.n===n);return `<button class="fc" data-open="${i.id}"><span><b>${i.n}</b><p>${i.d}</p><span class="pr">${brl(unit(i))}</span></span></button>`}).join("");
+const card=i=>`<button class="item" data-open="${i.id}"><div><h3>${i.n}</h3><p>${i.d}</p><div class="row">${priceHTML(i)}${i.promo?'<span class="badge-s">Promo R$40</span>':""}${i.veg?'<span class="badge-s v">Sem carne</span>':""}</div></div><span class="plus" aria-hidden="true">+</span></button>`;
 const CARDS={};ITEMS.forEach(i=>CARDS[i.id]=card(i));
 function render(){
   const q=norm($("#q").value.trim()),f=FILTERS.find(x=>x[0]===filt)[2];let any=false;
@@ -598,7 +512,7 @@ function openItem(id){
 const isHalf=()=>fItem.mode.value==="meio";
 const other=()=>ITEMS[+$("#half").value];
 const itemPrice=()=>isHalf()?Math.max(cur.p,other().p):unit(cur);
-function upd(){$("#addP").textContent=brl(itemPrice()*qty);$("#iPz").innerHTML=isHalf()?pizza(cur,other()):pizza(cur)}
+function upd(){$("#addP").textContent=brl(itemPrice()*qty)}
 fItem.addEventListener("change",e=>{if(e.target.name==="mode")$("#halfBox").hidden=!isHalf();upd()});
 $("#qm").onclick=()=>{if(qty>1){qty--;$("#qv").value=qty;upd()}};
 $("#qp").onclick=()=>{qty++;$("#qv").value=qty;upd()};
@@ -618,7 +532,7 @@ function refresh(){
   const n=cart.reduce((s,c)=>s+c.qty,0),t=brl(total());
   $("#fab").hidden=!n;$("#fabN").textContent=n;$("#fabT").textContent=t;
   $("#bagN").hidden=!n;$("#bagN").textContent=n;
-  $("#lines").innerHTML=cart.map((c,i)=>`<li>${pizza(ITEMS[c.a],c.b!=null?ITEMS[c.b]:null)}<div><b>${esc(c.name)}</b><small>${c.promo?"Promoção · ":""}${brl(c.price)} cada${c.obs?" · "+esc(c.obs):""}</small><div class="pp">${brl(c.price*c.qty)}</div></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="${c.qty>1?"Diminuir":"Remover"}">${c.qty>1?"−":"🗑"}</button><output>${c.qty}</output><button type="button" data-q="${i}" data-d="1" aria-label="Aumentar">+</button></div></li>`).join("");
+  $("#lines").innerHTML=cart.map((c,i)=>`<li><div><b>${esc(c.name)}</b><small>${c.promo?"Promoção · ":""}${brl(c.price)} cada${c.obs?" · "+esc(c.obs):""}</small><div class="pp">${brl(c.price*c.qty)}</div></div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="${c.qty>1?"Diminuir":"Remover"}">${c.qty>1?"−":"🗑"}</button><output>${c.qty}</output><button type="button" data-q="${i}" data-d="1" aria-label="Aumentar">+</button></div></li>`).join("");
   $("#sub").textContent=t;$("#tot").textContent=t+(isDel()?" + entrega":"");$("#sendT").textContent=t;
   $("#feeRow").hidden=!isDel();
   if(!n&&$("#dCart").open)$("#dCart").close();
