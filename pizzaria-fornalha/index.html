@@ -141,18 +141,18 @@ button{cursor:pointer;border:0;background:none;padding:0}
 
 /* combos */
 .combos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.combo{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:26px 24px 24px;background:linear-gradient(160deg,#ffd44f,#f2b927);color:#1a1300;display:grid;gap:4px;box-shadow:0 30px 60px -30px rgb(246 195 67/.45);transition:transform .3s var(--ease)}
-.combo:hover{transform:translateY(-3px)}
-.combo::after{content:"";position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;border:30px solid rgb(227 38 47/.12);pointer-events:none}
+.combo{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:26px 24px 24px;background:radial-gradient(90% 80% at 100% 0%,rgb(227 38 47/.22),transparent 60%),var(--card);border:1px solid var(--line-2);color:var(--ink);display:grid;gap:4px;box-shadow:0 30px 60px -34px rgb(0 0 0/.9);transition:transform .3s var(--ease)}
+.combo:hover{transform:translateY(-3px);border-color:rgb(227 38 47/.5)}
+.combo::after{content:"";position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;border:30px solid rgb(227 38 47/.08);pointer-events:none}
 .combo>*{position:relative;z-index:1}
-.combo .tag{font:700 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.combo .tag{justify-self:start;font:700 14px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);padding:6px 10px;border-radius:8px}
 .combo h3{margin:6px 0 0;font:700 34px/1 var(--cond);text-transform:uppercase}
-.combo p{margin:4px 0 0;font-size:15px;font-weight:500;color:#3d3000}
+.combo p{margin:4px 0 0;font-size:15px;color:var(--mut)}
 .combo .pr{display:flex;align-items:baseline;gap:8px;margin-top:14px}
-.combo .pr small{font:600 16px/1 var(--cond)}
-.combo .pr b{font:700 54px/1 var(--cond);color:var(--red);letter-spacing:-.01em}
-.combo .btn{margin-top:14px;justify-self:start;background:#1a1300;color:#fff;height:50px}
-.combo .btn:hover{background:#000}
+.combo .pr small{font:600 16px/1 var(--cond);color:var(--ink-2)}
+.combo .pr b{font:700 54px/1 var(--cond);color:#fff;letter-spacing:-.01em}
+.combo .btn{margin-top:14px;justify-self:start;background:var(--red);color:#fff;height:50px;box-shadow:0 14px 30px -12px rgb(227 38 47/.7)}
+.combo .btn:hover{background:#f0333c}
 .fine{margin:14px 0 0;font-size:13px;color:var(--mut)}
 
 /* menu nav */
@@ -442,7 +442,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 
 <section class="strip" aria-label="Informações rápidas">
   <div class="wrap">
-    <div class="it"><span class="ic"><svg class="ico"><use href="#i-clock"/></svg></span><div><h3>Horário de atendimento</h3><p>Dom a qui, 19h às 23h<br>Sex e sáb, 19h à meia-noite</p></div></div>
+    <div class="it"><span class="ic"><svg class="ico"><use href="#i-clock"/></svg></span><div><h3>Horário de atendimento</h3><p>Seg a qui, 19h às 23h<br>Sex e sáb, 19h à meia-noite<br>Dom, 19h às 23h</p></div></div>
     <div class="it"><span class="ic"><svg class="ico"><use href="#i-phone"/></svg></span><div><h3>Ligue ou chame no WhatsApp</h3><p><a href="https://wa.me/5514997110964" target="_blank" rel="noopener">(14) 99711-0964</a> · <a href="tel:+551432031981">(14) 3203-1981</a></p></div></div>
     <div class="it"><span class="ic"><svg class="ico"><use href="#i-card"/></svg></span><div><h3>Pagamento</h3><p>Pix e cartões Visa, Mastercard e Elo</p></div></div>
   </div>
@@ -534,7 +534,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     <div><img src="img/logo-s.webp" alt="Fornalha Pizzaria" width="116" height="84" loading="lazy"><p style="margin:14px 0 0;max-width:30ch">Pizza delivery no Geisel, Bauru/SP. Pizza para todos os tipos de gostos.</p></div>
     <div><h4>Cardápio</h4><ul><li><a href="#combos">Combos</a></li><li><a href="#classicas">Pizzas clássicas</a></li><li><a href="#tradicionais">Pizzas tradicionais</a></li><li><a href="#premium">Pizzas premium</a></li><li><a href="#doces">Pizzas doces</a></li></ul></div>
     <div><h4>Contato</h4><ul><li><a href="https://wa.me/5514997110964" target="_blank" rel="noopener">WhatsApp (14) 99711-0964</a></li><li><a href="tel:+551432031981">Telefone (14) 3203-1981</a></li><li><a href="https://www.instagram.com/fornalha.pizza/" target="_blank" rel="noopener">Instagram @fornalha.pizza</a></li><li><a href="https://www.facebook.com/fornalhapizzariabauru/" target="_blank" rel="noopener">Facebook Fornalha Pizzaria</a></li></ul></div>
-    <div><h4>Atendimento</h4><ul><li>Domingo a quinta, 19h às 23h</li><li>Sexta e sábado, 19h à meia-noite</li><li>Pix, Visa, Mastercard e Elo</li></ul></div>
+    <div><h4>Atendimento</h4><ul><li>Segunda a quinta, 19h às 23h</li><li>Sexta e sábado, 19h à meia-noite</li><li>Domingo, 19h às 23h</li><li>Pix, Visa, Mastercard e Elo</li></ul></div>
   </div>
   <div class="wrap ft-b"><span>© <span id="yr">2026</span> Pizzaria Fornalha · Bauru/SP</span><span>Preços conforme cardápio 2025 · Vídeo meramente ilustrativo</span></div>
 </footer>
@@ -743,7 +743,7 @@ function renderStatus() {
   const hd = $("#hdStatus"); hd.className = "status " + cls; hd.lastElementChild.textContent = s.text + " · " + s.sub;
   const f = $("#factNow"); f.className = cls; f.querySelector("b span").textContent = s.open ? "Aberto" : "Fechado"; f.lastElementChild.textContent = s.sub;
   const today = nowBR().day;
-  $("#hours").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(d => `<tr class="${d === today ? "today" : ""}"><td>${DAYS[d]}</td><td>19h às ${HOURS[d][1] === 24 ? "24h" : "23h"}</td></tr>`).join("");
+  $("#hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr class="${d === today ? "today" : ""}"><td>${DAYS[d]}</td><td>19h às ${HOURS[d][1] === 24 ? "24h" : "23h"}</td></tr>`).join("");
   const k = $("#kClosed");
   k.hidden = s.open; k.lastElementChild.textContent = "Estamos fechados agora (" + s.sub + "). Você pode enviar o pedido e a pizzaria responde quando abrir.";
 }
