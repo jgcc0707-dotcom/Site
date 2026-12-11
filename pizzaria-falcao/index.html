@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pizzaria Falcão · Cardápio digital</title>
+<meta name="claude:search" content="Cardápio digital de uma pizzaria de Bauru: o cliente escolhe sabores tradicionais ou doces, inteira ou meio a meio, monta a sacola e envia o pedido pronto pelo WhatsApp. Abre com uma faixa escura com foto de forno a lenha e o horário de funcionamento, seguida de cartões claros com fotos ilustrativas, busca e filtros. Também chamado de menu de delivery ou cardápio online.">
 <meta name="description" content="Cardápio digital da Pizzaria Falcão Delivery, Jd. Nova Esperança, Bauru/SP. Pizzas tradicionais com borda recheada e pizzas doces, com pedido pelo WhatsApp.">
 <meta name="theme-color" content="#16120f">
 <meta property="og:title" content="Pizzaria Falcão · Cardápio digital">
@@ -569,7 +570,7 @@ dialog.closing .sheet{animation:sheetOut .25s ease forwards}
         <p>R. Segundo Sargento José Mendes Leal, 5-61<br>Jd. Nova Esperança · Bauru/SP · 17065-208</p>
         <div class="links">
           <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzaria%20Falc%C3%A3o%20Delivery%2C%20R.%20Segundo%20Sargento%20Jos%C3%A9%20Mendes%20Leal%2C%205-61%2C%20Bauru" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Abrir no mapa</a>
-          <a class="btn btn-line" href="tel:+5514997674130"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligar</a>
+          <a class="btn btn-line" href="tel:+5514997674130"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligar (14) 99767-4130</a>
           <a class="btn btn-line" href="https://instagram.com/pizzariafalcao" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@pizzariafalcao</a>
         </div>
       </div>
@@ -1103,7 +1104,10 @@ fCart.addEventListener("submit", e => {
   const w = window.open(url, "_blank", "noopener");
   $("#cartBody").hidden = true; $("#cartFoot").hidden = true; $("#doneBody").hidden = false;
   $("#cartEyebrow").textContent = "Quase lá";
-  if (!w) location.href = url;   // navegador bloqueou a nova aba: abre o WhatsApp nesta aba
+  if (!w) {
+    if (window.top === window.self) location.href = url;   // navegador bloqueou a nova aba: abre o WhatsApp nesta aba
+    else { $("#reopen").lastChild.textContent = "Abrir o WhatsApp e enviar"; $("#doneBody p").textContent = "Sua mensagem já está pronta. Toque no botão abaixo para abrir a conversa com a pizzaria e enviar."; }
+  }
 });
 $("#newOrder").addEventListener("click", () => { cart = []; commit(); closeSheet(dCart); feedback("Sacola limpa. Bom apetite!"); });
 $("#backEdit").addEventListener("click", showForm);
