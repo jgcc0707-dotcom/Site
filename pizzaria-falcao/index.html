@@ -99,6 +99,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;bo
 .hero-in{position:relative;display:grid;gap:22px;padding-block:26px 34px}
 .hero h1{margin-top:0!important}
 .h-c .lead{margin-top:0!important}
+@media(max-width:899px){.h-c{display:flex;flex-direction:column}.h-c .cta{order:-1;margin:0 0 22px}.h-c .cta .btn{flex:1 1 auto}.hours-card td{padding:8px 0}.hours-card{padding:16px 18px 8px}}
 @media(min-width:900px){.hero-in{grid-template-columns:1.15fr .85fr;grid-template-areas:"a b" "c b";column-gap:64px;row-gap:20px;align-items:end;padding-block:96px 100px}.h-a{grid-area:a}.h-c{grid-area:c;align-self:start}.hours-card{grid-area:b;align-self:center}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgb(76 195 134/.6)}70%{box-shadow:0 0 0 7px rgb(76 195 134/0)}}
 .hero h1{margin:18px 0 0;font:400 clamp(46px,10.5vw,92px)/.95 var(--serif);letter-spacing:-.02em}
@@ -272,8 +273,10 @@ main{padding-bottom:calc(120px + var(--safe-b))}
 .icard h3{margin:0 0 14px;display:flex;align-items:center;gap:10px;font:500 20px/1.2 var(--serif)}
 .icard h3 .ico{color:var(--red)}
 .icard p{margin:0;color:var(--ink-2)}
-.icard .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.icard .btn{height:42px;padding:0 16px;font-size:14px}
+.icard .links{display:grid;gap:8px;margin-top:20px}
+.icard .btn{height:46px;padding:0 16px;font-size:14.5px;justify-content:flex-start;border-radius:14px}
+.icard .btn::after{content:"";margin-left:auto;width:7px;height:7px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);opacity:.45}
+.nw{white-space:nowrap}
 .hours{width:100%;border-collapse:collapse;font-size:14.5px}
 .hours td{padding:9px 0;border-bottom:1px solid var(--line)}
 .hours tr:last-child td{border-bottom:0}
@@ -296,7 +299,13 @@ footer q{font:400 italic 16px/1.4 var(--serif);color:#e9dfd1}
 .side-list li:last-child{border-bottom:0}
 .side-list li span{color:var(--ink-2)}
 .side-list li b{font-weight:600;white-space:nowrap}
-.side-empty{padding:28px 20px;color:var(--mut);font-size:14px;text-align:center;line-height:1.6}
+.side-empty{padding:20px 20px 22px;color:var(--mut);font-size:14px;line-height:1.5}
+.side-empty p{margin:0 0 16px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;column-gap:12px}
+.steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ink);font:500 15px/1 var(--serif);border:1px solid var(--line)}
+.steps b{color:var(--ink);font-weight:600;font-size:14px}
+.steps span{font-size:13px}
 .side-f{padding:16px 20px 20px;border-top:1px solid var(--line);background:var(--paper)}
 .side-f .row{display:flex;justify-content:space-between;font-weight:600;margin-bottom:12px}
 .side-f .btn{width:100%}
@@ -567,7 +576,7 @@ dialog.closing .sheet{animation:sheetOut .25s ease forwards}
     <div class="info">
       <div class="icard">
         <h3><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Endereço</h3>
-        <p>R. Segundo Sargento José Mendes Leal, 5-61<br>Jd. Nova Esperança · Bauru/SP · 17065-208</p>
+        <p>R. Segundo Sargento José Mendes Leal, <span class="nw">5-61</span><br>Jd. Nova Esperança · Bauru/SP · 17065-208</p>
         <div class="links">
           <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzaria%20Falc%C3%A3o%20Delivery%2C%20R.%20Segundo%20Sargento%20Jos%C3%A9%20Mendes%20Leal%2C%205-61%2C%20Bauru" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Abrir no mapa</a>
           <a class="btn btn-line" href="tel:+5514997674130"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligar (14) 99767-4130</a>
@@ -586,7 +595,14 @@ dialog.closing .sheet{animation:sheetOut .25s ease forwards}
 <!-- sacola lateral (computador) -->
 <aside class="side" aria-labelledby="side-t">
   <div class="side-h"><span class="eyebrow">Seu pedido</span><h2 id="side-t">Sacola</h2></div>
-  <div class="side-empty" id="sideEmpty">Sua sacola está vazia.<br>Toque em <b>+</b> ao lado de um sabor.</div>
+  <div class="side-empty" id="sideEmpty">
+    <p>Sua sacola está vazia.</p>
+    <ol class="steps">
+      <li><b>Escolha os sabores</b><span>Toque em + ou no sabor para meio a meio</span></li>
+      <li><b>Diga como quer receber</b><span>Delivery ou retirada na pizzaria</span></li>
+      <li><b>Envie pelo WhatsApp</b><span>A mensagem do pedido já vai pronta</span></li>
+    </ol>
+  </div>
   <ul class="side-list tnum" id="sideList" hidden></ul>
   <div class="side-f" id="sideFoot" hidden>
     <div class="row tnum"><span>Subtotal</span><span id="sideTotal"></span></div>
