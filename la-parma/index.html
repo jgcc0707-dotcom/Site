@@ -57,10 +57,14 @@ a{color:inherit}
 .hours{margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
 .hours-t{display:flex;align-items:center;gap:7px;font-weight:700;font-size:.86rem;color:var(--gold);margin-bottom:8px}
 .hours-t svg{width:16px;height:16px}
-.week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.week li{border-radius:9px;padding:7px 0;font-size:.8rem;font-weight:700;color:#fff;background:rgba(255,255,255,.08)}
-.week li.off{opacity:.45;text-decoration:line-through;font-weight:500}
-.week li.today{background:#fff;color:var(--red)}
+.week{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.week li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;font-size:.92rem;color:#fff}
+.week li span:last-child{font-weight:700}
+.week li.off span:last-child{color:#ff9b9b}
+.week li.today{background:#fff;color:var(--ink)}
+.week li.today span:first-child{font-weight:800}
+.week li.today span:last-child{color:var(--red)}
+@media(min-width:700px){.hours{max-width:420px}}
 .hours-big{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .hours-big b{font-size:1.35rem;letter-spacing:-.01em}
 .hours-big span{font-size:.84rem;color:#e9dcd3}
@@ -250,7 +254,6 @@ a.cta{text-decoration:none}
     </div>
     <div class="hours" aria-label="Horário de funcionamento">
       <div class="hours-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horário de funcionamento</div>
-      <p class="hours-big"><b>17h às 23h</b><span>Terça a domingo · segunda fechado</span></p>
       <ul class="week" id="week"></ul>
     </div>
     <div class="actions">
@@ -597,9 +600,9 @@ function todayIdx(){
 }
 function renderWeek(){
   const t=todayIdx(), H=CONFIG.horario;
-  const D=[[1,"Seg"],[2,"Ter"],[3,"Qua"],[4,"Qui"],[5,"Sex"],[6,"Sáb"],[0,"Dom"]];
+  const D=[[1,"Segunda"],[2,"Terça"],[3,"Quarta"],[4,"Quinta"],[5,"Sexta"],[6,"Sábado"],[0,"Domingo"]];
   $("#week").innerHTML=D.map(([d,n])=>{const on=H.dias.includes(d);
-    return `<li class="${on?"":"off"} ${d===t?"today":""}" aria-label="${n}: ${on?`${H.abre}h às ${H.fecha}h`:"fechado"}${d===t?" (hoje)":""}">${n}</li>`}).join("");
+    return `<li class="${on?"":"off"} ${d===t?"today":""}"><span>${n}${d===t?" (hoje)":""}</span><span>${on?`${H.abre}h às ${H.fecha}h`:"Fechado"}</span></li>`}).join("");
 }
 function renderStatus(){
   renderWeek();
