@@ -295,7 +295,7 @@ textarea:focus,.f input:focus{border-color:var(--amber)}
   <p><b>Estoril Cafeteria — unidade José Munia</b></p>
   <p id="footAddr"></p>
   <p><a href="https://www.instagram.com/estoril.riopreto/" target="_blank" rel="noopener">@estoril.riopreto</a></p>
-  <p class="fine">Preços e itens conforme o cardápio oficial da Estoril. Valores sujeitos a alteração sem aviso prévio. Fotos do próprio cardápio da casa; apresentação pode variar. Taxa de entrega, quando houver, é combinada pelo WhatsApp.</p>
+  <p class="fine">Preços e itens conforme o cardápio oficial da Estoril. Valores sujeitos a alteração sem aviso prévio. Fotos do próprio cardápio da casa; apresentação pode variar. Entrega sem taxa.</p>
 </footer>
 
 <button class="cartbar" id="cartbar" type="button" aria-label="Ver pedido">
@@ -800,9 +800,9 @@ function renderCart(){
   const hasCons = cart.some(l=>ITEMS[l.id].c);
   const ent = tipo() === "entrega";
   $("#sum").innerHTML = `<div><span>Itens (${cartCount()})</span><span>${brl(cartTotal())}</span></div>
-    ${ent?`<div><span>Taxa de entrega</span><span>a combinar</span></div>`:""}
-    <div class="t"><span>Total</span><span>${brl(cartTotal())}${hasCons||ent?" +":""}</span></div>
-    ${hasCons||ent?`<small>${[hasCons?"Itens “consultar” têm o valor confirmado pela loja.":"",ent?"Taxa de entrega combinada pelo WhatsApp.":""].filter(Boolean).join(" ")}</small>`:""}`;
+    ${ent?`<div><span>Taxa de entrega</span><span style="color:var(--green);font-weight:800">Grátis</span></div>`:""}
+    <div class="t"><span>Total</span><span>${brl(cartTotal())}${hasCons?" +":""}</span></div>
+    ${hasCons?`<small>Itens “consultar” têm o valor confirmado pela loja.</small>`:""}`;
   updateSend();
 }
 $("#cItems").onclick = e => {
@@ -850,8 +850,8 @@ function message(){
   L.push(LINE);
   const hasCons = cart.some(l=>ITEMS[l.id].c);
   L.push(`*Subtotal:* ${brl(cartTotal())}`);
-  if (ent) L.push(`*Taxa de entrega:* a combinar`);
-  L.push(`*TOTAL: ${brl(cartTotal())}${hasCons||ent?" + a confirmar":""}*`);
+  if (ent) L.push(`*Taxa de entrega:* Grátis`);
+  L.push(`*TOTAL: ${brl(cartTotal())}${hasCons?" + itens a consultar":""}*`);
   L.push(LINE);
   L.push(`💳 *Pagamento:* ${v("fPag") || "a combinar"}`);
   if (v("fTroco")) L.push(`💵 *Troco para:* ${v("fTroco")}`);
