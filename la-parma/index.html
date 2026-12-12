@@ -792,6 +792,7 @@ function renderCart(){
   $("#send").setAttribute("aria-disabled", String(!state.cart.length));
   $$("#cMode .opt").forEach(o=>o.setAttribute("aria-pressed",o.dataset.m===state.mode));
   $("#addrFields").classList.toggle("hidden",!ent);
+  updateSend();
 }
 $("#cItems").onclick=e=>{
   const card=e.target.closest(".c-item"); if(!card) return;
@@ -832,13 +833,15 @@ function buildMessage(){
   if($("#fTroco").value.trim()) L.push(`Troco para: ${$("#fTroco").value.trim()}`);
   return L.join("\n");
 }
+function updateSend(){ $("#send").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMessage())}`; }
+$("#cart").addEventListener("input",updateSend);
 $("#send").onclick=e=>{
   if(!state.cart.length){ e.preventDefault(); return; }
   const req=["fName"].concat(state.mode==="entrega"?["fAddr","fBairro"]:[]);
   let first=null;
   req.forEach(f=>{ const el=$("#"+f); const bad=!el.value.trim(); el.classList.toggle("invalid",bad); if(bad&&!first) first=el; });
   if(first){ e.preventDefault(); first.focus(); first.scrollIntoView({block:"center",behavior:"smooth"}); return; }
-  e.currentTarget.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMessage())}`;
+  updateSend();
 };
 
 /* ---------- eventos gerais ---------- */

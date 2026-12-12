@@ -194,8 +194,6 @@ textarea:focus,.field input:focus{border-color:var(--red);box-shadow:0 0 0 3px r
 .err{color:var(--red);font-size:.8rem;margin-top:4px;display:none}
 .invalid{border-color:var(--red)!important}
 .invalid + .err{display:block}
-.msg{margin:0;white-space:pre-wrap;word-break:break-word;background:#e7f7ec;border:1px solid #c5e8d1;border-radius:14px 14px 14px 4px;padding:12px 14px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#10301c;max-height:340px;overflow:auto}
-.copy{margin-top:8px;border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700;font-size:.86rem}
 .warn{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff4d1;color:#6b4800;font-size:.85rem}
 .toast{position:fixed;left:50%;bottom:92px;z-index:80;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -312,11 +310,6 @@ textarea:focus,.field input:focus{border-color:var(--red);box-shadow:0 0 0 3px r
     </div>
     <div class="field"><label for="fPay">Forma de pagamento</label><input id="fPay" placeholder="Ex.: Pix, cartão, dinheiro…"></div>
     <div class="field"><label for="fTroco">Troco para (se for dinheiro)</label><input id="fTroco" inputmode="decimal" placeholder="Opcional"></div>
-    <div class="grp">
-      <span class="grp-t">Mensagem do pedido <small>(é isto que chega no WhatsApp da Toninho)</small></span>
-      <pre class="msg" id="msgPrev"></pre>
-      <button class="copy" id="copyMsg">Copiar mensagem</button>
-    </div>
     <div class="warn hidden" id="closedWarn">Estamos fechados agora. Você pode enviar o pedido e a Toninho responde a partir das 18h (quarta a domingo).</div>
   </div>
   <div class="sheet-f">
@@ -701,7 +694,7 @@ function renderCart(){
   $("#send").setAttribute("aria-disabled",String(!state.cart.length));
   $$("#cMode .opt").forEach(o=>o.setAttribute("aria-pressed",o.dataset.m===state.mode));
   $("#addrFields").classList.toggle("hidden",!ent);
-  renderPreview();
+  updateSend();
 }
 $("#cItems").onclick=e=>{ const card=e.target.closest(".c-item"); if(!card) return; const i=state.cart.find(c=>c.uid===card.dataset.uid); if(!i) return;
   if(e.target.closest("[data-rm]")) state.cart=state.cart.filter(c=>c!==i);
@@ -738,17 +731,14 @@ function message(){
   L.push("","_Pedido feito pelo cardápio digital_");
   return L.join("\n");
 }
-function renderPreview(){ const el=$("#msgPrev"); if(!el) return;
-  if(!state.cart.length){ el.textContent="Adicione itens para ver a mensagem do pedido."; return; }
-  el.innerHTML=esc(message()).replace(/\*([^*\n]+)\*/g,"<b>$1</b>").replace(/(^|\s)_([^_\n]+)_/g,"$1<i>$2</i>"); }
-$("#cart").addEventListener("input",renderPreview);
-$("#copyMsg").onclick=async()=>{ try{ await navigator.clipboard.writeText(message()); toast("Mensagem copiada"); }catch(e){ toast("Não foi possível copiar aqui"); } };
+function updateSend(){ $("#send").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message())}`; }
+$("#cart").addEventListener("input",updateSend);
 $("#send").onclick=e=>{
   if(!state.cart.length){ e.preventDefault(); return; }
   const req=["fName"].concat(state.mode==="entrega"?["fAddr","fBairro"]:[]); let first=null;
   req.forEach(f=>{ const el=$("#"+f), bad=!el.value.trim(); el.classList.toggle("invalid",bad); if(bad&&!first) first=el; });
   if(first){ e.preventDefault(); first.focus(); first.scrollIntoView({block:"center",behavior:"smooth"}); return; }
-  e.currentTarget.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message())}`;
+  updateSend();
 };
 
 /* ============ NAVEGAÇÃO ============ */
