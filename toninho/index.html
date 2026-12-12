@@ -194,6 +194,8 @@ textarea:focus,.field input:focus{border-color:var(--red);box-shadow:0 0 0 3px r
 .err{color:var(--red);font-size:.8rem;margin-top:4px;display:none}
 .invalid{border-color:var(--red)!important}
 .invalid + .err{display:block}
+.msg{margin:0;white-space:pre-wrap;word-break:break-word;background:#e7f7ec;border:1px solid #c5e8d1;border-radius:14px 14px 14px 4px;padding:12px 14px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#10301c;max-height:340px;overflow:auto}
+.copy{margin-top:8px;border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700;font-size:.86rem}
 .warn{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff4d1;color:#6b4800;font-size:.85rem}
 .toast{position:fixed;left:50%;bottom:92px;z-index:80;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -310,6 +312,11 @@ textarea:focus,.field input:focus{border-color:var(--red);box-shadow:0 0 0 3px r
     </div>
     <div class="field"><label for="fPay">Forma de pagamento</label><input id="fPay" placeholder="Ex.: Pix, cartão, dinheiro…"></div>
     <div class="field"><label for="fTroco">Troco para (se for dinheiro)</label><input id="fTroco" inputmode="decimal" placeholder="Opcional"></div>
+    <div class="grp">
+      <span class="grp-t">Mensagem do pedido <small>(é isto que chega no WhatsApp da Toninho)</small></span>
+      <pre class="msg" id="msgPrev"></pre>
+      <button class="copy" id="copyMsg">Copiar mensagem</button>
+    </div>
     <div class="warn hidden" id="closedWarn">Estamos fechados agora. Você pode enviar o pedido e a Toninho responde a partir das 18h (quarta a domingo).</div>
   </div>
   <div class="sheet-f">
@@ -694,6 +701,7 @@ function renderCart(){
   $("#send").setAttribute("aria-disabled",String(!state.cart.length));
   $$("#cMode .opt").forEach(o=>o.setAttribute("aria-pressed",o.dataset.m===state.mode));
   $("#addrFields").classList.toggle("hidden",!ent);
+  renderPreview();
 }
 $("#cItems").onclick=e=>{ const card=e.target.closest(".c-item"); if(!card) return; const i=state.cart.find(c=>c.uid===card.dataset.uid); if(!i) return;
   if(e.target.closest("[data-rm]")) state.cart=state.cart.filter(c=>c!==i);
@@ -705,20 +713,36 @@ const FIELDS=["fName","fAddr","fBairro","fRef","fPay"], saved=store.get("tn_clie
 FIELDS.forEach(f=>{ const el=$("#"+f); if(saved&&saved[f]) el.value=saved[f]; el.addEventListener("input",()=>{ el.classList.remove("invalid"); const d=store.get("tn_cliente",{})||{}; d[f]=el.value; store.set("tn_cliente",d); }); });
 
 function message(){
-  const ent=state.mode==="entrega", L=[`*Pedido — ${CONFIG.nome}*`,""];
-  state.cart.forEach(i=>{ const u=unitPrice(i);
-    L.push(`*${i.qty}x ${title(i)}*`); lines(i).forEach(l=>L.push("   "+l));
-    L.push(u==null?"   Valor: a consultar":`   ${brl(u)} cada${i.qty>1?` · ${brl(u*i.qty)}`:""}`); L.push(""); });
+  const ent=state.mode==="entrega", v=id=>$("#"+id).value.trim(), SEP="━━━━━━━━━━━━━━";
+  const L=[`*🍕 NOVO PEDIDO — ${CONFIG.nome}*`,SEP];
+  L.push(`*👤 Cliente:* ${v("fName")||"(nome)"}`);
+  if(ent){
+    L.push("*🛵 Entrega*");
+    L.push(`*📍 Endereço:* ${v("fAddr")||"(endereço)"}${v("fBairro")?" — "+v("fBairro"):""}`);
+    if(v("fRef")) L.push(`*Referência:* ${v("fRef")}`);
+  } else L.push("*🏪 Retirada no local*");
+  L.push(SEP,"*🧾 ITENS DO PEDIDO*","");
+  state.cart.forEach((i,k)=>{ const u=unitPrice(i);
+    L.push(`*${k+1}) ${i.qty}x ${title(i)}*`);
+    lines(i).forEach(l=>L.push("   • "+l));
+    L.push(u==null?"   Valor: a consultar":`   ${i.qty>1?`${i.qty} x ${brl(u)} = `:""}*${brl(u*i.qty)}*`);
+    L.push(""); });
   const {t,cons}=totals();
+  L.push(SEP);
   L.push(`Subtotal: ${brl(t)}${cons?" + itens a consultar":""}`);
-  L.push(ent?"Taxa de entrega: a combinar":"Retirada no local");
-  L.push(`*Total: ${brl(t)}${ent?" + entrega":""}*`,"");
-  L.push(`Nome: ${$("#fName").value.trim()}`);
-  if(ent){ L.push(`Endereço: ${$("#fAddr").value.trim()}`); L.push(`Bairro: ${$("#fBairro").value.trim()}`); if($("#fRef").value.trim()) L.push(`Referência: ${$("#fRef").value.trim()}`); }
-  if($("#fPay").value.trim()) L.push(`Pagamento: ${$("#fPay").value.trim()}`);
-  if($("#fTroco").value.trim()) L.push(`Troco para: ${$("#fTroco").value.trim()}`);
+  L.push(ent?"Taxa de entrega: a combinar":"Taxa de entrega: — (retirada)");
+  L.push(`*💰 TOTAL: ${brl(t)}${ent?" + entrega":""}*`);
+  L.push(SEP);
+  L.push(`*💳 Pagamento:* ${v("fPay")||"a combinar"}`);
+  if(v("fTroco")) L.push(`*💵 Troco para:* ${v("fTroco")}`);
+  L.push("","_Pedido feito pelo cardápio digital_");
   return L.join("\n");
 }
+function renderPreview(){ const el=$("#msgPrev"); if(!el) return;
+  if(!state.cart.length){ el.textContent="Adicione itens para ver a mensagem do pedido."; return; }
+  el.innerHTML=esc(message()).replace(/\*([^*\n]+)\*/g,"<b>$1</b>").replace(/(^|\s)_([^_\n]+)_/g,"$1<i>$2</i>"); }
+$("#cart").addEventListener("input",renderPreview);
+$("#copyMsg").onclick=async()=>{ try{ await navigator.clipboard.writeText(message()); toast("Mensagem copiada"); }catch(e){ toast("Não foi possível copiar aqui"); } };
 $("#send").onclick=e=>{
   if(!state.cart.length){ e.preventDefault(); return; }
   const req=["fName"].concat(state.mode==="entrega"?["fAddr","fBairro"]:[]); let first=null;
