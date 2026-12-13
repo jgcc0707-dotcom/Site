@@ -170,6 +170,10 @@ a.add{text-decoration:none}
 .ci b{display:block;font:500 19px/1.1 var(--serif)}
 .ci span{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
 .ci .p{font:600 13.5px/1 var(--sans);color:var(--gold2);white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:2px;margin-top:8px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.qty button{width:32px;height:30px;font:600 17px/1 var(--sans);color:var(--ink)}
+.qty button:disabled{color:#cbbfb3}
+.qty output{min-width:24px;text-align:center;font:600 14px/1 var(--sans)}
 .ci .rm{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none}
 .ci .rm svg{width:15px;height:15px}
 .empty{text-align:center;padding:30px 0;color:var(--ink2)}
@@ -376,17 +380,21 @@ function card(p){
 }
 
 /* ---------- state ---------- */
-let cart = [];  // {key, id, opt}
-try { cart = JSON.parse(localStorage.getItem("lotus-cart")||"[]").filter(x => PROD[x.id]); } catch(e){}
+let cart = [];  // {key, id, opt, q}
+try { cart = JSON.parse(localStorage.getItem("lotus-cart")||"[]").filter(x => PROD[x.id]).map(x => Object.assign(x, {q: Math.max(1, Math.min(99, x.q|0 || 1))})); } catch(e){}
+const qtyOf = id => cart.filter(x => x.id === id).reduce((a,x) => a + x.q, 0);
+const count = () => cart.reduce((a,x) => a + x.q, 0);
 let nome = "", ender = {end:"",bai:"",ref:""}; try { nome = localStorage.getItem("lotus-nome")||""; ender = Object.assign(ender, JSON.parse(localStorage.getItem("lotus-end")||"{}")); } catch(e){}
 function save(){ try{ localStorage.setItem("lotus-cart", JSON.stringify(cart)); localStorage.setItem("lotus-nome", nome); localStorage.setItem("lotus-end", JSON.stringify(ender)); }catch(e){} }
 
 function addItem(id, opt){
   const key = id + "|" + (opt||"");
-  if (cart.some(x => x.key === key)) { toast("Este item já está no pedido"); return; }
-  cart.push({key, id, opt: opt||""});
+  const it = cart.find(x => x.key === key);
+  if (it) { it.q = Math.min(99, it.q + 1); save(); sync(); toast("Quantidade: " + it.q); return; }
+  cart.push({key, id, opt: opt||"", q: 1});
   save(); sync(); toast("Adicionado ao pedido");
 }
+function setQty(key, d){ const it = cart.find(x => x.key === key); if (!it) return; it.q = Math.max(1, Math.min(99, it.q + d)); save(); sync(); renderCart(); }
 function removeItem(key){ cart = cart.filter(x => x.key !== key); save(); sync(); renderCart(); }
 
 /* ---------- picker ---------- */
@@ -416,7 +424,7 @@ function itemLine(x){
 }
 function totals(){
   let t = 0, cons = 0;
-  cart.forEach(x => { const v = PROD[x.id].preco; if (typeof v === "number") t += v; else cons++; });
+  cart.forEach(x => { const v = PROD[x.id].preco; if (typeof v === "number") t += v * x.q; else cons++; });
   return {t, cons};
 }
 function renderCart(){
@@ -427,7 +435,7 @@ function renderCart(){
     $("#cartRest").style.display = "";
     $("#cartL").innerHTML = cart.map(x => {
       const {p, extra} = itemLine(x);
-      return `<div class="ci"><img src="img/${p.img}.webp" alt=""><div class="i"><b>${esc(p.full)}</b>${extra?`<span>${esc(extra)}</span>`:""}</div><span class="p">${typeof p.preco==="number"?brl(p.preco):"Consulta"}</span><button class="rm" data-rm="${esc(x.key)}" aria-label="Remover ${esc(p.full)}">${ICON_X}</button></div>`;
+      return `<div class="ci"><img src="img/${p.img}.webp" alt=""><div class="i"><b>${esc(p.full)}</b>${extra?`<span>${esc(extra)}</span>`:""}<div class="qty"><button data-q="-1" data-k="${esc(x.key)}" aria-label="Diminuir quantidade" ${x.q<=1?"disabled":""}>−</button><output aria-label="Quantidade">${x.q}</output><button data-q="1" data-k="${esc(x.key)}" aria-label="Aumentar quantidade">+</button></div></div><span class="p">${typeof p.preco==="number"?brl(p.preco*x.q):"Consulta"}</span><button class="rm" data-rm="${esc(x.key)}" aria-label="Remover ${esc(p.full)}">${ICON_X}</button></div>`;
     }).join("");
   }
   const {t, cons} = totals();
@@ -440,7 +448,7 @@ function buildMsg(){
   const L = ["Olá! Vim pelo catálogo digital da " + CONFIG.loja + " e quero fazer um pedido:", ""];
   cart.forEach(x => {
     const {p, extra} = itemLine(x);
-    L.push("• " + p.full + (extra ? " (" + extra + ")" : "") + " – " + (typeof p.preco === "number" ? brl(p.preco) : "valor sob consulta"));
+    L.push("• " + x.q + "x " + p.full + (extra ? " (" + extra + ")" : "") + " – " + (typeof p.preco === "number" ? (x.q > 1 ? brl(p.preco) + " cada = " + brl(p.preco * x.q) : brl(p.preco)) : "valor sob consulta"));
   });
   const {t, cons} = totals();
   L.push("", "Total: " + brl(t) + (cons ? " + item(ns) sob consulta" : ""));
@@ -465,20 +473,20 @@ $("#fObs").addEventListener("input", updateSend);
 $("#send").addEventListener("click", e => { if ($("#send").getAttribute("aria-disabled") === "true") { e.preventDefault(); const f = !nome.trim() ? "#fNome" : !ender.end.trim() ? "#fEnd" : "#fBai"; cart.length && $(f).focus(); } });
 
 function sync(){
-  const n = cart.length, {t, cons} = totals();
+  const n = count(), {t, cons} = totals();
   $("#cartN").textContent = n;
   $("#barN").textContent = n + (n === 1 ? " item" : " itens");
   $("#barT").textContent = brl(t) + (cons ? " + sob consulta" : "");
   $("#bar").classList.toggle("show", n > 0);
   document.querySelectorAll("[data-add]").forEach(b => {
     const p = PROD[b.dataset.add];
-    const has = cart.some(x => x.id === p.id);
+    const q = qtyOf(p.id);
     const mini = b.classList.contains("mini");
-    b.classList.toggle("ok", has && !p.opt);
+    b.classList.toggle("ok", q > 0);
     if (!mini) {
       const lbl = p.preco === null ? "Consultar" : "Adicionar";
-      b.innerHTML = (has && !p.opt) ? ICON_OK + "Adicionado" : (has ? ICON_PLUS + "Adicionar outra" : ICON_PLUS + lbl);
-    } else b.innerHTML = (has && !p.opt) ? ICON_OK + "Pedido" : (has ? "Pedir outro" : "Pedir");
+      b.innerHTML = q ? ICON_OK + "No pedido (" + q + ") · +1" : ICON_PLUS + lbl;
+    } else b.innerHTML = q ? ICON_OK + q + " · +1" : "Pedir";
   });
 }
 
@@ -496,10 +504,10 @@ document.addEventListener("click", e => {
   if (a) {
     const p = PROD[a.dataset.add];
     if (p.opt) openPick(p.id);
-    else if (cart.some(x => x.id === p.id)) removeItem(p.id + "|");
     else addItem(p.id, "");
     return;
   }
+  const qb = e.target.closest("[data-q]"); if (qb) { setQty(qb.dataset.k, +qb.dataset.q); return; }
   const r = e.target.closest("[data-rm]"); if (r) { removeItem(r.dataset.rm); return; }
   if (e.target.closest("[data-close]")) close();
 });
