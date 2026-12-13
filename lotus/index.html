@@ -115,9 +115,9 @@ a.add{text-decoration:none}
 .tr:last-of-type{border-bottom:0}
 .tr .s{flex:1;font-size:14px}
 .tr .v{font:600 14px/1 var(--sans);color:var(--gold2);white-space:nowrap}
-.mini{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:.2s}
+.mini{height:32px;padding:0 14px;border-radius:99px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:5px;flex:none;font:600 12px/1 var(--sans);letter-spacing:.03em;transition:.2s}
 .mini.ok{background:#e9dfd2;color:var(--ink)}
-.mini svg{width:15px;height:15px}
+.mini svg{width:13px;height:13px}
 
 .order{margin-top:26px}
 .order h2{font:500 clamp(34px,7vw,46px)/1 var(--serif);margin-top:10px}
@@ -355,7 +355,7 @@ function render(){
       if (c.frag) body += `<div class="frag"><h4>Fragrâncias disponíveis</h4><p>Você escolhe a fragrância ao adicionar o produto</p><ol>${c.frag.map((f,i)=>`<li><span>${String(i+1).padStart(2,"0")}</span>${f}</li>`).join("")}</ol></div>`;
     } else {
       body = `<div class="tbl">` + c.table.map((t,ti) => `<div class="tb"><h4>${t.nome}</h4>${
-        t.rows.map((r,ri) => `<div class="tr"><span class="s">${r[0]}</span><span class="v">${brl(r[1])}</span><button class="mini" data-add="r-${ti}-${ri}" aria-label="Adicionar ${esc(PROD["r-"+ti+"-"+ri].full)}">${ICON_PLUS}</button></div>`).join("")
+        t.rows.map((r,ri) => `<div class="tr"><span class="s">${r[0]}</span><span class="v">${brl(r[1])}</span><button class="mini" data-add="r-${ti}-${ri}" aria-label="Pedir ${esc(PROD["r-"+ti+"-"+ri].full)}">Pedir</button></div>`).join("")
       }${t.note?`<div class="note">${t.note}</div>`:""}</div>`).join("") + `</div>`;
     }
     return `<section class="sec${c.alt?" sec-alt":""}" id="${c.id}"><div class="wrap"><div class="sec-head"><span class="eyebrow">${c.eyebrow}</span><h2 class="h2">${c.title}</h2><div class="rule"></div></div>${body}</div><div style="height:46px"></div></section>`;
@@ -365,7 +365,7 @@ function card(p){
   let price, btn;
   if (p.preco === "ver") {
     price = `<span class="price soft">Ver tabela</span>`;
-    btn = `<a class="add" href="#refis">Ver preços</a>`;
+    btn = `<a class="add" href="#refis">Pedir refil</a>`;
   } else {
     price = p.preco === null ? `<span class="price soft">Valor sob consulta</span>` : `<span class="price">${brl(p.preco)}</span>`;
     btn = `<button class="add" data-add="${p.id}">${ICON_PLUS}${p.preco===null?"Consultar":"Adicionar"}</button>`;
@@ -476,7 +476,7 @@ function sync(){
     if (!mini) {
       const lbl = p.preco === null ? "Consultar" : "Adicionar";
       b.innerHTML = (has && !p.opt) ? ICON_OK + "Adicionado" : (has ? ICON_PLUS + "Adicionar outra" : ICON_PLUS + lbl);
-    } else b.innerHTML = (has && !p.opt) ? ICON_OK : ICON_PLUS;
+    } else b.innerHTML = (has && !p.opt) ? ICON_OK + "Pedido" : (has ? "Pedir outro" : "Pedir");
   });
 }
 
