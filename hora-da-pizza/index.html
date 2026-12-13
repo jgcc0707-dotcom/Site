@@ -421,10 +421,10 @@ textarea:focus,.f input:focus,select:focus{border-color:var(--wine);outline:0}
   <div class="sh-top"><span class="grab"></span><span class="eyebrow">Hora da Pizza</span><h3 id="cTitle">Seu pedido</h3><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
   <div class="sh-body" id="cart">
     <div id="cItems"></div>
-    <div class="f"><label>Como você quer receber?</label>
+    <div class="f" id="tipoBox"><label>Entrega ou retirada? *</label>
       <div class="seg">
-        <label><input type="radio" name="tipo" value="entrega" checked><span>Entrega<small id="segFee"></small></span></label>
-        <label><input type="radio" name="tipo" value="retirada"><span>Retirar no balcão<small>sem taxa</small></span></label>
+        <label><input type="radio" name="tipo" value="entrega"><span>🛵 Entrega<small id="segFee"></small></span></label>
+        <label><input type="radio" name="tipo" value="retirada"><span>🏠 Retirada<small>no balcão · sem taxa</small></span></label>
       </div>
     </div>
     <div class="f"><label for="fNome">Nome *</label><input id="fNome" autocomplete="name" placeholder="Seu nome"></div>
@@ -654,7 +654,7 @@ const bordaPreco = l => l.borda ? BORDAS.precos[l.t] : 0;
 const unit = l => tam(l.t).preco + bordaPreco(l);
 const subtotal = () => cart.reduce((a,l)=>a+unit(l)*l.q, 0);
 const qtd = () => cart.reduce((a,l)=>a+l.q, 0);
-const tipo = () => $('input[name="tipo"]:checked').value;
+const tipo = () => { const r = $('input[name="tipo"]:checked'); return r ? r.value : null; };
 const taxa = () => cart.length && tipo()==="entrega" ? CONFIG.taxaEntrega : 0;
 const salvar = () => store.set(CONFIG.storeKey, cart);
 function titulo(l){
@@ -758,7 +758,7 @@ function renderCarrinho(){
   const ent = tipo()==="entrega";
   $("#deliv").hidden = !ent;
   $("#sum").innerHTML = `<div><span>Subtotal (${qtd()} ${qtd()===1?"pizza":"pizzas"})</span><span>${brl(subtotal())}</span></div>
-    <div><span>Taxa de entrega</span><span>${ent?brl(taxa()):"Retirada · grátis"}</span></div>
+    <div><span>Taxa de entrega</span><span>${ent?brl(taxa()):tipo()==="retirada"?"Retirada · R$ 0,00":"escolha entrega ou retirada"}</span></div>
     <div class="t"><span>Total</span><span>${brl(subtotal()+taxa())}</span></div>`;
   atualizarEnvio();
 }
@@ -772,7 +772,7 @@ $("#cItems").addEventListener("click", e=>{
   salvar(); atualizarBarra(); renderCarrinho();
   if (!cart.length) setTimeout(fechar, 250);
 });
-$$('input[name="tipo"]').forEach(r=>r.onchange=renderCarrinho);
+$$('input[name="tipo"]').forEach(r=>r.onchange=()=>{ $("#tipoBox .seg").style.boxShadow=""; $("#hint").textContent=""; renderCarrinho(); });
 
 /* perfil do cliente (lembrado neste aparelho) */
 const PF = ["fNome","fEnd","fBairro","fRef","fPag"];
@@ -789,7 +789,7 @@ function mensagem(){
   L.push(`*🍕 NOVO PEDIDO — HORA DA PIZZA*`);
   L.push(SEP);
   L.push(`👤 *Cliente:* ${v("fNome")||"—"}`);
-  L.push(`🛵 *Tipo:* ${ent?"Entrega":"Retirada no balcão"}`);
+  L.push(`🛵 *Tipo:* ${ent?"Entrega":tipo()==="retirada"?"Retirada no balcão":"—"}`);
   if (ent){
     L.push(`📍 *Endereço:* ${v("fEnd")||"—"}`);
     L.push(`🏘️ *Bairro:* ${v("fBairro")||"—"}`);
@@ -809,7 +809,7 @@ function mensagem(){
   L.push(``);
   L.push(SEP);
   L.push(`*Subtotal:* ${brl(subtotal())}`);
-  L.push(`*Taxa de entrega:* ${ent?brl(taxa()):"retirada (sem taxa)"}`);
+  L.push(`*Taxa de entrega:* ${ent?brl(taxa()):"R$ 0,00 (retirada)"}`);
   L.push(`*TOTAL: ${brl(subtotal()+taxa())}*`);
   L.push(SEP);
   L.push(`💳 *Pagamento:* ${v("fPag")||"a combinar"}`);
@@ -824,13 +824,15 @@ $("#cart").addEventListener("input", ()=>{ atualizarEnvio(); salvarPerfil(); });
 $("#send").addEventListener("click", e=>{
   atualizarEnvio();
   const req = [["fNome","o nome"]];
+  const semTipo = !tipo();
+  $("#tipoBox .seg").style.boxShadow = semTipo ? "0 0 0 2px var(--red)" : "";
   if (tipo()==="entrega") req.push(["fEnd","o endereço"],["fBairro","o bairro"]);
   const falta = req.filter(([id])=>!$("#"+id).value.trim());
   $$(".f input").forEach(i=>i.classList.remove("err"));
-  if (!cart.length || falta.length){
+  if (!cart.length || falta.length || semTipo){
     e.preventDefault();
     falta.forEach(([id])=>$("#"+id).classList.add("err"));
-    $("#hint").textContent = !cart.length ? "Adicione pelo menos uma pizza." : `Preencha ${falta.map(f=>f[1]).join(", ")} para finalizar.`;
+    $("#hint").textContent = !cart.length ? "Adicione pelo menos uma pizza." : semTipo ? "Escolha entrega ou retirada." : `Preencha ${falta.map(f=>f[1]).join(", ")} para finalizar.`;
     if (falta[0]) $("#"+falta[0][0]).focus();
     return;
   }
