@@ -46,7 +46,7 @@ a{color:inherit}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;background:var(--black);isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:-2;background:url(img/doce1.webp) 70% 50%/cover}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url(img/doce2.webp) 60% 50%/cover}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(90deg,rgba(18,10,11,.96) 0%,rgba(18,10,11,.85) 45%,rgba(74,9,18,.55) 100%),
   linear-gradient(0deg,var(--black) 0%,transparent 40%)}
@@ -73,7 +73,7 @@ a{color:inherit}
 .eyebrow{font:800 11.5px/1 var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
 .sec-title{margin:8px 0 0;font:800 clamp(28px,7vw,40px)/1.05 var(--serif)}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.size{position:relative;padding:18px 10px 16px;border-radius:var(--r);text-align:center;background:linear-gradient(180deg,var(--black-3),var(--black-2));border:1px solid rgba(214,168,78,.25);overflow:hidden}
+.size{position:relative;padding:30px 10px 16px;border-radius:var(--r);text-align:center;background:linear-gradient(180deg,var(--black-3),var(--black-2));border:1px solid rgba(214,168,78,.25);overflow:hidden}
 .size.g{background:linear-gradient(180deg,var(--wine-2),var(--wine-3));border-color:rgba(214,168,78,.55)}
 .size .disc{width:var(--d);height:var(--d);margin:0 auto 10px;border-radius:50%;background:conic-gradient(from 0deg,rgba(214,168,78,.9) 0 1deg,transparent 1deg calc(360deg/var(--n))) ,radial-gradient(circle,#e7b45a 0 55%,#b9782e 56% 70%,#8b5320 71%);background-size:100% 100%;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .size .disc{background:repeating-conic-gradient(from 0deg,rgba(18,10,11,.55) 0 1.2deg,transparent 1.2deg calc(360deg/var(--n))),radial-gradient(circle,#f0c46a 0 52%,#c98a3a 53% 68%,#9a5f25 69%)}
@@ -132,8 +132,8 @@ main{padding-bottom:110px}
 .sweet .block{padding-top:0}
 .sweet .block-h h2{color:#fff}
 .sweet .block-h p{color:#d9c2c2}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.gallery figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#333 center/cover;box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.gallery{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px;max-width:560px}
+.gallery figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#333 center/cover;box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
 .gallery figcaption{position:absolute;left:10px;bottom:8px;font-size:10.5px;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .sweet .card{background:rgba(255,255,255,.05);border-color:rgba(214,168,78,.22)}
 .sweet .card:hover{border-color:rgba(214,168,78,.5);box-shadow:none}
@@ -285,7 +285,7 @@ textarea:focus,.f input:focus,select:focus{border-color:var(--wine);outline:0}
 </header>
 
 <section class="hero" id="inicio">
-  <div class="hero-bg" role="img" aria-label="Pizza doce com morangos e chocolate da Hora da Pizza"></div>
+  <div class="hero-bg" role="img" aria-label="Pizza doce da Hora da Pizza (foto real do Instagram da pizzaria)"></div>
   <div class="wrap">
     <div class="hero-in">
       <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Verificando horário…</span></span>
@@ -349,8 +349,7 @@ textarea:focus,.f input:focus,select:focus{border-color:var(--wine);outline:0}
       <div class="block">
         <div class="block-h"><div><span class="eyebrow">51 — 61</span><h2>Pizzas doces</h2><p>Para fechar com chave de ouro.</p></div><span class="tag" id="tagDoce" style="background:var(--gold);color:var(--black)"></span></div>
         <div class="gallery">
-          <figure style="background-image:url(img/doce1.webp)"><figcaption>Foto: @horadapizzarc</figcaption></figure>
-          <figure style="background-image:url(img/doce2.webp)"><figcaption>Foto: @horadapizzarc</figcaption></figure>
+          <figure style="background-image:url(img/doce2.webp)"><figcaption>Foto real · @horadapizzarc</figcaption></figure>
         </div>
         <div class="grid" id="gDoce"></div>
       </div>
@@ -592,7 +591,6 @@ function cardHTML(s){
 }
 function render(){
   $("#sizes").innerHTML = TAMANHOS.map((t,i)=>`<div class="size ${t.id.toLowerCase()}">${i===0?'<span class="badge">Família</span>':""}
-    <div class="disc" style="--d:${[64,54,44][i]}px;--n:${t.fatias}"></div>
     <b>${t.nome}</b><strong>${brl(t.preco)}</strong><small>${t.fatias} pedaços</small></div>`).join("");
   $("#delivPrice").textContent = brl(CONFIG.taxaEntrega);
   $("#segFee").textContent = "+ " + brl(CONFIG.taxaEntrega);
