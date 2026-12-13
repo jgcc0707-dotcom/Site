@@ -216,7 +216,7 @@ a.add{text-decoration:none}
         <div class="how">
           <div><b>1</b>Escolha os produtos</div>
           <div><b>2</b>Selecione a fragrância</div>
-          <div><b>3</b>Envie e receba em casa</div>
+          <div><b>3</b>Receba em casa sem taxa</div>
         </div>
       </div>
       <div class="hero-photo"><img src="img/capa.webp" alt="Vela aromática Lotus com tampa de vidro" width="460" height="720"></div>
@@ -255,14 +255,15 @@ a.add{text-decoration:none}
 
 <!-- cart -->
 <div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT">
-  <div class="sh-h"><div><h3 id="cartT">Seu pedido</h3><small>Somente entrega · Revise e envie pelo WhatsApp</small></div><button class="x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sh-h"><div><h3 id="cartT">Seu pedido</h3><small>Somente entrega · Entrega grátis</small></div><button class="x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sh-b">
     <div id="cartL"></div>
     <div id="cartRest">
-      <div class="sum"><span>Total dos produtos</span><b id="cartTot">R$ 0,00</b></div>
+      <div class="sum"><span>Entrega</span><span style="font-weight:600;color:var(--gold2)">Grátis</span></div>
+      <div class="sum" style="padding-top:4px"><span>Total</span><b id="cartTot">R$ 0,00</b></div>
       <div class="sumnote" id="cartNote"></div>
       <div class="fld"><label class="lbl" for="fNome">Seu nome</label><input id="fNome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
-      <div class="deliv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Somente entrega</b>A taxa e o prazo de entrega são combinados pelo WhatsApp.</div></div>
+      <div class="deliv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Somente entrega · Sem taxa</b>A entrega é grátis. O prazo é combinado pelo WhatsApp.</div></div>
       <div class="fld"><label class="lbl" for="fEnd">Endereço de entrega</label><input id="fEnd" autocomplete="street-address" placeholder="Rua e número"></div>
       <div class="fld"><label class="lbl" for="fBai">Bairro</label><input id="fBai" placeholder="Bairro"></div>
       <div class="fld"><label class="lbl" for="fRef">Complemento / referência</label><input id="fRef" placeholder="Apto, bloco, ponto de referência (opcional)"></div>
@@ -443,9 +444,9 @@ function buildMsg(){
     L.push("• " + p.full + (extra ? " (" + extra + ")" : "") + " – " + (typeof p.preco === "number" ? brl(p.preco) : "valor sob consulta"));
   });
   const {t, cons} = totals();
-  L.push("", "Total dos produtos: " + brl(t) + (cons ? " + item(ns) sob consulta" : ""));
+  L.push("", "Total: " + brl(t) + (cons ? " + item(ns) sob consulta" : ""));
   if (nome.trim()) L.push("Nome: " + nome.trim());
-  L.push("Entrega: " + ender.end.trim() + " – " + ender.bai.trim(), "Taxa de entrega: a combinar");
+  L.push("Entrega: " + ender.end.trim() + " – " + ender.bai.trim(), "Taxa de entrega: Grátis");
   if (ender.ref.trim()) L.push("Complemento/referência: " + ender.ref.trim());
   const obs = $("#fObs").value.trim(); if (obs) L.push("Observações: " + obs);
   return L.join("\n");
