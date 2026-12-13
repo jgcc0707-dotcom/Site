@@ -53,6 +53,9 @@ a{color:inherit}
 .hhours{margin-top:22px;max-width:360px;padding:14px 16px;border-radius:var(--r);background:rgba(18,10,11,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(214,168,78,.3)}
 .hhours h2{margin:0 0 6px;font:800 11.5px/1 var(--sans);letter-spacing:2.4px;text-transform:uppercase;color:var(--gold)}
 .hhours .hours li{padding:5px 0;font-size:14px}
+.haddr{margin-top:12px;padding-top:12px;border-top:1px solid rgba(214,168,78,.3)}
+.haddr p{margin:0;font-size:14px;line-height:1.5;color:#f3e2c8}
+.hmap{display:inline-flex;align-items:center;margin-top:10px;height:36px;padding:0 14px;border-radius:10px;background:var(--gold);color:var(--black);font-weight:800;font-size:13px;text-decoration:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(90deg,rgba(18,10,11,.96) 0%,rgba(18,10,11,.85) 45%,rgba(74,9,18,.55) 100%),
   linear-gradient(0deg,var(--black) 0%,transparent 40%)}
@@ -305,6 +308,11 @@ textarea:focus,.f input:focus,select:focus{border-color:var(--wine);outline:0}
       <div class="hhours" aria-label="Horário de funcionamento">
         <h2>🕕 Horário de funcionamento</h2>
         <ul class="hours" id="heroHours"></ul>
+        <div class="haddr">
+          <h2>📍 Endereço</h2>
+          <p id="heroAddr"></p>
+          <a class="hmap" id="heroMap" target="_blank" rel="noopener">Como chegar →</a>
+        </div>
       </div>
       <div class="hero-cta">
         <a class="btn gold" href="#cardapio">VER CARDÁPIO 🍕</a>
@@ -858,7 +866,8 @@ function init(){
   setupVideo();
   render(); renderHorario(); setInterval(renderHorario, 60000);
   $("#addr").innerHTML = `${esc(CONFIG.endereco)}<br>${esc(CONFIG.cidade)}`;
-  $("#mapLink").href = CONFIG.maps;
+  $("#mapLink").href = CONFIG.maps; $("#heroMap").href = CONFIG.maps;
+  $("#heroAddr").innerHTML = `${esc(CONFIG.endereco)}<br>${esc(CONFIG.cidade)}`;
   $("#waLink").href = `https://wa.me/${CONFIG.whatsapp}`; $("#waTxt").textContent = CONFIG.whatsappTxt;
   $("#telLink").href = `tel:+${CONFIG.telefone}`; $("#telTxt").textContent = CONFIG.telefoneTxt;
   $("#heroWa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá, Hora da Pizza! Vim pelo cardápio digital 🍕")}`;
