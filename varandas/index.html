@@ -206,8 +206,7 @@ textarea:focus,.fld:focus{border-color:var(--olive)}
 .stepper button{width:40px;height:100%;display:grid;place-items:center;color:var(--forest);font-size:22px;font-weight:500}
 .stepper button:disabled{opacity:.35}
 .stepper output{min-width:26px;text-align:center;font-weight:700}
-.btn-add{flex:1;min-width:0;height:50px;border-radius:14px;background:var(--forest);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:8px;transition:background .2s}
-@media (max-width:430px){.btn-add .long{display:none}}
+.btn-add{flex:1;min-width:0;height:50px;border-radius:14px;background:var(--forest);color:#fff;font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px;gap:1px;transition:background .2s}
 .btn-add:hover{background:var(--forest-2)}
 
 /* cart */
@@ -367,7 +366,7 @@ textarea:focus,.fld:focus{border-color:var(--olive)}
   <div class="body" id="pBody"></div>
   <div class="foot-bar">
     <div class="stepper"><button id="pMinus" aria-label="Diminuir quantidade">−</button><output id="pQty">1</output><button id="pPlus" aria-label="Aumentar quantidade">+</button></div>
-    <button class="btn-add" id="pAdd"><span>Adicionar<span class="long"> ao carrinho</span></span><span id="pTotal">R$ 0,00</span></button>
+    <button class="btn-add" id="pAdd"><span>Adicionar ao carrinho</span><span id="pTotal" style="font-size:12.5px;font-weight:600;opacity:.85">R$ 0,00</span></button>
   </div>
 </div>
 
@@ -409,7 +408,7 @@ var CATS=[
    I("Chocolate Quente Cremoso",19.90),
    I("Chocomallow",23.90,"Chocolate quente cremoso com Nutella e marshmallow"),
    I("Chocolate do Frade",15.90),I("Ovomaltine Quente",16.90),I("Nescau Quente",12.90),
-   I("Chococcino",15.90),I("Moccha de Chocolate",18.90),I("Moccha Doce de Leite",18.90)]}
+   I("Chococcino",15.90),I("Mocha de Chocolate",18.90),I("Mocha de Doce de Leite",18.90)]}
  ]},
  {id:"geladas",name:"Bebidas geladas",ic:"glass",img:["geladas",500,334],groups:[
   {items:[
@@ -557,7 +556,7 @@ var CATS=[
  ]},
  {id:"chef",name:"Especiais do chef",ic:"plate",img:["chef",500,338],groups:[
   {items:[
-   I("Bife Anchu",59.90,"Com arroz temperado e batatinhas salteadas na manteiga"),
+   I("Bife Ancho",59.90,"Com arroz temperado e batatinhas salteadas na manteiga"),
    I("Filé Mignon ao Molho Madeira",59.90,"Com purê e legumes salteados"),
    I("Picanha na Manteiga e Alho",59.90,"Arroz e fritas fininhas"),
    I("Filé Mignon Suíno",49.90,"Com molho mostarda e mel e arroz cremoso"),
@@ -868,15 +867,22 @@ $("#btnCart").addEventListener("click",openCart);
 $("#fcGo").addEventListener("click",openCart);
 
 /* ---------- horário de funcionamento (America/Sao_Paulo) ---------- */
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return Date.UTC(y,mo-1,da);}
+function isHoliday(y,mo,d){ // feriados nacionais (inclui Sexta-feira Santa e Corpus Christi)
+  var fx=["1-1","4-21","5-1","9-7","10-12","11-2","11-15","11-20","12-25"];if(fx.indexOf(mo+"-"+d)>-1)return true;
+  var t=Date.UTC(y,mo-1,d),e=easter(y),D=864e5;return t===e-2*D||t===e+60*D;
+}
+function hoursOn(y,mo,d){var wd=new Date(Date.UTC(y,mo-1,d)).getUTCDay();return (wd===0||wd===6||isHoliday(y,mo,d))?[480,900]:[420,1020];}
 function status(){
   var el=$("#status"),txt=el.querySelector("span");
   try{
-    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};
+    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};
     parts.forEach(function(p){o[p.type]=p.value;});
-    var wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute);
-    var weekend=wd===0||wd===6,a=weekend?480:420,z=weekend?900:1020,open=m>=a&&m<z;
+    var y=+o.year,mo=+o.month,d=+o.day,m=(+o.hour%24)*60+(+o.minute),h=hoursOn(y,mo,d),open=m>=h[0]&&m<h[1];
     el.classList.toggle("open",open);el.classList.toggle("closed",!open);
-    txt.textContent=open?"Aberto até "+(z/60)+"h":"Fechado · abre "+(m<a?"hoje às "+(a/60)+"h":"amanhã às "+((wd===5||wd===6)?"8h":"7h"));
+    if(open)txt.textContent="Aberto até "+(h[1]/60)+"h";
+    else if(m<h[0])txt.textContent="Fechado · abre hoje às "+(h[0]/60)+"h";
+    else{var n=new Date(Date.UTC(y,mo-1,d)+864e5),h2=hoursOn(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());txt.textContent="Fechado · abre amanhã às "+(h2[0]/60)+"h";}
   }catch(e){txt.textContent="Seg–Sex 7h–17h";}
 }
 status();setInterval(status,60000);
