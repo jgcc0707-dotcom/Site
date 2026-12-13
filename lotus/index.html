@@ -66,8 +66,7 @@ a{color:inherit}
 .how b{display:block;font:500 22px/1 var(--serif);color:var(--gold2);margin-bottom:4px}
 @media(min-width:860px){
   .hero{padding:56px 0 20px}
-  .hero-in{grid-template-columns:1.1fr .9fr}
-  .hero-txt{text-align:left}.hero-logo{margin:0 0 26px}.hero-cta{justify-content:flex-start}
+  .hero-in{max-width:820px}
   .hero-photo{max-width:none}
 }
 
@@ -121,6 +120,11 @@ a.add{text-decoration:none}
 .mini.ok{background:#e9dfd2;color:var(--ink)}
 .mini svg{width:15px;height:15px}
 
+.order{margin-top:26px}
+.order h2{font:500 clamp(34px,7vw,46px)/1 var(--serif);margin-top:10px}
+.order .cta{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:20px}
+.order .cta .btn{width:100%;max-width:340px}
+.order em{display:block;margin-top:24px;font:500 italic 23px/1 var(--serif);color:var(--gold2)}
 .foot{padding:56px 0 30px;text-align:center}
 .foot img{width:120px;margin:0 auto 18px}
 .foot h2{font:500 40px/1 var(--serif)}
@@ -209,34 +213,26 @@ a.add{text-decoration:none}
         <img class="hero-logo" src="img/logo.webp" alt="Lotus Velas e Aromas" width="150" height="105">
         <h1>Catálogo de Produtos</h1>
         <p class="sub"><span>Velas aromáticas · Home spray</span> <span>Difusores · Perfumes</span> <span>Kits para presente</span></p>
-        <div class="hero-cta">
-          <a class="btn gold" href="#velas">Ver produtos</a>
-          <a class="btn line" href="https://instagram.com/lotus_velasearomas" target="_blank" rel="noopener">@lotus_velasearomas</a>
-        </div>
-        <div class="how">
-          <div><b>1</b>Escolha os produtos</div>
-          <div><b>2</b>Selecione a fragrância</div>
-          <div><b>3</b>Receba em casa sem taxa</div>
+        <div class="rule" style="margin-top:28px"></div>
+        <div class="order">
+          <span class="eyebrow">Atendimento pelo WhatsApp</span>
+          <h2>Faça seu pedido</h2>
+          <div class="cta">
+            <a class="btn gold" id="footWa" href="#" target="_blank" rel="noopener">WhatsApp (18) 99758-2208</a>
+            <a class="btn line" href="https://instagram.com/lotus_velasearomas" target="_blank" rel="noopener">Instagram @lotus_velasearomas</a>
+          </div>
+          <div class="how">
+            <div><b>1</b>Escolha os produtos</div>
+            <div><b>2</b>Selecione a fragrância</div>
+            <div><b>3</b>Receba em casa sem taxa</div>
+          </div>
+          <em>Obrigada pela preferência</em>
         </div>
       </div>
-      <div class="hero-photo"><img src="img/capa.webp" alt="Vela aromática Lotus com tampa de vidro" width="460" height="720"></div>
     </div>
   </section>
   <div id="sections"></div>
 
-  <footer class="foot sec-alt">
-    <div class="wrap">
-      <img src="img/logo.webp" alt="Lotus Velas e Aromas" width="120" height="84">
-      <span class="eyebrow">Atendimento pelo WhatsApp</span>
-      <h2 style="margin-top:12px">Faça seu pedido</h2>
-      <div class="cta">
-        <a class="btn gold" id="footWa" href="#" target="_blank" rel="noopener">WhatsApp (18) 99758-2208</a>
-        <a class="btn line" href="https://instagram.com/lotus_velasearomas" target="_blank" rel="noopener">Instagram @lotus_velasearomas</a>
-      </div>
-      <em>Obrigada pela preferência</em>
-      <small>Fotos do catálogo Lotus Velas e Aromas.</small>
-    </div>
-  </footer>
 </main>
 
 <div class="bar" id="bar" aria-live="polite">
