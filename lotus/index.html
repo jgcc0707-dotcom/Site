@@ -178,6 +178,9 @@ a.add{text-decoration:none}
 .fld input,.fld textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font:400 15px/1.4 var(--sans);color:var(--ink);outline:none}
 .fld input:focus,.fld textarea:focus{border-color:var(--gold)}
 .fld textarea{min-height:70px;resize:vertical}
+.deliv{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px;border-radius:14px;background:var(--bg2);font-size:12.5px;color:var(--ink2);line-height:1.45}
+.deliv svg{width:24px;height:24px;flex:none;color:var(--gold2)}
+.deliv b{display:block;color:var(--ink);font-weight:600;font-size:13px}
 .hint{font-size:12px;color:#a0522d;text-align:center;margin-top:8px;min-height:16px}
 .toast{position:fixed;left:50%;top:116px;z-index:70;transform:translate(-50%,-300%);opacity:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font:500 13px/1 var(--sans);transition:.35s;white-space:nowrap;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -213,7 +216,7 @@ a.add{text-decoration:none}
         <div class="how">
           <div><b>1</b>Escolha os produtos</div>
           <div><b>2</b>Selecione a fragrância</div>
-          <div><b>3</b>Envie pelo WhatsApp</div>
+          <div><b>3</b>Envie e receba em casa</div>
         </div>
       </div>
       <div class="hero-photo"><img src="img/capa.webp" alt="Vela aromática Lotus com tampa de vidro" width="460" height="720"></div>
@@ -252,13 +255,17 @@ a.add{text-decoration:none}
 
 <!-- cart -->
 <div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT">
-  <div class="sh-h"><div><h3 id="cartT">Seu pedido</h3><small>Revise e envie pelo WhatsApp</small></div><button class="x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sh-h"><div><h3 id="cartT">Seu pedido</h3><small>Somente entrega · Revise e envie pelo WhatsApp</small></div><button class="x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sh-b">
     <div id="cartL"></div>
     <div id="cartRest">
       <div class="sum"><span>Total dos produtos</span><b id="cartTot">R$ 0,00</b></div>
       <div class="sumnote" id="cartNote"></div>
       <div class="fld"><label class="lbl" for="fNome">Seu nome</label><input id="fNome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+      <div class="deliv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Somente entrega</b>A taxa e o prazo de entrega são combinados pelo WhatsApp.</div></div>
+      <div class="fld"><label class="lbl" for="fEnd">Endereço de entrega</label><input id="fEnd" autocomplete="street-address" placeholder="Rua e número"></div>
+      <div class="fld"><label class="lbl" for="fBai">Bairro</label><input id="fBai" placeholder="Bairro"></div>
+      <div class="fld"><label class="lbl" for="fRef">Complemento / referência</label><input id="fRef" placeholder="Apto, bloco, ponto de referência (opcional)"></div>
       <div class="fld"><label class="lbl" for="fObs">Observações</label><textarea id="fObs" placeholder="Ex.: é para presente, cor da fita, horário…"></textarea></div>
     </div>
   </div>
@@ -371,8 +378,8 @@ function card(p){
 /* ---------- state ---------- */
 let cart = [];  // {key, id, opt}
 try { cart = JSON.parse(localStorage.getItem("lotus-cart")||"[]").filter(x => PROD[x.id]); } catch(e){}
-let nome = ""; try { nome = localStorage.getItem("lotus-nome")||""; } catch(e){}
-function save(){ try{ localStorage.setItem("lotus-cart", JSON.stringify(cart)); localStorage.setItem("lotus-nome", nome); }catch(e){} }
+let nome = "", ender = {end:"",bai:"",ref:""}; try { nome = localStorage.getItem("lotus-nome")||""; ender = Object.assign(ender, JSON.parse(localStorage.getItem("lotus-end")||"{}")); } catch(e){}
+function save(){ try{ localStorage.setItem("lotus-cart", JSON.stringify(cart)); localStorage.setItem("lotus-nome", nome); localStorage.setItem("lotus-end", JSON.stringify(ender)); }catch(e){} }
 
 function addItem(id, opt){
   const key = id + "|" + (opt||"");
@@ -426,7 +433,7 @@ function renderCart(){
   const {t, cons} = totals();
   $("#cartTot").textContent = brl(t);
   $("#cartNote").textContent = cons ? (cons === 1 ? "1 item com valor sob consulta" : cons + " itens com valor sob consulta") : "";
-  $("#fNome").value = nome;
+  $("#fNome").value = nome; $("#fEnd").value = ender.end; $("#fBai").value = ender.bai; $("#fRef").value = ender.ref;
   updateSend();
 }
 function buildMsg(){
@@ -438,6 +445,8 @@ function buildMsg(){
   const {t, cons} = totals();
   L.push("", "Total dos produtos: " + brl(t) + (cons ? " + item(ns) sob consulta" : ""));
   if (nome.trim()) L.push("Nome: " + nome.trim());
+  L.push("Entrega: " + ender.end.trim() + " – " + ender.bai.trim(), "Taxa de entrega: a combinar");
+  if (ender.ref.trim()) L.push("Complemento/referência: " + ender.ref.trim());
   const obs = $("#fObs").value.trim(); if (obs) L.push("Observações: " + obs);
   return L.join("\n");
 }
@@ -445,13 +454,15 @@ function updateSend(){
   const a = $("#send"); let why = "";
   if (!cart.length) why = "Adicione produtos ao pedido.";
   else if (!nome.trim()) why = "Informe seu nome para enviar.";
+  else if (!ender.end.trim() || !ender.bai.trim()) why = "Informe o endereço e o bairro para a entrega.";
   a.setAttribute("aria-disabled", why ? "true" : "false");
   a.href = why ? "#" : "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(buildMsg());
   $("#sendH").textContent = why;
 }
 $("#fNome").addEventListener("input", e => { nome = e.target.value; save(); updateSend(); });
 $("#fObs").addEventListener("input", updateSend);
-$("#send").addEventListener("click", e => { if ($("#send").getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#fNome").focus(); } });
+[["#fEnd","end"],["#fBai","bai"],["#fRef","ref"]].forEach(([sel,k]) => $(sel).addEventListener("input", e => { ender[k] = e.target.value; save(); updateSend(); }));
+$("#send").addEventListener("click", e => { if ($("#send").getAttribute("aria-disabled") === "true") { e.preventDefault(); const f = !nome.trim() ? "#fNome" : !ender.end.trim() ? "#fEnd" : "#fBai"; cart.length && $(f).focus(); } });
 
 function sync(){
   const n = cart.length, {t, cons} = totals();
