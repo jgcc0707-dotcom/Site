@@ -46,7 +46,13 @@ a{color:inherit}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;background:var(--black);isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:-2;background:url(img/doce2.webp) 60% 50%/cover}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#120a0b url(video/poster-m.jpg) center/cover}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (min-aspect-ratio:1/1){.hero-bg{background-image:url(video/poster-hd.jpg)}}
+.ilus{position:absolute;right:12px;bottom:10px;z-index:1;font-size:10.5px;color:rgba(255,255,255,.6);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.hhours{margin-top:22px;max-width:360px;padding:14px 16px;border-radius:var(--r);background:rgba(18,10,11,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(214,168,78,.3)}
+.hhours h2{margin:0 0 6px;font:800 11.5px/1 var(--sans);letter-spacing:2.4px;text-transform:uppercase;color:var(--gold)}
+.hhours .hours li{padding:5px 0;font-size:14px}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(90deg,rgba(18,10,11,.96) 0%,rgba(18,10,11,.85) 45%,rgba(74,9,18,.55) 100%),
   linear-gradient(0deg,var(--black) 0%,transparent 40%)}
@@ -285,7 +291,8 @@ textarea:focus,.f input:focus,select:focus{border-color:var(--wine);outline:0}
 </header>
 
 <section class="hero" id="inicio">
-  <div class="hero-bg" role="img" aria-label="Pizza doce da Hora da Pizza (foto real do Instagram da pizzaria)"></div>
+  <div class="hero-bg" aria-hidden="true"><video id="heroVid" muted loop playsinline autoplay preload="auto" disablepictureinpicture></video></div>
+  <span class="ilus">Imagem meramente ilustrativa</span>
   <div class="wrap">
     <div class="hero-in">
       <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Verificando horário…</span></span>
@@ -294,6 +301,10 @@ textarea:focus,.f input:focus,select:focus{border-color:var(--wine);outline:0}
       <p class="since">Desde 2014 levando sabor e qualidade para Rio Claro.</p>
       <div class="rating" aria-label="Nota 4,7 no Google">
         <span style="color:var(--gold)">★★★★★</span> <b>4,7</b> no Google · 45 avaliações
+      </div>
+      <div class="hhours" aria-label="Horário de funcionamento">
+        <h2>🕕 Horário de funcionamento</h2>
+        <ul class="hours" id="heroHours"></ul>
       </div>
       <div class="hero-cta">
         <a class="btn gold" href="#cardapio">VER CARDÁPIO 🍕</a>
@@ -386,7 +397,7 @@ textarea:focus,.f input:focus,select:focus{border-color:var(--wine);outline:0}
 </main>
 
 <footer>
-  <p>Hora da Pizza · Rio Claro – SP · desde 2014. Preços conforme a tabela vigente da pizzaria, sujeitos a alteração. Fotos: Instagram @horadapizzarc.</p>
+  <p>Hora da Pizza · Rio Claro – SP · desde 2014. Preços conforme a tabela vigente da pizzaria, sujeitos a alteração. Foto da seção de doces: Instagram @horadapizzarc. Vídeo de abertura meramente ilustrativo.</p>
 </footer>
 
 <button class="fcart" id="fcart" type="button" aria-label="Ver pedido">
@@ -567,10 +578,11 @@ function agoraSP(){
 }
 function renderHorario(){
   const {d,m} = agoraSP();
-  $("#hours").innerHTML = [1,2,3,4,5,6,0].map(i=>{
+  const lista = [1,2,3,4,5,6,0].map(i=>{
     const h = CONFIG.horario[i];
     return `<li class="${i===d?"today":""} ${h?"":"off"}"><span>${DIAS[i]}</span><span>${h?`${hm(h[0])} às ${hm(h[1])}`:"Fechado"}</span></li>`;
   }).join("");
+  $("#hours").innerHTML = lista; $("#heroHours").innerHTML = lista;
   const h = CONFIG.horario[d], st = $("#status");
   st.classList.remove("open","closed");
   if (h && m>=h[0] && m<h[1]) { st.classList.add("open"); $("#statusTxt").textContent = `Aberto agora · até as ${hm(h[1])}`; return; }
@@ -828,7 +840,20 @@ $("#send").addEventListener("click", e=>{
 /* ===================== MISC ===================== */
 let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),1900); }
 
+function setupVideo(){
+  const v = $("#heroVid"); if (!v) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mq = matchMedia("(min-aspect-ratio: 1/1)");
+  let atual = null;
+  const carregar = ()=>{ const k = mq.matches ? "hd" : "m"; if (k===atual) return; atual = k;
+    v.poster = `video/poster-${k}.jpg`; v.src = `video/hero-${k}.mp4`; if (!reduce) v.play().catch(()=>{}); };
+  v.muted = true; carregar(); mq.addEventListener("change", carregar);
+  if (reduce) v.pause();
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e])=>{ if (reduce) return; e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }).observe(v);
+}
+
 function init(){
+  setupVideo();
   render(); renderHorario(); setInterval(renderHorario, 60000);
   $("#addr").innerHTML = `${esc(CONFIG.endereco)}<br>${esc(CONFIG.cidade)}`;
   $("#mapLink").href = CONFIG.maps;
