@@ -131,7 +131,7 @@ main{padding:8px 0 40px}
 .qtag{position:absolute;left:10px;top:10px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--gold);color:var(--ink);font:700 12px/24px var(--sans);text-align:center}
 .qtag[hidden]{display:none}
 .item.has{border-color:var(--gold)}
-.item.noimg{grid-template-columns:52px 1fr;align-items:center;gap:14px;padding:12px 58px 12px 12px}
+.item.noimg{grid-template-columns:1fr;align-items:center;gap:0;padding:15px 62px 15px 18px;min-height:76px}
 .item.noimg .ph{width:52px;height:52px;border-radius:12px}
 .item.noimg .ph.ic svg{width:26px;height:26px}
 .item.noimg .tx{padding:0}
@@ -139,7 +139,7 @@ main{padding:8px 0 40px}
 .item.noimg p{margin:0 0 4px;font-size:12.5px}
 .item.noimg .pr{margin-top:2px;font-size:16px}
 .item.noimg .add{right:14px;bottom:auto;top:50%;margin-top:-17px}
-.item.noimg .qtag{left:auto;right:52px;top:8px}
+.item.noimg .qtag{left:auto;right:56px;top:50%;margin-top:-12px}
 .vitrine{margin:26px 0 0;display:flex;gap:14px;align-items:center;background:var(--brown);color:#f5eee3;border-radius:var(--r);padding:18px 20px}
 .vitrine svg{width:34px;height:34px;flex:none;color:var(--latte)}
 .vitrine b{font:600 17px/1.25 var(--serif);display:block}
@@ -381,7 +381,7 @@ body.lock{overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="legal">Imagens meramente ilustrativas. Preços conforme o cardápio da loja e sujeitos a alteração. O pedido é enviado pelo WhatsApp e confirmado pela equipe do Café de Casa.</div>
+    <div class="legal">Imagem da capa meramente ilustrativa. Preços conforme o cardápio da loja e sujeitos a alteração. O pedido é enviado pelo WhatsApp e confirmado pela equipe do Café de Casa.</div>
   </div>
 </footer>
 
@@ -425,15 +425,15 @@ body.lock{overflow:hidden}
 (function(){
 "use strict";
 var WA="5517991191676", KEY="cafedecasa-pedido-v1";
-function I(id,n,p,o){o=o||{};return {id:id,n:n,p:p,d:o.d||"",img:o.img||"",ic:o.ic||"cup",opt:o.opt||null,note:o.note||""};}
+function I(id,n,p,o){o=o||{};return {id:id,n:n,p:p,d:o.d||"",ic:o.ic||"cup",opt:o.opt||null,note:o.note||""};}
 var CATS=[
  {id:"quentes",n:"Bebidas quentes",k:"Para começar bem",chip:"ic-cup",items:[
-   I("cappuccino","Cappuccino",1400,{img:"cappuccino"}),
-   I("expresso","Café expresso",790,{img:"expresso"}),
-   I("expresso-duplo","Café expresso duplo",1290,{img:"expresso-duplo"}),
-   I("coado","Café coado",500,{img:"coado"}),
-   I("pingado","Pingado",700,{img:"pingado"}),
-   I("chocolate","Chocolate quente",1400,{img:"chocolate"})
+   I("cappuccino","Cappuccino",1400),
+   I("expresso","Café expresso",790),
+   I("expresso-duplo","Café expresso duplo",1290),
+   I("coado","Café coado",500),
+   I("pingado","Pingado",700),
+   I("chocolate","Chocolate quente",1400)
  ]},
  {id:"geladas",n:"Bebidas geladas",k:"Para refrescar",chip:"ic-glass",items:[
    I("coca-lata","Coca lata",700,{ic:"can"}),
@@ -448,31 +448,31 @@ var CATS=[
    I("redbull","Energético Red Bull",1395,{ic:"can"}),
    I("refri-lata","Refrigerante lata",600,{ic:"can",d:"Fanta, Guaraná ou Sprite.",opt:{t:"Escolha o refrigerante",o:["Fanta","Guaraná","Sprite"]}}),
    I("h2o","H2O",750,{ic:"bottle"}),
-   I("agua","Água com/sem gás",400,{img:"agua",opt:{t:"Escolha a água",o:["Com gás","Sem gás"]}}),
+   I("agua","Água com/sem gás",400,{opt:{t:"Escolha a água",o:["Com gás","Sem gás"]}}),
    I("schweppes","Schweppes Citrus",650,{ic:"can"}),
-   I("tonica","Água tônica",600,{img:"tonica"}),
-   I("expresso-tonica","Expresso tônica",1590,{img:"expresso-tonica"}),
-   I("soda","Soda italiana",1490,{img:"soda",d:"Sabores: consulte a disponibilidade.",note:"Informe o sabor desejado na observação; a equipe confirma a disponibilidade."}),
-   I("capp-gelado","Cappuccino gelado",1490,{img:"capp-gelado"})
+   I("tonica","Água tônica",600),
+   I("expresso-tonica","Expresso tônica",1590),
+   I("soda","Soda italiana",1490,{d:"Sabores: consulte a disponibilidade.",note:"Informe o sabor desejado na observação; a equipe confirma a disponibilidade."}),
+   I("capp-gelado","Cappuccino gelado",1490)
  ]},
  {id:"paes",n:"Pães",k:"Na chapa, quentinhos",chip:"ic-sandwich",items:[
-   I("misto","Misto quente",1390,{img:"misto"}),
-   I("queijo-quente","Queijo quente",1390,{img:"queijo-quente"}),
-   I("mortadela","Pão mortadela e queijo",1390,{img:"mortadela"}),
-   I("bauru","Bauru",1490,{img:"bauru",d:"Presunto, queijo, tomate e orégano."}),
-   I("peru","Misto de peito de peru",1690,{img:"peru"}),
-   I("pao-ovo","Pão com ovo",990,{img:"pao-ovo"}),
-   I("pao-chapa","Pão na chapa",590,{img:"pao-chapa"}),
-   I("catupiry","Pão com catupiry na chapa",1490,{img:"catupiry"})
+   I("misto","Misto quente",1390),
+   I("queijo-quente","Queijo quente",1390),
+   I("mortadela","Pão mortadela e queijo",1390),
+   I("bauru","Bauru",1490,{d:"Presunto, queijo, tomate e orégano."}),
+   I("peru","Misto de peito de peru",1690),
+   I("pao-ovo","Pão com ovo",990),
+   I("pao-chapa","Pão na chapa",590),
+   I("catupiry","Pão com catupiry na chapa",1490)
  ]},
  {id:"diversos",n:"Diversos",k:"Para acompanhar",chip:"ic-pie",items:[
-   I("pao-queijo","Pão de queijo pequeno",150,{img:"pao-queijo"}),
+   I("pao-queijo","Pão de queijo pequeno",150),
    I("salgado","Salgado",900,{ic:"snack"}),
    I("torta-frango","Torta de frango",1500,{ic:"pie"}),
    I("torta-palmito","Torta de palmito",1600,{ic:"pie"}),
-   I("ovos-bacon","Ovos mexidos com bacon",1290,{img:"ovos-bacon"}),
-   I("omelete","Omelete simples",990,{img:"omelete"}),
-   I("omelete-pq","Omelete presunto e queijo",1490,{img:"omelete-pq"}),
+   I("ovos-bacon","Ovos mexidos com bacon",1290),
+   I("omelete","Omelete simples",990),
+   I("omelete-pq","Omelete presunto e queijo",1490),
    I("bolo","Bolo caseirinho",700,{ic:"cake"}),
    I("bolo-cob","Bolo caseirinho cobertura",900,{ic:"cake"}),
    I("toddynho","Toddynho",500,{ic:"box"}),
@@ -494,25 +494,20 @@ function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 var $=function(id){return document.getElementById(id);};
 
 /* ---------- render ---------- */
-function media(it,cls){
-  if(it.img) return '<span class="'+cls+'"><img src="img/'+it.img+'.webp" alt="" loading="lazy" decoding="async" width="208" height="208"></span>';
-  return '<span class="'+cls+' ic" aria-hidden="true"><svg><use href="#ic-'+it.ic+'"/></svg></span>';
-}
 var chipsH="",menuH="";
 CATS.forEach(function(c,i){
   chipsH+='<button class="chip'+(i?"":" on")+'" role="tab" data-cat="'+c.id+'"><svg aria-hidden="true"><use href="#'+c.chip+'"/></svg>'+c.n+'</button>';
   menuH+='<section class="cat" id="c-'+c.id+'" data-cat="'+c.id+'"><div class="cat-h"><div><div class="kick">'+c.k+'</div><h2>'+c.n+'</h2>'+(c.note?'<p class="cnote">'+c.note+'</p>':"")+'</div></div><div class="grid">';
   c.items.forEach(function(it){
-    menuH+='<button class="item'+(it.img?"":" noimg")+'" data-id="'+it.id+'" data-s="'+esc(norm(it.n+" "+it.d+" "+c.n))+'" aria-label="'+esc(it.n)+', '+brl(it.p)+'">'+
-      (it.img?"":media(it,"ph"))+'<span class="tx"><h3>'+esc(it.n)+'</h3>'+(it.d?'<p>'+esc(it.d)+'</p>':"")+'<span class="pr">'+brl(it.p)+'</span></span>'+
-      (it.img?media(it,"ph"):"")+'<span class="add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="qtag" hidden></span></button>';
+    menuH+='<button class="item noimg" data-id="'+it.id+'" data-s="'+esc(norm(it.n+" "+it.d+" "+c.n))+'" aria-label="'+esc(it.n)+', '+brl(it.p)+'">'+
+      '<span class="tx"><h3>'+esc(it.n)+'</h3>'+(it.d?'<p>'+esc(it.d)+'</p>':"")+'<span class="pr">'+brl(it.p)+'</span></span>'+'<span class="add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="qtag" hidden></span></button>';
   });
   menuH+='</div>';
   if(c.id==="diversos") menuH+='<div class="vitrine"><svg aria-hidden="true"><use href="#ic-cake"/></svg><div><b>Todos os dias, novidades em doces.</b><span>Consulte nossa vitrine.</span></div></div>';
   menuH+='</section>';
 });
 $("chips").innerHTML=chipsH;
-$("menu").innerHTML=menuH+'<p class="illus">Imagens meramente ilustrativas.</p>';
+$("menu").innerHTML=menuH+'';
 
 /* ---------- storage ---------- */
 var cart=[];
@@ -602,9 +597,7 @@ $("menu").addEventListener("click",function(e){var b=e.target.closest(".item");i
 function openProd(id){
   var it=BY[id];cur=it;qty=1;
   var h="";
-  if(it.img)h+='<figure class="p-fig"><img src="img/'+it.img+'.webp" alt="'+esc(it.n)+'"><figcaption>Imagem meramente ilustrativa</figcaption></figure>';
-  else h+='<figure class="p-fig ic" aria-hidden="true"><svg><use href="#ic-'+it.ic+'"/></svg></figure>';
-  h+='<div class="p-in"><div class="kick">'+esc(it.cat.n)+'</div><h3 id="pName">'+esc(it.n)+'</h3>'+(it.d?'<p class="pd">'+esc(it.d)+'</p>':"")+'<div class="pp">'+brl(it.p)+'</div>';
+  h+='<div class="p-in" style="padding-top:26px"><div class="kick">'+esc(it.cat.n)+'</div><h3 id="pName">'+esc(it.n)+'</h3>'+(it.d?'<p class="pd">'+esc(it.d)+'</p>':"")+'<div class="pp">'+brl(it.p)+'</div>';
   if(it.opt){
     h+='<div class="opt" id="pOpt"><div class="opt-h"><b>'+esc(it.opt.t)+'</b><span class="req" id="pReq">Obrigatório</span></div><div class="opts">';
     it.opt.o.forEach(function(o,i){h+='<label class="o"><input type="radio" name="po" value="'+esc(o)+'">'+esc(o)+'</label>';});
