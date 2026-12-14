@@ -54,7 +54,7 @@ a{color:inherit}
 /* ---------- hero ---------- */
 .hero{position:relative;color:#fbf8f2;background:var(--ink);overflow:hidden;isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:-2;margin:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-media video{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,13,.15) 0%,rgba(30,20,13,.35) 38%,rgba(30,20,13,.88) 66%,#1e140d 100%)}
 .hero-media figcaption{position:absolute;right:12px;top:10px;z-index:1;font-size:10.5px;letter-spacing:.02em;color:rgba(255,255,255,.75);background:rgba(0,0,0,.28);padding:3px 8px;border-radius:20px}
 .hero-in{min-height:min(calc(100svh - var(--hh) - var(--bn)),820px);display:flex;flex-direction:column;justify-content:flex-end;padding:110px 20px 30px}
@@ -82,7 +82,7 @@ a{color:inherit}
   .hero-in{min-height:min(84svh,720px);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:56px;padding:56px 18px}
   .hero-media{position:relative;inset:auto;z-index:0;order:2;height:100%;max-height:600px;border-radius:220px 220px 24px 24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
   .hero-media::after{background:linear-gradient(180deg,rgba(30,20,13,0) 60%,rgba(30,20,13,.35))}
-  .hero-media figcaption{top:auto;bottom:14px;right:16px}
+  .hero-media figcaption{top:16px;bottom:auto;right:18px}
   .hero-text{order:1}
   .hero h1{font-size:56px}
   .hero p.sub{font-size:17px}
@@ -327,11 +327,8 @@ body.lock{overflow:hidden}
 <section class="hero" id="inicio">
   <div class="wrap hero-in">
     <figure class="hero-media">
-      <picture>
-        <source media="(min-width:860px)" srcset="img/hero.webp">
-        <img src="img/hero-m.webp" alt="Leite vaporizado sendo servido sobre um cappuccino" fetchpriority="high">
-      </picture>
-      <figcaption>Imagem meramente ilustrativa</figcaption>
+      <video id="heroVid" src="video/hero.mp4" poster="video/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Café expresso sendo extraído na xícara"></video>
+      <figcaption>Vídeo meramente ilustrativo</figcaption>
     </figure>
     <div class="hero-text">
       <svg class="seal" viewBox="0 0 300 220" role="img" aria-label="Logotipo Café de Casa"><use href="#seal"/></svg>
@@ -381,7 +378,7 @@ body.lock{overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="legal">Imagem da capa meramente ilustrativa. Preços conforme o cardápio da loja e sujeitos a alteração. O pedido é enviado pelo WhatsApp e confirmado pela equipe do Café de Casa.</div>
+    <div class="legal">Vídeo da capa meramente ilustrativo. Preços conforme o cardápio da loja e sujeitos a alteração. O pedido é enviado pelo WhatsApp e confirmado pela equipe do Café de Casa.</div>
   </div>
 </footer>
 
@@ -701,6 +698,14 @@ function status(){
   $("status").textContent=txt;$("sdot").classList.toggle("on",on);
 }
 status();setInterval(status,60000);
+
+/* ---------- vídeo da capa ---------- */
+(function(){var v=$("heroVid");if(!v)return;
+  var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(){if(rm)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(rm){v.removeAttribute("autoplay");v.pause();}else play();
+  document.addEventListener("visibilitychange",function(){if(document.hidden)v.pause();else play();});
+})();
 
 refresh();onScroll();
 })();
