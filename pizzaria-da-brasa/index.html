@@ -87,7 +87,7 @@ section.blk{padding:72px 0}
 /* hero */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:#000}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero picture img{object-fit:cover;object-position:62% 50%}
+.hero picture img{object-fit:cover;object-position:50% 50%}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(8,7,6,.35) 30%,rgba(8,7,6,.82) 62%,var(--bg) 100%)}
 .hero .cap{position:absolute;right:12px;top:12px;font-size:10.5px;color:rgba(255,255,255,.72);background:rgba(0,0,0,.35);padding:3px 9px;border-radius:20px}
 .hero-in{min-height:min(calc(100svh - var(--hh) - var(--bn)),820px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 20px 34px}
@@ -115,7 +115,7 @@ section.blk{padding:72px 0}
 .dot.on{background:var(--ok);box-shadow:0 0 0 3px rgba(95,194,122,.25)}
 @media (orientation:landscape) and (min-width:600px){
   .hero::after{background:linear-gradient(90deg,rgba(8,7,6,.95) 0%,rgba(8,7,6,.82) 38%,rgba(8,7,6,.25) 72%,rgba(8,7,6,.1) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
-  .hero picture img{object-position:70% 50%}
+  .hero picture img{object-position:60% 50%}
   .hero-in{justify-content:center;min-height:min(calc(100svh - var(--hh) - var(--bn)),780px);padding:60px 24px}
   .hero-text{max-width:600px}
   .cta .btn{flex:0 0 auto}
@@ -204,8 +204,9 @@ main{padding:0 0 30px}
 .casa{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .casa-g{display:grid;gap:34px;align-items:center}
 @media (min-width:900px){.casa-g{grid-template-columns:1fr 1.1fr;gap:60px}}
+.gal{margin-top:46px}.gal-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}.gal-h .kick{margin:0;white-space:nowrap}.gal-h span{text-align:right}.gal-h span{font-size:11.5px;color:var(--muted)}.gal-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.casa .gal-g figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:1/1;max-height:none;background:#000}.gal-g img{width:100%;height:100%;object-fit:cover;display:block}@media(min-width:900px){.gal-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 .casa figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-height:560px;background:#000}
-.casa figure img{width:100%;height:100%;object-fit:cover}
+.casa figure img{width:100%;height:100%;object-fit:cover}.casa-g.sq>figure{aspect-ratio:1/1}
 .casa figure figcaption{position:absolute;left:12px;bottom:12px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:20px}
 .feats{display:grid;gap:12px;margin-top:28px}
 @media (min-width:560px){.feats{grid-template-columns:1fr 1fr}}
@@ -476,10 +477,10 @@ body.lock{overflow:hidden}
 
 <section class="hero" id="inicio">
   <picture>
-    <source media="(orientation: landscape) and (min-width: 600px)" srcset="img/hero.webp">
-    <img src="img/hero-m.webp" alt="Pizza com muçarela, tomate e manjericão sobre bancada escura" fetchpriority="high">
+    <source media="(orientation: landscape) and (min-width: 600px)" srcset="img/real-hero.webp">
+    <img src="img/real-hero-m.webp" alt="Pizza da casa em frente ao forno a lenha aceso" fetchpriority="high">
   </picture>
-  <span class="cap">Imagem meramente ilustrativa</span>
+  <span class="cap">Foto: @pizzariadabrasa</span>
   <div class="wrap hero-in">
     <div class="hero-text">
       <span class="tag"><svg><use href="#i-flame"/></svg>Forno a lenha · Xaxim, Curitiba</span>
@@ -551,8 +552,8 @@ body.lock{overflow:hidden}
 <div class="wrap"><div class="empty" id="empty"><b>Nada encontrado</b>Tente outro nome ou navegue pelas categorias.</div></div>
 
 <section class="blk casa" id="a-casa">
-  <div class="wrap casa-g">
-    <figure class="reveal"><img src="img/slice.webp" alt="Fatia de pizza com muçarela derretida" loading="lazy" width="1000" height="1500"><figcaption>Imagem meramente ilustrativa</figcaption></figure>
+  <div class="wrap casa-g sq">
+    <figure class="reveal"><img src="img/real-maos.webp" alt="Fatias de pizza da Pizzaria da Brasa servidas na hora" loading="lazy" width="1080" height="1080"><figcaption>Foto: @pizzariadabrasa</figcaption></figure>
     <div class="reveal">
       <div class="kick">A Pizzaria da Brasa</div>
       <h2 class="t">O sabor do <em>forno a lenha</em>, no Xaxim.</h2>
@@ -563,6 +564,15 @@ body.lock{overflow:hidden}
         <div class="feat"><svg><use href="#i-chat"/></svg><b>Pedido pelo WhatsApp</b><span>Seu pedido chega organizado para a equipe confirmar.</span></div>
         <div class="feat"><svg><use href="#i-card"/></svg><b>Formas de pagamento</b><span>Pix, cartão ou dinheiro. Confirme com a equipe ao pedir.</span></div>
       </div>
+    </div>
+  </div>
+  <div class="wrap gal">
+    <div class="gal-h"><div class="kick">Direto do forno</div><span>Fotos: @pizzariadabrasa</span></div>
+    <div class="gal-g">
+      <figure class="reveal"><img src="img/g-fatia.webp" alt="Fatia de pizza com muçarela, azeitona e milho" loading="lazy" width="960" height="960"></figure>
+      <figure class="reveal"><img src="img/g-meio.webp" alt="Pizza meio a meio com cheddar" loading="lazy" width="960" height="960"></figure>
+      <figure class="reveal"><img src="img/g-close.webp" alt="Pizza recheada saindo na caixa da Pizzaria da Brasa" loading="lazy" width="960" height="960"></figure>
+      <figure class="reveal"><img src="img/g-combo.webp" alt="Pizza com refrigerante e caixa da Pizzaria da Brasa" loading="lazy" width="960" height="960"></figure>
     </div>
   </div>
 </section>
@@ -617,7 +627,7 @@ body.lock{overflow:hidden}
       <div><h4>Navegação</h4><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#a-casa">A casa</a></li><li><a href="#historia">História</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#atendimento">Atendimento</a></li><li><a href="#contato">Contato</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a id="waLink3" target="_blank" rel="noopener noreferrer">WhatsApp (41) 99575-0413</a></li><li><a href="tel:+554132050413">Telefone (41) 3205-0413</a></li><li><a href="https://www.instagram.com/pizzariadabrasa/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer">Facebook</a></li></ul></div>
     </div>
-    <div class="legal">Imagens meramente ilustrativas. Preços conforme o cardápio da pizzaria e sujeitos a alteração; o preço das pizzas varia conforme o tamanho, os sabores e a borda. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
+    <div class="legal">Fotos das pizzas: perfil oficial @pizzariadabrasa. Demais imagens meramente ilustrativas. Preços conforme o cardápio da pizzaria e sujeitos a alteração; o preço das pizzas varia conforme o tamanho, os sabores e a borda. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
   </div>
 </footer>
 
@@ -685,7 +695,7 @@ var SIZES=[
 ];
 function I(id,n,p,d){return {id:id,n:n,p:p,d:d||""};}
 var CATS=[
- {id:"pizzas",n:"Pizzas salgadas e doces",chip:"Pizzas",k:"Monte a sua",img:"img/pizza-forno.webp",
+ {id:"pizzas",n:"Pizzas salgadas e doces",chip:"Pizzas",k:"Monte a sua",img:"img/real-banner.webp",cap:"Foto: @pizzariadabrasa",
   note:"Escolha o tamanho, até 3 sabores entre salgados e doces e a borda. O preço varia conforme os sabores escolhidos.",items:SIZES},
  {id:"calzones",n:"Calzone grande",chip:"Calzones",k:"Pizza fechada · 1,4 kg · serve 4 pessoas",items:[
    I("cz-4queijos","Calzone 4 Queijos",6300,"Muçarela, provolone, parmesão e catupiry."),
@@ -799,7 +809,7 @@ var chipsH="",menuH="";
 CATS.forEach(function(c,i){
   chipsH+='<button class="chip'+(i?"":" on")+'" role="tab" aria-selected="'+(i?"false":"true")+'" data-cat="'+c.id+'">'+c.chip+'</button>';
   menuH+='<section class="cat" id="c-'+c.id+'" data-cat="'+c.id+'"><div class="cat-h">';
-  if(c.img)menuH+='<figure class="banner"><img src="'+c.img+'" alt="" loading="lazy"><div class="bt"><div class="kick">'+esc(c.k)+'</div><h2>'+esc(c.n)+'</h2></div><figcaption>Imagem meramente ilustrativa</figcaption></figure>';
+  if(c.img)menuH+='<figure class="banner"><img src="'+c.img+'" alt="" loading="lazy"><div class="bt"><div class="kick">'+esc(c.k)+'</div><h2>'+esc(c.n)+'</h2></div><figcaption>'+esc(c.cap||"Imagem meramente ilustrativa")+'</figcaption></figure>';
   else menuH+='<div><div class="kick">'+esc(c.k)+'</div><h2>'+esc(c.n)+'</h2></div>';
   if(c.note)menuH+='<p class="cnote">'+esc(c.note)+'</p>';
   menuH+='</div><div class="grid">';
