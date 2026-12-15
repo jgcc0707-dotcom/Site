@@ -365,6 +365,11 @@ footer.f{background:#090807;border-top:1px solid var(--line);padding:50px 0 36px
 .fsb{position:sticky;top:0;z-index:2;margin-bottom:8px;box-shadow:0 8px 14px -8px rgba(0,0,0,.6)}
 .flist{display:grid;gap:6px}
 .fl-h{font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px}
+.fl-doce{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:10px;border:1px solid var(--line2);border-radius:14px;background:var(--card)}
+.fl-doce img{flex:none;width:112px;height:112px;object-fit:contain;border-radius:10px;background:#141210}
+.fl-doce .fl-h{margin:0 0 6px}
+.fl-doce p{margin:0 0 6px;font-size:12.5px;line-height:1.45;color:var(--soft)}
+.fl-doce small{font-size:10.5px;color:var(--muted)}
 .fo{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
 .fo input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;border:2px solid #6d6357;margin:0;flex:none;display:grid;place-items:center}
 .fo input:checked{background:var(--gold);border-color:var(--gold)}
@@ -970,11 +975,12 @@ function renderProd(){
   }
   updP();
 }
+var NDOCE=FLAVORS.filter(function(f){return f[2];}).length;
 function renderFlv(){
   var q=norm(fq.trim()),full=cur.sab>1&&sel.length>=cur.sab,h="",grp=-1;
   FLAVORS.forEach(function(f,i){
     if(q&&norm(f[0]+" "+f[1]).indexOf(q)<0)return;
-    if(f[2]!==grp){grp=f[2];h+='<div class="fl-h">'+(grp?"Pizzas doces":"Pizzas salgadas")+'</div>';}
+    if(f[2]!==grp){grp=f[2];h+=grp?'<div class="fl-doce"><img src="img/pizza-doce.webp" alt="Pizza doce de chocolate" width="794" height="812" loading="lazy" decoding="async"><div><div class="fl-h">Pizzas doces</div><p>'+NDOCE+' sabores doces para pedir inteira ou combinar com outros sabores, conforme o tamanho.</p><small>Imagem meramente ilustrativa</small></div></div>':'<div class="fl-h">Pizzas salgadas</div>';}
     var on=sel.indexOf(f[0])>-1,dis=!on&&full;
     h+='<label class="fo'+(on?" on":"")+(dis?" dis":"")+'"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+(dis?" disabled":"")+'><span class="fn"><b>'+esc(f[0])+'</b><small>'+esc(f[1])+'</small></span><span class="fp">'+brl(f[3][cur.ix]*100)+'</span></label>';
   });
