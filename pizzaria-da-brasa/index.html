@@ -214,6 +214,18 @@ main{padding:0 0 30px}
 .feat b{display:block;font:600 15px var(--sans);margin-bottom:4px}
 .feat span{font-size:13px;color:var(--muted)}
 
+/* história */
+.hist{display:grid;gap:30px}
+@media (min-width:900px){.hist{grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}.hist .src{grid-column:1/-1}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:31px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--gold),var(--fire) 60%,transparent)}
+.tl li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:0 0 26px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl .yr{position:relative;z-index:1;justify-self:center;align-self:start;min-width:58px;text-align:center;font:600 12px/1 var(--sans);letter-spacing:.06em;color:#1a1205;background:var(--gold);border-radius:999px;padding:7px 8px}
+.tl b{display:block;font:600 19px/1.25 var(--serif);margin:2px 0 6px}
+.tl p{margin:0;color:var(--soft);font-size:14.5px}
+.src{margin:0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
 /* avaliações */
 .rev{display:grid;gap:24px;align-items:center}
 @media (min-width:900px){.rev{grid-template-columns:1fr 1fr}}
@@ -434,7 +446,7 @@ body.lock{overflow:hidden}
       <span><b>Pizzaria da Brasa</b><small>Forno a lenha</small></span>
     </a>
     <nav aria-label="Seções">
-      <a href="#cardapio">Cardápio</a><a href="#a-casa">A casa</a><a href="#avaliacoes">Avaliações</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
+      <a href="#cardapio">Cardápio</a><a href="#a-casa">A casa</a><a href="#historia">História</a><a href="#avaliacoes">Avaliações</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
     </nav>
     <span class="sp"></span>
     <button class="ibtn" id="openSearch" aria-label="Buscar no cardápio"><svg><use href="#i-search"/></svg></button>
@@ -498,7 +510,24 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="blk" id="avaliacoes">
+<section class="blk" id="historia">
+  <div class="wrap hist">
+    <div class="reveal">
+      <div class="kick">Nossa história</div>
+      <h2 class="t">Do Boqueirão ao Xaxim, <em>sempre na brasa.</em></h2>
+      <p class="lead">Desde os primeiros registros, a Pizzaria da Brasa atende a região do Boqueirão, do Hauer e do Xaxim, na zona sul de Curitiba. Mudou de endereço ao longo dos anos, mas manteve os mesmos telefones e o cardápio de pizzas, calzones e lasanhas.</p>
+    </div>
+    <ol class="tl">
+      <li class="reveal"><span class="yr">2022</span><div><b>Primeiro endereço</b><p>Os primeiros registros nas redes, de janeiro de 2022, mostram a pizzaria entregando pizzas, calzones e lasanhas a partir da Rua Professor João Soares Barcelos, 2230, no Boqueirão.</p></div></li>
+      <li class="reveal"><span class="yr">2022</span><div><b>Empresa formalizada</b><p>Em julho de 2022 a Pizzaria da Brasa Ltda foi registrada em Curitiba, com atividade de restaurante.</p></div></li>
+      <li class="reveal"><span class="yr">2023</span><div><b>No Xaxim</b><p>Em 2023 a casa já atendia na Rua Chanceler Oswaldo Aranha, 986, entre o Xaxim e o Hauer, com pedidos por telefone, WhatsApp e iFood.</p></div></li>
+      <li class="reveal"><span class="yr">Hoje</span><div><b>Rua Antônio Rebelatto, 728</b><p>No endereço atual, no Xaxim, a pizzaria segue com o forno a lenha, cinco tamanhos de pizza, calzones de 1,4 kg e lasanhas para duas ou quatro pessoas.</p></div></li>
+    </ol>
+    <p class="src">Fontes: publicações do perfil oficial @pizzariadabrasa (13/01/2022 e 29/03/2023), página oficial no Facebook e cadastro público do CNPJ 47.307.175/0001-00 (abertura em 27/07/2022, situação ativa).</p>
+  </div>
+</section>
+
+<section class="blk casa" id="avaliacoes">
   <div class="wrap">
     <div class="rev">
       <div class="reveal">
@@ -520,7 +549,7 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="blk casa" id="atendimento">
+<section class="blk" id="atendimento">
   <div class="wrap">
     <div class="kick">Atendimento</div>
     <h2 class="t">Fale com a pizzaria <em>pelo WhatsApp.</em></h2>
@@ -530,7 +559,7 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="blk" id="contato">
+<section class="blk casa" id="contato">
   <div class="wrap two">
     <div class="panel reveal">
       <div class="kick">Localização</div>
@@ -561,8 +590,8 @@ body.lock{overflow:hidden}
 <footer class="f">
   <div class="wrap">
     <div class="fg">
-      <div><img src="img/logo.webp" alt="Pizzaria da Brasa · Forno a lenha" width="96" height="96" loading="lazy"><p>Pizzas, calzones e lasanhas no forno a lenha. Rua Antônio Rebelatto, 728 · Xaxim, Curitiba – PR.</p></div>
-      <div><h4>Navegação</h4><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#a-casa">A casa</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#atendimento">Atendimento</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><img src="img/logo.webp" alt="Pizzaria da Brasa · Forno a lenha" width="96" height="96" loading="lazy"><p>Pizzas, calzones e lasanhas no forno a lenha. Rua Antônio Rebelatto, 728 · Xaxim, Curitiba – PR.<br>Pizzaria da Brasa Ltda · CNPJ 47.307.175/0001-00</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#a-casa">A casa</a></li><li><a href="#historia">História</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#atendimento">Atendimento</a></li><li><a href="#contato">Contato</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a id="waLink3" target="_blank" rel="noopener noreferrer">WhatsApp (41) 99575-0413</a></li><li><a href="tel:+554132050413">Telefone (41) 3205-0413</a></li><li><a href="https://www.instagram.com/pizzariadabrasa/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer">Facebook</a></li></ul></div>
     </div>
     <div class="legal">Imagens meramente ilustrativas. Preços conforme o cardápio da pizzaria e sujeitos a alteração; pizzas com preço “a partir de” têm o valor final confirmado pela equipe de acordo com os sabores. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
@@ -643,7 +672,7 @@ var CATS=[
    I("lb-costela-cc","Lasanha Costela cream cheese 1,4 kg",6200,"Molho, massa, costela desfiada, cream cheese e muçarela."),
    I("lb-bolonhesa","Lasanha Bolonhesa 1,4 kg",5400,"Muçarela, carne moída, presunto, catupiry e molho ao sugo."),
    I("lb-4queijos","Lasanha 4 Queijos 1,4 kg",5400,"Muçarela, provolone, parmesão, catupiry e molho branco."),
-   I("lb-frango","Lasanha de Frango catupiry 1,4 kg",5400,"Muçarela, frango desfiado, cream cheese, molho e pasta de alho e óleo."),
+   I("lb-frango","Lasanha de Frango catupiry 1,4 kg",5400,"Muçarela, frango desfiado, cream cheese, molho, pasta de alho e óleo e catupiry."),
    I("lb-sugo","Lasanha ao Sugo 1,4 kg",5400,"Muçarela, presunto, catupiry e molho ao sugo."),
    I("lb-costela","Lasanha costela desfiada 1,4 kg",6200,"Molho, massa, muçarela, costela desfiada, tomate e queijo catupiry."),
    I("lb-brasa","Lasanha da Brasa 1,4 kg",6200,"Muçarela, carne moída, tomate, bacon, catupiry e molho ao sugo."),
