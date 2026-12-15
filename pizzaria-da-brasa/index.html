@@ -83,11 +83,12 @@ section.blk{padding:72px 0}
 .badge[hidden]{display:none}
 .hdr-cta{display:none;height:42px;padding:0 18px;border-radius:999px;background:var(--gold);color:#1a1205;font:700 12.5px/42px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 @media (min-width:980px){.hdr-cta{display:inline-block}}
+.top nav a,.hdr-cta{white-space:nowrap}
+@media (min-width:980px) and (max-width:1139px){.top nav{margin-left:8px;gap:0}.top nav a{padding:9px 8px}.hdr-cta{padding:0 14px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:#000}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero picture img{object-fit:cover;object-position:50% 50%}
+.hero-v{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#000}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(8,7,6,.35) 30%,rgba(8,7,6,.82) 62%,var(--bg) 100%)}
 .hero .cap{position:absolute;right:12px;top:12px;font-size:10.5px;color:rgba(255,255,255,.72);background:rgba(0,0,0,.35);padding:3px 9px;border-radius:20px}
 .hero-in{min-height:min(calc(100svh - var(--hh) - var(--bn)),820px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 20px 34px}
@@ -115,7 +116,6 @@ section.blk{padding:72px 0}
 .dot.on{background:var(--ok);box-shadow:0 0 0 3px rgba(95,194,122,.25)}
 @media (orientation:landscape) and (min-width:600px){
   .hero::after{background:linear-gradient(90deg,rgba(8,7,6,.95) 0%,rgba(8,7,6,.82) 38%,rgba(8,7,6,.25) 72%,rgba(8,7,6,.1) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
-  .hero picture img{object-position:60% 50%}
   .hero-in{justify-content:center;min-height:min(calc(100svh - var(--hh) - var(--bn)),780px);padding:60px 24px}
   .hero-text{max-width:600px}
   .cta .btn{flex:0 0 auto}
@@ -476,11 +476,13 @@ body.lock{overflow:hidden}
 </header>
 
 <section class="hero" id="inicio">
-  <picture>
-    <source media="(orientation: landscape) and (min-width: 600px)" srcset="img/real-hero.webp">
-    <img src="img/real-hero-m.webp" alt="Pizza da casa em frente ao forno a lenha aceso" fetchpriority="high">
-  </picture>
-  <span class="cap">Foto: @pizzariadabrasa</span>
+  <video class="hero-v" id="heroV" muted loop playsinline autoplay preload="none" poster="img/hero-v-m.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+  <script>(function(){var v=document.getElementById("heroV"),mq=window.matchMedia("(orientation: landscape) and (min-width: 600px)"),rd=window.matchMedia("(prefers-reduced-motion: reduce)"),cur="";
+  function pick(){var d=mq.matches,src=d?"video/hero-d.mp4":"video/hero-m.mp4";v.poster=d?"img/hero-v-d.webp":"img/hero-v-m.webp";if(rd.matches){v.removeAttribute("src");cur="";v.load();return;}if(src!==cur){cur=src;v.src=src;v.load();var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}
+  pick();(mq.addEventListener?mq.addEventListener("change",pick):mq.addListener(pick));(rd.addEventListener?rd.addEventListener("change",pick):rd.addListener(pick));
+  if("IntersectionObserver" in window){new IntersectionObserver(function(e){if(!cur)return;if(e[0].isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();}).observe(v);}
+  document.addEventListener("visibilitychange",function(){if(!cur)return;if(document.hidden)v.pause();else{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}});})();</script>
+  <span class="cap">Vídeo meramente ilustrativo</span>
   <div class="wrap hero-in">
     <div class="hero-text">
       <span class="tag"><svg><use href="#i-flame"/></svg>Forno a lenha · Xaxim, Curitiba</span>
@@ -630,7 +632,7 @@ body.lock{overflow:hidden}
       <div><h4>Navegação</h4><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#a-casa">A casa</a></li><li><a href="#historia">História</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#atendimento">Atendimento</a></li><li><a href="#contato">Contato</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a id="waLink3" target="_blank" rel="noopener noreferrer">WhatsApp (41) 99575-0413</a></li><li><a href="tel:+554132050413">Telefone (41) 3205-0413</a></li><li><a href="https://www.instagram.com/pizzariadabrasa/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer">Facebook</a></li></ul></div>
     </div>
-    <div class="legal">Fotos das pizzas: perfil oficial @pizzariadabrasa. Demais imagens meramente ilustrativas. Preços conforme o cardápio da pizzaria e sujeitos a alteração; o preço das pizzas varia conforme o tamanho, os sabores e a borda. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
+    <div class="legal">Fotos das pizzas: perfil oficial @pizzariadabrasa. Vídeo de fundo e demais imagens meramente ilustrativos. Preços conforme o cardápio da pizzaria e sujeitos a alteração; o preço das pizzas varia conforme o tamanho, os sabores e a borda. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
   </div>
 </footer>
 
