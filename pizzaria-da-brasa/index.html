@@ -199,6 +199,19 @@ main{padding:0 0 30px}
 .item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 64px 16px 18px;min-height:84px;position:relative;transition:transform .2s,border-color .2s,background .2s}
 .item:hover{transform:translateY(-2px);border-color:rgba(242,181,29,.38);background:var(--card2)}
 .item h3{font:600 15px/1.3 var(--sans);margin:0 0 3px}
+.item.ph{padding-left:104px;min-height:104px}
+.item .ith{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:80px;height:80px;border-radius:12px;object-fit:cover;background:#1a1917}
+.banner.tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));aspect-ratio:auto;height:auto;background:radial-gradient(120% 140% at 0% 100%,rgba(226,98,27,.18),transparent 60%),#141210}
+.banner.tiles img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;grid-row:1}
+.banner.tiles::after{display:none}
+.banner.tiles .bt{position:static;grid-column:1/-1;grid-row:2;padding:14px 16px 16px;max-width:none}
+.banner.tiles .bt h2{font-size:clamp(22px,6.4vw,32px)}
+@media (min-width:700px){
+  .banner.tiles{grid-template-columns:minmax(0,1fr) repeat(var(--n),200px);height:auto}
+  .banner.tiles img{width:200px;height:200px;grid-row:1}
+  .banner.tiles .bt{grid-column:1;grid-row:1;align-self:end;padding:0 20px 22px 24px}
+  .banner.tiles .bt h2{font-size:clamp(26px,3.4vw,40px)}
+}
 .item p{margin:0 0 6px;font-size:12.8px;line-height:1.45;color:var(--muted)}
 .item .pr{font:600 17px/1 var(--serif);color:var(--gold)}
 .item .pr i{font:500 11px var(--sans);font-style:normal;color:var(--muted);margin-right:5px}
@@ -294,6 +307,9 @@ main{padding:0 0 30px}
 .hrs span:last-child{font-weight:600}
 .hrs .today{color:var(--gold)}
 .hrs .tbc{color:var(--muted);font-weight:500}
+.casa figure.fach{margin:16px 0 18px;max-width:380px;aspect-ratio:auto;max-height:none;overflow:visible;background:none;border-radius:0}
+.casa figure.fach img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:1px solid var(--line2)}
+.casa figure.fach figcaption{position:static;margin-top:8px;padding:0;background:none;font-size:11.5px;color:var(--muted)}
 .pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .pay+.pay-h{margin-top:18px}
 .pay-h{margin:14px 0 0;font:600 12.5px var(--sans);color:var(--soft)}
@@ -539,6 +555,7 @@ body.lock{overflow:hidden}
       <div class="kick">Localização</div>
       <h3>Venha nos visitar</h3>
       <p class="addr">Rua Antônio Rebelatto, 728 · Xaxim<br>Curitiba – PR · CEP 81710-120</p>
+      <figure class="fach"><img src="img/fachada.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Fachada da Pizzaria da Brasa, com letreiro preto, logo do forno a lenha e os telefones de delivery"><figcaption>Nossa fachada · Foto: @actioncomunicacaovisual, abril de 2025</figcaption></figure>
       <div class="links">
         <a class="lk" id="mapsLink" target="_blank" rel="noopener noreferrer"><svg><use href="#i-route"/></svg><span><b>Como chegar</b><small>Abrir no Google Maps</small></span><span class="go">Abrir</span></a>
         <a class="lk" href="tel:+554132050413"><svg><use href="#i-phone"/></svg><span><b>(41) 3205-0413</b><small>Telefone</small></span><span class="go">Ligar</span></a>
@@ -621,10 +638,11 @@ body.lock{overflow:hidden}
       <li class="reveal"><span class="yr">2023</span><div><b>Divisa Xaxim–Hauer</b><p>De março a maio, os posts indicavam a Rua Chanceler Oswaldo Aranha, 986, com pedidos por telefone, WhatsApp, site e iFood. Em 3 de maio, um vídeo do perfil mostra a pizza entrando no forno a lenha, com a chamada “Já provou a melhor pizza da região?”.</p></div></li>
       <li class="reveal"><span class="yr">Dez 2024</span><div><b>Fim de ano com aviso aos clientes</b><p>Post oficial avisa o fechamento em 31/12/2024 e 01/01/2025, com retorno em 2 de janeiro. As hashtags citam os bairros Boqueirão, Hauer e Xaxim.</p></div></li>
       <li class="reveal"><span class="yr">Jan 2025</span><div><b>Novos sabores em destaque</b><p>Post oficial divulga sabores como Napolitana, Strogonoff de carne e Brasileira, com pedidos pelo WhatsApp <span class="nw">(41) 99575-0413</span>.</p></div></li>
+      <li class="reveal"><span class="yr">Abr 2025</span><div><b>Fachada nova</b><p>Em 29 de abril, a empresa que fez o letreiro publica a nova fachada da Pizzaria da Brasa: logo do forno a lenha, “Deu fome? Pede pizza” e os telefones de delivery <span class="nw">(41) 3205-0413</span> e <span class="nw">(41) 99575-0413</span>.</p></div></li>
       <li class="reveal"><span class="yr">2026</span><div><b>Doces, divulgação e novos vídeos</b><p>Em fevereiro, o perfil publica uma pizza doce; ao longo do ano, fotos no Google Maps mostram pizzas da casa e a fachada com o letreiro e os telefones; em novembro, sai o post mais recente do perfil.</p></div></li>
       <li class="reveal"><span class="yr">Hoje</span><div><b>Rua Antônio Rebelatto, 728 · Xaxim</b><p>Pizza no forno a lenha e cardápio oficial com 118 sabores, 5 tamanhos (25 a 45 cm), 12 bordas, calzones, lasanhas de 1 kg e 1,4 kg e bebidas. Nota 4,4 no Google com 128 avaliações; a ficha indica entrada e estacionamento acessíveis para cadeirantes.</p></div></li>
     </ol>
-    <p class="src">Fontes: perfil oficial @pizzariadabrasa no Instagram (posts de 13/01/2022, 29/03/2023, abril e maio de 2023, 31/12/2024, 20/01/2025, 14/02/2026 e 05/11/2026), ficha da Pizzaria da Brasa no Google Maps, página oficial no Facebook, cardápio oficial no app de pedidos e cadastro público do CNPJ <span class="nw">47.307.175/0001-00</span>.</p>
+    <p class="src">Fontes: perfil oficial @pizzariadabrasa no Instagram (posts de 13/01/2022, 29/03/2023, abril e maio de 2023, 31/12/2024, 20/01/2025, 14/02/2026 e 05/11/2026), post de 29/04/2025 de @actioncomunicacaovisual com a fachada, ficha da Pizzaria da Brasa no Google Maps, página oficial no Facebook, cardápio oficial no app de pedidos e cadastro público do CNPJ <span class="nw">47.307.175/0001-00</span>.</p>
   </div>
 </section>
 
@@ -658,7 +676,7 @@ body.lock{overflow:hidden}
       <div><h4>Navegação</h4><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#a-casa">A casa</a></li><li><a href="#historia">História</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#atendimento">Atendimento</a></li><li><a href="#contato">Contato</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a id="waLink3" target="_blank" rel="noopener noreferrer">WhatsApp (41) 99575-0413</a></li><li><a href="tel:+554132050413">Telefone (41) 3205-0413</a></li><li><a href="https://www.instagram.com/pizzariadabrasa/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer">Facebook</a></li></ul></div>
     </div>
-    <div class="legal">Fotos das pizzas: perfil oficial @pizzariadabrasa. Vídeo de fundo e demais imagens meramente ilustrativos. Preços conforme o cardápio da pizzaria e sujeitos a alteração; o preço das pizzas varia conforme o tamanho, os sabores e a borda. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
+    <div class="legal">Fotos das pizzas: perfil oficial @pizzariadabrasa. Fotos de calzones, lasanhas e bebidas: cardápio digital da pizzaria. Foto da fachada: @actioncomunicacaovisual. Vídeo de fundo meramente ilustrativo. Preços conforme o cardápio da pizzaria e sujeitos a alteração; o preço das pizzas varia conforme o tamanho, os sabores e a borda. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
   </div>
 </footer>
 
@@ -724,11 +742,13 @@ var SIZES=[
   S("pz-big","Big",40,3,12,5900,3),
   S("pz-gigante","Gigante",45,3,16,7100,4)
 ];
+/* Fotos dos produtos: cardápio digital oficial da pizzaria (app de pedidos), cópia local. */
+var PH={"bb-agua-com":"1725463207658","bb-agua-sem":"1725463207658","bb-amstel":"1725463216465","bb-brahma":"1725463224427","bb-coca-1l":"1746838756243","bb-coca-2l":"1725462618986","bb-coca-lata":"1725461950771","bb-coca-zero-1l":"1746838695836","bb-coca-zero-2l":"1730062367384","bb-coca-zero-lata":"1725462184838","bb-fanta-laranja-2l":"1725463046135","bb-fanta-laranja-lata":"1725462092910","bb-fanta-uva-2l":"1738462596956","bb-fanta-uva-lata":"1725462157827","bb-guarana-2l":"1725463110248","bb-guarana-zero-2l":"1778031831919","bb-kuat-2l":"1725462660750","bb-sprite-2l":"1725463100696","bb-sprite-lata":"1725462127433","bb-suco-manga":"1725463194728","bb-suco-pessego":"1725463164734","bb-suco-uva":"1725463124891","cz-4queijos":"1727277688128","cz-calabresa":"1724939927936","cz-caprichoso":"1727023945225","cz-casa":"1725391014160","cz-chefe":"1724940634694","cz-frango":"1783968473130","cz-strogonoff":"1725390999128","lb-4queijos":"1727886258863","lb-bolonhesa":"1727886211958","lb-brasa":"1727886350669","lb-calabresa":"1727886382730","lb-carne-seca":"1737738325564","lb-costela":"1737738351622","lb-costela-cc":"1773612521859","lb-frango":"1727886267403","lb-strogonoff":"1727886373641","lb-sugo":"1727886275040","lg-4queijos":"1725588154902","lg-bolonhesa":"1725588129798","lg-brasa":"1725588778046","lg-calabresa":"1725588484758","lg-carne-seca":"1737738209094","lg-chefe":"1725588543870","lg-costela":"1737738258551","lg-frango":"1725588184701","lg-lombo":"1725588515426","lg-pepperoni":"1725588498944","lg-strogonoff":"1725588469702","lg-sugo":"1725588203652"};
 function I(id,n,p,d){return {id:id,n:n,p:p,d:d||""};}
 var CATS=[
  {id:"pizzas",n:"Pizzas salgadas e doces",chip:"Pizzas",k:"Monte a sua",duo:["img/pz-salgada.webp","img/pizza-doce.webp"],cap:"Fotos: @pizzariadabrasa",
   note:"Escolha o tamanho, até 3 sabores entre salgados e doces e a borda. O preço varia conforme os sabores escolhidos.",items:SIZES},
- {id:"calzones",n:"Calzone grande",chip:"Calzones",k:"Pizza fechada · 1,4 kg · serve 4 pessoas",items:[
+ {id:"calzones",n:"Calzone grande",chip:"Calzones",tiles:["1727277688128","1727023945225","1724940634694"],k:"Pizza fechada · 1,4 kg · serve 4 pessoas",items:[
    I("cz-4queijos","Calzone 4 Queijos",6300,"Muçarela, provolone, parmesão e catupiry."),
    I("cz-casa","Calzone da Casa",6100,"Muçarela, milho, ervilha, palmito, presunto, cebola e catupiry."),
    I("cz-calabresa","Calzone Calabresa",6100,"Muçarela, calabresa, milho e catupiry."),
@@ -737,7 +757,7 @@ var CATS=[
    I("cz-frango","Calzone de Frango",6100,"Muçarela, frango, milho, palmito e catupiry."),
    I("cz-strogonoff","Calzone Strogonoff de Carne",7500,"Molho, muçarela, strogonoff e catupiry.")
  ]},
- {id:"lasanhas-big",n:"Lasanhas BIG 1,4 kg",chip:"Lasanhas 1,4 kg",k:"Serve 4 pessoas",img:"img/lasanha.webp",items:[
+ {id:"lasanhas-big",n:"Lasanhas BIG 1,4 kg",chip:"Lasanhas 1,4 kg",k:"Serve 4 pessoas",tiles:["1773612521859","1725588129798"],items:[
    I("lb-costela-cc","Lasanha Costela cream cheese 1,4 kg",6200,"Molho, massa, costela desfiada, cream cheese e muçarela."),
    I("lb-bolonhesa","Lasanha Bolonhesa 1,4 kg",5400,"Muçarela, carne moída, presunto, catupiry e molho ao sugo."),
    I("lb-4queijos","Lasanha 4 Queijos 1,4 kg",5400,"Muçarela, provolone, parmesão, catupiry e molho branco."),
@@ -749,7 +769,7 @@ var CATS=[
    I("lb-carne-seca","Lasanha carne seca desfiada 1,4 kg",6200,"Molho, massa, muçarela, carne seca desfiada, tomate e queijo catupiry."),
    I("lb-calabresa","Lasanha Calabresa 1,4 kg",5400,"Molho, calabresa, muçarela e catupiry.")
  ]},
- {id:"lasanhas-grande",n:"Lasanhas Grande 1 kg",chip:"Lasanhas 1 kg",k:"Serve 2 pessoas",items:[
+ {id:"lasanhas-grande",n:"Lasanhas Grande 1 kg",chip:"Lasanhas 1 kg",k:"Serve 2 pessoas",tiles:["1725588154902","1725588778046"],items:[
    I("lg-costela","Lasanha costela desfiada 1 kg",5000,"Molho, massa, muçarela, costela desfiada, tomate e queijo catupiry."),
    I("lg-bolonhesa","Lasanha Bolonhesa 1 kg",4200,"Muçarela, carne moída, presunto, catupiry e molho ao sugo."),
    I("lg-4queijos","Lasanha 4 Queijos 1 kg",4200,"Muçarela, provolone, parmesão, catupiry e molho branco."),
@@ -763,7 +783,7 @@ var CATS=[
    I("lg-lombo","Lasanha Lombo 1 kg",4200,"Molho, lombinho, bacon, muçarela e catupiry."),
    I("lg-chefe","Lasanha do Chefe 1 kg",4200,"Molho, bacon, milho, palmito e catupiry.")
  ]},
- {id:"bebidas",n:"Bebidas e refrigerantes",chip:"Bebidas",k:"Bem geladas",legal:true,items:[
+ {id:"bebidas",n:"Bebidas e refrigerantes",chip:"Bebidas",k:"Bem geladas",legal:true,tiles:["1725462618986","1725463110248","1725463046135"],items:[
    I("bb-guarana-2l","Guaraná Antarctica 2L",1400),
    I("bb-guarana-zero-2l","Guaraná Antarctica Zero 2L",1400),
    I("bb-coca-2l","Coca-Cola 2L",1400),
@@ -840,14 +860,16 @@ CATS.forEach(function(c,i){
   chipsH+='<button class="chip'+(i?"":" on")+'" role="tab" aria-selected="'+(i?"false":"true")+'" data-cat="'+c.id+'">'+c.chip+'</button>';
   menuH+='<section class="cat" id="c-'+c.id+'" data-cat="'+c.id+'"><div class="cat-h">';
   if(c.duo)menuH+='<figure class="banner duo"><img class="b-s" src="'+c.duo[0]+'" alt="Pizza salgada meio a meio da casa" loading="lazy"><img class="b-d" src="'+c.duo[1]+'" alt="Pizza doce de chocolate da casa" loading="lazy"><div class="bt"><div class="kick">'+esc(c.k)+'</div><h2>'+esc(c.n)+'</h2></div><figcaption>'+esc(c.cap)+'</figcaption></figure>';
+  else if(c.tiles)menuH+='<figure class="banner tiles" style="--n:'+c.tiles.length+'">'+c.tiles.map(function(t){return '<img src="img/m/'+t+'.webp" alt="" width="200" height="200" loading="lazy" decoding="async">';}).join("")+'<div class="bt"><div class="kick">'+esc(c.k)+'</div><h2>'+esc(c.n)+'</h2></div><figcaption>Fotos: cardápio digital da pizzaria</figcaption></figure>';
   else if(c.img)menuH+='<figure class="banner"><img src="'+c.img+'" alt="" loading="lazy"><div class="bt"><div class="kick">'+esc(c.k)+'</div><h2>'+esc(c.n)+'</h2></div><figcaption>'+esc(c.cap||"Imagem meramente ilustrativa")+'</figcaption></figure>';
   else menuH+='<div><div class="kick">'+esc(c.k)+'</div><h2>'+esc(c.n)+'</h2></div>';
   if(c.note)menuH+='<p class="cnote">'+esc(c.note)+'</p>';
   menuH+='</div><div class="grid">';
   c.items.forEach(function(it){
     var nm=it.pizza?it.n+" "+it.cm+" cm":it.n;
-    menuH+='<button class="item" type="button" data-id="'+it.id+'" data-s="'+esc(norm(pName(it)+" "+it.d+" "+c.n))+'" aria-label="'+esc(nm)+', '+(it.pizza?"a partir de ":"")+brl(it.p)+'">'+
-      '<h3>'+esc(nm)+'</h3>'+(it.pizza?'<div class="meta"><span class="pill">'+(it.sab===1?"1 sabor":"até "+it.sab+" sabores")+'</span><span class="pill">'+it.fat+' fatias</span></div>':(it.d?'<p>'+esc(it.d)+'</p>':""))+
+    var ph=PH[it.id];
+    menuH+='<button class="item'+(ph?" ph":"")+'" type="button" data-id="'+it.id+'" data-s="'+esc(norm(pName(it)+" "+it.d+" "+c.n))+'" aria-label="'+esc(nm)+', '+(it.pizza?"a partir de ":"")+brl(it.p)+'">'+
+      (ph?'<img class="ith" src="img/m/'+ph+'.webp" alt="" width="200" height="200" loading="lazy" decoding="async">':'')+'<h3>'+esc(nm)+'</h3>'+(it.pizza?'<div class="meta"><span class="pill">'+(it.sab===1?"1 sabor":"até "+it.sab+" sabores")+'</span><span class="pill">'+it.fat+' fatias</span></div>':(it.d?'<p>'+esc(it.d)+'</p>':""))+
       '<span class="pr">'+(it.pizza?"<i>a partir de</i>":"")+brl(it.p)+'</span><span class="add" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><span class="qtag" hidden></span></button>';
   });
   menuH+='</div>'+(c.legal?'<p class="note18">Venda de bebidas alcoólicas proibida para menores de 18 anos.</p>':"")+'</section>';
