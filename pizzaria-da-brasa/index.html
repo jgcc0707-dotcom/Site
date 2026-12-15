@@ -219,7 +219,7 @@ main{padding:0 0 30px}
 @media (min-width:900px){.hist{grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}.hist .src{grid-column:1/-1}}
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:31px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--gold),var(--fire) 60%,transparent)}
-.tl li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:0 0 26px;position:relative}
+.tl li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:0 0 18px;position:relative}
 .tl li:last-child{padding-bottom:0}
 .tl .yr{position:relative;z-index:1;justify-self:center;align-self:start;min-width:58px;text-align:center;font:600 12px/1 var(--sans);letter-spacing:.06em;color:#1a1205;background:var(--gold);border-radius:999px;padding:7px 8px}
 .tl b{display:block;font:600 19px/1.25 var(--serif);margin:2px 0 6px}
@@ -353,6 +353,25 @@ footer.f{background:#090807;border-top:1px solid var(--line);padding:50px 0 36px
 .flv .fld{padding-left:44px}
 .flv label{position:relative;display:block}
 .flv label span{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);font:700 11px/18px var(--sans);text-align:center;color:var(--gold)}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.picked:empty{display:none}
+.pk{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px 0 6px;border-radius:999px;background:rgba(242,181,29,.12);border:1px solid rgba(242,181,29,.45);font:600 13px var(--sans);color:var(--ink)}
+.pk i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1205;font:700 11px/22px var(--sans);text-align:center}
+.pk svg{width:14px;height:14px;color:var(--muted)}
+.fsb{position:sticky;top:0;z-index:2;margin-bottom:8px;box-shadow:0 8px 14px -8px rgba(0,0,0,.6)}
+.flist{display:grid;gap:6px}
+.fl-h{font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px}
+.fo{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.fo input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;border:2px solid #6d6357;margin:0;flex:none;display:grid;place-items:center}
+.fo input:checked{background:var(--gold);border-color:var(--gold)}
+.fo input:checked::after{content:"";width:10px;height:5px;border:2.5px solid #1a1205;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.fo.on{border-color:var(--gold);background:rgba(242,181,29,.06)}
+.fo.dis{opacity:.42;cursor:not-allowed}
+.fn{flex:1;min-width:0}
+.fn b{display:block;font:600 14px/1.3 var(--sans)}
+.fn small{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:2px}
+.fp{font:600 14px var(--serif);color:var(--gold);white-space:nowrap}
+.fl-none{color:var(--muted);font-size:13px;margin:10px 0}
 .fld{width:100%;border:1px solid var(--line2);border-radius:12px;background:var(--card);padding:13px 14px;font:500 16px/1.4 var(--sans);color:var(--ink);resize:vertical}
 .fld::placeholder{color:#7d7368}
 .fld:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,181,29,.15)}
@@ -515,15 +534,15 @@ body.lock{overflow:hidden}
     <div class="reveal">
       <div class="kick">Nossa história</div>
       <h2 class="t">Do Boqueirão ao Xaxim, <em>sempre na brasa.</em></h2>
-      <p class="lead">Desde os primeiros registros, a Pizzaria da Brasa atende a região do Boqueirão, do Hauer e do Xaxim, na zona sul de Curitiba. Mudou de endereço ao longo dos anos, mas manteve os mesmos telefones e o cardápio de pizzas, calzones e lasanhas.</p>
+      <p class="lead">A Pizzaria da Brasa aparece nas redes no início de 2022, já entregando pizzas, calzones e lasanhas no Boqueirão. Formalizada em julho daquele ano, passou pela divisa entre o Xaxim e o Hauer e hoje atende no Xaxim, com forno a lenha e os mesmos telefones desde o começo.</p>
     </div>
     <ol class="tl">
-      <li class="reveal"><span class="yr">2022</span><div><b>Primeiro endereço</b><p>Os primeiros registros nas redes, de janeiro de 2022, mostram a pizzaria entregando pizzas, calzones e lasanhas a partir da Rua Professor João Soares Barcelos, 2230, no Boqueirão.</p></div></li>
-      <li class="reveal"><span class="yr">2022</span><div><b>Empresa formalizada</b><p>Em julho de 2022 a Pizzaria da Brasa Ltda foi registrada em Curitiba, com atividade de restaurante.</p></div></li>
-      <li class="reveal"><span class="yr">2023</span><div><b>No Xaxim</b><p>Em 2023 a casa já atendia na Rua Chanceler Oswaldo Aranha, 986, entre o Xaxim e o Hauer, com pedidos por telefone, WhatsApp e iFood.</p></div></li>
-      <li class="reveal"><span class="yr">Hoje</span><div><b>Rua Antônio Rebelatto, 728</b><p>No endereço atual, no Xaxim, a pizzaria segue com o forno a lenha, cinco tamanhos de pizza, calzones de 1,4 kg e lasanhas para duas ou quatro pessoas.</p></div></li>
+      <li class="reveal"><span class="yr">2022</span><div><b>Boqueirão</b><p>Primeiros registros, na Rua Prof. João Soares Barcelos, 2230.</p></div></li>
+      <li class="reveal"><span class="yr">2022</span><div><b>Empresa registrada</b><p>Pizzaria da Brasa Ltda aberta em 27 de julho, em Curitiba.</p></div></li>
+      <li class="reveal"><span class="yr">2023</span><div><b>Xaxim / Hauer</b><p>Atendimento na Rua Chanceler Oswaldo Aranha, 986, também pelo iFood.</p></div></li>
+      <li class="reveal"><span class="yr">Hoje</span><div><b>Xaxim</b><p>Rua Antônio Rebelatto, 728, com pedidos pelo WhatsApp.</p></div></li>
     </ol>
-    <p class="src">Fontes: publicações do perfil oficial @pizzariadabrasa (13/01/2022 e 29/03/2023), página oficial no Facebook e cadastro público do CNPJ 47.307.175/0001-00 (abertura em 27/07/2022, situação ativa).</p>
+    <p class="src">Fontes: perfil oficial @pizzariadabrasa (posts de 13/01/2022 e 29/03/2023), página oficial no Facebook, cardápio oficial no app de pedidos e cadastro público do CNPJ 47.307.175/0001-00.</p>
   </div>
 </section>
 
@@ -594,7 +613,7 @@ body.lock{overflow:hidden}
       <div><h4>Navegação</h4><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#a-casa">A casa</a></li><li><a href="#historia">História</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#atendimento">Atendimento</a></li><li><a href="#contato">Contato</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a id="waLink3" target="_blank" rel="noopener noreferrer">WhatsApp (41) 99575-0413</a></li><li><a href="tel:+554132050413">Telefone (41) 3205-0413</a></li><li><a href="https://www.instagram.com/pizzariadabrasa/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer">Facebook</a></li></ul></div>
     </div>
-    <div class="legal">Imagens meramente ilustrativas. Preços conforme o cardápio da pizzaria e sujeitos a alteração; pizzas com preço “a partir de” têm o valor final confirmado pela equipe de acordo com os sabores. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
+    <div class="legal">Imagens meramente ilustrativas. Preços conforme o cardápio da pizzaria e sujeitos a alteração; o preço das pizzas varia conforme o tamanho, os sabores e a borda. O pedido é enviado pelo WhatsApp e confirmado pela equipe da Pizzaria da Brasa. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div>
   </div>
 </footer>
 
@@ -647,18 +666,18 @@ var CONFIG={
 };
 var STORE="pizzariadabrasa-pedido-v1";
 
-function S(id,n,cm,sab,fat,p){return {id:id,n:n,cm:cm,sab:sab,fat:fat,p:p,pizza:true};}
+function S(id,n,cm,sab,fat,p,ix){return {id:id,n:n,cm:cm,sab:sab,fat:fat,p:p,ix:ix,pizza:true};}
 var SIZES=[
-  S("pz-broto","Broto",25,1,4,3300),
-  S("pz-media","Média",30,2,6,4000),
-  S("pz-grande","Grande",35,2,8,4100),
-  S("pz-big","Big",40,3,12,5900),
-  S("pz-gigante","Gigante",45,3,16,7100)
+  S("pz-broto","Broto",25,1,4,3300,0),
+  S("pz-media","Média",30,2,6,4000,1),
+  S("pz-grande","Grande",35,2,8,4100,2),
+  S("pz-big","Big",40,3,12,5900,3),
+  S("pz-gigante","Gigante",45,3,16,7100,4)
 ];
 function I(id,n,p,d){return {id:id,n:n,p:p,d:d||""};}
 var CATS=[
  {id:"pizzas",n:"Pizzas salgadas e doces",chip:"Pizzas",k:"Monte a sua",img:"img/pizza-forno.webp",
-  note:"Escolha o tamanho e os sabores. Os valores são “a partir de”: o preço final depende dos sabores e é confirmado pela pizzaria.",items:SIZES},
+  note:"Escolha o tamanho, até 3 sabores entre salgados e doces e a borda. O preço varia conforme os sabores escolhidos.",items:SIZES},
  {id:"calzones",n:"Calzone grande",chip:"Calzones",k:"Pizza fechada · 1,4 kg · serve 4 pessoas",items:[
    I("cz-4queijos","Calzone 4 Queijos",6300,"Muçarela, provolone, parmesão e catupiry."),
    I("cz-casa","Calzone da Casa",6100,"Muçarela, milho, ervilha, palmito, presunto, cebola e catupiry."),
@@ -719,6 +738,12 @@ var CATS=[
    I("bb-brahma","Cerveja Brahma lata",600)
  ]}
 ];
+/* Sabores e bordas: cardápio oficial da pizzaria no app de pedidos.
+   Preços em reais por tamanho: [Broto, Média, Grande, Big, Gigante] */
+var FLAVORS=[["Americana","Molho, muçarela, milho, ovo e bacon.",0,[34,41,51,61,72]],["Alho e Óleo","Molho, muçarela, alho, óleo.",0,[34,41,51,61,72]],["Atum","Molho, muçarela e atum.",0,[36,43,53,62,73]],["Atum da Brasa","Molho, muçarela, atum, cebola, tomate e cream cheese.",0,[44,51,59,69,79]],["Bacon","Molho, muçarela, bacon.",0,[34,41,51,61,72]],["Bacon e Cheddar","Molho, muçarela, bacon, cheddar.",0,[34,41,51,61,72]],["Baianinha","Muçarela, presunto, calabresa, bacon, cebola, ovo.",0,[34,41,51,61,72]],["Bolonhesa","Molho, muçarela, carne moída.",0,[34,41,50,61,72]],["Bolonhesa / Bacon","Molho, muçarela, carne moída e bacon.",0,[34,41,51,61,71]],["Bolonhesa da Brasa","Molho, muçarela, carne moída, cebola crispy e cream cheese.",0,[44,51,60,69,83]],["Bacon da Brasa","Molho, muçarela, bacon, cream cheese, cebola crispy.",0,[44,51,60,69,83]],["Brasileira","Molho, muçarela, milho, palmito, calabresa, presunto, bacon, azeitona.",0,[34,41,51,61,72]],["Calabresa","Molho, muçarela, calabresa.",0,[34,41,51,61,72]],["Calabresa Alho","Molho, muçarela, calabresa e pasta de alho santa massa.",0,[34,41,51,61,72]],["Calabresa com Cebola","Molho, muçarela, calabresa, cebola.",0,[34,41,51,61,72]],["Calabresa da Brasa","Molho, muçarela, calabresa, cream cheese e cebola crispy.",0,[44,51,60,69,83]],["Calabresa e Bacon","Molho, muçarela, calabresa e bacon.",0,[34,41,50,61,72]],["Calabresa com Ovo","Molho, muçarela, calabresa, ovo.",0,[34,41,51,61,72]],["Calabresa e Cheddar","Molho, muçarela, calabresa, cheddar.",0,[34,41,51,61,72]],["Carne Seca Catupiry","Molho, muçarela, carne seca desfiada e catupiry.",0,[44,51,60,69,83]],["Carne Seca Curitibana","Molho, muçarela, carne seca desfiada, palmito, cebola e pimentão.",0,[44,51,60,69,83]],["Calabresa com Barbecue","Molho, muçarela, calabresa, bacon e molho barbecue.",0,[44,51,59,69,83]],["Catubresa (Calabresa Catupiry)","Molho, muçarela, calabresa, catupiry.",0,[34,41,51,61,72]],["Caipira","Molho, muçarela, milho, frango, catupiry.",0,[34,41,51,61,72]],["Caipira da Brasa","Molho, muçarela, frango, milho, bacon e cream cheese.",0,[44,51,60,69,83]],["Canadense","Molho, muçarela, lombo, catupiry, champignon.",0,[34,41,51,61,72]],["Carne Seca Cheddar","Molho, muçarela, carne seca desfiada e cheddar.",0,[44,51,60,69,83]],["Carne Seca Barbecue","Molho, muçarela, carne seca desfiada e barbecue.",0,[44,51,60,69,83]],["Caprichosa","Molho, muçarela, milho, bacon, palmito, calabresa, presunto, cebola, ovo.",0,[34,41,51,61,72]],["Cowboy","Molho, muçarela, bacon, ovo.",0,[34,41,51,61,72]],["Crocante","Molho, muçarela, bacon, batata palha.",0,[34,41,51,61,72]],["Carne Seca du Cheff Cream Cheese","Molho, muçarela, carne seca desfiada, tomate e cream cheese.",0,[44,51,60,69,83]],["Carne Seca da Brasa","Molho, muçarela, carne seca desfiada, cream cheese e cebola crispy.",0,[44,51,60,69,83]],["Carne Seca Nordestina Cebola","Molho, muçarela, carne seca desfiada, cebola e azeitonas.",0,[44,51,60,69,83]],["Carne Seca Cream Cheese","Molho, muçarela, carne seca desfiada e cream cheese.",0,[44,51,60,69,83]],["Carne Seca Escarola","Molho, muçarela, escarola e carne seca desfiada.",0,[44,51,60,69,83]],["Costela Barbecue","Molho, muçarela, costela desfiada e barbecue.",0,[44,51,60,69,83]],["Costela Cream Cheese","Molho, muçarela, costela desfiada e cream cheese.",0,[44,51,60,69,83]],["Costela Catupiry","Molho, muçarela, costela desfiada e catupiry.",0,[44,51,60,69,83]],["Costela Escarola","Molho, muçarela, escarola e costela desfiada.",0,[44,51,60,69,83]],["Costela da Brasa","Molho, muçarela, costela desfiada, cream cheese e cebola crispy.",0,[44,51,60,69,83]],["Costela du Cheff","Molho, muçarela, costela desfiada, tomate e cream cheese.",0,[44,51,60,69,83]],["Costela Nordestina com Cebola","Molho, muçarela, costela desfiada, cebola e azeitonas.",0,[44,51,60,69,83]],["Costela Cheddar","Molho, muçarela, costela desfiada e cheddar.",0,[44,51,60,69,83]],["Do Pizzaiolo","Molho, frango, alho frito, tomate, bacon e muçarela.",0,[34,41,50,61,72]],["Escarola","Molho, muçarela, escarola, bacon.",0,[34,41,50,61,72]],["Especial da Casa","Molho, muçarela, milho, ervilha, palmito, presunto, calabresa, cebola, ovo, azeitona.",0,[36,43,53,61,72]],["Estrogonofe de Carne Boi","Molho, muçarela, strogonoff de carne, champignon e batata palha.",0,[44,51,60,69,83]],["Estrogonofe Carne de Frango","Molho, muçarela, strogonoff de frango, champignon e batata palha.",0,[44,51,60,69,83]],["Frango e Cheddar","Molho, muçarela, frango, cheddar.",0,[34,41,50,61,72]],["Frango","Molho, muçarela, frango.",0,[34,41,51,61,72]],["Frango e Catupiry","Molho, muçarela, frango, catupiry.",0,[34,41,51,61,72]],["Frango Catupiry / Alho","Molho, muçarela, frango, catupiry e pasta de alho santa massa.",0,[34,41,50,61,72]],["Frango Catupiry com Calabresa","Molho, muçarela, frango desfiado, catupiry e calabresa fatiada.",0,[36,44,53,61,72]],["Frango Palha","Molho, muçarela, frango, catupiry, batata palha.",0,[34,41,51,61,72]],["Frango À Moda","Molho, muçarela, frango, ovo, ervilha, milho, bacon, azeitona.",0,[34,41,51,61,72]],["Frango da Brasa","Molho, muçarela, frango, milho, bacon, cebola e cream cheese.",0,[44,51,60,69,83]],["Frango com Barbecue","Molho, muçarela, frango, bacon e molho barbecue.",0,[44,51,60,69,83]],["Frango - Cebola Crispy","Molho, muçarela, frango, cream cheese e cebola crispy.",0,[44,51,60,69,83]],["Lombinho","Molho, muçarela, lombo, azeitona.",0,[34,41,51,61,72]],["Lombo e Cheddar","Molho, muçarela, lombo, cheddar.",0,[34,41,50,61,72]],["Lombo e Catupiry","Molho, muçarela, lombo, catupiry.",0,[34,41,51,61,72]],["Lombo e Abacaxi","Molho, muçarela, lombo e abacaxi.",0,[44,51,60,69,83]],["Lombo da Brasa","Molho, muçarela, lombo, bacon, cream cheese, cebola crispy e azeitona.",0,[44,51,60,69,83]],["Marguerita","Molho, muçarela, tomate, manjericão.",0,[34,41,51,61,72]],["Mexicana","Molho, muçarela, tomate, bacon, presunto, ovo.",0,[34,41,51,61,72]],["Mexicana da Brasa","Molho, muçarela, calabresa, tomate, cebola e pimentão.",0,[44,51,60,69,83]],["Milho","Molho, muçarela, milho.",0,[34,41,51,61,72]],["Mineira","Molho, muçarela, milho, bacon.",0,[34,41,51,61,72]],["Mineira com Barbecue","Molho, muçarela, milho, bacon e molho barbecue.",0,[44,51,60,69,83]],["Muçarela","Molho, muçarela.",0,[34,41,51,61,72]],["Nachos","Molho, muçarela, carne moída, cheddar e doritos.",0,[44,51,60,69,83]],["Napolitana","Molho, muçarela, tomate, parmesão.",0,[34,41,51,61,72]],["Palmito","Molho, muçarela, palmito.",0,[34,41,51,61,72]],["Palmito da Brasa","Molho, alho frito, muçarela, palmito, cream cheese.",0,[44,51,60,69,83]],["Parmegiana","Molho, muçarela, presunto, molho.",0,[34,41,41,61,72]],["Parmegiana com Bacon","Molho, muçarela, presunto, molho, bacon.",0,[34,41,41,61,72]],["Parmesão","Molho, muçarela, parmesão.",0,[34,41,51,61,72]],["Paulista","Molho, muçarela, milho, ervilha, palmito.",0,[34,41,51,61,72]],["Pepperoni (Salami Seco Picante)","Molho, pepperoni, muçarela.",0,[44,51,60,69,83]],["Pepperoni e Cheddar","Molho, muçarela, pepperoni e cheddar.",0,[44,51,60,69,83]],["Pepperoni da Brasa","Molho, muçarela, pepperoni e cream cheese.",0,[44,51,60,69,83]],["Pepperoni com Barbecue","Molho, muçarela, pepperoni e molho barbecue.",0,[44,51,60,69,83]],["Portuguesa","Molho, muçarela, presunto, cebola, ovos, azeitona.",0,[34,41,51,61,72]],["Portuguesa da Brasa","Molho, muçarela, presunto, cebola, ovo, tomate, pimentão e azeitona.",0,[44,51,60,69,83]],["Primavera com Tomate","Molho, muçarela, catupiry, milho, tomate, azeitona.",0,[34,41,51,61,72]],["4 Queijos Alho","Molho, muçarela, parmesão, provolone, catupiry e pasta de alho santa massa.",0,[34,41,50,61,72]],["3 Queijos","Molho, muçarela, parmesão, provolone.",0,[34,41,51,61,72]],["3 Queijos da Brasa","Molho, muçarela, parmesão, provolone, tomate e bacon.",0,[44,51,60,69,83]],["4 Queijos","Molho, muçarela, parmesão, provolone, catupiry.",0,[34,41,51,59,71]],["4 Queijos da Brasa","Molho, muçarela, parmesão, provolone e cream cheese.",0,[44,51,60,69,83]],["5 Queijos","Molho, muçarela, parmesão, provolone, catupiry, gorgonzola.",0,[44,51,60,69,83]],["6 Queijos","Molho, muçarela, parmesão, provolone, catupiry, gorgonzola, cheddar.",0,[44,51,60,69,83]],["Romana","Molho, muçarela, presunto, tomate.",0,[34,41,51,61,72]],["Siciliana","Molho, muçarela, champignon e bacon.",0,[34,41,50,61,72]],["Tomate Seco","Molho, muçarela, tomate seco.",0,[44,51,60,69,83]],["Tomate Seco da Brasa","Molho, alho frito, muçarela, tomate seco e manjericão.",0,[44,51,60,69,83]],["Vegetariana","Molho, muçarela, palmito, champignon, tomate, milho, ervilha.",0,[34,41,51,61,72]],["Veneza","Molho, muçarela, atum, champignon, catupiry.",0,[34,41,50,61,72]],["2 Amores Preto e Branco","Muçarela, chocolate preto, chocolate branco e leite condensado.",1,[34,41,51,61,72]],["Chocolate Preto","Massa, muçarela, chocolate preto.",1,[34,43,53,61,72]],["Chocolate Branco","Muçarela, chocolate branco.",1,[34,43,53,61,72]],["2 Amores com Morango","Muçarela, chocolate preto, chocolate branco, morango fatiado e leite condensado.",1,[39,46,55,64,78]],["Suspiro 2 Amores com Morango","Muçarela, chocolate preto, chocolate branco, morango, suspiro e leite condensado.",1,[39,46,55,64,78]],["Banana Nevada","Muçarela, banana, chocolate branco, coco ralado, leite condensado.",1,[34,41,51,59,72]],["Banana Sensação x Morango","Muçarela, banana, chocolate preto, morango e leite condensado.",1,[39,46,55,64,78]],["Banana Tentação x Morango","Muçarela, banana, chocolate branco, morango e leite condensado.",1,[39,46,55,64,78]],["Banoffe da Brasa","Muçarela, banana, chocolate preto bisnaga, doce de leite, creme de leite.",1,[39,46,55,64,78]],["Brigadeiro","Muçarela, chocolate preto, granulado e leite condensado.",1,[35,43,53,61,72]],["Chocolate com Amendoim","Massa, muçarela, chocolate preto e amendoim.",1,[39,46,55,64,78]],["Banana x Canela","Muçarela, banana, canela e leite condensado.",1,[33,40,49,61,72]],["Charge","Massa, muçarela, chocolate preto, amendoim e doce de leite.",1,[39,46,55,64,78]],["Chocolate x Confete","Muçarela, chocolate preto, confete de chocolate.",1,[39,46,55,64,78]],["Delicia de Abacaxi","Muçarela, abacaxi, coco ralado, leite condensado.",1,[39,46,55,64,78]],["Tentação Morango","Muçarela, chocolate branco, morango, leite condensado.",1,[39,46,55,64,78]],["Suspiro Tentação","Muçarela, chocolate branco, morango, suspiro e leite condensado.",1,[39,46,55,64,78]],["Sensação Morango","Muçarela, chocolate preto, morango e leite condensado.",1,[39,46,55,64,78]],["Suspiro Sensação","Muçarela, chocolate preto, morango, suspiro e leite condensado.",1,[39,46,55,64,78]]];
+var BORDAS=[["Catupiry",[6,6,6,6,6]],["de Alho e Óleo",[8,9,10,12,12]],["Cheddar",[7,8,10,12,14]],["Cream Cheese",[10,12,14,16,18]],["Muçarela",[10,12,14,16,18]],["Frango com Catupiry",[10,12,14,16,16]],["Frango com Cheddar",[10,12,14,16,18]],["Dois Amores",[8,10,12,14,14]],["Chocolate Preto",[8,10,12,14,16]],["Doce de Leite",[8,10,12,14,16]],["Avelã",[8,10,12,14,16]],["Chocolate Branco",[8,10,12,14,14]]];
+var FBY={};FLAVORS.forEach(function(f){FBY[f[0]]=f;});var BBY={};BORDAS.forEach(function(b){BBY[b[0]]=b;});
+var RULE="max"; /* pizza com mais de 1 sabor: "max" = valor do sabor mais caro */
 var BEST=["pz-big","pz-gigante","pz-grande","pz-media","bb-coca-zero-2l","bb-coca-2l"];
 var BY={};CATS.forEach(function(c){c.items.forEach(function(it){it.cat=c;BY[it.id]=it;});});
 
@@ -789,14 +814,16 @@ $("chips").innerHTML=chipsH;$("menu").innerHTML=menuH;
 
 /* ---------- storage ---------- */
 var cart=[],cli={};
-try{cart=JSON.parse(localStorage.getItem(STORE)||"[]").filter(function(l){return l&&BY[l.id]&&l.q>0&&l.q<100;}).map(function(l){return {id:l.id,f:Array.isArray(l.f)?l.f.map(function(x){return clean(x,40);}).filter(Boolean).slice(0,BY[l.id].sab||0):[],obs:clean(l.obs,140),q:l.q|0};});}catch(e){cart=[];}
+try{cart=JSON.parse(localStorage.getItem(STORE)||"[]").filter(function(l){if(!l||!BY[l.id]||!(l.q>0&&l.q<100))return false;var it=BY[l.id];if(!it.pizza)return true;return Array.isArray(l.f)&&l.f.length>0&&l.f.length<=it.sab&&l.f.every(function(n){return FBY[n];})&&(!l.b||BBY[l.b]);}).map(function(l){return {id:l.id,f:BY[l.id].pizza?l.f.slice():[],b:BY[l.id].pizza&&l.b?l.b:"",obs:clean(l.obs,140),q:l.q|0};});}catch(e){cart=[];}
 try{cli=JSON.parse(localStorage.getItem(STORE+"-cliente")||"{}")||{};}catch(e){cli={};}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(cart));}catch(e){}}
 function saveCli(){try{localStorage.setItem(STORE+"-cliente",JSON.stringify(cli));}catch(e){}}
-function lineTotal(l){return BY[l.id].p*l.q;}
+function lineUnit(l){var it=BY[l.id];return it.pizza?pizzaUnit(it,l.f,l.b):it.p;}
+function lineTotal(l){return lineUnit(l)*l.q;}
 function total(){return cart.reduce(function(s,l){return s+lineTotal(l);},0);}
 function count(){return cart.reduce(function(s,l){return s+l.q;},0);}
 function hasPizza(){return cart.some(function(l){return BY[l.id].pizza;});}
+function hasMulti(){return cart.some(function(l){return BY[l.id].pizza&&l.f.length>1;});}
 
 /* ---------- navegação ---------- */
 var topEl=document.querySelector(".top");
@@ -875,23 +902,28 @@ document.addEventListener("keydown",function(e){
 });
 
 /* ---------- produto / montagem da pizza ---------- */
-var cur=null,qty=1,flv=[];
+var cur=null,qty=1,sel=[],borda="",fq="";
 function onPick(e){var b=e.target.closest("[data-id]");if(b)openProd(b.dataset.id);}
 $("menu").addEventListener("click",onPick);$("rail").addEventListener("click",onPick);
 function openProd(id){
-  cur=BY[id];qty=1;flv=[];$("pBody").innerHTML="";
+  cur=BY[id];qty=1;sel=[];borda="";fq="";$("pBody").innerHTML="";
   renderProd();$("pBody").scrollTop=0;show($("prod"));
 }
 function renderProd(){
   var it=cur,h='<div class="p-in"><div class="kick">'+esc(it.cat.n)+'</div>';
   if(it.pizza){
-    h+='<h3 id="pName">Monte sua pizza</h3><p class="pd">Escolha o tamanho e informe os sabores desejados.</p>';
-    h+='<div class="opt"><div class="opt-h"><b>Tamanho</b><span class="req done">Escolhido</span></div><div class="opts">';
+    h+='<h3 id="pName">Monte sua pizza</h3><p class="pd">Escolha o tamanho, os sabores e, se quiser, a borda.</p>';
+    h+='<div class="opt"><div class="opt-h"><b>1. Tamanho</b><span class="req done">Escolhido</span></div><div class="opts">';
     SIZES.forEach(function(s){h+='<label class="o"><input type="radio" name="sz" value="'+s.id+'"'+(s.id===it.id?" checked":"")+'><span>'+s.n+' '+s.cm+' cm</span><span class="x"><b>'+brl(s.p)+'</b>a partir de · '+(s.sab===1?"1 sabor":"até "+s.sab+" sabores")+' · '+s.fat+' fatias</span></label>';});
     h+='</div></div>';
-    h+='<div class="opt" id="pFlv"><div class="opt-h"><b>'+(it.sab===1?"Sabor":"Sabores (até "+it.sab+")")+'</b><span class="req" id="pReq">Obrigatório</span></div><div class="flv">';
-    for(var i=0;i<it.sab;i++)h+='<label><span>'+(i+1)+'</span><input class="fld" data-f="'+i+'" maxlength="40" autocomplete="off" placeholder="'+(i===0?"Digite o sabor":"Outro sabor (opcional)")+'" value="'+esc(flv[i]||"")+'" aria-label="Sabor '+(i+1)+'"></label>';
-    h+='</div><p class="hint">Os sabores e o valor final são confirmados pela equipe no WhatsApp. O preço mostrado é o valor inicial deste tamanho.</p></div>';
+    h+='<div class="opt" id="pFlv"><div class="opt-h"><b>2. '+(it.sab===1?"Escolha 1 sabor":"Escolha até "+it.sab+" sabores")+'</b><span class="req" id="pReq">Obrigatório</span></div>'+
+       '<div class="picked" id="pPicked"></div>'+
+       '<div class="sbox fsb"><svg><use href="#i-search"/></svg><input id="fQ" type="search" placeholder="Buscar sabor ou ingrediente" aria-label="Buscar sabor" autocomplete="off" value="'+esc(fq)+'"></div>'+
+       '<div class="flist" id="fList"></div></div>';
+    h+='<div class="opt"><div class="opt-h"><b>3. Borda</b><span class="req">Opcional</span></div><div class="opts" id="pBorda">'+
+       '<label class="o"><input type="radio" name="bd" value=""'+(borda?"":" checked")+'><span>Sem borda</span></label>';
+    BORDAS.forEach(function(b){h+='<label class="o"><input type="radio" name="bd" value="'+esc(b[0])+'"'+(borda===b[0]?" checked":"")+'><span>'+esc(b[0])+'</span><span class="x"><b>+ '+brl(b[1][it.ix]*100)+'</b></span></label>';});
+    h+='</div></div>';
   }else{
     h+='<h3 id="pName">'+esc(it.n)+'</h3>'+(it.d?'<p class="pd">'+esc(it.d)+'</p>':"")+'<div class="pp">'+brl(it.p)+'</div>';
   }
@@ -899,26 +931,46 @@ function renderProd(){
   var obs=$("pObs")?$("pObs").value:"";
   $("pBody").innerHTML=h;$("pObs").value=obs;
   if(it.pizza){
-    $("pBody").querySelectorAll("input[name=sz]").forEach(function(r){r.addEventListener("change",function(){readFlv();cur=BY[r.value];flv=flv.slice(0,cur.sab);renderProd();});});
-    $("pBody").querySelectorAll("input[data-f]").forEach(function(x){x.addEventListener("input",function(){readFlv();x.classList.remove("err");updReq();});});
-    updReq();
+    $("pBody").querySelectorAll("input[name=sz]").forEach(function(r){r.addEventListener("change",function(){var st=$("pBody").scrollTop;cur=BY[r.value];sel=sel.slice(0,cur.sab);renderProd();$("pBody").scrollTop=st;});});
+    $("pBody").querySelectorAll("input[name=bd]").forEach(function(r){r.addEventListener("change",function(){borda=r.value;updP();});});
+    $("fQ").addEventListener("input",function(){fq=this.value;renderFlv();});
+    $("fList").addEventListener("change",function(e){var x=e.target;if(!x.matches("input[type=checkbox]"))return;var n=FLAVORS[+x.value][0];
+      if(x.checked){if(cur.sab===1)sel=[n];else if(sel.length<cur.sab)sel.push(n);}else sel=sel.filter(function(v){return v!==n;});
+      renderFlv();updP();});
+    $("pPicked").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(!b)return;var n=b.dataset.rm;sel=sel.filter(function(v){return v!==n;});renderFlv();updP();});
+    renderFlv();
   }
   updP();
 }
-function readFlv(){var a=[];$("pBody").querySelectorAll("input[data-f]").forEach(function(x){a[+x.dataset.f]=x.value;});flv=a;}
-function flavors(){return flv.map(function(x){return clean(x,40);}).filter(Boolean).slice(0,cur.sab);}
-function updReq(){var q=$("pReq");if(!q)return;var ok=flavors().length>0;q.textContent=ok?flavors().length+" de "+cur.sab:"Obrigatório";q.classList.toggle("done",ok);}
-function updP(){$("pQty").textContent=qty;$("pMinus").disabled=qty<=1;$("pPlus").disabled=qty>=99;$("pTotal").textContent=(cur.pizza?"a partir de ":"")+brl(cur.p*qty);}
+function renderFlv(){
+  var q=norm(fq.trim()),full=cur.sab>1&&sel.length>=cur.sab,h="",grp=-1;
+  FLAVORS.forEach(function(f,i){
+    if(q&&norm(f[0]+" "+f[1]).indexOf(q)<0)return;
+    if(f[2]!==grp){grp=f[2];h+='<div class="fl-h">'+(grp?"Pizzas doces":"Pizzas salgadas")+'</div>';}
+    var on=sel.indexOf(f[0])>-1,dis=!on&&full;
+    h+='<label class="fo'+(on?" on":"")+(dis?" dis":"")+'"><input type="checkbox" value="'+i+'"'+(on?" checked":"")+(dis?" disabled":"")+'><span class="fn"><b>'+esc(f[0])+'</b><small>'+esc(f[1])+'</small></span><span class="fp">'+brl(f[3][cur.ix]*100)+'</span></label>';
+  });
+  $("fList").innerHTML=h||'<p class="fl-none">Nenhum sabor encontrado.</p>';
+  $("pPicked").innerHTML=sel.length?sel.map(function(n,i){return '<button type="button" class="pk" data-rm="'+esc(n)+'" aria-label="Remover '+esc(n)+'"><i>'+(i+1)+'</i>'+esc(n)+'<svg><use href="#i-x"/></svg></button>';}).join(""):'';
+  var r=$("pReq");r.textContent=sel.length?sel.length+" de "+cur.sab:"Obrigatório";r.classList.toggle("done",sel.length>0);
+}
+function pizzaUnit(size,fl,bd){
+  var ps=fl.map(function(n){return FBY[n][3][size.ix]*100;});if(!ps.length)return size.p;
+  var base=RULE==="avg"?Math.round(ps.reduce(function(a,b){return a+b;},0)/ps.length):Math.max.apply(null,ps);
+  return base+(bd&&BBY[bd]?BBY[bd][1][size.ix]*100:0);
+}
+function unitNow(){return cur.pizza?pizzaUnit(cur,sel,borda):cur.p;}
+function updP(){$("pQty").textContent=qty;$("pMinus").disabled=qty<=1;$("pPlus").disabled=qty>=99;$("pTotal").textContent=(cur.pizza&&!sel.length?"a partir de ":"")+brl(unitNow()*qty);}
 $("pMinus").addEventListener("click",function(){if(qty>1){qty--;updP();}});
 $("pPlus").addEventListener("click",function(){if(qty<99){qty++;updP();}});
 $("pAdd").addEventListener("click",function(){
-  var f=[];
-  if(cur.pizza){readFlv();f=flavors();
-    if(!f.length){var g=$("pFlv");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");var i1=$("pBody").querySelector('input[data-f="0"]');i1.classList.add("err");i1.focus({preventScroll:true});g.scrollIntoView({block:"center",behavior:"smooth"});return;}}
+  var f=[],bd="";
+  if(cur.pizza){f=sel.slice();bd=borda;
+    if(!f.length){var g=$("pFlv");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");g.scrollIntoView({block:"start",behavior:"smooth"});toast("Escolha pelo menos 1 sabor");return;}}
   var obs=clean($("pObs").value,140);
-  var key=f.join("|").toLowerCase();
-  var ex=cart.find(function(l){return l.id===cur.id&&l.f.join("|").toLowerCase()===key&&l.obs===obs;});
-  if(ex)ex.q=Math.min(99,ex.q+qty);else cart.push({id:cur.id,f:f,obs:obs,q:qty});
+  var key=f.join("|")+"#"+bd;
+  var ex=cart.find(function(l){return l.id===cur.id&&(l.f.join("|")+"#"+l.b)===key&&l.obs===obs;});
+  if(ex)ex.q=Math.min(99,ex.q+qty);else cart.push({id:cur.id,f:f,b:bd,obs:obs,q:qty});
   save();refresh();hide();toast(qty+"× "+pName(cur)+" adicionado");
 });
 
@@ -938,13 +990,14 @@ function renderCart(){
   var h='<div class="c-head"><h3 id="cTitle">Seu pedido</h3><p>Confira os itens e preencha os dados de entrega.</p></div><div class="c-list">';
   cart.forEach(function(l,i){var it=BY[l.id],meta=[];
     if(l.f.length)meta.push((l.f.length>1?"Sabores: ":"Sabor: ")+esc(l.f.join(" / ")));
+    if(l.b)meta.push("Borda: "+esc(l.b));
     if(l.obs)meta.push("Obs.: "+esc(l.obs));
-    h+='<div class="c-row"><div><b>'+esc(pName(it))+'</b><div class="meta">'+(it.pizza?"a partir de ":"")+brl(it.p)+' cada'+(meta.length?"<br>"+meta.join("<br>"):"")+'</div></div><div class="lt">'+(it.pizza?"<i>a partir de</i>":"")+brl(lineTotal(l))+'</div>'+
+    h+='<div class="c-row"><div><b>'+esc(pName(it))+'</b><div class="meta">'+brl(lineUnit(l))+' cada'+(meta.length?"<br>"+meta.join("<br>"):"")+'</div></div><div class="lt">'+brl(lineTotal(l))+'</div>'+
       '<div class="ctl"><div class="step"><button type="button" data-a="m" data-i="'+i+'" aria-label="Diminuir"><svg><use href="#i-minus"/></svg></button><output>'+l.q+'</output><button type="button" data-a="p" data-i="'+i+'" aria-label="Aumentar" '+(l.q>=99?"disabled":"")+'><svg><use href="#i-plus"/></svg></button></div><button type="button" class="rm" data-a="r" data-i="'+i+'">Remover</button></div></div>';
   });
   var t=total(),pz=hasPizza();
-  h+='</div><div class="c-sum"><div class="ln"><span>'+(pz?"Subtotal (a partir de)":"Subtotal")+'</span><strong>'+brl(t)+'</strong></div>'+
-     '<p>'+(pz?"O valor final das pizzas depende dos sabores e é confirmado pela pizzaria. ":"")+'Taxa de entrega informada pela equipe no WhatsApp.</p>'+
+  h+='</div><div class="c-sum"><div class="ln"><span>'+"Subtotal"+'</span><strong>'+brl(t)+'</strong></div>'+
+     '<p>'+(hasMulti()?"Pizza com mais de um sabor: valor calculado pelo sabor mais caro, sujeito à confirmação da pizzaria. ":"")+'Taxa de entrega informada pela equipe no WhatsApp.</p>'+
      '<div class="min" id="cMin"'+(t>=CONFIG.minimo?" hidden":"")+'>Pedido mínimo de '+brl(CONFIG.minimo)+'. Faltam '+brl(Math.max(0,CONFIG.minimo-t))+'.</div></div>';
   h+='<div class="c-form"><h4>Seus dados</h4>'+
      '<label class="lb" for="cName">Nome</label><input class="fld" id="cName" maxlength="60" autocomplete="name" placeholder="Seu nome" value="'+esc(cli.n||"")+'">'+
@@ -971,12 +1024,12 @@ function message(){
   var pz=hasPizza(),L=["Olá! Vim pelo site da Pizzaria da Brasa e gostaria de fazer um pedido.",""];
   L.push("*Nome:* "+clean(cli.n,60),"","*Produtos:*");
   cart.forEach(function(l){var it=BY[l.id];
-    L.push("• "+l.q+"x "+pName(it)+" — "+(it.pizza?"a partir de ":"")+brl(lineTotal(l)));
-    if(it.pizza)L.push("   Tamanho: "+it.cm+" cm, "+it.fat+" fatias","   Sabores: "+l.f.join(" / "));
+    L.push("• "+l.q+"x "+pName(it)+" — "+brl(lineTotal(l)));
+    if(it.pizza){L.push("   "+(l.f.length>1?"Sabores: ":"Sabor: ")+l.f.join(" / "));if(l.b)L.push("   Borda: "+l.b+" (+ "+brl(BBY[l.b][1][it.ix]*100)+")");}
     if(l.obs)L.push("   Obs.: "+clean(l.obs,140));
   });
-  L.push("","*Subtotal"+(pz?" (a partir de)":"")+":* "+brl(total()));
-  if(pz)L.push("_Valor final das pizzas conforme os sabores._");
+  L.push("","*Subtotal:* "+brl(total()));
+  if(hasMulti())L.push("_Pizza com mais de um sabor calculada pelo sabor mais caro; aguardo a confirmação do valor._");
   L.push("","*Endereço:* "+addr());
   var p=cli.p||"";L.push("*Forma de pagamento:* "+p+(p==="Dinheiro na entrega"&&clean(cli.t,12)?" (troco para R$ "+clean(cli.t,12)+")":""));
   var o=clean(cli.o,200);L.push("*Observações:* "+(o||"—"));
@@ -996,7 +1049,7 @@ function updateSend(){
   var s=$("send"),ms=missing();
   s.href=wa(message());
   s.setAttribute("aria-disabled",ms?"true":"false");
-  $("cTot").textContent=ms?ms.m:(hasPizza()?"a partir de ":"")+brl(total());
+  $("cTot").textContent=ms?ms.m:brl(total());
 }
 $("send").addEventListener("click",function(e){
   var ms=missing();
