@@ -279,7 +279,10 @@ main{padding:0 0 30px}
 .hrs span:last-child{font-weight:600}
 .hrs .today{color:var(--gold)}
 .hrs .tbc{color:var(--muted);font-weight:500}
-.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pay+.pay-h{margin-top:18px}
+.pay-h{margin:14px 0 0;font:600 12.5px var(--sans);color:var(--soft)}
+.o-h{margin:4px 0 -2px;font:600 12px var(--sans);color:var(--muted);letter-spacing:.02em}
 
 /* footer */
 footer.f{background:#090807;border-top:1px solid var(--line);padding:50px 0 36px}
@@ -532,7 +535,10 @@ body.lock{overflow:hidden}
         <a class="lk" href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer"><svg><use href="#i-fb"/></svg><span><b>Pizzaria da Brasa</b><small>Facebook</small></span><span class="go">Curtir</span></a>
       </div>
       <h3 style="margin-top:26px;font-size:19px">Formas de pagamento</h3>
-      <div class="pay"><span class="pill">Pix</span><span class="pill">Cartão</span><span class="pill">Dinheiro</span></div>
+      <p class="pay-h">Pagamento online</p>
+      <div class="pay"><span class="pill">Pix</span><span class="pill">Google Pay</span><span class="pill">Nubank</span><span class="pill">Cartão de crédito (Online)</span></div>
+      <p class="pay-h">Pagamento na entrega</p>
+      <div class="pay"><span class="pill">Dinheiro</span><span class="pill">Cartões</span></div>
       <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">Taxa e área de entrega são informadas pela equipe no WhatsApp.</p>
     </div>
   </div>
@@ -564,7 +570,7 @@ body.lock{overflow:hidden}
         <div class="feat"><svg><use href="#i-pizza"/></svg><b>Variedade de sabores</b><span>Pizzas de 1 a 3 sabores, salgadas e doces, conforme o tamanho.</span></div>
         <div class="feat"><svg><use href="#i-flame"/></svg><b>Para cada ocasião</b><span>Da broto de 4 fatias à gigante de 16, além de calzones e lasanhas.</span></div>
         <div class="feat"><svg><use href="#i-chat"/></svg><b>Pedido pelo WhatsApp</b><span>Seu pedido chega organizado para a equipe confirmar.</span></div>
-        <div class="feat"><svg><use href="#i-card"/></svg><b>Formas de pagamento</b><span>Pix, cartão ou dinheiro. Confirme com a equipe ao pedir.</span></div>
+        <div class="feat"><svg><use href="#i-card"/></svg><b>Formas de pagamento</b><span>Online: Pix, Google Pay, Nubank e cartão de crédito. Na entrega: dinheiro e cartões.</span></div>
       </div>
     </div>
   </div>
@@ -999,7 +1005,9 @@ $("pAdd").addEventListener("click",function(){
 /* ---------- carrinho / checkout ---------- */
 function openCart(){renderCart();show($("cart"));}
 ["openCart","fabCart","bnCart"].forEach(function(i){$(i).addEventListener("click",openCart);});
-var PAY=["Pix","Cartão na entrega","Dinheiro na entrega"];
+var PAY_G=[["Pagamento online",["Pix","Google Pay","Nubank","Cartão de crédito (Online)"]],["Pagamento na entrega",["Dinheiro","Cartões"]]];
+var PAY=[];PAY_G.forEach(function(g){g[1].forEach(function(x){PAY.push(x+" · "+g[0].toLowerCase());});});
+var PAY_CASH="Dinheiro · pagamento na entrega";
 function renderCart(){
   var b=$("cBody");
   if(!cart.length){
@@ -1026,8 +1034,8 @@ function renderCart(){
      '<label class="lb" for="cRua">Endereço de entrega</label><div class="row2"><input class="fld" id="cRua" maxlength="90" autocomplete="address-line1" placeholder="Rua" value="'+esc(cli.r||"")+'"><input class="fld" id="cNum" maxlength="10" inputmode="numeric" placeholder="Nº" aria-label="Número" value="'+esc(cli.u||"")+'"></div>'+
      '<div class="row2" style="margin-top:10px;grid-template-columns:1fr 1fr"><input class="fld" id="cBai" maxlength="50" placeholder="Bairro" aria-label="Bairro" value="'+esc(cli.b||"")+'"><input class="fld" id="cCom" maxlength="60" placeholder="Complemento (opcional)" aria-label="Complemento" value="'+esc(cli.c||"")+'"></div>'+
      '<input class="fld" id="cRef" style="margin-top:10px" maxlength="80" placeholder="Ponto de referência (opcional)" aria-label="Ponto de referência" value="'+esc(cli.f||"")+'">'+
-     '<label class="lb">Forma de pagamento</label><div class="opts" id="cPay">'+PAY.map(function(p){return '<label class="o"><input type="radio" name="pay" value="'+p+'"'+(cli.p===p?" checked":"")+'>'+p+'</label>';}).join("")+'</div>'+
-     '<div id="trocoBox"'+(cli.p==="Dinheiro na entrega"?"":" hidden")+'><label class="lb" for="cTroco">Troco para <small>(opcional)</small></label><input class="fld" id="cTroco" maxlength="12" inputmode="decimal" placeholder="Ex.: 100,00" value="'+esc(cli.t||"")+'"></div>'+
+     '<label class="lb">Forma de pagamento</label><div class="opts" id="cPay">'+PAY_G.map(function(g){return '<p class="o-h">'+g[0]+'</p>'+g[1].map(function(x){var p=x+" · "+g[0].toLowerCase();return '<label class="o"><input type="radio" name="pay" value="'+p+'"'+(cli.p===p?" checked":"")+'>'+x+'</label>';}).join("");}).join("")+'</div>'+
+     '<div id="trocoBox"'+(cli.p===PAY_CASH?"":" hidden")+'><label class="lb" for="cTroco">Troco para <small>(opcional)</small></label><input class="fld" id="cTroco" maxlength="12" inputmode="decimal" placeholder="Ex.: 100,00" value="'+esc(cli.t||"")+'"></div>'+
      '<label class="lb" for="cObs">Observações <small>(opcional)</small></label><textarea class="fld" id="cObs" rows="2" maxlength="200" placeholder="Algum detalhe para a equipe?">'+esc(cli.o||"")+'</textarea></div>';
   b.innerHTML=h;
   b.querySelectorAll("[data-a]").forEach(function(x){x.addEventListener("click",function(){
@@ -1037,7 +1045,7 @@ function renderCart(){
   });});
   [["cName","n"],["cRua","r"],["cNum","u"],["cBai","b"],["cCom","c"],["cRef","f"],["cTroco","t"],["cObs","o"]].forEach(function(p){
     $(p[0]).addEventListener("input",function(){cli[p[1]]=this.value;this.classList.remove("err");saveCli();updateSend();});});
-  b.querySelectorAll("input[name=pay]").forEach(function(r){r.addEventListener("change",function(){cli.p=r.value;$("cPay").classList.remove("shake");$("trocoBox").hidden=r.value!=="Dinheiro na entrega";saveCli();updateSend();});});
+  b.querySelectorAll("input[name=pay]").forEach(function(r){r.addEventListener("change",function(){cli.p=r.value;$("cPay").classList.remove("shake");$("trocoBox").hidden=r.value!==PAY_CASH;saveCli();updateSend();});});
   updateSend();
 }
 function addr(){var r=clean(cli.r,90),u=clean(cli.u,10),bb=clean(cli.b,50),c=clean(cli.c,60),f=clean(cli.f,80);
@@ -1053,7 +1061,7 @@ function message(){
   L.push("","*Subtotal:* "+brl(total()));
   if(hasMulti())L.push("_Pizza com mais de um sabor calculada pelo sabor mais caro; aguardo a confirmação do valor._");
   L.push("","*Endereço:* "+addr());
-  var p=cli.p||"";L.push("*Forma de pagamento:* "+p+(p==="Dinheiro na entrega"&&clean(cli.t,12)?" (troco para R$ "+clean(cli.t,12)+")":""));
+  var p=cli.p||"";L.push("*Forma de pagamento:* "+p+(p===PAY_CASH&&clean(cli.t,12)?" (troco para R$ "+clean(cli.t,12)+")":""));
   var o=clean(cli.o,200);L.push("*Observações:* "+(o||"—"));
   L.push("","Aguardo a confirmação do meu pedido e o valor da taxa de entrega!");
   return L.join("\n");
