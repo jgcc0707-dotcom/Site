@@ -227,8 +227,8 @@ main{padding:0 0 30px}
 .src{margin:0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 
 /* avaliações */
-.rev{display:grid;gap:24px;align-items:center}
-@media (min-width:900px){.rev{grid-template-columns:1fr 1fr}}
+.rev{display:grid;gap:24px;align-items:center;grid-template-columns:minmax(0,1fr)}.rev>*{min-width:0}.score>div{min-width:0}@media(max-width:400px){.score{gap:16px;padding:22px}.score .big{font-size:52px}}
+@media (min-width:900px){.rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .score{display:flex;align-items:center;gap:22px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:26px}
 .score .big{font:600 64px/1 var(--serif);color:var(--ink)}
 .stars{position:relative;display:inline-block;font-size:22px;letter-spacing:3px;line-height:1;color:#4a4238}
@@ -593,7 +593,7 @@ body.lock{overflow:hidden}
       <div class="reveal">
         <div class="kick">Avaliações</div>
         <h2 class="t">Quem prova, <em>avalia.</em></h2>
-        <p class="lead">Veja as opiniões de quem já pediu na Pizzaria da Brasa, direto no Google.</p>
+        <p class="lead">Algumas avaliações 5 estrelas de quem já pediu na Pizzaria da Brasa, publicadas no Google.</p>
       </div>
       <div class="score reveal">
         <div class="big">4,4</div>
@@ -666,7 +666,12 @@ var CONFIG={
   horarios:{0:null,1:[1065,1400],2:[1065,1400],3:[1020,1400],4:[1065,1400],5:[1065,1400],6:[1065,1400]},
   /* Avaliações verificadas do Google: insira SOMENTE avaliações reais de 5 estrelas,
      com autorização. Ex.: {nome:"…", texto:"…", data:"…", estrelas:5} */
-  avaliacoes:[]
+  /* Avaliações 5 estrelas copiadas do Google (vídeo enviado em 14/12/2026). Sem nome nem foto de quem avaliou. */
+  avaliacoes:[
+    {estrelas:5,texto:"Uma delícia, a massa na espessura certa, bem recheada, sequinha, os temperos uma delícia, veio quentinha e fresquinha. Pedimos pelo WhatsApp, o robozinho da Anota Aí atendeu, fizemos o pedido e logo chegou. Motoboy gente boa. Obrigado pelo capricho."},
+    {estrelas:5,texto:"Pizzas maravilhosas, sempre pedimos nos finais de semana. Atendimento impecável. Recomendo demais o sabor Frango da Brasa, meu preferido!!!"},
+    {estrelas:5,texto:"Ótimo atendimento, ambiente 100% agradável e pizza muito boa, de ótima qualidade."}
+  ]
 };
 var STORE="pizzariadabrasa-pedido-v1";
 
@@ -780,9 +785,9 @@ $("gReviews").href=CONFIG.maps;
 
 /* ---------- avaliações verificadas (somente 5 estrelas) ---------- */
 (function(){
-  var ok=CONFIG.avaliacoes.filter(function(r){return r&&r.estrelas===5&&r.nome&&r.texto;});
+  var ok=CONFIG.avaliacoes.filter(function(r){return r&&r.estrelas===5&&r.texto;});
   if(!ok.length)return;
-  $("rvList").innerHTML=ok.map(function(r){return '<article class="rv"><span class="stars" role="img" aria-label="5 de 5 estrelas"><i style="width:100%"></i></span><q>'+esc(r.texto)+'</q><footer><span>'+esc(r.nome)+(r.data?" · "+esc(r.data):"")+'</span><span>Google</span></footer></article>';}).join("");
+  $("rvList").innerHTML=ok.map(function(r){return '<article class="rv"><span class="stars" role="img" aria-label="5 de 5 estrelas"><i style="width:100%"></i></span><q>'+esc(r.texto)+'</q><footer><span>'+(r.nome?esc(r.nome):"Cliente")+(r.data?" · "+esc(r.data):"")+'</span><span>Avaliação no Google</span></footer></article>';}).join("");
   $("rvWrap").hidden=false;
 })();
 
