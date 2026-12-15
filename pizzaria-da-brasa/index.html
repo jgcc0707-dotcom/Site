@@ -227,7 +227,7 @@ main{padding:0 0 30px}
 .src{margin:0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 
 /* avaliações */
-.rev{display:grid;gap:24px;align-items:center;grid-template-columns:minmax(0,1fr)}.rev>*{min-width:0}.score>div{min-width:0}@media(max-width:400px){.score{gap:16px;padding:22px}.score .big{font-size:52px}}
+.rev{display:grid;gap:24px;align-items:center;grid-template-columns:minmax(0,1fr)}.rev>*{min-width:0}.score>div{min-width:0}.score .big{flex:none;white-space:nowrap}.score small{overflow-wrap:break-word}@media(max-width:400px){.score{gap:16px;padding:22px}.score .big{font-size:52px}}
 @media (min-width:900px){.rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .score{display:flex;align-items:center;gap:22px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:26px}
 .score .big{font:600 64px/1 var(--serif);color:var(--ink)}
@@ -592,7 +592,7 @@ body.lock{overflow:hidden}
     <div class="rev">
       <div class="reveal">
         <div class="kick">Avaliações</div>
-        <h2 class="t">Quem prova, <em>avalia.</em></h2>
+        <h2 class="t">Quem prova, <em>recomenda.</em></h2>
         <p class="lead">Algumas avaliações 5 estrelas de quem já pediu na Pizzaria da Brasa, publicadas no Google.</p>
       </div>
       <div class="score reveal">
