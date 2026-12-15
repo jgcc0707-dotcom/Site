@@ -259,8 +259,8 @@ main{padding:0 0 30px}
 .disc{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
 
 /* redes + local */
-.two{display:grid;gap:18px}
-@media (min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.two{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.two>*{min-width:0}.lk>span:not(.go){min-width:0;overflow-wrap:anywhere}
+@media (min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
 .panel h3{font:600 24px/1.2 var(--serif);margin:0 0 6px}
 .panel>p{margin:0 0 18px;color:var(--muted);font-size:14px}
@@ -270,7 +270,7 @@ main{padding:0 0 30px}
 .lk svg{width:22px;height:22px;color:var(--gold);flex:none}
 .lk b{display:block;font-size:14.5px}
 .lk small{font-size:12.5px;color:var(--muted)}
-.lk .go{margin-left:auto;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.lk .go{margin-left:auto;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}@media(max-width:400px){.lk{padding:13px 13px;gap:11px}.lk .go{letter-spacing:.04em;font-size:10px}.lk b{font-size:14px}}
 .addr{font-size:15px;color:var(--soft);margin:0 0 16px}
 .hrs{margin:18px 0 0}
 .hrs div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -465,7 +465,7 @@ body.lock{overflow:hidden}
       <span><b>Pizzaria da Brasa</b><small>Forno a lenha</small></span>
     </a>
     <nav aria-label="Seções">
-      <a href="#cardapio">Cardápio</a><a href="#a-casa">A casa</a><a href="#historia">História</a><a href="#avaliacoes">Avaliações</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
+      <a href="#atendimento">Atendimento</a><a href="#contato">Contato</a><a href="#cardapio">Cardápio</a><a href="#a-casa">A casa</a><a href="#historia">História</a><a href="#avaliacoes">Avaliações</a>
     </nav>
     <span class="sp"></span>
     <button class="ibtn" id="openSearch" aria-label="Buscar no cardápio"><svg><use href="#i-search"/></svg></button>
@@ -493,6 +493,44 @@ body.lock{overflow:hidden}
         <span><i class="dot" id="sdot"></i><span id="status">Horário de atendimento</span></span>
         <span><svg><use href="#i-bag"/></svg>Pedido mínimo R$ 34,00</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="atendimento">
+  <div class="wrap">
+    <div class="kick">Atendimento</div>
+    <h2 class="t">Fale com a pizzaria <em>pelo WhatsApp.</em></h2>
+    <p class="lead">Escolha o assunto: a mensagem já vai pronta para você enviar.</p>
+    <div class="flows" id="flows"></div>
+    <p class="disc">As mensagens são preenchidas pelo site e enviadas por você. Quem responde é a equipe da Pizzaria da Brasa.</p>
+  </div>
+</section>
+
+<section class="blk casa" id="contato">
+  <div class="wrap two">
+    <div class="panel reveal">
+      <div class="kick">Localização</div>
+      <h3>Venha nos visitar</h3>
+      <p class="addr">Rua Antônio Rebelatto, 728 · Xaxim<br>Curitiba – PR · CEP 81710-120</p>
+      <div class="links">
+        <a class="lk" id="mapsLink" target="_blank" rel="noopener noreferrer"><svg><use href="#i-route"/></svg><span><b>Como chegar</b><small>Abrir no Google Maps</small></span><span class="go">Abrir</span></a>
+        <a class="lk" href="tel:+554132050413"><svg><use href="#i-phone"/></svg><span><b>(41) 3205-0413</b><small>Telefone</small></span><span class="go">Ligar</span></a>
+        <a class="lk" id="waLink2" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg><span><b>(41) 99575-0413</b><small>WhatsApp para pedidos</small></span><span class="go">Conversar</span></a>
+      </div>
+      <div class="hrs" id="hrs"></div>
+    </div>
+    <div class="panel reveal">
+      <div class="kick">Redes sociais</div>
+      <h3>Acompanhe nossas novidades</h3>
+      <p>Fotos, promoções e lançamentos nos perfis oficiais.</p>
+      <div class="links">
+        <a class="lk" href="https://www.instagram.com/pizzariadabrasa/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-ig"/></svg><span><b>@pizzariadabrasa</b><small>Instagram</small></span><span class="go">Seguir</span></a>
+        <a class="lk" href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer"><svg><use href="#i-fb"/></svg><span><b>Pizzaria da Brasa</b><small>Facebook</small></span><span class="go">Curtir</span></a>
+      </div>
+      <h3 style="margin-top:26px;font-size:19px">Formas de pagamento</h3>
+      <div class="pay"><span class="pill">Pix</span><span class="pill">Cartão</span><span class="pill">Dinheiro</span></div>
+      <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">Taxa e área de entrega são informadas pela equipe no WhatsApp.</p>
     </div>
   </div>
 </section>
@@ -568,43 +606,6 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="blk" id="atendimento">
-  <div class="wrap">
-    <div class="kick">Atendimento</div>
-    <h2 class="t">Fale com a pizzaria <em>pelo WhatsApp.</em></h2>
-    <p class="lead">Escolha o assunto: a mensagem já vai pronta para você enviar.</p>
-    <div class="flows" id="flows"></div>
-    <p class="disc">As mensagens são preenchidas pelo site e enviadas por você. Quem responde é a equipe da Pizzaria da Brasa.</p>
-  </div>
-</section>
-
-<section class="blk casa" id="contato">
-  <div class="wrap two">
-    <div class="panel reveal">
-      <div class="kick">Localização</div>
-      <h3>Venha nos visitar</h3>
-      <p class="addr">Rua Antônio Rebelatto, 728 · Xaxim<br>Curitiba – PR · CEP 81710-120</p>
-      <div class="links">
-        <a class="lk" id="mapsLink" target="_blank" rel="noopener noreferrer"><svg><use href="#i-route"/></svg><span><b>Como chegar</b><small>Abrir no Google Maps</small></span><span class="go">Abrir</span></a>
-        <a class="lk" href="tel:+554132050413"><svg><use href="#i-phone"/></svg><span><b>(41) 3205-0413</b><small>Telefone</small></span><span class="go">Ligar</span></a>
-        <a class="lk" id="waLink2" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg><span><b>(41) 99575-0413</b><small>WhatsApp para pedidos</small></span><span class="go">Conversar</span></a>
-      </div>
-      <div class="hrs" id="hrs"></div>
-    </div>
-    <div class="panel reveal">
-      <div class="kick">Redes sociais</div>
-      <h3>Acompanhe nossas novidades</h3>
-      <p>Fotos, promoções e lançamentos nos perfis oficiais.</p>
-      <div class="links">
-        <a class="lk" href="https://www.instagram.com/pizzariadabrasa/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-ig"/></svg><span><b>@pizzariadabrasa</b><small>Instagram</small></span><span class="go">Seguir</span></a>
-        <a class="lk" href="https://www.facebook.com/100069629048576" target="_blank" rel="noopener noreferrer"><svg><use href="#i-fb"/></svg><span><b>Pizzaria da Brasa</b><small>Facebook</small></span><span class="go">Curtir</span></a>
-      </div>
-      <h3 style="margin-top:26px;font-size:19px">Formas de pagamento</h3>
-      <div class="pay"><span class="pill">Pix</span><span class="pill">Cartão</span><span class="pill">Dinheiro</span></div>
-      <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">Taxa e área de entrega são informadas pela equipe no WhatsApp.</p>
-    </div>
-  </div>
-</section>
 
 <footer class="f">
   <div class="wrap">
@@ -760,7 +761,6 @@ function pDesc(it){return it.pizza?(it.sab===1?"1 sabor":"Até "+it.sab+" sabore
 /* ---------- links fixos ---------- */
 var FLOWS=[
  {id:"pedido",t:"Fazer pedido",s:"Monte no cardápio e envie",ic:"i-pizza",main:true},
- {id:"cardapio",t:"Consultar cardápio",s:"Peça o cardápio completo",ic:"i-menu",m:"Olá! Gostaria de consultar o cardápio completo da Pizzaria da Brasa. Poderiam me ajudar?"},
  {id:"entrega",t:"Consultar entrega",s:"Área e taxa de entrega",ic:"i-truck",m:"Olá! Gostaria de saber se vocês realizam entregas no meu endereço e qual o valor da taxa."},
  {id:"horario",t:"Horário de hoje",s:"Confirme o funcionamento",ic:"i-clock",m:"Olá! Gostaria de saber o horário de funcionamento da pizzaria hoje."},
  {id:"duvidas",t:"Dúvidas e atendimento",s:"Fale com a equipe",ic:"i-help",m:"Olá! Estou com uma dúvida sobre os produtos e gostaria de receber atendimento."},
@@ -854,7 +854,7 @@ function onScroll(){
   document.querySelectorAll(".cat").forEach(function(s){if(s.style.display!=="none"&&s.getBoundingClientRect().top<=line)cur=s.dataset.cat;});
   var c=$("chips").querySelector(".chip.on");if(!c||c.dataset.cat!==cur)setActive(cur);
   var mt=$("cardapio-top").getBoundingClientRect().top,ht=$("atendimento").getBoundingClientRect().top;
-  var zone=ht<200?"help":(mt<=200?"menu":"home");
+  var cb=$("contato").getBoundingClientRect().bottom;var zone=mt<=200?"menu":(ht<200&&cb>200?"help":"home");
   $("bnHome").classList.toggle("on",zone==="home");$("bnMenu").classList.toggle("on",zone==="menu");$("bnHelp").classList.toggle("on",zone==="help");
 }
 window.addEventListener("scroll",onScroll,{passive:true});
