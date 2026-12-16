@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artê Confeitaria & Cafeteria</title>
+<meta name="claude:search" content="Site institucional e cardápio digital de uma confeitaria e cafeteria artesanal, com croissants de fermentação natural, brunch e cafés. O visitante consulta o cardápio por categoria ou pesquisa, vê preços e fala com a casa pelo WhatsApp com mensagem pronta. Visual elegante em verde-escuro, sálvia e marfim, com tipografia serifada e ilustrações botânicas.">
+<meta name="description" content="Artê Confeitaria & Cafeteria em Presidente Prudente: croissants artesanais de fermentação natural, brunch, toasts e cafés especiais. Av. Manoel Goulart, 1428, Loja 3. Segunda a sábado, 8h às 20h.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Artê Confeitaria & Cafeteria · Presidente Prudente">
+<meta property="og:description" content="Croissants artesanais, fermentação natural, brunch e cafés. Consulte o cardápio e fale com a Artê pelo WhatsApp.">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#2c4237">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Artê Confeitaria & Cafeteria","description":"Padaria, cafeteria e confeitaria artesanal: croissants artesanais e fermentação natural.","telephone":"+55 18 99811-1652","priceRange":"R$ 20–80","servesCuisine":["Confeitaria","Cafeteria","Brunch"],"address":{"@type":"PostalAddress","streetAddress":"Avenida Manoel Goulart, 1428, Loja 3","addressLocality":"Presidente Prudente","addressRegion":"SP","postalCode":"19015-610","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/arteconfeitariapp/","https://linktr.ee/ArteConfeitariaPP"]}
+</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f5ee,#16201b);--bg2:light-dark(#efe9dc,#1d2a23);--card:light-dark(#fffdf8,#213029);
+--ink:light-dark(#1f2d26,#ece6d8);--mute:light-dark(#5d6b62,#aab5ac);
+--green:light-dark(#2c4237,#c9d6c3);--deep:#2c4237;--sage:light-dark(#a9b9a1,#5f7466);--line:light-dark(#dcd4c2,#34443b);
+--gold:light-dark(#a8884c,#cdb07a);--onDeep:#f6f1e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Gilda Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0;color:var(--green)}
+h2{font-size:clamp(34px,5vw,50px)}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn svg{width:19px;height:19px;flex:none}
+.b1{background:var(--deep);color:var(--onDeep)}.b1:hover{background:#1f3128}
+.b2{border-color:currentColor;color:var(--green);background:transparent}.b2:hover{background:var(--green);color:var(--bg)}
+.b3{background:var(--onDeep);color:var(--deep)}.b3:hover{background:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cap{font-size:12.5px;color:var(--mute)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:72px}
+.mark{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--green)}
+.mark b{font:500 30px/1 "Gilda Display",serif;letter-spacing:.14em;padding-left:.14em}
+.mark small{font:500 10.5px/1 "Gilda Display",serif;letter-spacing:.2em;margin-top:4px;font-variant:small-caps;font-size:13px}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{text-decoration:none;font-size:15px;color:var(--ink);padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--gold)}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+.mbtn{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--green);cursor:pointer}
+@media(max-width:900px){nav,.hd .wa-top{display:none}.mbtn{display:grid;place-items:center}
+ nav.open{display:flex;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px clamp(18px,4vw,40px) 20px}
+ nav.open a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:calc(100svh - 72px);max-height:900px}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(18px,5vw,72px) 56px max(clamp(18px,4vw,40px),calc((100vw - 1240px)/2 + 40px))}
+.hero h1{font-size:clamp(40px,5.4vw,70px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:inherit}
+.hero .lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--mute);max-width:520px;margin:22px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.facts strong{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.stars{color:var(--gold);letter-spacing:2px}
+.hero figure{margin:0;position:relative;overflow:hidden;background:var(--deep)}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.ill{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:99px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;max-height:none;min-height:0}.hero figure{order:-1;aspect-ratio:4/3;max-height:48svh;width:100%}.hero .txt{padding:36px clamp(18px,4vw,40px) 48px}}
+
+/* sections */
+section{padding:clamp(64px,9vw,112px) 0}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:40px}
+.sh p{max-width:520px;color:var(--mute);margin:0}
+.sprig{display:block;width:74px;height:28px;color:var(--sage);margin-bottom:14px}
+
+/* specialties */
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.spec article{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.spec figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden}
+.spec figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.spec article:hover img{transform:scale(1.04)}
+.spec .in{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.spec h3{font-size:28px;margin-bottom:8px}
+.spec p{color:var(--mute);font-size:15px}
+.spec a{margin-top:auto;font-weight:600;font-size:14.5px;color:var(--green);text-decoration:none}
+.spec a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.spec{grid-template-columns:1fr}.spec figure{aspect-ratio:16/10}}
+
+/* menu */
+#cardapio{background:var(--bg2)}
+.mtools{position:sticky;top:72px;z-index:20;background:var(--bg2);padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.srch{position:relative;max-width:520px;margin-bottom:12px}
+.srch input{width:100%;height:48px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:16px Manrope,sans-serif;padding:0 44px 0 46px}
+.srch svg{position:absolute;left:16px;top:14px;width:20px;height:20px;color:var(--mute)}
+.srch button{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;font-size:20px;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+.chips a.on{background:var(--deep);color:var(--onDeep);border-color:var(--deep)}
+.cat{padding-top:44px}
+.cat-h{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:end;margin-bottom:18px}
+.cat-h h3{font-size:clamp(32px,4.4vw,44px)}
+.cat-h .note{color:var(--mute);font-size:14.5px;margin:8px 0 0;max-width:560px}
+.cat-h figure{margin:0;position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden}
+.cat-h figure img{width:100%;height:100%;object-fit:cover}
+.cat-h figure .ill{font-size:10.5px;right:8px;bottom:7px}
+@media(max-width:700px){.cat-h{grid-template-columns:1fr}.cat-h figure{max-width:none;aspect-ratio:21/9}}
+.sub{font:600 12.5px Manrope,sans-serif;color:var(--gold);margin:22px 0 4px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+@media(max-width:760px){.items{grid-template-columns:1fr}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.it h4{margin:0;font:500 21px/1.2 "Gilda Display",serif;color:var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.it .pr{font:600 16px Manrope,sans-serif;color:var(--green);white-space:nowrap;align-self:start;padding-top:2px}
+.it p{grid-column:1/-1;margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.it .ask{grid-column:1/-1;justify-self:start;margin-top:6px;font:600 13px Manrope,sans-serif;color:var(--green);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.it .ask svg{width:15px;height:15px}
+.it .ask:hover{text-decoration:underline;text-underline-offset:3px}
+.leaf{width:17px;height:17px;color:#6f9a63;flex:none;transform:translateY(2px)}
+.legend{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px;margin-top:28px}
+.mfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.empty{display:none;padding:40px 0;color:var(--mute);font-size:17px}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.story .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.story .pics figure{margin:0;position:relative;overflow:hidden;border-radius:4px}
+.story .pics figure:first-child{grid-row:span 2;aspect-ratio:3/4.4}
+.story .pics figure:not(:first-child){aspect-ratio:1}
+.story .pics img{width:100%;height:100%;object-fit:cover}
+.story h2{margin-bottom:24px}
+.story p{color:var(--mute);font-size:16.5px}
+.story p strong{color:var(--ink);font-weight:600}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.pillars b{display:block;font:500 22px/1.15 "Gilda Display",serif;color:var(--green);margin-bottom:4px}
+.pillars span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.story{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}}
+
+/* gallery */
+#galeria{background:var(--deep);color:var(--onDeep)}
+#galeria h2{color:var(--onDeep)}
+#galeria .sh p,#galeria .cap{color:#c9d3c6}
+#galeria .sprig{color:#7f9a83}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal button{flex:0 0 clamp(240px,30vw,380px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gal button:hover img{transform:scale(1.04)}
+.gal span{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13px;background:rgba(0,0,0,.42);padding:3px 10px;border-radius:99px}
+.gnav{display:flex;gap:10px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid #7f9a83;background:none;color:var(--onDeep);cursor:pointer;font-size:20px}
+.gnav button:hover{background:rgba(255,255,255,.08)}
+
+/* reviews */
+.rv-top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;margin-bottom:34px;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.rv-top .big{font:500 54px/1 "Gilda Display",serif;color:var(--green)}
+.rv-top .ttl{font-weight:600}
+.rv-top .cap{margin:2px 0 0}
+.rv-top .btn{margin-left:auto}
+.rvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rvs article{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px 26px 22px;display:flex;flex-direction:column}
+.rvs .q{font:italic 500 24px/1 "Gilda Display",serif;color:var(--sage);height:14px}
+.rvs p{font-size:15.5px;margin:12px 0 18px;white-space:pre-line}
+.rvs footer{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.rvs footer b{font-weight:600}
+@media(max-width:960px){.rvs{grid-template-columns:1fr}}
+
+/* social */
+.social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.social a{display:flex;gap:16px;align-items:center;text-decoration:none;padding:22px;border:1px solid var(--line);border-radius:4px;background:var(--card);transition:border-color .25s}
+.social a:hover{border-color:var(--green)}
+.social svg{width:34px;height:34px;color:var(--green);flex:none}
+.social b{display:block;font:500 22px/1.2 "Gilda Display",serif;color:var(--green)}
+.social span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.social{grid-template-columns:1fr}}
+
+/* visit */
+#visite{background:var(--bg2)}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,4vw,40px)}
+.vcard h3{font-size:30px;margin-bottom:14px}
+.vcard address{font-style:normal;font-size:17px;margin-bottom:22px}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px;margin-bottom:6px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td+td{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--green)}
+.mapart{position:relative;min-height:320px;border-radius:4px;overflow:hidden;background:var(--deep);color:var(--onDeep);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,40px)}
+.mapart svg.grid{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.mapart *{position:relative}
+.mapart h3{color:var(--onDeep);font-size:32px;margin-bottom:8px}
+.mapart p{color:#c9d3c6;max-width:380px}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+
+/* footer */
+footer.site{background:#1c2b23;color:#c9d3c6;padding:56px 0 110px;font-size:14px}
+footer.site .mark{color:#f1ebdd;align-items:flex-start}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer.site h4{font:600 13px Manrope;color:#f1ebdd;margin:0 0 10px}
+footer.site a{color:#e3dccb}
+footer.site p{margin:0 0 6px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid #34463b;font-size:12.5px;color:#9fae9f}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+
+/* floating WhatsApp */
+.fab{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fab>button{width:60px;height:60px;border-radius:50%;border:0;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer;display:grid;place-items:center}
+.fab>button svg{width:31px;height:31px}
+.sheet{width:min(340px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:18px;display:none}
+.sheet.open{display:block;animation:up .25s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.sheet h3{font-size:24px;margin-bottom:4px}
+.sheet .cap{margin:0 0 12px}
+.sheet a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;padding:12px 4px;border-top:1px solid var(--line);font-size:15px}
+.sheet a::after{content:"›";color:var(--mute);font-size:20px}
+.sheet a:hover{color:var(--green)}
+
+/* dialog */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1000px);max-height:94vh}
+dialog::backdrop{background:rgba(10,18,14,.86)}
+dialog img{max-height:86vh;width:auto;margin:0 auto;border-radius:4px}
+dialog .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1f2d26;font-size:24px;cursor:pointer}
+dialog .dcap{color:#e6e0d2;text-align:center;font-size:13px;margin-top:8px}
+dialog.menu-d{width:min(96vw,900px)}
+dialog.menu-d .scroll{max-height:88vh;overflow:auto;border-radius:4px}
+dialog.menu-d img{max-height:none;width:100%}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+ <symbol id="sprig" viewBox="0 0 74 28"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 24C22 20 44 14 72 4"/><path d="M14 21c-2-5 0-9 5-11-1 5-2 8-5 11Zm12-4c-2-5 0-9 5-11-1 5-2 8-5 11Zm12-4c-2-5 0-9 5-11-1 5-2 8-5 11Zm12-5c-2-4 0-8 4-10 0 4-1 7-4 10Z"/><path d="M18 22c5 1 9 4 9 6-5-1-8-3-9-6Zm12-4c5 1 9 4 9 6-5-1-8-3-9-6Zm12-4c5 1 9 3 9 5-5-1-8-2-9-5Z"/></g></symbol>
+ <symbol id="leaf" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M3 13c3 0 4 3 5 5 3-6 7-11 10-14M8 18C6 13 9 7 16 5c0 6-3 11-8 13Z"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap hd">
+  <a class="mark" href="#inicio" aria-label="Artê Confeitaria e Cafeteria, início"><b>ARTÊ</b><small>Confeitaria &amp; Cafeteria</small></a>
+  <nav id="nav" aria-label="Principal">
+   <a href="#cardapio">Cardápio</a><a href="#historia">Nossa história</a><a href="#galeria">Galeria</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Visite</a>
+  </nav>
+  <a class="btn b1 wa-top" data-wa="geral" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+  <button class="mbtn" id="mbtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+ </div>
+</header>
+
+<main id="inicio">
+ <div class="hero">
+  <div class="txt">
+   <svg class="sprig"><use href="#sprig"/></svg>
+   <h1>Uma experiência artesanal em <em>cada detalhe.</em></h1>
+   <p class="lead">Croissants artesanais, fermentação natural, confeitaria autoral e momentos especiais. Descubra a experiência Artê.</p>
+   <div class="ctas">
+    <a class="btn b1" href="#cardapio">Conheça nosso cardápio</a>
+    <a class="btn b2" data-wa="geral" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Fale conosco pelo WhatsApp</a>
+   </div>
+   <div class="facts">
+    <div><strong><span class="stars" aria-hidden="true">★★★★★</span> 4,8 no Google</strong>181 avaliações · consulta em 16/12/2026</div>
+    <div><strong>Segunda a sábado</strong>das 8h às 20h</div>
+    <div><strong>Av. Manoel Goulart, 1428</strong>Loja 3 · Presidente Prudente</div>
+   </div>
+  </div>
+  <figure><img src="img/hero.webp" alt="Croissants dourados polvilhados sobre fundo escuro" fetchpriority="high"><span class="ill">Imagem meramente ilustrativa</span></figure>
+ </div>
+
+ <section id="especialidades">
+  <div class="wrap">
+   <div class="sh reveal"><div><svg class="sprig"><use href="#sprig"/></svg><h2>Descubra nossas especialidades</h2></div><p>Uma boulangerie e café onde a massa é feita com tempo: fermentação natural, folhados artesanais e cafés preparados na hora.</p></div>
+   <div class="spec">
+    <article class="reveal"><figure><img src="img/croissants.webp" alt="Croissants artesanais" loading="lazy"><span class="ill">Imagem meramente ilustrativa</span></figure><div class="in"><h3>Assinaturas Artê</h3><p>Croissants salgados, doces e de estação, recheados na casa, do clássico com geleia artesanal do dia ao pistache e ao Kinder Bueno.</p><a href="#c-croissants">Conheça nossos croissants artesanais →</a></div></article>
+    <article class="reveal"><figure><img src="img/brunch.webp" alt="French toast com banana e frutas" loading="lazy" style="object-position:50% 60%"><span class="ill">Imagem meramente ilustrativa</span></figure><div class="in"><h3>Brunch, ovos e toasts</h3><p>French toast de brioche, Panier Mineiro, ovos cremosos com pão de fermentação natural e a tábua de café da manhã para dois.</p><a href="#c-brunch">Ver o brunch →</a></div></article>
+    <article class="reveal"><figure><img src="img/cafe.webp" alt="Cappuccinos com arte no leite" loading="lazy" style="object-position:50% 70%"><span class="ill">Imagem meramente ilustrativa</span></figure><div class="in"><h3>Cafeteria</h3><p>Grãos selecionados em parceria com a 3 Corações, do filtrado na hora ao latte, mocha e frapê de pistache.</p><a href="#c-cafeteria">Ver os cafés →</a></div></article>
+   </div>
+  </div>
+ </section>
+
+ <section id="cardapio">
+  <div class="wrap">
+   <div class="sh reveal"><div><svg class="sprig"><use href="#sprig"/></svg><h2>Cardápio</h2></div><p>Preços conforme o cardápio impresso da casa. A disponibilidade de cada item é confirmada pela equipe no atendimento.</p></div>
+   <div class="mtools">
+    <label class="srch"><span class="cap" style="position:absolute;left:-9999px">Pesquisar no cardápio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Pesquisar: pistache, ovos, latte…" autocomplete="off"><button id="qx" type="button" aria-label="Limpar pesquisa">×</button></label>
+    <div class="chips" id="chips"></div>
+   </div>
+   <div id="menu"></div>
+   <p class="empty" id="empty">Nenhum item encontrado. Tente outra palavra ou <a data-wa="cardapio" href="#" target="_blank" rel="noopener">pergunte à equipe pelo WhatsApp</a>.</p>
+   <p class="legend"><svg class="leaf"><use href="#leaf"/></svg>Itens com o selo verde do cardápio impresso da Artê.</p>
+   <div class="mfoot">
+    <span class="cap">Cardápio transcrito do material oficial da Artê. Valores sujeitos a alteração pela casa.</span>
+    <div class="ctas"><button class="btn b2" id="openMenu" type="button">Ver cardápio impresso</button><a class="btn b1" data-wa="cardapio" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Tirar dúvidas no WhatsApp</a></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="historia">
+  <div class="wrap story">
+   <div class="pics reveal">
+    <figure><img src="img/vitrine.webp" alt="Croissants em bandeja de vitrine" loading="lazy"><span class="ill">Ilustrativa</span></figure>
+    <figure><img src="img/paes.webp" alt="Pães artesanais variados" loading="lazy"><span class="ill">Ilustrativa</span></figure>
+    <figure><img src="img/latte.webp" alt="Café com leite sendo servido" loading="lazy"><span class="ill">Ilustrativa</span></figure>
+   </div>
+   <div class="reveal">
+    <svg class="sprig"><use href="#sprig"/></svg>
+    <h2>Nossa história</h2>
+    <p>A Artê nasceu como uma <strong>padaria, cafeteria e confeitaria artesanal</strong> em Presidente Prudente, conduzida pelo <strong>chef André Schwenck e por Betina Varotto</strong>. A proposta é simples e exigente: fazer à mão, sem pressa, o que se come com calma.</p>
+    <p>No centro de tudo está a massa. Os pães são de <strong>fermentação natural</strong> e os croissants, folhados camada a camada, viram base para as assinaturas da casa, salgadas, doces e de estação. Na cafeteria, os grãos são selecionados em parceria com a 3 Corações e preparados na hora.</p>
+    <p>O resultado é um lugar pequeno e aconchegante para o café da manhã, o brunch ou a pausa da tarde, de segunda a sábado.</p>
+    <div class="pillars">
+     <div><b>Fermentação natural</b><span>Pães de longa fermentação, também servidos com os ovos.</span></div>
+     <div><b>Croissants artesanais</b><span>Folhados feitos na casa, em versões salgadas e doces.</span></div>
+     <div><b>Café na hora</b><span>Do filtrado ao frapê, com grãos 3 Corações.</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="galeria">
+  <div class="wrap">
+   <div class="sh reveal"><div><svg class="sprig"><use href="#sprig"/></svg><h2>Viva a experiência Artê</h2></div><div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start"><p>Croissants, cafés e brunch. Toque numa foto para ampliar.</p><div class="gnav"><button type="button" id="gp" aria-label="Foto anterior">←</button><button type="button" id="gn" aria-label="Próxima foto">→</button></div></div></div>
+   <div class="gal" id="gal" tabindex="0" aria-label="Galeria de fotos"></div>
+   <p class="cap" style="margin-top:14px">Imagens meramente ilustrativas (Unsplash). Espaço reservado às fotografias oficiais da Artê.</p>
+  </div>
+ </section>
+
+ <section id="avaliacoes">
+  <div class="wrap">
+   <div class="sh reveal"><div><svg class="sprig"><use href="#sprig"/></svg><h2>Quem provou, recomenda</h2></div><p>Avaliações reais de 5 estrelas publicadas no Google, com o texto original de cada cliente.</p></div>
+   <div class="rv-top reveal">
+    <div class="big">4,8</div>
+    <div><div class="ttl"><span class="stars" aria-hidden="true">★★★★★</span> Nota geral no Google</div><p class="cap">181 avaliações no perfil “Artê Confeitaria” · consulta em 16/12/2026</p></div>
+    <a class="btn b1" id="gReview" href="#" target="_blank" rel="noopener">Avalie a Artê no Google</a>
+   </div>
+   <div class="rvs" id="rvs"></div>
+  </div>
+ </section>
+
+ <section id="redes" style="padding-top:0">
+  <div class="wrap">
+   <div class="sh reveal"><div><h2 style="font-size:clamp(30px,4vw,40px)">Acompanhe a Artê</h2></div><p>Novidades, produtos da estação e bastidores nas redes oficiais.</p></div>
+   <div class="social">
+    <a id="lnIg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><div><b>Instagram</b><span>@arteconfeitariapp</span></div></a>
+    <a id="lnFb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15.5 8H14a2 2 0 0 0-2 2v11M9.5 13h5"/></svg><div><b>Facebook</b><span>Artê Confeitaria</span></div></a>
+    <a id="lnLt" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>Links da Artê</b><span>linktr.ee/ArteConfeitariaPP</span></div></a>
+   </div>
+  </div>
+ </section>
+
+ <section id="visite">
+  <div class="wrap">
+   <div class="sh reveal"><div><svg class="sprig"><use href="#sprig"/></svg><h2>Encontre a Artê</h2></div><p>Num pequeno centro comercial da Avenida Manoel Goulart.</p></div>
+   <div class="visit">
+    <div class="vcard reveal">
+     <h3>Endereço e horário</h3>
+     <address>Avenida Manoel Goulart, 1428, Loja 3<br>Presidente Prudente – SP · CEP 19015-610</address>
+     <table class="hours" id="hours"><tbody></tbody></table>
+     <p class="cap" id="openNow"></p>
+     <div class="ctas" style="margin-top:18px"><a class="btn b1" id="dir" href="#" target="_blank" rel="noopener">Como chegar</a><a class="btn b2" data-wa="reserva" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar visita ou reserva</a></div>
+    </div>
+    <div class="mapart reveal">
+     <svg class="grid" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#4f6a5b" stroke-width="1" fill="none"><path d="M-10 70 410 40M-10 160 410 120M-10 250 410 215M60-10 90 310M180-10 200 310M300-10 330 310"/><path d="M-10 205C120 180 230 100 410 90" stroke="#a9b9a1" stroke-width="3"/></g><circle cx="196" cy="140" r="26" fill="#a8884c" opacity=".25"/><path d="M196 126c-7 0-12 5-12 12 0 9 12 20 12 20s12-11 12-20c0-7-5-12-12-12Zm0 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" fill="#f6f1e6"/></svg>
+     <h3>Av. Manoel Goulart, 1428</h3>
+     <p>Abra a rota no Google Maps e siga até a Loja 3.</p>
+     <div class="ctas"><a class="btn b3" id="dir2" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="site">
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="mark" href="#inicio"><b>ARTÊ</b><small>Confeitaria &amp; Cafeteria</small></a><p style="margin-top:14px">Boulangerie e café · Fermentação natural · Croissants artesanais</p></div>
+   <div><h4>Visite</h4><p>Av. Manoel Goulart, 1428, Loja 3<br>Presidente Prudente – SP, 19015-610</p><p>Segunda a sábado, 8h às 20h</p></div>
+   <div><h4>Contato</h4><p>WhatsApp: <a data-wa="geral" href="#" target="_blank" rel="noopener" id="ftel"></a></p><p><a href="#" id="fIg" target="_blank" rel="noopener">Instagram</a> · <a href="#" id="fFb" target="_blank" rel="noopener">Facebook</a></p></div>
+  </div>
+  <div class="legal">Cardápio, preços e horários conforme materiais oficiais da Artê; valores sujeitos a alteração. Avaliações transcritas do perfil público no Google. Fotografias deste site: imagens meramente ilustrativas (Unsplash). O envio pelo WhatsApp só acontece quando você confirma a mensagem no aplicativo; pedidos, reservas e encomendas dependem de confirmação da equipe.</div>
+ </div>
+</footer>
+
+<div class="fab">
+ <div class="sheet" id="sheet" role="dialog" aria-label="Falar com a Artê pelo WhatsApp">
+  <h3>Fale com a Artê</h3>
+  <p class="cap">Escolha o assunto. A mensagem abre pronta no WhatsApp para você revisar e enviar.</p>
+  <div id="topics"></div>
+ </div>
+ <button type="button" id="fab" aria-label="Falar pelo WhatsApp" aria-expanded="false" aria-controls="sheet"><svg><use href="#wa"/></svg></button>
+</div>
+
+<dialog id="lb"><button class="x" type="button" aria-label="Fechar">×</button><img alt=""><p class="dcap"></p></dialog>
+<dialog id="md" class="menu-d"><button class="x" type="button" aria-label="Fechar">×</button><div class="scroll"><img src="img/cardapio-impresso.webp" alt="Cardápio impresso da Artê Confeitaria e Cafeteria" loading="lazy"></div></dialog>
+
+<script>
+{
+/* ===== CONFIGURAÇÃO CENTRAL (editar aqui) ===== */
+const CONFIG={
+ whatsapp:"5518998111652",
+ instagram:"https://www.instagram.com/arteconfeitariapp/",
+ facebook:"https://www.facebook.com/search/top?q=Art%C3%AA%20Confeitaria%20Presidente%20Prudente",
+ linktree:"https://linktr.ee/ArteConfeitariaPP",
+ maps:"https://www.google.com/maps/search/?api=1&query=Art%C3%AA+Confeitaria+Av.+Manoel+Goulart+1428+Presidente+Prudente",
+ rota:"https://www.google.com/maps/dir/?api=1&destination=Avenida+Manoel+Goulart%2C+1428+-+Loja+3%2C+Presidente+Prudente+-+SP%2C+19015-610",
+ horarios:[["Segunda-feira",8,20],["Terça-feira",8,20],["Quarta-feira",8,20],["Quinta-feira",8,20],["Sexta-feira",8,20],["Sábado",8,20],["Domingo",null,null]]
+};
+const MSG={
+ geral:["Atendimento geral","Olá! Conheci a Artê pelo site e gostaria de mais informações sobre vocês."],
+ cardapio:["Dúvidas sobre o cardápio","Olá! Estou acessando o cardápio digital da Artê e gostaria de tirar algumas dúvidas sobre os produtos."],
+ produto:["Disponibilidade de produto","Olá! Tenho interesse em um produto da Artê. Poderiam me informar sobre disponibilidade?"],
+ brunch:["Brunch","Olá! Gostaria de conhecer melhor as opções de brunch da Artê."],
+ cafe:["Café e confeitaria","Olá! Gostaria de saber mais sobre as opções de cafeteria e confeitaria."],
+ reserva:["Visita ou reserva","Olá! Gostaria de consultar a disponibilidade para uma visita ou reserva."],
+ encomenda:["Encomendas e ocasiões especiais","Olá! Gostaria de conversar sobre uma possível encomenda ou atendimento para uma ocasião especial."]
+};
+const wa=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
+const waItem=n=>wa("Olá! Tenho interesse em um produto da Artê: "+n+". Poderiam me informar sobre disponibilidade?");
+
+/* ===== CARDÁPIO (transcrito do cardápio impresso) ===== */
+// [nome, descrição, preço, selo verde]
+const MENU=[
+ {id:"croissants",t:"Assinaturas Artê",s:"Croissants",img:"croissants",groups:[
+  ["Salgados",[
+   ["Croissant","Croissant da casa com geleia artesanal do dia e manteiga.","12"],
+   ["Misto Quente","Presunto, muçarela, cream cheese e tomilho fresco. Tomate: + R$ 5.","36"],
+   ["Frango com Requeijão","Cubos de frango na chapa, requeijão e bacon crocante.","38"],
+   ["Parma, Rúcula e Burrata","Presunto Parma, cream cheese, burrata, rúcula e raspas de limão siciliano.","44"],
+   ["Queijo Brie e Tomate Seco","Queijo brie, tomate seco, rúcula e amêndoas laminadas.","44",1],
+   ["Bacon, Abacate e Ovo","Abacate temperado, bacon crocante e ovo frito gema mole.","37"],
+   ["Croiburguer","Blend de carne, cheddar, picles de pepino, picles de cebola roxa, ketchup e mostarda.","40"]]],
+  ["Doces",[
+   ["Brulée","Creme pâtissière finalizado com açúcar caramelizado.","38"],
+   ["Nutella","Nutella original e morangos picados.","40"],
+   ["Banoffee","Doce de leite Viçosa, banana caramelizada, chantilly fresco e canela.","40"],
+   ["Pistache","Trufa de pistache e morangos picados.","42"],
+   ["Kinder Bueno","Creme de ninho, creme de chocolate, creme de Kinder, Nutella e Kinder Bueno.","42"]]],
+  ["Estação",[
+   ["Salame","Salame, rúcula, tomate, cebola e aioli.","40"],
+   ["Frango, Pesto e Tomate Seco","Cubos de frango na chapa, pesto de manjericão e tomate seco.","43"],
+   ["Pêra e Chocolate","Pêra caramelizada e creme de amêndoas com chocolate meio amargo.","40"]]]]},
+ {id:"brunch",t:"Brunch",img:"iogurte",groups:[["",[
+   ["Bowl de Iogurte","Iogurte natural, granola artesanal de croissant, morangos e mel.","31"],
+   ["Salada de Frutas","Frutas da estação, suco de laranja, xarope artesanal de maracujá e hortelã.","28"],
+   ["French Toast","Brioche tostado, doce de leite Viçosa, banana caramelizada e chantilly fresco.","36"],
+   ["Panier Mineiro","Cesta de mini pães de queijo, geleia, requeijão e doce de leite Viçosa (6 unidades).","36"],
+   ["Tábua de Café da Manhã · 2 pessoas","Croissant, pão, geleia, manteiga, ovos, queijo e frutas da estação.","76"]]]]},
+ {id:"chapa",t:"Da Chapa",img:"paes",groups:[["",[
+   ["Pão na Chapa · Croissant · Brioche · Baguete","","12"],
+   ["Pão Crosta de Requeijão","Baguete de azeite da casa com uma camada de crosta de requeijão.","25",1],
+   ["Pão com Ovo","Baguete de azeite, 3 ovos fritos ou mexidos e cream cheese. Bacon: + R$ 10.","25",1],
+   ["Croque Monsieur","Pão miga, presunto, muçarela e molho bechamel gratinado.","42"],
+   ["Croque Madame","Croque monsieur finalizado com ovo frito gema mole.","44"],
+   ["Queijo Quente","Pão miga, muçarela gratinada, cream cheese, acompanha pesto de manjericão.","34",1],
+   ["Bauru Roast Beef","Baguete de azeite, roast beef, muçarela, tomate, aioli e picles de cebola roxa.","44"],
+   ["Bauru Betina","Baguete de azeite, presunto, queijo, tomate e dois ovos fritos gema mole.","40"],
+   ["Frango com Cogumelos","Baguete de azeite, cubos de frango na chapa, mix de cogumelos, muçarela e rúcula.","45"],
+   ["Costela Desfiada","Fatias de pão italiano, costela desfiada, muçarela e picles de cebola roxa.","44"],
+   ["Burguer","Brioche com gergelim, blend de carne, cheddar, picles de cebola roxa, tomate, rúcula, ketchup e mostarda.","39"]]]]},
+ {id:"ovos",t:"Ovos e Toasts",img:"ovos",note:"Todos os ovos acompanham fatia de pão de fermentação natural. Troca da fatia de pão por croissant: R$ 12.",groups:[
+  ["Ovos",[
+   ["Ovos Cremosos","Três ovos, cream cheese, cebolinha e flor de sal.","22",1],
+   ["Ovos com Bacon","Três ovos, cream cheese, cebolinha e bacon crocante.","31"],
+   ["Ovos com Cogumelos","Três ovos, cream cheese, cebolinha e cogumelos salteados.","32",1],
+   ["Ovos com Parma e Rúcula","Três ovos, cream cheese, presunto Parma e rúcula.","43"]]],
+  ["Toasts",[
+   ["Cogumelo e Gorgonzola","Muçarela gratinada, cogumelos salteados e gorgonzola.","40",1],
+   ["Presunto Parma","Presunto Parma, muçarela gratinada, rúcula e azeite trufado.","44"],
+   ["Caprese Artê","Muçarela gratinada, muçarela de búfala, tomate cereja e pesto de manjericão.","43",1],
+   ["Brie e Pêra","Muçarela gratinada, pêra caramelizada, brie, rúcula e mel.","44",1]]]]},
+ {id:"cafeteria",t:"Cafeteria",img:"latte",note:"Nossos cafés são preparados com grãos selecionados em parceria com a 3 Corações.",groups:[["",[
+   ["Filtrado","Café especial filtrado na hora.","11"],
+   ["Espresso / Carioca","Café espresso encorpado e aromático.","8"],
+   ["Duplo","Dose dupla de espresso.","11"],
+   ["Macchiato","Espresso com toque de espuma de leite.","11"],
+   ["Chai Latte","Cápsula 3 Corações, chá preto com leite e especiarias (canela, gengibre e cardamomo).","12"],
+   ["Latte","Espresso com leite vaporizado cremoso.","13"],
+   ["Latte Gelado","Espresso com leite e gelo.","18"],
+   ["Cappuccino","Cappuccino cremoso tradicional 3 Corações.","22"],
+   ["Mocha","Ganache de chocolate, espresso e espuma de leite.","25"],
+   ["Chocolate Quente","Chocolate quente artesanal da casa, feito com chocolate meio amargo.","25"],
+   ["Chocolate Gelado","Chocolate artesanal da casa, feito com chocolate meio amargo.","29"],
+   ["Espresso Gelado","Espresso extraído sobre o gelo com limão, açúcar e água com gás.","22"],
+   ["Frappuccino","Base de frapê de baunilha, cappuccino, chantilly fresco e canela.","31"],
+   ["Frapê de Pistache","Base de frapê de baunilha, trufa de pistache e chantilly fresco.","34"]]]]},
+ {id:"bebidas",t:"Bebidas Geladas",groups:[["",[
+   ["Suco de Limão","","17"],
+   ["Suco de Laranja","","18"],
+   ["Suco Bifásico","Suco de laranja natural e morango.","20"],
+   ["Morango","","20"],
+   ["Soleil","Suco de laranja com cenoura e xarope de gengibre.","22"],
+   ["Brisée","Suco de abacaxi com hortelã e laranja.","22"],
+   ["Chá Gelado de Maracujá","Infusão de capim-santo com limão e xarope de maracujá artesanal.","17"],
+   ["Chá Gelado Capim-Santo com Gengibre","Infusão de capim-santo com limão e xarope de gengibre artesanal.","17"],
+   ["Matte","Chá mate gelado com limão.","17"],
+   ["Hibisco","Infusão de hibisco com suco de laranja natural e xarope de açúcar.","19"],
+   ["Água","","6"],
+   ["Água com Gás","","7"],
+   ["Refrigerante","Coca-Cola e Guaraná.","8"]]]]}
+];
+
+/* ===== AVALIAÇÕES (Google, 5 estrelas, texto original) ===== */
+const REVIEWS=[
+ ["Carolina Koike","há 1 mês","Que delícia de lugar! Atendimento, ambiente e produtos excelentes!\n\nA confeitaria fica em um mini centrinho comercial com um ótimo estacionamento, o que facilita muito.\n\nÉ pequeninho mas muito aconchegante, muito bem decorado e a apresentação dos produtos é ótima. Dá água na boca.\n\nO atendimento foi impecável, todas muito atenciosas e dando ótimas dicas para nos ajudar a escolher o que pedir.\n\nO pedido chegou bem rápido e estava tudo muito saboroso. Porções fartas e ótimos ingredientes. Dá pra ver que é tudo feito com muita qualidade.\n\nO custo/benefício é nítido.\n\nRecomendo muito! Voltarei sempre que possível."],
+ ["Dany Araujo","há 3 meses","Parabéns ao chef André, essa confeitaria na nossa cidade é incrível. Parabéns ao trabalho de vocês, por nos fazer sentir o gostinho de umas das comidas de outro país. Nunca comi um croissant tão perfeito. Vocês arrasam."],
+ ["Michele Tamogami","há 10 meses","Meu cantinho do café favorito de prudente. Melhores folheados da cidade. Sobremesas deliciosas, toast, pão de fermentação natural. Quero provar o cookie um dia."]
+];
+
+const GAL=[["croissants","Croissants artesanais"],["vitrine","Vitrine de folhados"],["brunch","French toast"],["ovos","Ovos e toasts"],["cafe","Cafés na hora"],["iogurte","Bowl de iogurte"],["paes","Fermentação natural"],["latte","Latte"]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const waIco='<svg aria-hidden="true"><use href="#wa"/></svg>';
+
+/* links */
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(MSG[a.dataset.wa][1]));
+const set=(id,h)=>{const e=document.getElementById(id);if(e)e.href=h};
+set("lnIg",CONFIG.instagram);set("fIg",CONFIG.instagram);set("lnFb",CONFIG.facebook);set("fFb",CONFIG.facebook);set("lnLt",CONFIG.linktree);
+set("dir",CONFIG.rota);set("dir2",CONFIG.rota);set("gReview",CONFIG.maps);
+const n=CONFIG.whatsapp.slice(2);document.getElementById("ftel").textContent="("+n.slice(0,2)+") "+n.slice(2,7)+"-"+n.slice(7);
+
+/* menu render */
+const msec=document.getElementById("menu");
+msec.innerHTML=MENU.map(c=>`<div class="cat" id="c-${c.id}" data-cat="${c.id}">
+ <div class="cat-h"><div><h3>${esc(c.t)}${c.s?` <span style="color:var(--mute);font-size:.6em">(${esc(c.s)})</span>`:""}</h3>${c.note?`<p class="note">${esc(c.note)}</p>`:""}</div>
+ ${c.img?`<figure><img src="img/${c.img}.webp" alt="" loading="lazy"><span class="ill">Imagem ilustrativa</span></figure>`:"<div></div>"}</div>
+ ${c.groups.map(([g,its])=>`<div class="grp">${g?`<p class="sub">${esc(g)}</p>`:""}<div class="items">${its.map(([nm,d,p,v])=>`<div class="it" data-s="${esc(norm(nm+" "+d+" "+g+" "+c.t))}">
+  <h4>${esc(nm)}${v?'<svg class="leaf" role="img" aria-label="Selo verde do cardápio"><use href="#leaf"/></svg>':""}</h4><span class="pr">R$ ${esc(p)}</span>
+  ${d?`<p>${esc(d)}</p>`:""}<a class="ask" href="${wa("")}" data-item="${esc(nm)}" target="_blank" rel="noopener">${waIco}Perguntar disponibilidade</a></div>`).join("")}</div></div>`).join("")}
+</div>`).join("");
+msec.querySelectorAll(".ask").forEach(a=>a.href=waItem(a.dataset.item));
+
+const chips=document.getElementById("chips");
+chips.innerHTML=MENU.map(c=>`<a href="#c-${c.id}" data-c="${c.id}">${esc(c.t)}</a>`).join("");
+const cats=[...msec.querySelectorAll(".cat")];
+const chipObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){chips.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.c===e.target.dataset.cat));const on=chips.querySelector(".on");if(on)chips.scrollTo({left:on.offsetLeft-20,behavior:"smooth"})}})},{rootMargin:"-45% 0px -50% 0px"});
+cats.forEach(c=>chipObs.observe(c));
+
+/* search */
+const q=document.getElementById("q"),qx=document.getElementById("qx"),empty=document.getElementById("empty");
+function filter(){const t=norm(q.value.trim());qx.style.display=t?"block":"none";let any=0;
+ cats.forEach(c=>{let cn=0;c.querySelectorAll(".grp").forEach(g=>{let gn=0;g.querySelectorAll(".it").forEach(i=>{const m=!t||i.dataset.s.includes(t);i.style.display=m?"":"none";if(m)gn++});g.style.display=gn?"":"none";cn+=gn});c.style.display=cn?"":"none";any+=cn});
+ empty.style.display=any?"none":"block"}
+q.addEventListener("input",filter);qx.addEventListener("click",()=>{q.value="";filter();q.focus()});
+
+/* reviews */
+document.getElementById("rvs").innerHTML=REVIEWS.map(([nm,when,tx])=>`<article class="reveal"><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div><p>${esc(tx)}</p><footer><b>${esc(nm)}</b><span class="cap">Google · ${esc(when)} (em 16/12/2026)</span></footer></article>`).join("");
+
+/* gallery */
+const gal=document.getElementById("gal");
+gal.innerHTML=GAL.map(([f,c])=>`<button type="button" data-f="${f}" data-c="${esc(c)}"><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join("");
+const step=d=>{const w=gal.querySelector("button").offsetWidth+16;gal.scrollBy({left:d*w,behavior:"smooth"})};
+document.getElementById("gp").onclick=()=>step(-1);document.getElementById("gn").onclick=()=>step(1);
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){step(1);e.preventDefault()}if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}});
+const lb=document.getElementById("lb");
+gal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lb.querySelector("img").src="img/"+b.dataset.f+".webp";lb.querySelector("img").alt=b.dataset.c;lb.querySelector(".dcap").textContent=b.dataset.c+" · imagem meramente ilustrativa";lb.showModal()});
+const md=document.getElementById("md");document.getElementById("openMenu").onclick=()=>md.showModal();
+[lb,md].forEach(d=>{d.querySelector(".x").onclick=()=>d.close();d.addEventListener("click",e=>{if(e.target===d)d.close()})});
+
+/* hours */
+const now=new Date(),wd=(now.getDay()+6)%7;
+document.querySelector("#hours tbody").innerHTML=CONFIG.horarios.map(([d,a,b],i)=>`<tr class="${i===wd?"today":""}"><td>${d}${i===wd?" · hoje":""}</td><td>${a==null?"Fechado":`${a}h às ${b}h`}</td></tr>`).join("");
+const [, a0,b0]=CONFIG.horarios[wd],h=now.getHours()+now.getMinutes()/60;
+document.getElementById("openNow").textContent=a0!=null&&h>=a0&&h<b0?"Aberto agora, pelo horário informado.":"Fechado agora, pelo horário informado.";
+
+/* floating WhatsApp */
+const fab=document.getElementById("fab"),sheet=document.getElementById("sheet");
+document.getElementById("topics").innerHTML=Object.values(MSG).map(([t,m])=>`<a href="${wa(m)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
+fab.onclick=()=>{const o=sheet.classList.toggle("open");fab.setAttribute("aria-expanded",o)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("open")){sheet.classList.remove("open");fab.setAttribute("aria-expanded","false");fab.focus()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".fab"))sheet.classList.remove("open")});
+
+/* mobile nav */
+const nav=document.getElementById("nav"),mb=document.getElementById("mbtn");
+mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+
+/* reveal */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
+}
+</script>
+</body>
+</html>
