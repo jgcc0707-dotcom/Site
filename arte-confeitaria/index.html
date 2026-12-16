@@ -454,10 +454,12 @@ dialog.menu-d img{max-height:none;width:100%}
   <div id="cLines"></div>
   <div id="cForm">
    <div class="tot"><span>Total estimado</span><strong id="cTot"></strong></div>
-   <p class="cap" style="margin:0">Valores conforme o cardápio. A Artê confirma disponibilidade, forma de pagamento e eventual taxa.</p>
+   <p class="cap" style="margin:0">Valores conforme o cardápio. A Artê confirma a disponibilidade e eventual taxa.</p>
    <label class="fld" id="fNome"><span>Seu nome</span><input id="nome" autocomplete="name" maxlength="60"><span class="em">Informe seu nome.</span></label>
    <div class="fld" id="fRec"><span>Como prefere receber?</span><div class="opts" id="recOpts"></div><span class="em">Escolha uma opção.</span></div>
    <label class="fld" id="fEnd" hidden><span>Endereço para entrega</span><textarea id="end" maxlength="240" placeholder="Rua, número, bairro e complemento"></textarea><span class="em">Informe o endereço.</span></label>
+   <div class="fld" id="fPag"><span>Forma de pagamento</span><div class="opts" id="pagOpts"></div><span class="em">Escolha a forma de pagamento.</span></div>
+   <label class="fld" id="fTroco" hidden><span>Troco para <small style="font-weight:400;color:var(--mute)">(opcional)</small></span><input id="troco" inputmode="decimal" maxlength="12" placeholder="Ex.: R$ 100"></label>
    <label class="fld"><span>Observações <small style="font-weight:400;color:var(--mute)">(opcional)</small></span><textarea id="obs" maxlength="300" placeholder="Ex.: horário de retirada, sem cebola…"></textarea></label>
   </div>
  </div>
@@ -669,6 +671,7 @@ const OPTS={
  "Refrigerante":{pick:["Coca-Cola","Guaraná"]}
 };
 const REC=["Consumo no local","Retirada na loja","Entrega (a confirmar com a equipe)"];
+const PAG=["Pix","Cartão","Dinheiro"];
 const KEY="arte-pedido-v1";
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
 let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){cart=[]}
@@ -700,6 +703,7 @@ document.getElementById("oAdd").onclick=()=>{const adds=updOpt();const pk=optD.q
 msec.addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const nm=b.dataset.nm,p=+b.dataset.p;if(OPTS[nm])openOpt(nm,p);else addLine(nm,p,"",[],1)});
 /* cart */
 const cartD=document.getElementById("cartD");
+document.getElementById("pagOpts").innerHTML=PAG.map(r=>`<label class="opt"><input type="radio" name="pag" value="${esc(r)}">${esc(r)}</label>`).join("");
 document.getElementById("recOpts").innerHTML=REC.map(r=>`<label class="opt"><input type="radio" name="rec" value="${esc(r)}">${esc(r)}</label>`).join("");
 function renderCart(){const L=document.getElementById("cLines");const has=cart.length>0;
  document.getElementById("cForm").hidden=!has;document.getElementById("cFoot").hidden=!has;
@@ -710,17 +714,18 @@ function renderCart(){const L=document.getElementById("cLines");const has=cart.l
 document.getElementById("cLines").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const l=cart[+b.dataset.i];if(b.dataset.a==="+")l.q=Math.min(50,l.q+1);if(b.dataset.a==="-")l.q--;if(b.dataset.a==="x"||l.q<1)cart.splice(+b.dataset.i,1);save();refresh();renderCart()});
 cbar.onclick=()=>{renderCart();cartD.showModal()};
 const $=id=>document.getElementById(id);
-try{const d=JSON.parse(localStorage.getItem(KEY+"-dados"))||{};$("nome").value=d.nome||"";$("end").value=d.end||"";if(d.rec){const r=document.querySelector(`input[name=rec][value="${CSS.escape(d.rec)}"]`);if(r)r.checked=true}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY+"-dados"))||{};$("nome").value=d.nome||"";$("end").value=d.end||"";if(d.rec){const r=document.querySelector(`input[name=rec][value="${CSS.escape(d.rec)}"]`);if(r)r.checked=true}if(d.pag){const r=document.querySelector(`input[name=pag][value="${CSS.escape(d.pag)}"]`);if(r)r.checked=true}}catch(e){}
+const pag=()=>(document.querySelector("input[name=pag]:checked")||{}).value||"";
 function msg(){const rec=(document.querySelector("input[name=rec]:checked")||{}).value||"";
  const lines=cart.map(l=>`• ${l.q}x ${lineName(l)} — ${brl(unit(l)*l.q)}`).join("\n");
  return `Olá, Artê! Gostaria de fazer um pedido pelo site:\n\n${lines}\n\nTotal estimado: ${brl(total())}\n\nNome: ${$("nome").value.trim()}\nRecebimento: ${rec}`+
- (rec.startsWith("Entrega")?`\nEndereço: ${$("end").value.trim()}`:"")+($("obs").value.trim()?`\nObservações: ${$("obs").value.trim()}`:"")+
- `\n\nAguardo a confirmação do pedido, da disponibilidade e da forma de pagamento. Obrigado(a)!`}
-function updSend(){const rec=(document.querySelector("input[name=rec]:checked")||{}).value||"";if($("nome").value.trim())$("fNome").classList.remove("err");if(rec)$("fRec").classList.remove("err");if($("end").value.trim())$("fEnd").classList.remove("err");$("fEnd").hidden=!rec.startsWith("Entrega");$("send").href=wa(msg());
- try{localStorage.setItem(KEY+"-dados",JSON.stringify({nome:$("nome").value,end:$("end").value,rec}))}catch(e){}}
+ (rec.startsWith("Entrega")?`\nEndereço: ${$("end").value.trim()}`:"")+`\nPagamento: ${pag()}`+(pag()==="Dinheiro"&&$("troco").value.trim()?` (troco para ${$("troco").value.trim()})`:"")+($("obs").value.trim()?`\nObservações: ${$("obs").value.trim()}`:"")+
+ `\n\nAguardo a confirmação do pedido e da disponibilidade. Obrigado(a)!`}
+function updSend(){const rec=(document.querySelector("input[name=rec]:checked")||{}).value||"";if($("nome").value.trim())$("fNome").classList.remove("err");if(rec)$("fRec").classList.remove("err");if(pag())$("fPag").classList.remove("err");$("fTroco").hidden=pag()!=="Dinheiro";if($("end").value.trim())$("fEnd").classList.remove("err");$("fEnd").hidden=!rec.startsWith("Entrega");$("send").href=wa(msg());
+ try{localStorage.setItem(KEY+"-dados",JSON.stringify({nome:$("nome").value,end:$("end").value,rec,pag:pag()}))}catch(e){}}
 $("cForm").addEventListener("input",updSend);$("cForm").addEventListener("change",updSend);
 $("send").addEventListener("click",e=>{const rec=(document.querySelector("input[name=rec]:checked")||{}).value||"";
- const bad=[["fNome",!$("nome").value.trim()],["fRec",!rec],["fEnd",rec.startsWith("Entrega")&&!$("end").value.trim()]];
+ const bad=[["fNome",!$("nome").value.trim()],["fRec",!rec],["fPag",!pag()],["fEnd",rec.startsWith("Entrega")&&!$("end").value.trim()]];
  bad.forEach(([id,b])=>$(id).classList.toggle("err",b));const first=bad.find(x=>x[1]);
  if(first){e.preventDefault();const el=$(first[0]);el.scrollIntoView({block:"center"});const f=el.querySelector("input,textarea");if(f)f.focus();return}
  updSend();toast("Abrindo o WhatsApp com seu pedido…")});
