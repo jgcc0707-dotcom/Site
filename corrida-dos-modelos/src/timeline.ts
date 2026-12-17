@@ -37,7 +37,7 @@ for (const p of PHRASES) {
 }
 
 /** Áudio atual: 50,3 s (frases 1 a 11). A frase 12 (CTA) ainda não foi gravada: tempo provisório. */
-export const TOTAL_SECONDS = 55;
+export const TOTAL_SECONDS = 56;
 
 export type Word = {text: string; key: boolean; from: number; to: number; i: number};
 
