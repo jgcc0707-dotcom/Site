@@ -18,6 +18,12 @@ export const Captions: React.FC<{only?: number[]; size?: number}> = ({only, size
   });
   return (
     <AbsoluteFill style={{padding: `${TOP[p.pos]}px ${SAFE}px 0`, opacity: out}}>
+      {/* sombra discreta atrás da legenda, para ler sobre qualquer fundo */}
+      <AbsoluteFill
+        style={{
+          background: `linear-gradient(180deg, rgba(10,10,16,.0) ${TOP[p.pos] - 220}px, rgba(10,10,16,.72) ${TOP[p.pos] + 40}px, rgba(10,10,16,.72) ${TOP[p.pos] + 300}px, rgba(10,10,16,0) ${TOP[p.pos] + 560}px)`,
+        }}
+      />
       <div
         style={{
           display: 'flex',
