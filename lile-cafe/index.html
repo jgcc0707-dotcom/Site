@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lile Café | Cafés especiais e brunch em Campinas – Cambuí e Nova Campinas</title>
+<meta name="description" content="Lile Café: cafés especiais, métodos de preparo, brunch, toasts e confeitaria em Campinas. Unidades no Cambuí e em Nova Campinas. Veja o cardápio completo e fale pelo WhatsApp.">
+<meta name="claude:search" content="Site institucional e cardápio digital de uma cafeteria de cafés especiais em Campinas, com duas unidades. O visitante consulta o cardápio completo por categoria ou pesquisa, conhece os métodos de preparo e o brunch, vê avaliações e fala com a casa pelo WhatsApp com mensagens prontas por assunto. Visual editorial em marfim, caramelo e preto, com serifada itálica.">
+<meta property="og:title" content="Lile Café | Cafés especiais em Campinas">
+<meta property="og:description" content="A arte de proporcionar encontros, momentos & histórias. Cafés especiais, brunch e confeitaria no Cambuí e em Nova Campinas.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#EEECE5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Lile Café – Cambuí","servesCuisine":["Cafés especiais","Brunch","Confeitaria"],"priceRange":"R$ 40–60","telephone":"+55 19 99377-1435","address":{"@type":"PostalAddress","streetAddress":"R. dos Bandeirantes, 415","addressLocality":"Campinas","addressRegion":"SP","postalCode":"13024-010","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"13:00"}],"hasMenu":"#cardapio","sameAs":["https://www.instagram.com/lilecafesespeciais/"]},
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Lile Café – Nova Campinas","servesCuisine":["Cafés especiais","Brunch","Confeitaria"],"priceRange":"R$ 40–60","telephone":"+55 19 99377-1435","address":{"@type":"PostalAddress","streetAddress":"Av. Dr. Hermas Braga, 402","addressLocality":"Campinas","addressRegion":"SP","addressCountry":"BR"},"hasMenu":"#cardapio","sameAs":["https://www.instagram.com/lilecafesespeciais/"]}]
+</script>
+<style>
+:root{
+ --bg:#EEECE5;--bg2:#E5E1D6;--card:#F7F5EF;--ink:#1E1E1E;--text:#3C3a36;--mute:#6B665E;
+ --car:#B68D6A;--carD:#8A6340;--block:#8E6747;--onBlock:#F7F3EA;--line:#D3C8B8;
+ --serif:"Newsreader",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;
+ --r:28px;--w:1180px;--hh:72px;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 64px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.005em}
+p{margin:0 0 1em}
+.wrap{width:min(var(--w),100% - 40px);margin-inline:auto}
+.kick{font:600 11.5px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--carD);margin:0 0 18px;display:flex;align-items:center;gap:14px}
+.kick::after{content:"";height:1px;width:56px;background:var(--car)}
+.kick.c{justify-content:center}.kick.c::before{content:"";height:1px;width:56px;background:var(--car)}
+.cap{font-size:12.5px;color:var(--mute)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:99;border-radius:8px}.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--carD);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 14px/1 var(--sans);letter-spacing:.06em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,transform .2s,border-color .25s}
+.btn:active{transform:scale(.98)}
+.b1{background:var(--ink);color:#fff}.b1:hover{background:#000}
+.b2{border-color:var(--ink);color:var(--ink);background:transparent}.b2:hover{background:var(--ink);color:#fff}
+.b3{background:var(--onBlock);color:var(--ink)}.b3:hover{background:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(238,236,229,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:var(--line)}
+.hd{height:var(--hh);display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg{width:132px;height:auto}
+nav.main{margin-left:auto;display:flex;gap:26px}
+nav.main a{font:500 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--text);padding:8px 0;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--car);transform:scaleX(0);transition:transform .3s}
+nav.main a:hover::after{transform:scaleX(1)}
+.hd .btn{min-height:44px;padding:0 20px;font-size:13px}
+#mbtn{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--ink)}
+#mbtn span,#mbtn span::before,#mbtn span::after{display:block;width:18px;height:1.5px;background:currentColor;margin:auto;position:relative;transition:.3s}
+#mbtn span::before,#mbtn span::after{content:"";position:absolute;left:0}#mbtn span::before{top:-6px}#mbtn span::after{top:6px}
+#mbtn[aria-expanded=true] span{background:transparent}#mbtn[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}#mbtn[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:960px){
+ #mbtn{display:block}.hd>.btn{display:none}
+ nav.main{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 22px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s;margin:0}
+ nav.main.open{transform:none;opacity:1;visibility:visible}
+ nav.main a{padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+ nav.main a::after{display:none}
+}
+/* seasonal */
+.season{background:var(--ink);color:#EDE6DA;font-size:13.5px;text-align:center;padding:10px 20px}
+.season a{color:#fff;font-weight:600}
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,86px)}
+.hero h1 span{display:block;color:var(--carD)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:480px;margin:26px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line);font-size:14px}
+.facts b{font-weight:600;color:var(--ink)}
+.stars{color:#B8862F;letter-spacing:2px}
+.st{display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9a9a9a}.dot.on{background:#3E8E5A;box-shadow:0 0 0 4px rgba(62,142,90,.15)}
+.hfig{position:relative;margin:0}
+.hfig .ph{border-radius:220px 220px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.hfig img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hfig figcaption{position:absolute;right:14px;bottom:14px;background:rgba(30,30,30,.62);color:#fff;font-size:11px;padding:5px 10px;border-radius:99px}
+.badge{position:absolute;left:-22px;bottom:44px;background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:0 18px 50px rgba(60,45,25,.14);display:flex;gap:14px;align-items:center}
+.badge strong{font:italic 400 40px/1 var(--serif);color:var(--ink)}
+.badge small{display:block;font-size:12px;color:var(--mute);line-height:1.4}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.hfig{max-width:520px;margin-inline:auto;width:100%}.badge{left:12px;bottom:16px}}
+/* sections */
+section{padding:clamp(64px,9vw,120px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(30px,4vw,52px);flex-wrap:wrap}
+.sh h2{font-size:clamp(36px,4.6vw,58px)}
+.sh p{max-width:430px;margin:0;color:var(--mute)}
+/* sobre */
+.about{background:var(--card)}
+.ag{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.about figure{margin:0;position:relative}
+.about figure .ph{border-radius:var(--r) 160px var(--r) var(--r);overflow:hidden;aspect-ratio:1/1.1}
+.about figure img{width:100%;height:100%;object-fit:cover}
+.about figure figcaption{margin-top:10px}
+.quote{font:italic 400 clamp(26px,3vw,38px)/1.2 var(--serif);color:var(--ink);margin:0 0 26px}
+.about .txt p{font-size:16.5px}
+.sign{display:flex;align-items:center;gap:14px;margin-top:28px;font:500 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--carD)}
+@media(max-width:860px){.ag{grid-template-columns:1fr}.about figure{max-width:520px}}
+/* destaques */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fc{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:#fff;background:#333;isolation:isolate}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s;z-index:-2}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(20,14,8,.78));z-index:-1}
+.fc:hover img{transform:scale(1.05)}
+.fc div{position:absolute;left:22px;right:22px;bottom:22px}
+.fc h3{color:#fff;font-size:28px}
+.fc p{margin:6px 0 0;font-size:13.5px;opacity:.9}
+.fc .il{position:absolute;top:14px;right:14px;font-size:10.5px;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:99px}
+@media(max-width:960px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.feat{grid-template-columns:1fr 1fr;gap:12px}.fc h3{font-size:22px}.fc p{display:none}.fc div{left:14px;bottom:14px}}
+/* cardápio */
+#cardapio{background:var(--bg)}
+.mtools{position:sticky;top:var(--hh);z-index:30;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 14px var(--sans);color:var(--text);cursor:pointer;white-space:nowrap;transition:.2s}
+.chip small{font-size:11.5px;color:var(--mute);margin-left:6px}
+.chip[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.chip[aria-selected=true] small{color:#cfc8bb}
+.srow{display:flex;gap:12px;align-items:center;margin-top:12px}
+.search{position:relative;flex:1;max-width:460px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+.search input{width:100%;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 44px;font:16px var(--sans);color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--carD);box-shadow:0 0 0 3px rgba(182,141,106,.25)}
+#qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--mute)}
+#mcount{font-size:13px;color:var(--mute)}
+.cat{display:none}.cat.show{display:block;animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.ch{display:flex;align-items:center;gap:22px;margin:0 0 26px}
+.ch img{width:110px;height:110px;border-radius:50%;object-fit:cover;flex:none;border:4px solid var(--card);box-shadow:0 8px 24px rgba(60,45,25,.12)}
+.ch h3{font-size:clamp(32px,3.6vw,44px)}
+.ch p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.groups{columns:2;column-gap:clamp(28px,5vw,72px)}
+@media(max-width:800px){.groups{columns:1}}
+.grp{break-inside:avoid;margin-bottom:30px;padding:26px 26px 12px;border-radius:var(--r) var(--r) var(--r) var(--r);background:var(--card)}
+.grp.blk{background:var(--block);color:var(--onBlock);border-radius:var(--r) 90px var(--r) var(--r)}
+.grp h4{font:600 11.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;font-style:normal;color:var(--carD);text-align:center;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.grp.blk h4{color:var(--onBlock);border-color:rgba(255,255,255,.3)}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.grp.blk .it{border-color:rgba(255,255,255,.22)}
+.it:last-child{border-bottom:0}
+.top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.top h5{margin:0;font:italic 400 21px/1.2 var(--serif);color:inherit}
+.grp:not(.blk) .top h5{color:var(--ink)}
+.top em{font:italic 13px var(--serif);opacity:.75;white-space:nowrap}
+.top .dots{flex:1;border-bottom:1px dotted currentColor;opacity:.35;transform:translateY(-4px);min-width:16px}
+.top .pr{font:600 15px var(--sans);white-space:nowrap}
+.it p{grid-column:1;margin:2px 0 0;font-size:13.5px;line-height:1.5;opacity:.85}
+.ask{grid-column:2;grid-row:1/span 2;align-self:center;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--carD);transition:.2s}
+.grp.blk .ask{border-color:rgba(255,255,255,.35);color:var(--onBlock)}
+.ask:hover{background:#25D366;border-color:#25D366;color:#fff}
+.ask svg{width:17px;height:17px}
+.gnote{font-size:13px;font-style:italic;opacity:.85;padding:10px 0 12px;text-align:center}
+#empty{display:none;text-align:center;padding:40px 0;color:var(--mute)}
+.mnote{margin-top:10px;text-align:center}
+/* métodos */
+.met{background:var(--ink);color:#E6DFD3}
+.met h2,.met h3{color:#fff}
+.met .kick{color:var(--car)}
+.mg{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:center}
+.met figure{margin:0}.met figure .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.met figure img{width:100%;height:100%;object-fit:cover}
+.met figure figcaption{color:#9e978b;margin-top:10px}
+.ml{list-style:none;margin:30px 0 0;padding:0}
+.ml li{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:22px 0;border-top:1px solid rgba(255,255,255,.14)}
+.ml li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.ml .ic{width:52px;height:52px;border-radius:14px 14px 14px 4px;background:var(--block);display:grid;place-items:center;color:#fff}
+.ml .ic svg{width:26px;height:26px}
+.ml h3{font-size:26px}.ml h3 small{font:italic 14px var(--serif);color:#b9b1a4;margin-left:6px}
+.ml p{margin:6px 0 0;font-size:15px;color:#cfc7ba}
+.esp{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.esp .cap{color:#a39b8f}
+@media(max-width:860px){.mg{grid-template-columns:1fr}.met figure{order:2;max-width:480px}}
+/* brunch */
+.br{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bc{background:var(--card);border-radius:var(--r);padding:30px 26px;display:flex;flex-direction:column;border:1px solid transparent;transition:.3s}
+.bc:hover{border-color:var(--car);transform:translateY(-4px)}
+.bc.wine{background:var(--block);color:var(--onBlock)}.bc.wine h3{color:#fff}
+.bc .n{font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--carD)}.bc.wine .n{color:#f0dcc6}
+.bc h3{font-size:34px;margin:10px 0 16px}
+.bc ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.bc li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.bc.wine li{border-color:rgba(255,255,255,.25)}
+.bc .pr{font:italic 400 40px/1 var(--serif);color:var(--ink);margin-bottom:18px}.bc.wine .pr{color:#fff}
+.bc .pr small{font:600 14px var(--sans);font-style:normal;margin-right:4px;vertical-align:top}
+.bc .btn{min-height:44px;font-size:12.5px}
+@media(max-width:1000px){.br{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.br{grid-template-columns:1fr}}
+.bimg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:18px}
+.bimg figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;position:relative}
+.bimg img{width:100%;height:100%;object-fit:cover}
+.bimg figcaption,.il2{white-space:nowrap;position:absolute;right:10px;bottom:10px;background:rgba(30,30,30,.6);color:#fff;font-size:10.5px;padding:4px 9px;border-radius:99px}
+@media(max-width:700px){.bimg{grid-template-columns:1fr 1fr;gap:10px}.bimg figure{aspect-ratio:1}.bimg figcaption{font-size:9.5px;right:6px;bottom:6px}.bimg figure:last-child{display:none}}
+/* encomendas */
+.enc{background:var(--bg2)}
+.eg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:center}
+.enc figure{margin:0;border-radius:160px var(--r) var(--r) var(--r);overflow:hidden;aspect-ratio:4/3;position:relative}
+.enc figure img{width:100%;height:100%;object-fit:cover}
+.enc h2{font-size:clamp(34px,4.2vw,52px);margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.tags span{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px}
+@media(max-width:860px){.eg{grid-template-columns:1fr}}
+/* unidades */
+.ug{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.uc{background:var(--card);border-radius:var(--r);padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;gap:16px}
+.uc h3{font-size:clamp(32px,3.4vw,42px)}
+.uc .n{font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--carD)}
+.uc address{font-style:normal;font-size:16px}
+.uc .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.uc .btn{min-height:46px;font-size:12.5px}
+.hrs{width:100%;border-collapse:collapse;font-size:14.5px}
+.hrs td{padding:9px 0;border-bottom:1px solid var(--line)}.hrs td:last-child{text-align:right;font-weight:500}
+.hrs tr.today td{color:var(--ink);font-weight:600}
+.hrs tr.today td:first-child::after{content:"hoje";margin-left:8px;font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 7px;border-radius:99px;vertical-align:middle}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.ib{border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start}
+.ib svg{width:26px;height:26px;color:var(--carD);flex:none;margin-top:2px}
+.ib b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.ib p{margin:0;font-size:14px;color:var(--mute)}
+.ib a{color:var(--carD);font-weight:600}
+@media(max-width:860px){.ug,.info{grid-template-columns:1fr}}
+/* avaliações */
+.rv{background:var(--card)}
+.rtop{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:38px;padding:26px 30px;border-radius:var(--r);background:var(--bg)}
+.rtop .big{font:italic 400 72px/1 var(--serif);color:var(--ink)}
+.rtop .stars{font-size:22px}
+.rtop .acts{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.rtop .btn{min-height:46px;font-size:12.5px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rc{background:var(--bg);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;margin:0}
+.rc .q{font:italic 400 64px/0.6 var(--serif);color:var(--car);height:28px}
+.rc .tx{white-space:pre-line;font-size:15.5px;line-height:1.7;color:var(--text);overflow:hidden}
+.rc.clamp .tx{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical}
+.more{align-self:flex-start;background:none;border:0;padding:8px 0;margin-top:4px;font:600 13px var(--sans);color:var(--carD);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.rc footer{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--block);color:#fff;display:grid;place-items:center;font:italic 20px var(--serif);flex:none}
+.rc footer b{display:block;color:var(--ink);font-weight:600}
+.rnote{margin-top:22px;text-align:center}
+@media(max-width:860px){.rg{grid-template-columns:1fr}.rtop .acts{margin-left:0}}
+/* instagram */
+.ig{text-align:center}
+.ig h2{font-size:clamp(36px,4.6vw,58px)}
+.ig .handle{font:500 15px var(--sans);letter-spacing:.08em;margin:12px 0 6px}
+.igg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:36px 0 30px}
+.igg a{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;display:block}
+.igg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.igg a:hover img{transform:scale(1.06)}
+.tagb{display:inline-block;margin-top:24px;background:var(--block);color:var(--onBlock);padding:14px 26px;border-radius:12px;font-size:14.5px;font-weight:500}
+@media(max-width:760px){.igg{grid-template-columns:repeat(3,1fr)}}
+/* footer */
+footer.site{background:var(--ink);color:#bdb5a8;padding:64px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px}
+footer.site h4{font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#fff;margin-bottom:14px;font-style:normal}
+footer.site a{color:#e8e1d5;text-decoration:none}footer.site a:hover{color:#fff;text-decoration:underline}
+footer.site p{margin:0 0 6px}
+footer.site .logo{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:12.5px;color:#958e83}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fg{grid-template-columns:1fr}}
+/* fab */
+.fab{position:fixed;right:clamp(14px,3vw,26px);bottom:clamp(14px,3vw,26px);z-index:60}
+#fab{width:60px;height:60px;border-radius:50%;border:0;background:#25D366;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .2s}
+#fab:hover{transform:scale(1.06)}#fab svg{width:30px;height:30px}
+#sheet{position:absolute;right:0;bottom:74px;width:min(340px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.22);padding:10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+#sheet.open{opacity:1;visibility:visible;transform:none}
+#sheet .sh2{padding:14px 14px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+#sheet .sh2 b{font:italic 22px var(--serif);color:var(--ink);display:block}
+#sheet a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;font-size:14.5px;color:var(--ink)}
+#sheet a:hover{background:var(--bg2)}
+#sheet a span{width:30px;height:30px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;flex:none;font-size:14px}
+#sheet .cap{padding:8px 14px 6px}
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.8.83-3-.2-.31a8.22 8.22 0 1 1 6.94 3.83Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.02-.38.1-.5.12-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.06-.1-.23-.17-.47-.29Z"/></symbol>
+ <symbol id="logo" viewBox="0 0 160 112"><circle cx="80" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="80" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M101 24h7" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><text x="80" y="88" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="42" letter-spacing="9" fill="currentColor">LILE</text><text x="82" y="108" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="11" letter-spacing="10" fill="currentColor">CAFÉ</text></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+ <symbol id="car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 16v-4l2-5h12l2 5v4M4 16h16M4 16v2h3v-2m10 0v2h3v-2M7 13h.01M17 13h.01"/></symbol>
+ <symbol id="nodel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3 10l9-6 9 6v10H3zM9 20v-6h6v6"/></symbol>
+ <symbol id="v60" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M5 5h14l-5 8h-4zM10 13l-.5 3h5l-.5-3M7 20h10M8 16h8v4H8z"/></symbol>
+ <symbol id="esp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 4h16v5H4zM7 9v3h10V9M9 12v2M15 12v2M8 17h8a1 1 0 0 1 0 0v1a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM4 21h16"/></symbol>
+ <symbol id="fp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2v5M9 3h6M7 7h10v13H7zM17 10h2v6h-2M7 11h10"/></symbol>
+</svg>
+
+<div class="season" id="season" hidden>🎄 <b>Lile na sua ceia:</b> encomendas de Natal até 18 de dezembro. <a href="#" data-msg="encomenda" target="_blank" rel="noopener">Consultar pelo WhatsApp</a></div>
+
+<header id="top">
+ <div class="wrap hd">
+  <a class="logo" href="#top" aria-label="Lile Café – início"><svg viewBox="0 0 160 112" style="width:76px"><use href="#logo"/></svg></a>
+  <nav class="main" id="nav" aria-label="Menu principal">
+   <a href="#sobre">Sobre</a><a href="#cardapio">Cardápio</a><a href="#brunch">Brunch</a><a href="#unidades">Unidades</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="btn b1" href="#" data-msg="geral" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Fale no WhatsApp</a>
+  <button id="mbtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="ht">
+ <div class="wrap hg">
+  <div class="reveal">
+   <p class="kick">Cafés especiais · Campinas</p>
+   <h1 id="ht">A arte de proporcionar <span>encontros, momentos &amp; histórias.</span></h1>
+   <p class="lead">Cafés especiais, brunch e confeitaria em Campinas. No Cambuí e em Nova Campinas, todos os dias de portas abertas para receber você.</p>
+   <div class="cta">
+    <a class="btn b1" href="#cardapio">Ver cardápio</a>
+    <a class="btn b2" href="#unidades">Como chegar</a>
+   </div>
+   <div class="facts">
+    <span><span class="stars" aria-hidden="true">★★★★★</span> <b>4,8</b> no Google · 785 avaliações</span>
+    <span class="st"><span class="dot" id="odot"></span><b id="otext">Horário</b></span>
+   </div>
+  </div>
+  <figure class="hfig reveal">
+   <div class="ph"><img src="img/hero.webp" width="1400" height="933" alt="Mesa de café junto à janela, com prensa francesa e xícaras" fetchpriority="high"></div>
+   <figcaption>Imagem meramente ilustrativa</figcaption>
+   <div class="badge"><strong>2</strong><small>unidades<br>Cambuí · Nova Campinas</small></div>
+  </figure>
+ </div>
+</section>
+
+<section class="about" id="sobre" aria-labelledby="st">
+ <div class="wrap ag">
+  <figure class="reveal">
+   <div class="ph"><img src="img/encontros.webp" width="1200" height="800" alt="Duas pessoas brindando com xícaras de café com latte art" loading="lazy"></div>
+   <figcaption class="cap">Imagem meramente ilustrativa</figcaption>
+  </figure>
+  <div class="txt reveal">
+   <p class="kick">Seja muito bem-vindo!</p>
+   <h2 id="st" class="quote">A LILE é o seu lugar. Um lugar para ir, uma experiência para se viver.</h2>
+   <p>Nossa missão é apresentar novos sabores e texturas, para que você possa descobrir, desfrutar e viver uma experiência memorável. Queremos ser o seu lugar para rever velhos amigos e a descoberta para apresentar aos novos.</p>
+   <p>Queremos ser o espaço onde histórias foram contadas e novos momentos foram vividos. Além de ser o seu lugar para reunir, trabalhar, descansar, se divertir. Queremos ser a lembrança de um dia bom.</p>
+   <div class="sign"><svg viewBox="0 0 160 112" style="width:46px"><use href="#logo"/></svg>#momentolile</div>
+  </div>
+ </div>
+</section>
+
+<section aria-labelledby="dt">
+ <div class="wrap">
+  <div class="sh reveal"><div><p class="kick">Destaques</p><h2 id="dt">Para cada momento do dia</h2></div><p>Do espresso da manhã ao Wine Brunch do fim de semana. Escolha por onde começar.</p></div>
+  <div class="feat">
+   <a class="fc reveal" href="#metodos"><img src="img/espresso.webp" width="1200" height="800" alt="" loading="lazy"><span class="il">ilustrativa</span><div><h3>Cafés especiais</h3><p>Micro lotes, exóticos e métodos</p></div></a>
+   <a class="fc reveal" href="#brunch"><img src="img/ovos.webp" width="1000" height="1000" alt="" loading="lazy"><span class="il">ilustrativa</span><div><h3>Brunch</h3><p>Quatro combinações da casa</p></div></a>
+   <a class="fc reveal" href="#c-doces" data-tab="doces"><img src="img/bolo.webp" width="1100" height="809" alt="" loading="lazy"><span class="il">ilustrativa</span><div><h3>Confeitaria</h3><p>Bolos, choux cream e sorvetes</p></div></a>
+   <a class="fc reveal" href="#c-toasts" data-tab="toasts"><img src="img/toast.webp" width="1100" height="733" alt="" loading="lazy"><span class="il">ilustrativa</span><div><h3>Toasts</h3><p>Pão sourdough e combinações</p></div></a>
+  </div>
+ </div>
+</section>
+
+<section id="cardapio" aria-labelledby="mt">
+ <div class="wrap">
+  <div class="sh reveal"><div><p class="kick">Menu</p><h2 id="mt">Cardápio</h2></div><p>Preços conforme o cardápio oficial. Toque no ícone do WhatsApp em qualquer item para perguntar sobre ele.</p></div>
+  <div class="mtools">
+   <div class="chips" id="chips" role="tablist" aria-label="Categorias do cardápio"></div>
+   <div class="srow">
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="skip" style="position:absolute;left:-9999px">Pesquisar no cardápio</span><input id="q" type="search" placeholder="Pesquisar: latte, avocado, brunch…" autocomplete="off"><button id="qx" type="button" aria-label="Limpar pesquisa" hidden>×</button></label>
+    <span id="mcount" aria-live="polite"></span>
+   </div>
+  </div>
+  <div id="menu"></div>
+  <p id="empty">Nenhum item encontrado. Tente outra palavra ou <a href="#" data-msg="cardapio" target="_blank" rel="noopener">pergunte pelo WhatsApp</a>.</p>
+  <p class="cap mnote">Preços em reais, conforme o cardápio oficial; sujeitos a alteração. Imagens meramente ilustrativas.</p>
+ </div>
+</section>
+
+<section class="met" id="metodos" aria-labelledby="met">
+ <div class="wrap mg">
+  <figure class="reveal"><div class="ph"><img src="img/metodos.webp" width="1400" height="933" alt="Barista preparando café coado no método V60" loading="lazy"></div><figcaption class="cap">Imagem meramente ilustrativa</figcaption></figure>
+  <div class="reveal">
+   <p class="kick">Métodos</p>
+   <h2 id="met" style="font-size:clamp(36px,4.6vw,58px)">Cada método revela um café diferente</h2>
+   <ul class="ml">
+    <li><span class="ic"><svg><use href="#v60"/></svg></span><div><h3>V60<small>180ml</small></h3><p>Delicado e bem limpo. O resultado é uma bebida saborosa, leve e que ressalta notas sensoriais e aromáticas do grão.</p></div></li>
+    <li><span class="ic"><svg><use href="#esp"/></svg></span><div><h3>Espresso<small>30ml</small></h3><p>Evidencia propriedades como aroma, acidez, doçura e amargor de forma equilibrada. É potente e revigorante e revela como nenhum outro método a qualidade da matéria-prima.</p></div></li>
+    <li><span class="ic"><svg><use href="#fp"/></svg></span><div><h3>French Press<small>180ml</small></h3><p>Produz um café intenso e denso e, por passar apenas pelo filtro do êmbolo, percebe-se uma presença maior de óleos aromáticos.</p></div></li>
+   </ul>
+   <div class="esp"><a class="btn b3" href="#" data-msg="especiais" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Cafés especiais do dia</a><span class="cap">Micro lotes R$ 22 · Exóticos R$ 26 · consultar barista</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="brunch" aria-labelledby="bt">
+ <div class="wrap">
+  <div class="sh reveal"><div><p class="kick">Brunch</p><h2 id="bt">Brunch da Lile</h2></div><p>Combinações pensadas para começar o dia sem pressa, ou para brindar no fim de semana.</p></div>
+  <div class="br" id="brc"></div>
+  <div class="bimg reveal">
+   <figure><img src="img/pao-de-queijo.webp" width="880" height="1100" alt="Pães de queijo com xícara de café" loading="lazy" style="object-position:50% 70%"><figcaption>Imagem meramente ilustrativa</figcaption></figure>
+   <figure><img src="img/panqueca.webp" width="1100" height="733" alt="Panquecas com frutas" loading="lazy"><figcaption>Imagem meramente ilustrativa</figcaption></figure>
+   <figure><img src="img/croissants.webp" width="1100" height="733" alt="Croissants dourados" loading="lazy"><figcaption>Imagem meramente ilustrativa</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="enc" id="encomendas" aria-labelledby="et">
+ <div class="wrap eg">
+  <div class="reveal">
+   <p class="kick">Encomendas</p>
+   <h2 id="et">Bolos e encomendas</h2>
+   <p>Consulte disponibilidade, sabores e prazos pelo WhatsApp. A equipe responde e confirma cada pedido.</p>
+   <div class="tags"><span>Bolo do Dia</span><span>Bolo Especial</span><span>Bolo Gelado</span><span>Choux Cream</span><span>Bolo na Chapa</span></div>
+   <div class="cta">
+    <a class="btn b1" href="#" data-msg="encomenda" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Consultar encomenda</a>
+    <a class="btn b2" href="#" data-msg="semgluten" target="_blank" rel="noopener">Opções sem glúten</a>
+   </div>
+  </div>
+  <figure class="reveal"><img src="img/bolo.webp" width="1100" height="809" alt="Bolo de chocolate com cobertura" loading="lazy"><figcaption class="il2">Imagem meramente ilustrativa</figcaption></figure>
+ </div>
+</section>
+
+<section id="unidades" aria-labelledby="ut">
+ <div class="wrap">
+  <div class="sh reveal"><div><p class="kick">Visite</p><h2 id="ut">Nossas unidades</h2></div><p>Todos os dias, de portas abertas para receber você em nossos dois endereços.</p></div>
+  <div class="ug" id="ucards"></div>
+  <div class="info">
+   <div class="ib reveal"><svg><use href="#nodel"/></svg><div><b>Sem entregas no momento</b><p>No momento não realizamos entregas. Venha nos visitar!</p></div></div>
+   <div class="ib reveal"><svg><use href="#car"/></svg><div><b>Estacionamento</b><p>Informações sobre estacionamento: <a href="#" data-msg="estacionamento" target="_blank" rel="noopener">consulte pelo WhatsApp</a>.</p></div></div>
+   <div class="ib reveal"><svg><use href="#clock"/></svg><div><b>Grupos e eventos</b><p>Vem com mais gente? <a href="#" data-msg="grupos" target="_blank" rel="noopener">Consulte pelo WhatsApp</a>.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="rv" id="avaliacoes" aria-labelledby="rt">
+ <div class="wrap">
+  <div class="sh reveal"><div><p class="kick">Avaliações</p><h2 id="rt">Quem visita, recomenda</h2></div></div>
+  <div class="rtop reveal">
+   <span class="big">4,8</span>
+   <div><div class="stars" aria-label="4,8 de 5 estrelas">★★★★★</div><div>785 avaliações no Google</div></div>
+   <div class="acts">
+    <a class="btn b2" id="gAll" href="#" target="_blank" rel="noopener">Ver todas no Google</a>
+    <a class="btn b1" id="gRate" href="#" target="_blank" rel="noopener">Avaliar a Lile no Google</a>
+   </div>
+  </div>
+  <div class="rg" id="rvs"></div>
+  <p class="cap rnote">Datas conforme o Google em 17/12/2026. Exibimos apenas avaliações de 5 estrelas, com o texto original.</p>
+ </div>
+</section>
+
+<section class="ig" aria-labelledby="igt">
+ <div class="wrap">
+  <p class="kick c">Instagram</p>
+  <h2 id="igt" class="reveal">Acompanhe a Lile</h2>
+  <p class="handle">@lilecafesespeciais · 27,6 mil seguidores</p>
+  <div class="igg" id="igg"></div>
+  <a class="btn b1" id="igBtn" href="#" target="_blank" rel="noopener">Seguir no Instagram</a><br>
+  <span class="tagb">Compartilhe seu #momentolile marcando @lilecafesespeciais no Instagram!</span>
+  <p class="cap" style="margin-top:14px">Imagens meramente ilustrativas</p>
+ </div>
+</section>
+</main>
+
+<footer class="site" id="contato">
+ <div class="wrap">
+  <div class="fg">
+   <div>
+    <a class="logo" href="#top" aria-label="Lile Café"><svg viewBox="0 0 160 112" style="width:84px"><use href="#logo"/></svg></a>
+    <p style="margin-top:18px;max-width:260px">A arte de proporcionar encontros, momentos &amp; histórias.</p>
+   </div>
+   <div><h4>Unidades</h4><p>Cambuí<br>R. dos Bandeirantes, 415</p><p style="margin-top:10px">Nova Campinas<br>Av. Dr. Hermas Braga, 402</p></div>
+   <div><h4>Horário</h4><p>Seg. a sex.: 9h às 20h</p><p>Sábado: 9h às 18h</p><p>Domingo: 9h às 13h</p></div>
+   <div><h4>Contato</h4><p><a href="#" data-msg="geral" target="_blank" rel="noopener" id="ftel">WhatsApp</a></p><p><a href="#" id="figl" target="_blank" rel="noopener">Instagram @lilecafesespeciais</a></p><p style="margin-top:10px">No momento não realizamos entregas.</p></div>
+  </div>
+  <div class="legal">
+   <span>Venda de bebidas alcoólicas proibida para menores de 18 anos. Beba com moderação.</span>
+   <span>Preços sujeitos a alteração. Imagens meramente ilustrativas. © <span id="yr"></span> Lile Café</span>
+  </div>
+ </div>
+</footer>
+
+<div class="fab">
+ <div id="sheet" role="dialog" aria-label="Falar com a Lile pelo WhatsApp">
+  <div class="sh2"><b>Fale com a Lile</b><span class="cap" style="padding:0">Escolha o assunto. O WhatsApp abre com a mensagem pronta para você enviar.</span></div>
+  <div id="topics"></div>
+ </div>
+ <button id="fab" aria-expanded="false" aria-controls="sheet" aria-label="Falar pelo WhatsApp"><svg><use href="#wa"/></svg></button>
+</div>
+
+<script>
+{
+/* ================= CONFIGURAÇÃO (edite aqui) ================= */
+const CONFIG={
+ whatsapp:"5519993771435",               // só números, com 55 + DDD
+ whatsappTexto:"(19) 99377-1435",
+ instagram:"https://www.instagram.com/lilecafesespeciais/",
+ googleBusca:"https://www.google.com/search?q=Lile+Caf%C3%A9+Campinas+avalia%C3%A7%C3%B5es",
+ // horário: [abre, fecha] por dia (0 = domingo)
+ horarios:{0:["09:00","13:00"],1:["09:00","20:00"],2:["09:00","20:00"],3:["09:00","20:00"],4:["09:00","20:00"],5:["09:00","20:00"],6:["09:00","18:00"]},
+ natalAte:"2026-12-18"                    // banner sazonal some depois desta data
+};
+const UNIDADES=[
+ {nome:"Cambuí",end:"R. dos Bandeirantes, 415",bairro:"Cambuí, Campinas/SP · CEP 13024-010",maps:"R. dos Bandeirantes, 415 - Cambuí, Campinas - SP, 13024-010"},
+ {nome:"Nova Campinas",end:"Av. Dr. Hermas Braga, 402",bairro:"Nova Campinas, Campinas/SP",maps:"Av. Dr. Hermas Braga, 402 - Nova Campinas, Campinas - SP"}
+];
+/* ================= MENSAGENS AUTOMÁTICAS ================= */
+const MSG={
+ geral:"Olá, Lile! Vim pelo site e gostaria de mais informações.",
+ cardapio:"Olá! Vi o cardápio no site e gostaria de tirar uma dúvida.",
+ item:n=>`Olá! Tenho interesse no item ${n} do cardápio. Poderiam me informar se está disponível hoje?`,
+ brunch:"Olá! Gostaria de informações sobre o brunch da Lile.",
+ brunchItem:n=>`Olá! Gostaria de informações sobre o ${n} da Lile.`,
+ encomenda:"Olá! Gostaria de consultar uma encomenda.\nItem: ___\nQuantidade: ___\nData desejada: ___\nUnidade para retirada: ___",
+ semgluten:"Olá! Quais opções de bolo sem glúten vocês têm disponíveis?",
+ especiais:"Olá! Gostaria de saber quais cafés de micro lotes e exóticos estão disponíveis.",
+ vinhos:"Olá! Gostaria de conhecer a carta de vinhos da Lile.",
+ unidade:u=>`Olá! Gostaria de confirmar o horário de funcionamento e o endereço da unidade ${u}.`,
+ estacionamento:"Olá! Vocês têm estacionamento ou convênio próximo? Em qual unidade?",
+ grupos:"Olá! Gostaria de saber se é possível receber um grupo de ___ pessoas no dia ___. Como funciona?"
+};
+const TOPICS=[["☕","Informações gerais","geral"],["📋","Dúvida sobre o cardápio","cardapio"],["🥐","Brunch","brunch"],["🎂","Encomenda de bolos e doces","encomenda"],["🌾","Bolo sem glúten","semgluten"],["🫘","Cafés especiais do dia","especiais"],["🍷","Carta de vinhos","vinhos"],["📍","Horário – Cambuí","u:Cambuí"],["📍","Horário – Nova Campinas","u:Nova Campinas"],["🚗","Estacionamento","estacionamento"],["👥","Grupos e eventos","grupos"]];
+const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const msgFor=k=>k.startsWith("u:")?MSG.unidade(k.slice(2)):MSG[k];
+
+/* ================= CARDÁPIO (preços do cardápio oficial) =================
+   Item: [nome, medida, descrição, preço]                                   */
+const MENU=[
+ {id:"cafes",t:"Cafés",img:"img/latte.webp",groups:[
+  {g:"Cafés",blk:1,it:[["Espresso","30ml","",11],["Espresso Duplo","60ml","",16],["Carioca","90ml","",11],["Americano","180ml","",16],["V60 da casa","180ml","",18]]},
+  {g:"Cafés gelados",it:[["Iced Americano","400ml","Espresso duplo diluído em água com bastante gelo",23],["Iced Latte","400ml","Leite cremoso, espresso e gelo",25],["Frapuccino","400ml","Sabores: Café | Caramelo | Chocolate",29]]},
+  {g:"Cafés com leite",note:"Substitua o leite por leite vegetal: + R$ 4",it:[["Macchiato","50ml","Espresso com espuma de leite",14],["Espresso Macchiato Duplo","100ml","Espresso duplo com espuma de leite",20],["Capuccino Italiano","180ml","Espresso, leite cremoso e espuma de leite",20],["Capuccino Lile","180ml","Espresso, gotas de chocolate belga, leite cremoso e espuma de leite",23],["Latte","180ml","Leite vaporizado finalizado com espresso",20],["Café da Vó","180ml","Infusão de leite cremoso, canela, melado de cana, açúcar mascavo, finalizado com espresso",23],["Mocha","180ml","Chocolate, leite cremoso, espresso e chantilly",23],["Café Aconchego","180ml","Leite vaporizado com mel, espresso, canela em pau e um toque de noz moscada",23]]},
+  {g:"Milk",it:[["Chocolate Quente","180ml","Leite com chocolate cremoso",24],["Chai Latte","180ml","Leite vaporizado com especiarias",24]]},
+  {g:"Especiais",blk:1,note:"*Consultar barista",it:[["Cafés de Micro Lotes*","","Espresso | V60 | French Press",22],["Cafés Exóticos*","","Espresso | V60 | French Press",26]]}
+ ]},
+ {id:"bebidas",t:"Chás & Bebidas",img:"img/cafe.webp",groups:[
+  {g:"Chás gelados",blk:1,it:[["Frutas Vermelhas","400ml","",20],["Mate Limão","400ml","",20],["Verde com Hibisco","400ml","Chá verde, hibisco, cranberry, gengibre e limão",20]]},
+  {g:"Chás quentes · Moncloa 200ml",it:[["Indian Flavour","","",20],["Earl Grey","","",20],["Rouge","","",20],["Apfeltraum","","",20]]},
+  {g:"Sucos naturais",it:[["Laranja","400ml","",16],["Laranja com Frutas Vermelhas","400ml","",20]]},
+  {g:"Bebidas",it:[["Água sem gás","","",9],["Água com gás","","",9],["Coca-Cola","","",10],["Coca-Cola Zero","","",10],["Tônica Schweppes","","",10],["Cerveja Long Neck","","",20]]}
+ ]},
+ {id:"toasts",t:"Toasts & Sanduíches",img:"img/toast.webp",groups:[
+  {g:"Toasts",it:[["Butter","","Fatia de pão sourdough, feito com manteiga extra na chapa. Acompanha geleia de frutas vermelhas",20],["Avocado","","Fatia de pão sourdough, mozzarella de búfala, pesto artesanal, abacate laminado e tomate confit",39],["Tostada","","Fatia de pão sourdough, abacate temperado, pesto artesanal e ovo",39],["Avocado Parma","","Fatia de pão sourdough, molho de cream cheese, abacate temperado, presunto parma, finalizado com fio de mel",49],["Meia Cura","","Fatia de pão sourdough, com queijo meia cura gratinado",29],["Egg Bacon","","Fatia de pão sourdough, meia cura, ovo e bacon",36],["Brusqueta","","Fatia de pão sourdough, mozzarella de búfala, pesto artesanal, manjericão e tomate confit",34],["Shimeji","","Fatia de pão sourdough, mix de queijo, shimeji e cebolinha",49]]},
+  {g:"Pães & Sanduíches",blk:1,it:[["Pão da Ruti","","Pão caseiro feito com manteiga extra na chapa",20],["Ruti Requeijão","","Pão caseiro feito com catupiry na chapa, deixando aquela crostinha",34],["Misto Quente","","",29],["Queijo Quente","","",26],["Bauru","","Presunto, queijo, tomate e orégano",32],["Americano","","Presunto, mozzarella de búfala, tomate, alface e ovo",44],["Turkey","","Pão multigrãos integral, maionese, mozzarella de búfala, abacate, rúcula, peito de peru e tomate cereja",49]]},
+  {g:"Panini",it:[["Catupiry & Bacon","","Pão de queijo recheado com catupiry e bacon",20],["Pizza","","Presunto, mozzarella de búfala e orégano",20],["Meia Cura","","Pão de queijo recheado com queijo meia cura",20]]},
+  {g:"Sanduíches fit",it:[["Queijo Quente","","Pão multigrãos integral, queijo branco, tomate e orégano",29],["Peru","","Pão multigrãos integral, queijo branco, peito de peru e tomate cereja",36],["Parminha","","Pão multigrãos integral, parma, queijo branco e rúcula",49]]}
+ ]},
+ {id:"ovos",t:"Eggs & Panquecas",img:"img/panqueca.webp",groups:[
+  {g:"Eggs",it:[["Ovos Mexidos","","3 ovos mexidos, toast de pão sourdough e manteiga extra",25],["Ovos Mexidos com Bacon","","3 ovos mexidos, toast de pão sourdough, fatias de bacon e manteiga extra",30],["Omelete 1","","3 ovos, queijo fresco e orégano",25],["Omelete 2","","3 ovos, peito de peru, queijo fresco e orégano",30]]},
+  {g:"Panquecas",blk:1,it:[["Panqueca","","Panqueca americana. Acompanha calda syrup artesanal",30],["Pancake Coins","","Pensando nas crianças, desenvolvemos as moedinhas de panqueca. Acompanha calda de chocolate",30]]},
+  {g:"Adicionais para panquecas",it:[["Nutella","","",7],["Calda de Chocolate","","",7],["Mel","","",7],["Geleia de Frutas Vermelhas","","",7],["Requeijão","","",7],["Manteiga","","",4],["Chantilly","","",4]]}
+ ]},
+ {id:"savory",t:"Savory & Saladas",img:"img/pao-de-queijo.webp",groups:[
+  {g:"Savory",blk:1,it:[["Croissant","","Acompanha manteiga ou geleia de frutas vermelhas",20],["Pão de Queijo","","",10],["Torta de Palmito","","",32],["Torta de Frango com Catupiry","","",32],["Folhado","","Massa folhada recheada com mozzarella de búfala, tomate confit e manjericão",24],["Waffle de Pão de Queijo","","Acompanha catupiry, manteiga ou geleia de frutas vermelhas",29]]},
+  {g:"Saladas",it:[["Salada Lile","","Mix de folhas, presunto parma, mozzarella de búfala, croûtons e tomate cereja",49],["Salada de Frutas","","Frutas da estação",26],["Salada de Frutas com Iogurte e Granola","","",32],["Granolinha","","Banana, granola e iogurte natural",26],["Salada acompanhamento","","Para qualquer prato",15]]}
+ ]},
+ {id:"doces",t:"Confeitaria",img:"img/bolo.webp",groups:[
+  {g:"Confeitaria",note:"*Consultar atendente · Consultar opções de bolo sem glúten",it:[["Bolo do Dia*","","",16],["Bolo Especial*","","",26],["Bolo Gelado","","",23],["Cookie","","",20],["Brownie","","",20],["Choux Cream","","Baunilha / Pistache / Frutas vermelhas",25],["Bolo na Chapa","","Sabores: Laranja | Banana Bread",20]]},
+  {g:"Sorvete",blk:1,it:[["Bola de Sorvete de Creme","","",23],["Brownie com Sorvete","","",35],["Affogato","","",26]]}
+ ]},
+ {id:"brunch",t:"Brunch",img:"img/ovos.webp",groups:[
+  {g:"Brunch",blk:1,it:[["Brunch 1","","Pão de queijo recheado com meia cura · Bolo de laranja na chapa · Espresso",42],["Brunch 2","","Sanduíche de pão multigrãos com queijo fresco e ovo · Iogurte natural com granola · Espresso",54],["Brunch 3","","Ovos mexidos com bacon · Iogurte natural com granola · V60 ou Capuccino italiano",62],["Wine Brunch","","Taça de vinho · Fatias de queijo meia cura · Creme de brigadeiro",59]]}
+ ]},
+ {id:"bar",t:"Bar & Adega",img:"img/espresso.webp",groups:[
+  {g:"Alcoólicos",it:[["Bourbon Coffee","200ml","Whisky Bourbon, espresso, açúcar mascavo e chantilly",35],["Café Tia Maria","180ml","Licor italiano de café Tia Maria, espresso e chantilly",35],["Chocowhisky","200ml","Chocolate quente vaporizado com whisky, canela e finalizado com chantilly",35]]},
+  {g:"Drinks",blk:1,it:[["Gin & Tônica","","",35],["Aperol","","",35],["Whisky Bourbon","","",35],["Caipicoffee","","Cachaça seleta, espresso, limão siciliano, adoçado do nosso jeito",35]]},
+  {g:"Adega",note:"Consulte nossa Carta de Vinhos",it:[["Taça de Vinho","","Branco | Tinto",34]]}
+ ]}
+];
+/* ================= AVALIAÇÕES 5★ (texto original do Google) ================= */
+const REVIEWS=[
+ ["Willian Santos","um mês atrás","Ambiente acolhedor, bem recepcionado, com opções internas e externas aconchegantes\nO cardápio tem boas opções de cafés, salgados e doces além de brunch e uma boa diversidade de pães.\nPedi a torta de caramelo (26). Uma das opções da vitrine que apesar do tamanho a desejar, me surpreendeu positivamente com a complexidade dos sabores em camada, muito bem feita.\nBanheiro extremamente limpo e cheiroso, unissex mas possui trocador para crianças.\nDe modo geral, recomendo a experiência."],
+ ["Ana Gabriela Marin","2 meses atrás","Comida impecável!\n\nVenha preparado para encarar uma fila (dependendo do horário de chegada). A espera na fila não é tão agradável, porque não há espaço de espera para todo mundo (tem duas poltronas dentro do local). Então, se for um dia quente, você vai transpirar bastante.\n\nOs atendentes são cordiais e educados.\n\nJá vim duas vezes e pedi o Avocado Toast, junto com o suco de laranja com frutas vermelhas. Recomendo!"]
+];
+const IG=["img/latte.webp","img/croissants.webp","img/toast.webp","img/espresso.webp","img/bolo.webp","img/ambiente.webp"];
+
+/* ================= helpers ================= */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const waIco='<svg aria-hidden="true"><use href="#wa"/></svg>';
+const $=id=>document.getElementById(id);
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+function bindMsgs(root=document){root.querySelectorAll("[data-msg]").forEach(a=>a.href=wa(msgFor(a.dataset.msg)))}
+
+/* links fixos */
+$("igBtn").href=$("figl").href=CONFIG.instagram;
+$("gAll").href=$("gRate").href=CONFIG.googleBusca;
+$("ftel").textContent="WhatsApp "+CONFIG.whatsappTexto;
+$("yr").textContent=new Date().getFullYear();
+
+/* horário (fuso de São Paulo) */
+const DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+function spNow(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),m:(+g("hour")%24)*60+ +g("minute")}}
+const toMin=s=>{const[h,m]=s.split(":");return h*60+ +m};
+const fmt=s=>s.replace(":00","h").replace(/^0/,"");
+function status(){const n=spNow(),h=CONFIG.horarios[n.d],open=h&&n.m>=toMin(h[0])&&n.m<toMin(h[1]);
+ $("odot").classList.toggle("on",!!open);
+ if(open)$("otext").textContent=`Aberto agora · até ${fmt(h[1])}`;
+ else{let i=0,d=n.d;if(h&&n.m<toMin(h[0]))$("otext").textContent=`Fechado · abre hoje às ${fmt(h[0])}`;else{do{d=(d+1)%7;i++}while(!CONFIG.horarios[d]&&i<7);$("otext").textContent=`Fechado · abre ${i===1?"amanhã":DIAS[d].toLowerCase()} às ${fmt(CONFIG.horarios[d][0])}`}}
+ return n.d}
+const today=status();setInterval(status,60000);
+
+/* banner sazonal */
+if(new Date().toISOString().slice(0,10)<=CONFIG.natalAte)$("season").hidden=false;
+
+/* unidades */
+const ORD=[1,2,3,4,5,6,0];
+$("ucards").innerHTML=UNIDADES.map((u,i)=>`<article class="uc reveal"><span class="n">Unidade ${i+1}</span><h3>${esc(u.nome)}</h3><address>${esc(u.end)}<br><span class="cap">${esc(u.bairro)}</span></address>
+<table class="hrs"><caption class="cap" style="text-align:left;padding-bottom:6px">Horário de funcionamento</caption>${ORD.map(d=>{const h=CONFIG.horarios[d];return`<tr${d===today?' class="today"':""}><td>${DIAS[d]}</td><td>${h?fmt(h[0])+" às "+fmt(h[1]):"Fechado"}</td></tr>`}).join("")}</table>
+<div class="acts"><a class="btn b1" href="${maps(u.maps)}" target="_blank" rel="noopener">Como chegar</a><a class="btn b2" href="#" data-msg="u:${esc(u.nome)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Falar com a Lile</a></div></article>`).join("");
+
+/* brunch cards */
+const BR=MENU.find(c=>c.id==="brunch").groups[0].it;
+$("brc").innerHTML=BR.map(([n,,d,p])=>`<article class="bc reveal${n.startsWith("Wine")?" wine":""}"><span class="n">${n.startsWith("Wine")?"Para brindar":"Combo"}</span><h3>${esc(n)}</h3><ul>${d.split(" · ").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="pr"><small>R$</small>${p}</div><a class="btn ${n.startsWith("Wine")?"b3":"b2"}" href="${wa(MSG.brunchItem(n))}" target="_blank" rel="noopener">Perguntar no WhatsApp</a></article>`).join("");
+
+/* menu render */
+const chips=$("chips"),menu=$("menu");
+const count=c=>c.groups.reduce((s,g)=>s+g.it.length,0);
+chips.innerHTML=MENU.map((c,i)=>`<button class="chip" role="tab" id="t-${c.id}" aria-controls="c-${c.id}" aria-selected="${i===0}" data-id="${c.id}">${esc(c.t)}<small>${count(c)}</small></button>`).join("");
+menu.innerHTML=MENU.map((c,i)=>`<div class="cat${i===0?" show":""}" id="c-${c.id}" role="tabpanel" aria-labelledby="t-${c.id}">
+<div class="ch"><img src="${c.img}" alt="" loading="lazy"><div><h3>${esc(c.t)}</h3><p>${count(c)} itens · foto ilustrativa</p></div></div>
+<div class="groups">${c.groups.map(g=>`<div class="grp${g.blk?" blk":""}"><h4>${esc(g.g)}</h4>${g.it.map(([n,ml,d,p])=>`<div class="it" data-s="${esc(norm([n,ml,d,g.g,c.t].join(" ")))}"><div class="top"><h5>${esc(n)}</h5>${ml?`<em>${esc(ml)}</em>`:""}<span class="dots"></span><span class="pr">R$ ${p}</span></div>${d?`<p>${esc(d)}</p>`:""}<a class="ask" href="${wa(MSG.item(n.replace(/\*$/,"")))}" target="_blank" rel="noopener" aria-label="Perguntar no WhatsApp sobre ${esc(n)}" title="Perguntar no WhatsApp">${waIco}</a></div>`).join("")}${g.note?`<div class="gnote">${esc(g.note)}</div>`:""}</div>`).join("")}</div></div>`).join("");
+let cur=MENU[0].id;
+const q=$("q"),qx=$("qx"),mc=$("mcount");
+function show(){const s=norm(q.value.trim());qx.hidden=!s;let n=0;
+ document.querySelectorAll(".cat").forEach(cat=>{let catN=0;
+  cat.querySelectorAll(".grp").forEach(g=>{let gN=0;g.querySelectorAll(".it").forEach(it=>{const ok=!s||it.dataset.s.includes(s);it.hidden=!ok;if(ok)gN++});g.hidden=!gN;catN+=gN});
+  const vis=s?catN>0:cat.id==="c-"+cur;cat.classList.toggle("show",vis);if(vis)n+=catN;
+  cat.querySelector(".ch").hidden=!!s&&false});
+ chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-selected",!s&&c.dataset.id===cur));
+ mc.textContent=s?(n?`${n} ${n===1?"item encontrado":"itens encontrados"}`:""):"";
+ $("empty").style.display=s&&!n?"block":"none"}
+function setTab(id,scroll){cur=id;q.value="";show();if(scroll)$("cardapio").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});const ch=$("t-"+id);ch.scrollIntoView({block:"nearest",inline:"center"})}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)setTab(b.dataset.id)});
+chips.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const l=[...chips.children],i=l.findIndex(c=>c.dataset.id===cur),n=l[(i+(e.key==="ArrowRight"?1:-1)+l.length)%l.length];setTab(n.dataset.id);n.focus()});
+q.addEventListener("input",show);qx.addEventListener("click",()=>{q.value="";show();q.focus()});
+document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setTab(a.dataset.tab,true)}));
+
+/* reviews */
+$("rvs").innerHTML=REVIEWS.map(([n,w,t])=>`<figure class="rc reveal${t.length>320?" clamp":""}"><div class="q" aria-hidden="true">“</div><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div><blockquote class="tx" style="margin:12px 0 0">${esc(t)}</blockquote>${t.length>320?'<button class="more" type="button" aria-expanded="false">Ler avaliação completa</button>':""}<footer><span class="av" aria-hidden="true">${esc(n[0])}</span><div><b>${esc(n)}</b><span class="cap">Avaliação no Google · ${esc(w)}</span></div></footer></figure>`).join("");
+$("rvs").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const c=b.closest(".rc"),open=c.classList.toggle("clamp");b.textContent=open?"Ler avaliação completa":"Mostrar menos";b.setAttribute("aria-expanded",!open)});
+
+/* instagram grid */
+$("igg").innerHTML=IG.map(s=>`<a href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="${s}" alt="" loading="lazy"></a>`).join("");
+
+/* floating WhatsApp */
+$("topics").innerHTML=TOPICS.map(([i,l,k])=>`<a href="${wa(msgFor(k))}" target="_blank" rel="noopener"><span aria-hidden="true">${i}</span>${esc(l)}</a>`).join("")+'<p class="cap">No momento não realizamos entregas.</p>';
+const fab=$("fab"),sheet=$("sheet");
+fab.addEventListener("click",()=>{const o=sheet.classList.toggle("open");fab.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!e.target.closest(".fab")&&sheet.classList.contains("open")){sheet.classList.remove("open");fab.setAttribute("aria-expanded",false)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){sheet.classList.remove("open");fab.setAttribute("aria-expanded",false);closeNav()}});
+
+/* nav */
+const mbtn=$("mbtn"),nav=$("nav");
+function closeNav(){nav.classList.remove("open");mbtn.setAttribute("aria-expanded",false);mbtn.setAttribute("aria-label","Abrir menu")}
+mbtn.addEventListener("click",()=>{const o=nav.classList.toggle("open");mbtn.setAttribute("aria-expanded",o);mbtn.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")});
+nav.addEventListener("click",e=>{if(e.target.closest("a"))closeNav()});
+const hdr=document.querySelector("header");addEventListener("scroll",()=>hdr.classList.toggle("sc",scrollY>8),{passive:true});
+
+bindMsgs();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
