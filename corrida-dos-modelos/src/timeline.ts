@@ -1,10 +1,13 @@
 import {sec} from './theme';
+import SYNC from './sync.json';
+
+type Sync = {id: number; start: number; end: number; words: [number, number][]};
+const sync = (id: number) => (SYNC as Sync[]).find((x) => x.id === id);
 
 /**
  * Narração. O texto entre ** é a palavra-chave da frase.
- * start/end em segundos: por enquanto são ESTIMATIVAS.
- * Quando o áudio chegar, os tempos de cada palavra vêm do arquivo de
- * sincronização (src/sync.json) e substituem estas estimativas.
+ * start/end em segundos são estimativas. Os tempos reais de cada palavra
+ * vêm de src/sync.json, gerado por tools/sincronizar.py a partir do áudio.
  */
 export type Pos = 'top' | 'upper' | 'center' | 'lower';
 export type Phrase = {id: number; text: string; start: number; end: number; pos: Pos};
@@ -21,10 +24,20 @@ export const PHRASES: Phrase[] = [
   {id: 9, text: 'O Haiku **bateu**! O Sonnet perdeu o **fôlego**!', start: 26.6, end: 29.6, pos: 'top'},
   {id: 10, text: 'E o **Opus** passa por tudo!', start: 29.8, end: 31.8, pos: 'top'},
   {id: 11, text: 'Não existe modelo **melhor**. Existe o modelo **certo** pra cada corrida.', start: 32.2, end: 36.8, pos: 'top'},
-  {id: 12, text: 'Comenta **"GUIA"** que eu te mando o guia do Claude para iniciantes.', start: 37.2, end: 41.0, pos: 'center'},
+  {id: 12, text: 'Comenta **"GUIA"** que eu te mando o guia do Claude para iniciantes.', start: 50.7, end: 54.3, pos: 'center'},
 ];
 
-export const TOTAL_SECONDS = 42;
+// Com o áudio sincronizado, início e fim de cada frase vêm da voz.
+for (const p of PHRASES) {
+  const s = sync(p.id);
+  if (s) {
+    p.start = s.start;
+    p.end = s.end;
+  }
+}
+
+/** Áudio atual: 50,3 s (frases 1 a 11). A frase 12 (CTA) ainda não foi gravada: tempo provisório. */
+export const TOTAL_SECONDS = 55;
 
 export type Word = {text: string; key: boolean; from: number; to: number; i: number};
 
@@ -45,6 +58,10 @@ export const wordsOf = (p: Phrase): Word[] => {
     }
     return {text: t, key};
   });
+  const s = sync(p.id);
+  if (s && s.words.length === raw.length) {
+    return raw.map((w, i) => ({...w, from: sec(s.words[i][0]), to: sec(s.words[i][1]), i}));
+  }
   const weight = (t: string) => t.length + 2 + (/[.,!?…:]$/.test(t) ? 4 : 0);
   const total = raw.reduce((s, w) => s + weight(w.text), 0);
   const span = p.end - p.start;
