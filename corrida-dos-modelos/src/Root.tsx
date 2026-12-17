@@ -1,6 +1,6 @@
 import './fonts';
 import {AbsoluteFill, Audio, Composition, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Background, Grain} from './components/Background';
+import {Background} from './components/Background';
 import {Captions} from './components/Captions';
 import {Cena1} from './scenes/Cena1';
 import {FPS, H, W, sec} from './theme';
@@ -22,7 +22,6 @@ export const Corrida: React.FC = () => (
     </Sequence>
     {/* Cenas 2 a 12 entram aqui, uma por vez, depois de aprovadas. */}
     <Captions />
-    <Grain />
     <Audio src={staticFile('audio/narracao.mp3')} />
   </AbsoluteFill>
 );

@@ -5,7 +5,7 @@ import {PHRASES, Pos, wordsOf} from '../timeline';
 const TOP: Record<Pos, number> = {top: 250, upper: 420, center: 760, lower: 1180};
 
 /** Legenda palavra por palavra, presa à narração. Palavra-chave em violeta, maior e com peso. */
-export const Captions: React.FC<{only?: number[]; size?: number}> = ({only, size = 80}) => {
+export const Captions: React.FC<{only?: number[]; size?: number}> = ({only, size = 76}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const p = PHRASES.find(
@@ -52,9 +52,7 @@ export const Captions: React.FC<{only?: number[]; size?: number}> = ({only, size
                 filter: `blur(${blur}px)`,
                 color: w.key ? C.violet : C.ink,
                 fontSize: w.key ? '1.32em' : '1em',
-                textShadow: w.key
-                  ? `0 0 ${40 + 60 * Math.max(0, 1 - t / 10)}px rgba(155,123,234,${0.55 + 0.4 * Math.max(0, 1 - t / 10)})`
-                  : '0 4px 24px rgba(0,0,0,.6)',
+                textShadow: w.key ? '0 0 40px rgba(155,123,234,.55)' : '0 4px 24px rgba(0,0,0,.6)',
               }}
             >
               {w.text}
