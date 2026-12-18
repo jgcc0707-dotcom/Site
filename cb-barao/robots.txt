@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Troque SEU-DOMINIO pelo domínio final quando o site for hospedado
+Sitemap: https://SEU-DOMINIO/sitemap.xml

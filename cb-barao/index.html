@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB Barão Geraldo · Cafeteria e coworking em Campinas</title>
+<meta name="claude:search" content="Site da CB Barão Geraldo (Coffee & Blend), cafeteria com coworking em Barão Geraldo, Campinas. O visitante consulta o cardápio digital completo com fotos, preços, tamanhos e alergênicos, busca produtos e monta o pedido pelo WhatsApp. Visual laranja e café, com seções de combos, coworking, avaliações do Google, galeria e horários.">
+<meta name="description" content="CB Barão Geraldo: cafeteria em Barão Geraldo, Campinas. Cafés especiais, cappuccino, sanduíches no pão de queijo, doces e espaço de coworking. Veja o cardápio completo e peça pelo WhatsApp.">
+<meta name="keywords" content="cafeteria em Barão Geraldo, cafeteria em Campinas, café especial em Campinas, cappuccino em Barão Geraldo, sanduíches em Campinas, coworking em Barão Geraldo, cafeteria com coworking em Campinas">
+<meta name="theme-color" content="#EE5A1E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="CB Barão Geraldo · Seu momento de pausa tem endereço">
+<meta property="og:description" content="Cafés especiais, sanduíches, doces e coworking em Barão Geraldo, Campinas. Cardápio completo e pedidos pelo WhatsApp.">
+<meta property="og:image" content="img/fachada.webp">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "CB Barão Geraldo (Coffee & Blend)",
+  "description": "Cafeteria em Barão Geraldo, Campinas: cafés especiais, cappuccinos, sanduíches, doces e espaço de coworking.",
+  "image": "img/fachada.webp",
+  "telephone": "+55 19 99974-5656",
+  "servesCuisine": ["Café", "Lanches", "Doces"],
+  "priceRange": "R$ 20–40",
+  "paymentAccepted": "Vale-refeição (VR)",
+  "address": {"@type": "PostalAddress", "addressLocality": "Barão Geraldo, Campinas", "addressRegion": "SP", "addressCountry": "BR"},
+  "sameAs": ["https://www.instagram.com/cb.barao/"],
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "12:00"}
+  ]
+}
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --or:#EE5A1E;--or2:#FF7A3D;--brown:#2A170D;--coffee:#4A2C1A;
+  --bg:light-dark(#FBF4EA,#170E08);--paper:light-dark(#FFFFFF,#22150D);--sand:light-dark(#F3E6D3,#2C1C12);
+  --ink:light-dark(#2A170D,#F6EADB);--mute:light-dark(#7A6050,#C2AB96);--line:light-dark(#E6D5BF,#3D2A1C);
+  --on-or:#FFFFFF;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900}
+h2 span,h1 span{font-weight:300}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,9vw,112px) 0}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--mute);max-width:62ch}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--paper);padding:10px 14px;border-radius:10px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid transparent;font:700 14px/1.2 Montserrat,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.b-or{background:var(--or);color:var(--on-or);box-shadow:0 10px 26px -10px rgba(238,90,30,.8)}
+.b-or:hover{background:#d94c12}
+.b-wa{background:#1FAF5A;color:#fff;box-shadow:0 10px 26px -10px rgba(31,175,90,.8)}
+.b-wa:hover{background:#178f49}
+.b-line{border-color:currentColor;background:transparent}
+.b-light{background:#fff;color:var(--brown)}
+
+/* cabeçalho */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:17px;line-height:1.1}
+.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:999px}
+nav.main a:hover{background:var(--sand)}
+.bar .btn{min-height:44px;padding:10px 18px}
+.menu-btn{display:none;margin-left:auto;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+@media(max-width:980px){
+  nav.main{display:none;position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--bg);padding:12px 16px 20px;border-bottom:1px solid var(--line);box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  nav.main.open{display:flex}
+  nav.main a{font-size:17px;padding:14px 12px}
+  .menu-btn{display:grid;place-items:center}
+  .bar .btn{display:none}
+}
+
+/* hero */
+.hero{background:var(--or);color:#fff;padding:clamp(40px,6vw,72px) 0 clamp(56px,7vw,88px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(255,255,255,.16),transparent 60%),radial-gradient(50% 60% at 10% 100%,rgba(42,23,13,.25),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1}
+.hero h1 span{display:block;font-weight:300}
+.hero p{font-size:clamp(17px,1.8vw,20px);line-height:1.55;max-width:34ch;margin:22px 0 30px;color:rgba(255,255,255,.92)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .b-line{color:#fff}
+.hero .b-line:hover{background:rgba(255,255,255,.14)}
+.pics{position:relative;aspect-ratio:1/1.02}
+.pics .front{position:absolute;inset:0 0 8% 10%;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(42,23,13,.7);border:6px solid rgba(255,255,255,.95)}
+.pics .front img{width:100%;height:100%;object-fit:cover}
+.pics .cup{position:absolute;width:44%;left:-2%;bottom:0;border-radius:26px;overflow:hidden;background:#f6fdfd;border:6px solid #fff;box-shadow:0 30px 60px -24px rgba(42,23,13,.75);animation:float 6s ease-in-out infinite}
+.pics .tag{position:absolute;right:-2%;top:7%;background:var(--brown);color:#fff;border-radius:18px;padding:12px 16px;font-size:13px;font-weight:600;line-height:1.3;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.pics .tag b{display:block;font-size:22px;font-weight:900}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pics{max-width:520px;width:100%;margin:12px auto 0}}
+
+/* faixa de diferenciais */
+.facts{background:var(--brown);color:#F6EADB;padding:0}
+.facts ul{list-style:none;margin:0 auto;padding:22px clamp(16px,4vw,40px);max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.facts li{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35}
+.facts b{display:block;font-size:15px}
+.facts svg{flex:none;width:34px;height:34px;color:var(--or2)}
+@media(max-width:820px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* combos */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:34px}
+.combos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.combos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.combos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}.combos .combo{flex:0 0 78%;scroll-snap-align:center}}
+.combo{background:var(--paper);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.combo:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(42,23,13,.45)}
+.combo .ph{background:#f7fbf8;aspect-ratio:1/1;display:block;padding:10px;min-height:0;overflow:hidden}
+.combo .ph img{width:100%;height:100%;object-fit:contain}
+.combo .in{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.combo h3{font-size:20px;font-weight:900}
+.combo p{margin:0;font-size:14px;color:var(--mute);line-height:1.45;flex:1}
+.price{font-weight:900;font-size:22px;color:var(--or);white-space:nowrap}
+.price small{font-size:13px;font-weight:600}
+
+/* cardápio */
+#cardapio{background:var(--paper);padding-top:clamp(56px,8vw,96px)}
+.tools{position:sticky;top:72px;z-index:20;background:var(--paper);padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.search{position:relative;max-width:520px}
+.search input{width:100%;height:52px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Montserrat,sans-serif;padding:0 48px 0 50px}
+.search input:focus{border-color:var(--or);outline:none}
+.search svg{position:absolute;left:18px;top:15px;width:22px;height:22px;color:var(--mute)}
+.search button{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);cursor:pointer;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:var(--bg);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+.chips a.on{background:var(--or);border-color:var(--or);color:#fff}
+.cat{padding-top:44px}
+.cat-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.cat-h h3{font-size:clamp(28px,4vw,42px);font-weight:900}
+.cat-h a{font-size:14px;font-weight:700;color:var(--or);text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.grupo{font-size:13px;font-weight:700;color:var(--mute);margin:30px 0 14px;display:flex;align-items:center;gap:12px}
+.grupo::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;display:block;padding:8px;min-height:0;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:contain}
+.card .ph.no{background:var(--sand);color:var(--or)}
+.card .ph.no svg{width:64px;height:64px;opacity:.75}
+.card .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h4{margin:0;font-size:18px;font-weight:800;line-height:1.2}
+.card p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.card .obs{font-style:italic;font-size:13px}
+.sz{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.sz span{font-size:13px;font-weight:600;border-radius:10px;background:var(--paper);border:1px solid var(--line);padding:5px 9px}
+.sz b{color:var(--or);font-weight:800}
+.al{display:flex;flex-wrap:wrap;gap:5px}
+.al i{font-style:normal;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 6px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
+.al i::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.foot .btn{min-height:44px;padding:10px 16px;font-size:13px;white-space:nowrap}
+.legend{margin-top:48px;padding:22px;border-radius:22px;background:var(--bg);border:1px solid var(--line)}
+.legend h4{margin:0 0 10px;font-size:15px}
+.adds{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.adds div{background:var(--bg);border:1px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.adds b{color:var(--or)}
+.empty{padding:40px 0;text-align:center;color:var(--mute);display:none}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+
+/* história */
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.story blockquote{margin:26px 0 0;font-size:clamp(19px,2.2vw,24px);font-weight:500;line-height:1.45;border-left:5px solid var(--or);padding-left:22px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+.vals div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;font-size:14px;color:var(--mute)}
+.vals b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mosaic div{border-radius:24px;overflow:hidden;display:grid;place-items:center}
+.mosaic div:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .c img{object-fit:contain}
+@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* coworking */
+.cowork{background:var(--brown);color:#F6EADB}
+.cowork .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,72px);align-items:center}
+.cowork .lead{color:#D9C4AE}
+.cowork figure{margin:0;border-radius:30px;overflow:hidden;position:relative;box-shadow:0 40px 80px -40px #000}
+.cowork figure img{width:100%;aspect-ratio:355/389;object-fit:cover}
+.cowork figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:6px 10px;border-radius:10px}
+.list{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:860px){.cowork .wrap{grid-template-columns:minmax(0,1fr)}.cowork figure{max-width:460px}}
+
+/* galeria */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(240px,30vw,340px);margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center;position:relative}
+.gal img{width:100%;height:100%;object-fit:contain}
+.gal img.cov{object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(42,23,13,.78);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:20px}
+
+/* avaliações */
+#avaliacoes{background:var(--sand)}
+.score{display:flex;align-items:center;gap:18px;background:var(--paper);border-radius:22px;padding:16px 22px;border:1px solid var(--line)}
+.score b{font-size:44px;font-weight:900;line-height:1}
+.stars{color:#F5A623;letter-spacing:2px;font-size:18px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.revs{grid-template-columns:minmax(0,1fr)}}
+.rev{background:var(--paper);border-radius:24px;padding:24px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.rev p{margin:0;font-size:16px;line-height:1.55}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.who span{width:42px;height:42px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800}
+.who b{display:block;font-size:15px}
+.who small{color:var(--mute);font-size:13px}
+.g-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--sand)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot,#999)}
+.hours{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td+td{text-align:right;font-weight:700}
+.hours tr.today td{color:var(--or);font-weight:800}
+.mapcard{background:var(--brown);color:#F6EADB;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.mapcard::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:40px solid rgba(238,90,30,.22)}
+.mapcard h3{font-size:28px;font-weight:900}
+.mapcard p{margin:0;color:#D9C4AE}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;position:relative;z-index:1}
+.mapcard .b-line{color:#fff}
+
+footer{background:#140B06;color:#CDB8A2;padding:48px 0 110px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+
+/* WhatsApp flutuante */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#1FAF5A;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:32px;height:32px}
+
+/* janela de pedido */
+dialog{border:0;padding:0;border-radius:28px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--paper);color:var(--ink);box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(20,11,6,.6);backdrop-filter:blur(4px)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.dlg .ph{height:200px;display:grid;place-items:center;padding:10px;flex:none;overflow:hidden;border-radius:28px 28px 0 0}
+.dlg .ph img{height:180px;width:auto;max-width:100%;object-fit:contain}
+.dlg .body{padding:22px 24px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.dlg h3{font-size:26px;font-weight:900}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#2A170D;font-size:22px;cursor:pointer;z-index:2}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:800;font-size:14px;margin-bottom:8px;padding:0}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);font-size:14px;font-weight:600;cursor:pointer}
+.opt span b{color:var(--or)}
+.opt input:checked+span{border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,transparent)}
+.opt input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.qty output{font-weight:800;font-size:18px;min-width:2ch;text-align:center}
+textarea{width:100%;min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Montserrat,sans-serif;padding:10px 12px;resize:vertical}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.total b{font-size:24px;font-weight:900;color:var(--or)}
+.total small{display:block;font-size:12px;color:var(--mute)}
+.hint{font-size:12px;color:var(--mute);margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="CB Barão Geraldo, início">
+      <img src="img/logo.png" alt="Logotipo CB Coffee Blend" width="46" height="46">
+      <span>CB Barão Geraldo<small>Cafeteria · Campinas</small></span>
+    </a>
+    <nav class="main" id="nav" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#coworking">Coworking</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn b-or" data-wa="geral" href="#">Peça pelo WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Seu momento de pausa tem endereço: <span>CB.</span></h1>
+      <p>Cafés especiais, sanduíches irresistíveis, doces deliciosos e um espaço pensado para transformar sua pausa em uma experiência.</p>
+      <div class="ctas">
+        <a class="btn b-light" href="#cardapio">Explore nosso cardápio</a>
+        <a class="btn b-wa" data-wa="geral" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Peça pelo WhatsApp</a>
+        <a class="btn b-line" href="#coworking">Conheça nosso espaço</a>
+      </div>
+    </div>
+    <div class="pics">
+      <div class="front"><img src="img/fachada.webp" alt="Fachada da CB em Barão Geraldo, com letreiro: cappuccinos, cafés especiais, sanduíche de pão de queijo, cookies e muitas delícias" width="675" height="625" fetchpriority="high"></div>
+      <div class="cup"><img src="img/cappuccino.webp" alt="Cappuccino da CB com calda de chocolate" width="485" height="450"></div>
+      <div class="tag"><b>4,7 ★</b>271 avaliações no Google</div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Diferenciais">
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg><span><b>Cafés especiais</b>Grãos Frutado e Moca</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><span><b>Coworking</b>Espaço para trabalhar e estudar</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span><b>No local ou retirada</b>Peça e retire na loja</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span><b>Aceita VR</b>Vale-refeição</span></li>
+  </ul>
+</section>
+
+<section id="combos">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Combos <span>da casa</span></h2><p class="lead">Sanduba, bebida e doce juntos, do jeito que a pausa pede.</p></div>
+      <a class="btn b-wa" data-wa="cardapio" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir um combo</a>
+    </div>
+    <div class="combos" id="combosList"></div>
+  </div>
+</section>
+
+<section id="cardapio">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:8px">
+      <div><h2>Cardápio <span>completo</span></h2><p class="lead">Todos os itens, tamanhos e preços do nosso cardápio. Toque em <b>Quero pedir</b>, escolha os detalhes e a mensagem vai pronta para o nosso WhatsApp.</p></div>
+    </div>
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar no cardápio: cappuccino, waffle, brownie…" aria-label="Buscar no cardápio" autocomplete="off">
+        <button id="qx" aria-label="Limpar busca">×</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="menu"></div>
+    <p class="empty" id="empty">Nenhum item encontrado. Tente outra palavra ou <a href="#" data-wa="produto">pergunte no WhatsApp</a>.</p>
+    <div class="legend">
+      <h4>Legenda dos alergênicos</h4>
+      <div class="al" id="legend"></div>
+      <p class="note">Informações de alergênicos conforme o cardápio oficial da CB. Em caso de restrição alimentar, confirme com a equipe antes de pedir. Valores sujeitos a alteração; o pedido é confirmado pela equipe no WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="historia">
+  <div class="wrap">
+    <div>
+      <h2>Nossa <span>experiência</span></h2>
+      <blockquote>Na CB, acreditamos que os melhores momentos também acontecem nas pequenas pausas. Um bom café, um sanduíche especial e um ambiente agradável fazem toda a diferença.</blockquote>
+      <div class="vals">
+        <div><b>Cultura do café</b>Espresso, coado nos grãos Frutado e Moca e cafés para levar para casa.</div>
+        <div><b>Cozinha com personalidade</b>Sandubas no pão de queijo, waffle e croissant.</div>
+        <div><b>Variedade</b>Bebidas quentes e geladas, salgados e sobremesas.</div>
+        <div><b>Para trabalhar e socializar</b>Um ambiente acolhedor para a pausa ou para o dia todo.</div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <div><img src="img/fachada.webp" alt="Fachada da CB Barão Geraldo" width="675" height="625"></div>
+      <div class="c" style="background:#fb622c"><img src="img/croissant-sanduba.webp" alt="Sanduba de croissant com muçarela maçaricada" width="555" height="425"></div>
+      <div class="c" style="background:#646870"><img src="img/emporio.webp" alt="Pacotes de café Frutado e Moca do Empório CB" width="900" height="647"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cowork" id="coworking">
+  <div class="wrap">
+    <figure><img src="img/coworking.webp" alt="Espaço de coworking da CB: bancada com notebook e cadeiras laranja" width="355" height="389"><figcaption>Espaço coworking · CB Barão</figcaption></figure>
+    <div>
+      <h2>Seu próximo projeto merece um <span>bom café.</span></h2>
+      <p class="lead">Um ambiente para trabalhar, produzir, estudar e aproveitar uma boa experiência.</p>
+      <ul class="list">
+        <li>Espaço de coworking dentro da cafeteria</li>
+        <li>Segunda a sexta, das 8h às 18h</li>
+        <li>Cafés, lanches e doces a poucos passos da mesa</li>
+      </ul>
+      <a class="btn b-wa" data-wa="coworking" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Consultar coworking pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Um pouco da <span>experiência CB</span></h2><p class="lead">Fotos dos nossos produtos e do espaço. Tem muito mais no Instagram.</p></div>
+      <div class="arrows"><button id="gp" aria-label="Foto anterior">←</button><button id="gn" aria-label="Próxima foto">→</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de fotos"></div>
+    <div class="g-cta"><a class="btn b-or" href="https://www.instagram.com/cb.barao/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Siga a CB no Instagram</a><span class="note">@cb.barao</span></div>
+  </div>
+</section>
+
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Quem passa, <span>recomenda</span></h2><p class="lead">Avaliações reais de clientes no Google, publicadas com cinco estrelas.</p></div>
+      <div class="score"><b>4,7</b><div><div class="stars" aria-hidden="true">★★★★★</div><small>271 avaliações no Google</small></div></div>
+    </div>
+    <div class="revs" id="revs"></div>
+    <div class="g-cta">
+      <a class="btn b-or" id="gRev" href="#" target="_blank" rel="noopener">Ver todas no Google</a>
+      <a class="btn b-line" id="gRate" href="#" target="_blank" rel="noopener">Avalie a CB no Google</a>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="head"><div><h2>Venha <span>fazer uma pausa</span></h2><p class="lead">Estamos em Barão Geraldo, Campinas. Consumo no local ou retirada.</p></div></div>
+    <div class="contact">
+      <div class="box">
+        <span class="status" id="status">Horário de funcionamento</span>
+        <table class="hours" id="hours"><tbody></tbody></table>
+        <div class="btns" style="margin-top:22px">
+          <a class="btn b-wa" data-wa="info" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Tirar dúvidas</a>
+          <a class="btn b-line" data-wa="retirada" href="#">Pedir para retirada</a>
+        </div>
+      </div>
+      <div class="box mapcard">
+        <h3>CB Barão Geraldo</h3>
+        <p>Barão Geraldo · Campinas – SP</p>
+        <p>No Google Maps: <b>Coffee &amp; Blend | Barão Geraldo</b></p>
+        <p>WhatsApp: <b>+55 19 99974-5656</b></p>
+        <div class="btns">
+          <a class="btn b-or" id="rotas" href="#" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn b-line" id="maps" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="img/logo.png" alt="" width="46" height="46"><span style="color:#fff">CB Barão Geraldo<small style="color:#CDB8A2">Coffee &amp; Blend · Barão Geraldo, Campinas – SP</small></span></div>
+    <div>Seg–sex 8h–18h · Sáb 8h–12h · Dom 9h–12h<br><a href="https://www.instagram.com/cb.barao/" target="_blank" rel="noopener">@cb.barao</a> · WhatsApp +55 19 99974-5656</div>
+  </div>
+</footer>
+
+<a class="fab" data-wa="geral" href="#" aria-label="Falar com a CB pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <form class="dlg" id="form" method="dialog">
+    <button class="x" type="button" id="dClose" aria-label="Fechar">×</button>
+    <div class="ph" id="dPh"></div>
+    <div class="body">
+      <div><h3 id="dTitle"></h3><p class="hint" id="dDesc" style="font-size:14px;margin-top:6px"></p></div>
+      <div id="dFields"></div>
+      <fieldset>
+        <legend>Quantidade</legend>
+        <div class="qty"><button type="button" id="qMinus" aria-label="Diminuir">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="Aumentar">+</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>Como prefere?</legend>
+        <label class="opt"><input type="radio" name="modo" id="mRet" value="Para retirada" checked><span>Para retirada</span></label>
+        <label class="opt"><input type="radio" name="modo" id="mLoc" value="Para consumir no local"><span>Consumir no local</span></label>
+      </fieldset>
+      <div><label for="obs" style="font-weight:800;font-size:14px">Observação (opcional)</label><textarea id="obs" placeholder="Ex.: sem tomate, horário de retirada…"></textarea></div>
+      <p class="hint">O WhatsApp abre com a mensagem pronta. Você revisa e toca em enviar; a equipe confirma o pedido.</p>
+    </div>
+    <div class="total"><div><small>Total estimado</small><b id="dTotal">R$ 0,00</b></div><a class="btn b-wa" id="dSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Enviar pedido</a></div>
+  </form>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18M5 13a7 7 0 0 1 14 0M12 6V4M4 17h16l-1.5 3h-13z"/></g></symbol>
+</svg>
+
+<script src="cardapio.js"></script>
+<script>
+{
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const brl = (n) => 'R$ ' + n.toFixed(2).replace('.', ',');
+  const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const {CB, PRODUTOS, CATEGORIAS, ALERGENICOS, ADICIONAIS, AVALIACOES} = window;
+
+  /* ── WhatsApp: mensagens por intenção ── */
+  const MSG = {
+    geral: 'Olá! Conheci a CB pelo site e gostaria de mais informações sobre a cafeteria.',
+    cardapio: 'Olá! Estou consultando o cardápio digital da CB e gostaria de fazer um pedido.',
+    produto: 'Olá! Tenho interesse em um produto do cardápio da CB. Poderiam me ajudar?',
+    cafes: 'Olá! Gostaria de conhecer melhor as opções de cafés especiais e cappuccinos da CB.',
+    sanduiches: 'Olá! Gostaria de consultar as opções de sanduíches e lanches disponíveis.',
+    doces: 'Olá! Gostaria de conhecer as opções de doces e sobremesas da CB.',
+    coworking: 'Olá! Gostaria de obter informações sobre o espaço de coworking da CB.',
+    retirada: 'Olá! Gostaria de consultar a possibilidade de fazer um pedido para retirada.',
+    info: 'Olá! Gostaria de saber mais sobre os horários e o funcionamento da CB Barão Geraldo.',
+  };
+  const wa = (text) => `https://wa.me/${CB.whatsapp}?text=${encodeURIComponent(text)}`;
+  const bindWa = (root = document) => $$('[data-wa]', root).forEach((a) => {
+    a.href = wa(MSG[a.dataset.wa] || MSG.geral);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  /* ── peças do cardápio ── */
+  const alHtml = (list) => list.map((k) => `<i style="--c:${ALERGENICOS[k].cor}">${ALERGENICOS[k].nome}</i>`).join('');
+  const minPrice = (p) => p.sizes ? Math.min(...p.sizes.map((s) => s.p)) : p.p;
+  const photo = (p, cls = 'ph') => p.img
+    ? `<div class="${cls}" style="background:${p.bg}"><img src="img/${p.img}.webp" alt="${esc(p.nome)}" loading="lazy"></div>`
+    : `<div class="${cls} no"><svg aria-hidden="true"><use href="#i-food"/></svg></div>`;
+  const priceLine = (p) => p.sizes && p.sizes.length > 1
+    ? `<div class="sz">${p.sizes.map((s) => `<span>${esc(s.l)} <b>${brl(s.p)}</b></span>`).join('')}</div>`
+    : `<div class="price">${brl(minPrice(p))}${p.sizes ? ` <small>· ${esc(p.sizes[0].l)}</small>` : ''}</div>`;
+
+  const card = (p) => `
+    <article class="card" data-id="${p.id}" data-s="${esc(norm([p.nome, p.desc, p.grupo, p.opc?.v.join(' ')].join(' ')))}">
+      ${photo(p)}
+      <div class="in">
+        <h4>${esc(p.nome)}</h4>
+        ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+        ${p.obs ? `<p class="obs">${esc(p.obs)}</p>` : ''}
+        ${p.opc ? `<p class="obs">${esc(p.opc.t)}: ${esc(p.opc.v.join(' · '))}</p>` : ''}
+        ${p.al.length ? `<div class="al" aria-label="Alergênicos">${alHtml(p.al)}</div>` : ''}
+        <div class="foot">${p.sizes && p.sizes.length > 1 ? `<span class="price"><small>a partir de</small> ${brl(minPrice(p))}</span>` : priceLine(p)}<button class="btn b-or" data-order="${p.id}">Quero pedir</button></div>
+        ${p.sizes && p.sizes.length > 1 ? priceLine(p) : ''}
+      </div>
+    </article>`;
+
+  /* combos em destaque */
+  $('#combosList').innerHTML = PRODUTOS.filter((p) => p.cat === 'combos').map((p) => `
+    <article class="combo">
+      ${photo(p)}
+      <div class="in"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+        <div class="foot"><span class="price">${brl(p.p)}</span><button class="btn b-or" data-order="${p.id}">Quero pedir</button></div>
+      </div>
+    </article>`).join('');
+
+  /* cardápio por categoria */
+  const WA_LABEL = {cardapio: 'Falar sobre o cardápio', cafes: 'Falar sobre cafés', sanduiches: 'Falar sobre lanches', doces: 'Falar sobre doces'};
+  $('#chips').innerHTML = CATEGORIAS.map((c, i) => `<a href="#c-${c.id}" class="${i ? '' : 'on'}" data-c="${c.id}">${c.nome}</a>`).join('');
+  $('#menu').innerHTML = CATEGORIAS.map((c) => {
+    const items = PRODUTOS.filter((p) => p.cat === c.id);
+    let html = '';
+    let grupo = null;
+    let buf = [];
+    const flush = () => {
+      if (buf.length) html += (grupo ? `<div class="grupo">${esc(grupo)}</div>` : '') + `<div class="grid">${buf.join('')}</div>`;
+      buf = [];
+    };
+    items.forEach((p) => {
+      if ((p.grupo || null) !== grupo) {
+        flush();
+        grupo = p.grupo || null;
+      }
+      buf.push(card(p));
+    });
+    flush();
+    const adds = c.id === 'quentes'
+      ? `<div class="grupo">Adicionais</div><div class="adds">${ADICIONAIS.map((a) => `<div><span>${esc(a.nome)}</span><b>${brl(a.p)}</b></div>`).join('')}</div>`
+      : '';
+    return `<div class="cat" id="c-${c.id}" data-cat="${c.id}">
+      <div class="cat-h"><h3>${c.nome}</h3><a data-wa="${c.wa}" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>${WA_LABEL[c.wa]}</a></div>
+      ${html}${adds}</div>`;
+  }).join('');
+  $('#legend').innerHTML = alHtml(Object.keys(ALERGENICOS));
+
+  /* busca */
+  const q = $('#q');
+  const filter = () => {
+    const t = norm(q.value.trim());
+    $('#qx').style.display = t ? 'block' : 'none';
+    let any = 0;
+    $$('#menu .cat').forEach((cat) => {
+      let n = 0;
+      $$('.card', cat).forEach((c) => {
+        const ok = !t || c.dataset.s.includes(t);
+        c.hidden = !ok;
+        n += ok;
+      });
+      $$('.grid', cat).forEach((g) => {
+        const vis = $$('.card', g).some((c) => !c.hidden);
+        g.hidden = !vis;
+        const lab = g.previousElementSibling;
+        if (lab && lab.classList.contains('grupo')) lab.hidden = !vis;
+      });
+      $$('.adds', cat).forEach((a) => { a.hidden = !!t; a.previousElementSibling.hidden = !!t; });
+      cat.hidden = !n;
+      any += n;
+    });
+    $('#empty').style.display = any ? 'none' : 'block';
+  };
+  q.addEventListener('input', filter);
+  $('#qx').addEventListener('click', () => { q.value = ''; filter(); q.focus(); });
+
+  /* categoria ativa conforme a rolagem */
+  const chipFor = (id) => $(`#chips a[data-c="${id}"]`);
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    $$('#chips a').forEach((a) => a.classList.remove('on'));
+    const a = chipFor(e.target.dataset.cat);
+    if (a) {
+      a.classList.add('on');
+      a.scrollIntoView({block: 'nearest', inline: 'center'});
+    }
+  }), {rootMargin: '-180px 0px -60% 0px'});
+  $$('#menu .cat').forEach((c) => spy.observe(c));
+
+  /* ── janela de pedido ── */
+  const dlg = $('#dlg');
+  let cur = null;
+  let qty = 1;
+  const opts = (name, title, list, fmt, type = 'radio') => `<fieldset><legend>${title}</legend>${list.map((o, i) => `
+      <label class="opt"><input type="${type}" name="${name}" id="${name}-${i}" value="${i}" ${type === 'radio' && i === 0 ? 'checked' : ''}><span>${fmt(o)}</span></label>`).join('')}</fieldset>`;
+
+  const open = (id) => {
+    cur = PRODUTOS.find((p) => p.id === id);
+    if (!cur) return;
+    qty = 1;
+    $('#qOut').textContent = '1';
+    $('#obs').value = '';
+    $('#dTitle').textContent = cur.nome;
+    $('#dDesc').textContent = [cur.grupo, cur.desc].filter(Boolean).join(' · ');
+    const ph = $('#dPh');
+    ph.style.background = cur.img ? cur.bg : 'var(--sand)';
+    ph.innerHTML = cur.img ? `<img src="img/${cur.img}.webp" alt="">` : '<svg width="72" height="72" style="color:var(--or)" aria-hidden="true"><use href="#i-food"/></svg>';
+    let f = '';
+    if (cur.sizes) f += opts('tam', cur.sizes.length > 1 ? 'Escolha o tamanho' : 'Tamanho', cur.sizes, (s) => `${esc(s.l)} <b>${brl(s.p)}</b>`);
+    if (cur.opc) f += opts('ver', cur.opc.t, cur.opc.v, esc);
+    if (cur.add) f += opts('add', 'Adicionais (opcional)', ADICIONAIS, (a) => `${esc(a.nome)} <b>+ ${brl(a.p)}</b>`, 'checkbox');
+    $('#dFields').innerHTML = f;
+    $('#dFields').style.display = f ? 'flex' : 'none';
+    $('#dFields').style.flexDirection = 'column';
+    $('#dFields').style.gap = '16px';
+    update();
+    dlg.showModal();
+  };
+
+  const PREFIX = {'Sandubas Waffle': 'Sanduba Waffle ', 'Sandubas Croissant': 'Sanduba Croissant ', 'Empório CB': 'Empório CB · '};
+  const pick = (name) => $(`input[name="${name}"]:checked`, dlg)?.value;
+  const update = () => {
+    if (!cur) return;
+    const size = cur.sizes ? cur.sizes[+pick('tam') || 0] : null;
+    const ver = cur.opc ? cur.opc.v[+pick('ver') || 0] : null;
+    const adds = $$('input[name="add"]:checked', dlg).map((i) => ADICIONAIS[+i.value]);
+    const unit = (size ? size.p : cur.p) + adds.reduce((s, a) => s + a.p, 0);
+    const total = unit * qty;
+    $('#dTotal').textContent = brl(total);
+    const modo = pick('modo');
+    const obs = $('#obs').value.trim();
+    const lines = [
+      'Olá! Estou consultando o cardápio digital da CB e gostaria de fazer um pedido:',
+      '',
+      `• ${qty}x ${PREFIX[cur.grupo] || ''}${cur.nome}${size ? ` (${size.l})` : ''}${ver ? ` · ${cur.opc.t}: ${ver}` : ''}`,
+      ...adds.map((a) => `   + ${a.nome}`),
+      '',
+      `Total estimado: ${brl(total)}`,
+      modo,
+      ...(obs ? [`Observação: ${obs}`] : []),
+    ];
+    $('#dSend').href = wa(lines.join('\n'));
+  };
+  dlg.addEventListener('change', update);
+  $('#obs').addEventListener('input', update);
+  $('#qMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); $('#qOut').textContent = qty; update(); });
+  $('#qPlus').addEventListener('click', () => { qty = Math.min(50, qty + 1); $('#qOut').textContent = qty; update(); });
+  $('#dClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-order]');
+    if (b) open(b.dataset.order);
+  });
+
+  /* ── galeria ── */
+  const GAL = [
+    ['fachada', '#3d4142', 'Nossa loja', 1], ['cappuccino', '#f6fdfd', 'Cappuccino'], ['croissant-sanduba', '#fb622c', 'Sanduba croissant'],
+    ['coworking', '#69604e', 'Coworking', 1], ['iced-latte', '#fb622c', 'Iced Latte'], ['mercadao', '#fb622c', 'Mercadão'],
+    ['donuts', '#ffdcc6', 'Donuts'], ['latte', '#646870', 'Latte'], ['frappes', '#fb622c', 'Frappés'],
+    ['chocolatudo', '#ffdcc6', 'Bolo Chocolatudo'], ['waffle', '#fb622c', 'Sanduba waffle'], ['emporio', '#646870', 'Empório CB'],
+  ];
+  $('#gal').innerHTML = GAL.map(([f, bg, cap, cov]) => `<figure style="background:${bg}"><img class="${cov ? 'cov' : ''}" src="img/${f}.webp" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
+  const gal = $('#gal');
+  const step = (d) => gal.scrollBy({left: d * (gal.firstElementChild.offsetWidth + 16), behavior: 'smooth'});
+  $('#gp').addEventListener('click', () => step(-1));
+  $('#gn').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  /* ── avaliações ── */
+  $('#revs').innerHTML = AVALIACOES.map((r) => `
+    <figure class="rev" style="margin:0">
+      <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+      <p>“${esc(r.texto)}”</p>
+      <figcaption class="who"><span aria-hidden="true">${esc(r.nome[0])}</span><div><b>${esc(r.nome)}</b><small>Google · ${esc(r.quando)}</small></div></figcaption>
+    </figure>`).join('');
+  $('#gRev').href = CB.maps;
+  $('#gRate').href = CB.avaliarGoogle;
+  $('#rotas').href = CB.rotas;
+  $('#maps').href = CB.maps;
+
+  /* ── horários e "aberto agora" (horário de Brasília) ── */
+  const DIAS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+  const now = new Date(new Date().toLocaleString('en-US', {timeZone: 'America/Sao_Paulo'}));
+  const d = now.getDay();
+  const h = now.getHours() + now.getMinutes() / 60;
+  $('#hours tbody').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => {
+    const [a, b] = CB.horarios[i];
+    return `<tr class="${i === d ? 'today' : ''}"><td>${DIAS[i]}${i === d ? ' · hoje' : ''}</td><td>${String(a).padStart(2, '0')}h às ${b}h</td></tr>`;
+  }).join('');
+  const [a, b] = CB.horarios[d];
+  const st = $('#status');
+  if (h >= a && h < b) {
+    st.textContent = `Aberto agora · fecha às ${b}h`;
+    st.style.setProperty('--dot', '#1FAF5A');
+  } else {
+    let n = d;
+    let k = 0;
+    if (h >= b) { n = (d + 1) % 7; k = 1; }
+    st.textContent = `Fechado agora · abre ${k ? (n === (d + 1) % 7 ? 'amanhã' : DIAS[n]) : 'hoje'} às ${CB.horarios[n][0]}h`;
+    st.style.setProperty('--dot', '#E5484D');
+  }
+
+  /* ── menu do celular ── */
+  const nav = $('#nav');
+  const mb = $('#menuBtn');
+  mb.addEventListener('click', () => {
+    const o = nav.classList.toggle('open');
+    mb.setAttribute('aria-expanded', o);
+  });
+  $$('a', nav).forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }));
+
+  bindWa();
+
+  /* exportação (Markdown) com o cardápio inteiro */
+  addEventListener('claude:export', (e) => e.detail.setRows('#menu', PRODUTOS.map((p) => ({
+    Categoria: CATEGORIAS.find((c) => c.id === p.cat).nome,
+    Produto: [p.grupo, p.nome].filter(Boolean).join(' · '),
+    Descrição: p.desc || '',
+    Preço: p.sizes ? p.sizes.map((s) => `${s.l}: ${brl(s.p)}`).join(' | ') : brl(p.p),
+    Alergênicos: p.al.map((k) => ALERGENICOS[k].nome).join(', '),
+  }))));
+}
+</script>
+</body>
+</html>
