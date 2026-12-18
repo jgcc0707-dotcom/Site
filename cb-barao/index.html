@@ -182,6 +182,13 @@ nav.main a:hover{background:var(--sand)}
 /* história */
 .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
 .story blockquote{margin:26px 0 0;font-size:clamp(19px,2.2vw,24px);font-weight:500;line-height:1.45;border-left:5px solid var(--or);padding-left:22px}
+.hist-lead{margin:26px 0 0;font-size:17px;color:var(--mute)}
+.hist-lead b{color:var(--ink)}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps b{color:var(--or);font-weight:800;font-size:15px}
+@media(max-width:480px){.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
 .vals div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;font-size:14px;color:var(--mute)}
 .vals b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
@@ -383,8 +390,14 @@ textarea{width:100%;min-height:72px;border-radius:14px;border:2px solid var(--li
 <section class="story" id="historia">
   <div class="wrap">
     <div>
-      <h2>Nossa <span>experiência</span></h2>
+      <h2>Nossa <span>história</span></h2>
       <blockquote>Na CB, acreditamos que os melhores momentos também acontecem nas pequenas pausas. Um bom café, um sanduíche especial e um ambiente agradável fazem toda a diferença.</blockquote>
+      <p class="hist-lead">A CB Barão Geraldo é uma unidade <b>CB To Go</b>, o formato de cafeteria da rede <b>Cheirin Bão</b>, que nasceu em Minas Gerais com cafés especiais, pão de queijo e doce de leite.</p>
+      <ol class="steps">
+        <li><b>Minas Gerais</b><span>A Cheirin Bão nasce no sul de Minas para levar o café especial e os sabores mineiros a todo o Brasil.</span></li>
+        <li><b>2020</b><span>Surge a CB To Go: pedido rápido, receitas próprias e nomes divertidos, como Mercadão, Frangô e Nada Básico.</span></li>
+        <li><b>Hoje</b><span>A rede passa de 800 cafeterias pelo país. Em Barão Geraldo, a CB junta café, sanduíches, doces e espaço de coworking.</span></li>
+      </ol>
       <div class="vals">
         <div><b>Cultura do café</b>Espresso, coado nos grãos Frutado e Moca e cafés para levar para casa.</div>
         <div><b>Cozinha com personalidade</b>Sandubas no pão de queijo, waffle e croissant.</div>
