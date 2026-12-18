@@ -107,7 +107,7 @@ nav.main a:hover{background:var(--sand)}
 .pics{position:relative;aspect-ratio:1/1.02}
 .pics .front{position:absolute;inset:0 0 8% 10%;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(42,23,13,.7);border:6px solid rgba(255,255,255,.95)}
 .pics .front img{width:100%;height:100%;object-fit:cover}
-.pics .cup{position:absolute;width:44%;left:-2%;bottom:0;border-radius:26px;overflow:hidden;background:#f6fdfd;border:6px solid #FBF3E9;box-shadow:0 30px 60px -24px rgba(42,23,13,.75);animation:float 6s ease-in-out infinite}
+.pics .cup{position:absolute;width:44%;left:-2%;bottom:0;border-radius:26px;overflow:hidden;background:#ebe6de;border:6px solid #FBF3E9;box-shadow:0 30px 60px -24px rgba(42,23,13,.75);animation:float 6s ease-in-out infinite}
 .pics .tag{position:absolute;right:-2%;top:7%;background:var(--brown);border:1px solid rgba(237,184,114,.35);color:#fff;border-radius:18px;padding:12px 16px;font-size:13px;font-weight:600;line-height:1.3;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .pics .tag b{display:block;font-size:22px;font-weight:900;color:var(--caramel)}
 @keyframes float{50%{transform:translateY(-10px)}}
@@ -291,6 +291,9 @@ textarea{width:100%;min-height:72px;border-radius:14px;border:2px solid var(--li
 .total b{font-size:24px;font-weight:900;color:var(--or)}
 .total small{display:block;font-size:12px;color:var(--mute)}
 .hint{font-size:12px;color:var(--mute);margin:0}
+/* fotos um pouco mais suaves no modo escuro para não ofuscar */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.ph,.gal figure,.mosaic div,.pics .cup,.cowork figure){filter:brightness(.88)}}
+:root[data-theme=dark] :is(.ph,.gal figure,.mosaic div,.pics .cup,.cowork figure){filter:brightness(.88)}
 .ent{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
 .ent[hidden]{display:none}
 .ent label{font-weight:800;font-size:14px;margin-top:6px}
@@ -407,8 +410,8 @@ textarea{width:100%;min-height:72px;border-radius:14px;border:2px solid var(--li
     </div>
     <div class="mosaic">
       <div><img src="img/fachada.webp" alt="Fachada da CB Barão Geraldo" width="675" height="625"></div>
-      <div class="c" style="background:#f4f0ec"><img src="img/croissant-sanduba.webp" alt="Sanduba de croissant com muçarela maçaricada" width="555" height="425"></div>
-      <div class="c" style="background:#646870"><img src="img/emporio.webp" alt="Pacotes de café Frutado e Moca do Empório CB" width="900" height="647"></div>
+      <div class="c" style="background:#ebe6de"><img src="img/croissant-sanduba.webp" alt="Sanduba de croissant com muçarela maçaricada" width="555" height="425"></div>
+      <div class="c" style="background:#626667"><img src="img/emporio.webp" alt="Pacotes de café Frutado e Moca do Empório CB" width="900" height="647"></div>
     </div>
   </div>
 </section>
@@ -771,7 +774,7 @@ textarea{width:100%;min-height:72px;border-radius:14px;border:2px solid var(--li
     ['donuts', '#ffdcc6', 'Donuts'], ['latte', '#646870', 'Latte'], ['frappes', '#f4f0ec', 'Frappés'],
     ['chocolatudo', '#ffdcc6', 'Bolo Chocolatudo'], ['waffle', '#f4f0ec', 'Sanduba waffle'], ['emporio', '#646870', 'Empório CB'],
   ];
-  $('#gal').innerHTML = GAL.map(([f, bg, cap, cov]) => `<figure style="background:${bg}"><img class="${cov ? 'cov' : ''}" src="img/${f}.webp" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
+  $('#gal').innerHTML = GAL.map(([f, bg, cap, cov]) => `<figure style="background:${BGIMG[f] || bg}"><img class="${cov ? 'cov' : ''}" src="img/${f}.webp" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('');
   const gal = $('#gal');
   const step = (d) => gal.scrollBy({left: d * (gal.firstElementChild.offsetWidth + 16), behavior: 'smooth'});
   $('#gp').addEventListener('click', () => step(-1));
