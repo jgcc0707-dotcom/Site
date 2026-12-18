@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pizzaria Calabria Gourmet</title>
-<meta name="claude:search" content="Cardápio digital de pizzaria com forno a lenha, em vermelho, amarelo e preto. O cliente escolhe sabores, tamanho broto, média ou família, bordas e bebidas, monta o carrinho e envia o pedido pronto pelo WhatsApp para delivery ou retirada. Também chamado de menu online ou cardápio de delivery.">
+<meta name="claude:search" content="Cardápio digital de pizzaria com forno a lenha, com vídeo de pizza no topo, em vermelho, amarelo e preto, só com descrições, sem fotos dos produtos. O cliente escolhe sabores, tamanho broto, média ou família, bordas e bebidas, monta o carrinho e envia o pedido pronto pelo WhatsApp para delivery ou retirada. Também chamado de menu online ou cardápio de delivery.">
 <meta name="description" content="Cardápio digital da Pizzaria Calabria Gourmet, em Presidente Prudente. Pizzas assadas no forno à lenha, delivery e retirada no local. Monte seu pedido e envie pelo WhatsApp.">
 <meta name="theme-color" content="#17110E">
 <meta property="og:type" content="website">
@@ -18,7 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/oven-m.webp">
+<link rel="preload" as="image" href="img/hero-v.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="img/hero-h.webp" media="(min-aspect-ratio:1/1)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Pizzaria Calabria Gourmet","servesCuisine":"Pizza","telephone":"+55-18-99688-6277","address":{"@type":"PostalAddress","streetAddress":"Av. Coronel Marcondes, 117 - Vila Maristela","addressLocality":"Presidente Prudente","addressRegion":"SP","postalCode":"19020-120","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-22.1132648,"longitude":-51.3831397},"sameAs":["https://www.instagram.com/pizzariacalabriagourmet/"]}
 </script>
@@ -71,7 +72,8 @@ button{cursor:pointer}
 
 /* herói */
 .hero{position:relative;background:var(--coal);color:#fff;overflow:hidden}
-.hero .bgimg{position:absolute;inset:0;background:url(img/oven-m.webp) 72% 60%/cover no-repeat}
+.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#2a1c14 url(img/hero-h.webp) center/cover}
+@media(max-aspect-ratio:1/1){.hero .bgv{background-image:url(img/hero-v.webp)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(23 17 14/.96) 0%,rgb(23 17 14/.86) 42%,rgb(23 17 14/.35) 75%,rgb(23 17 14/.15)),linear-gradient(0deg,rgb(23 17 14/.9),transparent 40%)}
 .hero .wrap{position:relative;z-index:1;padding-top:clamp(28px,6vw,72px);padding-bottom:clamp(28px,5vw,56px);min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:center}
 .hero .logo{width:clamp(200px,30vw,300px);filter:drop-shadow(0 10px 30px rgb(0 0 0/.5));margin-bottom:22px}
@@ -104,7 +106,7 @@ button{cursor:pointer}
 .plist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .plist li{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:10px 10px 10px 18px;box-shadow:0 4px 14px rgb(120 80 0/.15)}
 .plist li span{font:600 21px/1.1 Oswald,sans-serif;margin-right:auto;color:var(--coal)}
-.plist button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.plist button{flex:none;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .plist button[disabled]{background:#E7DCC0;color:#8A7A55;cursor:not-allowed}
 @media(max-width:760px){.promo .grid{grid-template-columns:minmax(0,1fr)}}
 
@@ -146,6 +148,12 @@ button{cursor:pointer}
 .add{margin-top:6px;min-height:46px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
 .add:hover{background:#BE1016}
 .pc.np .bd{padding-top:16px}
+.pbadge{align-self:flex-start;background:var(--gold);color:var(--coal);font:600 13px/1 Oswald,sans-serif;padding:6px 10px;border-radius:8px;letter-spacing:.02em}
+.pc.promo-on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--sh)}
+.prices span.off{background:var(--red);color:#fff}.prices span.off b{color:#fff}
+.prices s,.opt s{opacity:.7;font-weight:400;font-size:.8em;display:block}
+.opt.off b{color:var(--red2)}.opt small{color:var(--red2);font-weight:600}
+.plist li span small.pd{display:block;font:400 13px/1.35 Inter,sans-serif;color:#6B5E55;margin-top:3px}
 .stars{display:flex;gap:2px;color:var(--gold)}
 .stars .ico{width:18px;height:18px}
 
@@ -162,8 +170,7 @@ button{cursor:pointer}
 
 /* destaques */
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:6px}
-.fc{display:flex;gap:14px;align-items:center;background:var(--coal);color:#fff;border-radius:18px;padding:12px;text-align:left;border:0;width:100%}
-.fc img{width:120px;aspect-ratio:3/2;object-fit:cover;border-radius:12px;flex:none}
+.fc{display:flex;gap:14px;align-items:center;background:var(--coal);color:#fff;border-radius:18px;padding:16px 18px;text-align:left;border:0;width:100%}
 .fc b{display:block;font:600 21px/1.1 Oswald,sans-serif}
 .fc small{display:block;color:var(--gold);font-size:13px;margin-top:4px}
 .fc i{display:block;font-style:normal;font-size:13px;color:rgb(255 255 255/.7);margin-top:4px}
@@ -320,7 +327,7 @@ textarea.in{min-height:80px;resize:vertical}
 
 <main>
 <section class="hero" id="inicio" aria-labelledby="t-hero">
-  <div class="bgimg" role="img" aria-label="Pizza saindo do forno à lenha (imagem ilustrativa)"></div>
+  <video class="bgv" id="bgv" muted playsinline loop preload="metadata" aria-hidden="true"></video>
   <div class="wrap">
     <img class="logo" src="img/logo.webp" width="673" height="464" alt="Logotipo da Pizzaria Calabria Gourmet">
     <h1 id="t-hero">O verdadeiro sabor da pizza assada no <em>forno à lenha!</em></h1>
@@ -340,7 +347,7 @@ textarea.in{min-height:80px;resize:vertical}
     </div>
     <p class="welcome"><b>Olá! Seja bem-vindo(a) à Pizzaria Calabria Gourmet! 🍕🔥</b><br>Será um prazer atender você! Escolha seus produtos em nosso cardápio digital e finalize pelo WhatsApp.</p>
   </div>
-  <span class="ill">Imagem meramente ilustrativa</span>
+  <span class="ill">Vídeo meramente ilustrativo</span>
 </section>
 
 <section class="promo" id="promocoes" aria-labelledby="t-promo">
@@ -350,7 +357,7 @@ textarea.in{min-height:80px;resize:vertical}
       <span class="days">Terça a quinta</span>
       <div class="price" aria-label="R$ 48,00"><small>R$</small><b>48</b><i>,00</i></div>
       <div class="status" id="promoStatus"></div>
-      <p class="note">Tamanho e condições da promoção são confirmados pela pizzaria no WhatsApp.</p>
+      <p class="note" id="promoNote"></p>
     </div>
     <ul class="plist" id="promoList"></ul>
   </div>
@@ -382,7 +389,6 @@ textarea.in{min-height:80px;resize:vertical}
     </section>
     <section class="cat" id="c-salgadas" aria-labelledby="t-sal">
       <h3 id="t-sal">Pizzas salgadas <small id="nSal"></small></h3>
-      <p class="hint">Fotos meramente ilustrativas.</p>
       <div class="grid3" id="gSal"></div>
     </section>
     <section class="cat" id="c-doces" aria-labelledby="t-doc">
@@ -458,7 +464,7 @@ textarea.in{min-height:80px;resize:vertical}
         <li><a href="#c-salgadas">Pizzas salgadas</a></li><li><a href="#c-doces">Pizzas doces</a></li><li><a href="#c-bordas">Bordas recheadas</a></li><li><a href="#c-bebidas">Bebidas</a></li><li><a href="#promocoes">Promoções</a></li>
       </ul></div>
     </div>
-    <div class="legal"><span>© <span id="yr"></span> Pizzaria Calabria Gourmet. Todos os direitos reservados.</span><span>Fotos de pizzas meramente ilustrativas. Preços conforme o cardápio da pizzaria.</span></div>
+    <div class="legal"><span>© <span id="yr"></span> Pizzaria Calabria Gourmet. Todos os direitos reservados.</span><span>Vídeo do topo meramente ilustrativo. Preços conforme o cardápio da pizzaria.</span></div>
   </div>
 </footer>
 
@@ -471,7 +477,6 @@ textarea.in{min-height:80px;resize:vertical}
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pT">
     <div class="phd"><h3 id="pT"></h3><button class="x" type="button" data-close aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <div class="pbd">
-      <div class="dph" id="pPh"><img id="pImg" alt=""><span class="il">Imagem meramente ilustrativa</span></div>
       <p class="dds" id="pD"></p>
       <fieldset id="pSizeF"><legend>Tamanho</legend><div class="opts2" id="pSize"></div></fieldset>
       <fieldset><legend>Borda recheada <small>opcional</small></legend><div id="pBorda"></div></fieldset>
@@ -548,7 +553,6 @@ const P={};
 SALGADAS.forEach(([n,nm,d,pr,f])=>P['s'+n]={id:'s'+n,n,nm,d,pr,f,tipo:'Pizza'});
 DOCES.forEach(([n,nm,d,pr])=>P['s'+n]={id:'s'+n,n,nm,d,pr,tipo:'Pizza doce'});
 BEBIDAS.forEach(([nm,p],i)=>P['b'+i]={id:'b'+i,nm,p,tipo:'Bebida'});
-C.promo.sabores.forEach(n=>{const b=P['s'+n];P['p'+n]={id:'p'+n,n,nm:b.nm,d:b.d,f:b.f,p:C.promo.preco,tipo:'Promo'}});
 
 /* textos fixos */
 const h=C.horario, hTxt=h.dias+(h.fecha?`, das ${h.abre} às ${h.fecha}`:`, a partir das ${h.abre}`);
@@ -562,17 +566,21 @@ $('#yr').textContent=new Date().getFullYear();
 /* promoção: dia da semana em Presidente Prudente */
 const dow=(()=>{try{return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short'}).format(new Date()))}catch(e){return new Date().getDay()}})();
 const promoOn=C.promo.dias.includes(dow);
+const isPromo=(p,t)=>promoOn&&p.tipo==='Pizza'&&C.promo.sabores.includes(p.n)&&t===C.promo.tamanho;
+const price=(p,t)=>isPromo(p,t)?C.promo.preco:p.pr[t];
+const priceHtml=(p,t)=>isPromo(p,t)?`<s>${brl(p.pr[t])}</s> ${brl(C.promo.preco)}`:brl(p.pr[t]);
 $('#promoStatus').className='status'+(promoOn?' on':'');
-$('#promoStatus').textContent=promoOn?'Válida hoje':'Disponível de terça a quinta';
-$('#promoList').innerHTML=C.promo.sabores.map(n=>`<li><span>${esc(P['s'+n].nm)}</span><button type="button" data-open="p${n}" ${promoOn?'':'disabled'} aria-label="Adicionar ${esc(P['s'+n].nm)} promocional">${promoOn?icon('plus')+'Adicionar':'Ter a qui'}</button></li>`).join('');
+$('#promoStatus').textContent=promoOn?'Válida hoje: desconto já aplicado no cardápio':'Disponível de terça a quinta';
+$('#promoNote').textContent=`Preço promocional no tamanho ${TAM[C.promo.tamanho].toLowerCase()}. De terça a quinta, o desconto aparece automaticamente no cardápio e no pedido.`;
+$('#promoList').innerHTML=C.promo.sabores.map(n=>`<li><span>${esc(P['s'+n].nm)}<small class="pd">${esc(P['s'+n].d)}</small></span><button type="button" data-open="s${n}" ${promoOn?'':'disabled'} aria-label="Adicionar ${esc(P['s'+n].nm)} promocional">${promoOn?icon('plus')+'Adicionar':'Ter a qui'}</button></li>`).join('');
 
 /* cards */
-const card=p=>{const ph=p.f?`<button class="ph" type="button" data-open="${p.id}" aria-label="Escolher ${esc(p.nm)}"><img src="img/${p.f}-l.webp" width="800" height="534" alt="Imagem ilustrativa de pizza ${esc(p.nm)}" loading="lazy" decoding="async"><span class="tag">Nº ${p.n}</span><span class="il">Ilustrativa</span></button>`:'';
- return `<article class="pc${p.f?'':' np'}" data-s="${esc(norm(p.nm+' '+p.d))}">${ph}<div class="bd"><h4>${p.f?'':`<span class="num">${p.n}</span>`}${esc(p.nm)}</h4><p class="ds">${esc(p.d)}</p><div class="prices">${TAM.map((t,i)=>`<span>${t}<b>${brl(p.pr[i])}</b></span>`).join('')}</div><button class="add" type="button" data-open="${p.id}">${icon('plus')}Escolher</button></div></article>`};
+const card=p=>{const pr=isPromo(p,C.promo.tamanho);
+ return `<article class="pc np${pr?' promo-on':''}" data-s="${esc(norm(p.nm+' '+p.d))}"><div class="bd">${pr?`<span class="pbadge">Promoção ter a qui · ${TAM[C.promo.tamanho]} ${brl(C.promo.preco)}</span>`:''}<h4><span class="num">${p.n}</span>${esc(p.nm)}</h4><p class="ds">${esc(p.d)}</p><div class="prices">${TAM.map((t,i)=>`<span${isPromo(p,i)?' class="off"':''}>${t}<b>${priceHtml(p,i)}</b></span>`).join('')}</div><button class="add" type="button" data-open="${p.id}">${icon('plus')}Escolher</button></div></article>`};
 $('#gSal').innerHTML=SALGADAS.map(([n])=>card(P['s'+n])).join('');
 $('#gDoc').innerHTML=DOCES.map(([n])=>card(P['s'+n])).join('');
 $('#nSal').textContent=SALGADAS.length+' sabores'; $('#nDoc').textContent=DOCES.length+' sabores';
-$('#feat').innerHTML=[19,20,25].map(n=>{const p=P['s'+n];return `<button class="fc" type="button" data-open="${p.id}"><img src="img/${p.f}-l.webp" width="800" height="534" alt="" loading="lazy"><span><b>${esc(p.nm)}</b><small>a partir de ${brl(p.pr[0])}</small><i>${esc(p.d)}</i></span></button>`}).join('');
+$('#feat').innerHTML=[19,20,25].map(n=>{const p=P['s'+n];return `<button class="fc" type="button" data-open="${p.id}"><span><b>${esc(p.nm)}</b><small>a partir de ${brl(p.pr[0])}</small><i>${esc(p.d)}</i></span></button>`}).join('');
 $('#gBor').innerHTML=BORDAS.map(([nm,p])=>`<div class="row" data-s="${esc(norm('borda '+nm))}"><span>${esc(nm)}</span><b>+ ${brl(p)}</b></div>`).join('');
 $('#gBeb').innerHTML=BEBIDAS.map(([nm,p],i)=>`<div class="row" data-s="${esc(norm(nm))}" data-b="b${i}"><span>${esc(nm)}</span><b>${brl(p)}</b><button class="mini" type="button" data-addb="b${i}" aria-label="Adicionar ${esc(nm)}">${icon('plus')}</button><div class="qq"><button type="button" data-db="b${i}" aria-label="Menos ${esc(nm)}">${icon('minus')}</button><output></output><button type="button" data-addb="b${i}" aria-label="Mais ${esc(nm)}">${icon('plus')}</button></div></div>`).join('');
 
@@ -585,11 +593,11 @@ $('#revs').innerHTML=AVALIACOES.map(r=>`<figure class="rc"><div class="stars" ro
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem(KEY)||'[]').filter(i=>P[i.id])}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}};
-const unit=i=>{const p=P[i.id];return p.pr?p.pr[i.t]:p.p};
+const unit=i=>{const p=P[i.id];return p.pr?price(p,i.t):p.p};
 const bordaV=i=>i.b!=null&&BORDAS[i.b]?BORDAS[i.b][1]:0;
 const totals=()=>{let sub=0,ad=0,n=0;cart.forEach(i=>{sub+=unit(i)*i.q;ad+=bordaV(i)*i.q;n+=i.q});const tx=C.taxaEntrega;return{sub,ad,n,tot:sub+ad+(modo()==='Delivery'&&tx?tx:0)}};
 const modo=()=>$('#modR')?.checked?'Retirada':'Delivery';
-const label=i=>{const p=P[i.id];if(p.tipo==='Bebida')return p.nm;if(p.tipo==='Promo')return 'Pizza promocional '+p.nm;return (p.tipo==='Pizza doce'?'Pizza doce ':'Pizza ')+p.nm+' ('+TAM[i.t]+')'};
+const label=i=>{const p=P[i.id];if(p.tipo==='Bebida')return p.nm;return (p.tipo==='Pizza doce'?'Pizza doce ':'Pizza ')+p.nm+' ('+TAM[i.t]+')'+(isPromo(p,i.t)?' – promoção ter a qui':'')};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('show'),1800)};
 
 function render(){
@@ -613,17 +621,13 @@ const openOv=o=>{lastFocus=document.activeElement;o.classList.add('open');o.setA
 const closeOv=o=>{o.classList.remove('open');o.setAttribute('aria-hidden','true');if(!$$('.ov.open').length)document.body.style.overflow='';lastFocus?.focus?.()};
 function openP(id){
   cur=P[id];q=1;if(!cur)return;
-  if(cur.tipo==='Promo'&&!promoOn){toast('Promoção válida de terça a quinta');return}
-  $('#pT').textContent=cur.tipo==='Promo'?'Promocional · '+cur.nm:cur.nm;
+  $('#pT').textContent=cur.nm;
   $('#pD').textContent=cur.d;
-  $('#pPh').hidden=!cur.f; if(cur.f){$('#pImg').src='img/'+cur.f+'-l.webp';$('#pImg').alt='Imagem ilustrativa de pizza '+cur.nm}
-  const promo=cur.tipo==='Promo';
-  $('#pSizeF').hidden=promo;
-  $('#pSize').innerHTML=promo?'':TAM.map((t,i)=>`<label class="opt"><input type="radio" name="tam" value="${i}" ${i===2?'checked':''}><span>${t}</span><b>${brl(cur.pr[i])}</b></label>`).join('');
+  $('#pSize').innerHTML=TAM.map((t,i)=>`<label class="opt${isPromo(cur,i)?' off':''}"><input type="radio" name="tam" value="${i}" ${i===2?'checked':''}><span>${t}${isPromo(cur,i)?'<small> promoção</small>':''}</span><b>${priceHtml(cur,i)}</b></label>`).join('');
   $('#pBorda').innerHTML=`<label class="opt"><input type="radio" name="borda" value="" checked><span>Sem borda</span></label>`+BORDAS.map(([nm,p],i)=>`<label class="opt"><input type="radio" name="borda" value="${i}"><span>${esc(nm)}</span><b>+ ${brl(p)}</b></label>`).join('');
   $('#pObs').value='';$('#pQ').textContent=1;upP();openOv(ovP);
 }
-function upP(){const t=+($('input[name=tam]:checked')?.value??0),bv=$('input[name=borda]:checked')?.value,b=bv===''||bv==null?0:BORDAS[+bv][1];const base=cur.pr?cur.pr[t]:cur.p;$('#pAdd').innerHTML=`${icon('plus')}Adicionar · ${brl((base+b)*q)}`}
+function upP(){const t=+($('input[name=tam]:checked')?.value??0),bv=$('input[name=borda]:checked')?.value,b=bv===''||bv==null?0:BORDAS[+bv][1];const base=price(cur,t);$('#pAdd').innerHTML=`${icon('plus')}Adicionar · ${brl((base+b)*q)}`}
 ovP.addEventListener('change',upP);
 $('#pMinus').onclick=()=>{q=Math.max(1,q-1);$('#pQ').textContent=q;upP()};
 $('#pPlus').onclick=()=>{q=Math.min(20,q+1);$('#pQ').textContent=q;upP()};
@@ -730,6 +734,12 @@ addEventListener('claude:export',e=>e.detail.setRows('#gSal',[...SALGADAS,...DOC
 
 /* estado após recarregar */
 upMod();render();
+
+/* vídeo de fundo: vertical no celular, horizontal no computador; parado se o usuário prefere menos movimento */
+const bgv=$('#bgv');
+const pickV=()=>{const vert=innerHeight>innerWidth,src='video/hero-'+(vert?'v':'h')+'.mp4';bgv.poster='img/hero-'+(vert?'v':'h')+'.webp';if(!bgv.src.endsWith(src)){bgv.src=src;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)bgv.play().catch(()=>{})}};
+pickV();addEventListener('resize',()=>{clearTimeout(pickV.k);pickV.k=setTimeout(pickV,300)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgv.pause();else if(!matchMedia('(prefers-reduced-motion:reduce)').matches)bgv.play().catch(()=>{})});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q,#nome,#fone,#modD,#modR,#rua,#bairro,#comp,#ref,#troco,#obs').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
