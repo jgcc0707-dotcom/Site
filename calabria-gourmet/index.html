@@ -117,6 +117,7 @@ button{cursor:pointer}
 .tools{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:30;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
 .search{position:relative}
 .search input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);padding:0 44px 0 46px;font-size:16px}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .search input:focus{outline:none;border-color:var(--red);background:var(--card)}
 .search .ico{position:absolute;left:14px;top:15px;color:var(--mut)}
 .search .clr{position:absolute;right:6px;top:5px;width:40px;height:40px;border:0;background:none;color:var(--mut);display:none;place-items:center;border-radius:10px}
@@ -127,31 +128,11 @@ button{cursor:pointer}
 .chips a.on{background:var(--coal);border-color:var(--coal);color:#fff}
 :root[data-theme=dark] .chips a.on{background:var(--gold);border-color:var(--gold);color:var(--coal)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips a.on{background:var(--gold);border-color:var(--gold);color:var(--coal)}}
-.cat{padding-top:34px}
 .cat>h3{font-size:clamp(26px,3.4vw,34px);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .cat>h3 small{font:500 15px/1.3 Inter,sans-serif;color:var(--mut)}
 .cat .hint{color:var(--mut);font-size:14px;margin:6px 0 18px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
-.pc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
-@media(hover:hover){.pc:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgb(0 0 0/.06),0 18px 38px rgb(0 0 0/.12)}.pc:hover .ph img{transform:scale(1.04)}}
-.pc .ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--soft);border:0;padding:0;display:block;width:100%}
-.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.pc .ph .tag{position:absolute;left:10px;top:10px;background:rgb(23 17 14/.8);color:#fff;font:600 13px/1 Oswald,sans-serif;padding:6px 9px;border-radius:8px}
-.pc .ph .il{position:absolute;right:8px;bottom:8px;background:rgb(0 0 0/.55);color:#fff;font-size:11px;padding:3px 7px;border-radius:6px}
-.pc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pc h4{margin:0;font:600 22px/1.1 Oswald,sans-serif;display:flex;gap:8px;align-items:baseline}
-.pc h4 .num{font-size:15px;color:var(--red2)}
-.pc .ds{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45;flex:1}
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
-.prices span{background:var(--soft);border-radius:10px;padding:7px 4px;text-align:center;font-size:12px;color:var(--mut);line-height:1.2}
-.prices b{display:block;font:600 17px/1.2 Oswald,sans-serif;color:var(--ink)}
-.add{margin-top:6px;min-height:46px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
-.add:hover{background:#BE1016}
-.pc.np .bd{padding-top:16px}
 .pbadge{align-self:flex-start;background:var(--gold);color:var(--coal);font:600 13px/1 Oswald,sans-serif;padding:6px 10px;border-radius:8px;letter-spacing:.02em}
-.pc.promo-on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--sh)}
-.prices span.off{background:var(--red);color:#fff}.prices span.off b{color:#fff}
-.prices s,.opt s{opacity:.7;font-weight:400;font-size:.8em;display:block}
+.opt s{opacity:.7;font-weight:400;font-size:.8em;display:block}
 .opt.off b{color:var(--red2)}.opt small{color:var(--red2);font-weight:600}
 .plist li span small.pd{display:block;font:400 13px/1.35 Inter,sans-serif;color:#6B5E55;margin-top:3px}
 .stars{display:flex;gap:2px;color:var(--gold)}
@@ -161,19 +142,13 @@ button{cursor:pointer}
 .row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 16px}
 .row span{margin-right:auto;font-weight:500}
 .row b{font:600 18px/1 Oswald,sans-serif;white-space:nowrap}
-.row .mini{width:44px;height:44px;border-radius:12px;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.row .mini{width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
 .row .qq{display:none;align-items:center;gap:4px}
 .row.in .qq{display:flex}.row.in>.mini{display:none}
 .qq button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);display:grid;place-items:center}
 .qq output{min-width:22px;text-align:center;font-weight:700}
 .empty{display:none;padding:40px 16px;text-align:center;color:var(--mut)}
 
-/* destaques */
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:6px}
-.fc{display:flex;gap:14px;align-items:center;background:var(--coal);color:#fff;border-radius:18px;padding:16px 18px;text-align:left;border:0;width:100%}
-.fc b{display:block;font:600 21px/1.1 Oswald,sans-serif}
-.fc small{display:block;color:var(--gold);font-size:13px;margin-top:4px}
-.fc i{display:block;font-style:normal;font-size:13px;color:rgb(255 255 255/.7);margin-top:4px}
 
 /* avaliações */
 .rev{background:var(--coal);color:#fff;padding:clamp(48px,6vw,88px) 0}
@@ -291,6 +266,52 @@ textarea.in{min-height:80px;resize:vertical}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:70;background:var(--coal);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgb(0 0 0/.3);max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* cardápio organizado em lista */
+.chead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.chead h3{font-size:clamp(28px,3.6vw,38px)}
+.chead p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
+.cols{display:none;grid-template-columns:repeat(3,96px);margin-right:56px;text-align:center;font:600 14px/1 Oswald,sans-serif;letter-spacing:.04em;color:var(--mut)}
+.list{display:grid}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr) 44px;grid-template-areas:"n tx go" ". pp pp";gap:6px 12px;align-items:start;width:100%;padding:16px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;border-radius:0;transition:background .15s}
+.it:hover{background:var(--soft)}
+.it .n{grid-area:n;font:600 16px/1.6 Oswald,sans-serif;color:var(--red2)}
+.it .tx{grid-area:tx;display:block}
+.it .tx b{font:600 21px/1.15 Oswald,sans-serif;display:inline;margin-right:8px}
+.it .tx small{display:block;color:var(--mut);font-size:14.5px;line-height:1.45;margin-top:3px}
+.it .go{grid-area:go;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;justify-self:end;transition:transform .15s}
+.it:hover .go{transform:scale(1.08)}
+.it .pp{grid-area:pp;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.it .pp span{background:var(--soft);border-radius:10px;padding:6px 4px;text-align:center;font:600 16px/1.2 Oswald,sans-serif}
+.it:hover .pp span{background:var(--card)}
+.it .pp i{display:block;font:500 11.5px/1.2 Inter,sans-serif;font-style:normal;color:var(--mut)}
+.it .pp s{display:block;font:400 12px/1.1 Inter,sans-serif;opacity:.8}
+.it .pp span.off{background:var(--red);color:#fff}.it .pp span.off i{color:rgb(255 255 255/.85)}
+.it .bdg{display:inline-block;vertical-align:3px;background:var(--gold);color:var(--coal);font:600 12px/1 Oswald,sans-serif;padding:5px 8px;border-radius:6px;letter-spacing:.02em;white-space:nowrap}
+.it.pr{background:light-dark(#FFF9E3,#241D0C)}
+@media(min-width:760px){
+ .cols{display:grid}
+ .it{grid-template-columns:40px minmax(0,1fr) 288px 44px;grid-template-areas:"n tx pp go";align-items:center;padding:18px 8px}
+ .it .pp{grid-template-columns:repeat(3,96px);gap:0;margin:0}
+ .it .pp span,.it:hover .pp span{background:none;padding:0}
+ .it .pp i{display:none}
+ .it .pp span.off{background:var(--red);border-radius:10px;padding:6px 0}
+}
+.bgp{margin-top:18px}
+.bgp h4{margin:0 0 10px;font:600 17px/1.2 Oswald,sans-serif;color:var(--mut);letter-spacing:.03em}
+.bchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bchip{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-weight:500}
+.bchip b{font:600 17px/1 Oswald,sans-serif;color:var(--red2)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.fc{display:flex;flex-direction:column;align-items:stretch;gap:10px;background:var(--coal);color:#fff;border-radius:20px;padding:20px;text-align:left;border:1.5px solid #3A2C24;width:100%;transition:border-color .2s,transform .2s}
+.fc:hover{border-color:var(--gold);transform:translateY(-2px)}
+.fc .top2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fc b{font:600 26px/1.05 Oswald,sans-serif}
+.fc .go{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--coal);display:grid;place-items:center;flex:none}
+.fc i{font-style:normal;font-size:14px;color:rgb(255 255 255/.72);line-height:1.45}
+.fc .pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+.fc .pp span{background:rgb(255 255 255/.07);border-radius:10px;padding:7px 4px;text-align:center;font:600 16px/1.2 Oswald,sans-serif;color:var(--gold)}
+.fc .pp em{display:block;font:500 11.5px Inter,sans-serif;font-style:normal;color:rgb(255 255 255/.6)}
+.cat{padding-top:44px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -384,27 +405,24 @@ textarea.in{min-height:80px;resize:vertical}
   </div>
   <div class="wrap">
     <section class="cat" id="c-destaques" aria-labelledby="t-dest">
-      <h3 id="t-dest">Especiais da casa <small>sabores que levam o nome da Calabria</small></h3>
-      <div class="feat" id="feat" style="margin-top:16px"></div>
+      <div class="chead"><div><h3 id="t-dest">Especiais da casa</h3><p>Sabores que levam o nome da Calabria</p></div></div>
+      <div class="feat" id="feat"></div>
     </section>
     <section class="cat" id="c-salgadas" aria-labelledby="t-sal">
-      <h3 id="t-sal">Pizzas salgadas <small id="nSal"></small></h3>
-      <div class="grid3" id="gSal"></div>
+      <div class="chead"><div><h3 id="t-sal">Pizzas salgadas</h3><p><span id="nSal"></span> · toque no sabor para escolher tamanho e borda</p></div><div class="cols" aria-hidden="true"><span>Broto</span><span>Média</span><span>Família</span></div></div>
+      <div class="list" id="gSal"></div>
     </section>
     <section class="cat" id="c-doces" aria-labelledby="t-doc">
-      <h3 id="t-doc">Pizzas doces <small id="nDoc"></small></h3>
-      <p class="hint">Também temos borda recheada de chocolate.</p>
-      <div class="grid3" id="gDoc"></div>
+      <div class="chead"><div><h3 id="t-doc">Pizzas doces</h3><p><span id="nDoc"></span> · também temos borda recheada de chocolate</p></div><div class="cols" aria-hidden="true"><span>Broto</span><span>Média</span><span>Família</span></div></div>
+      <div class="list" id="gDoc"></div>
     </section>
     <section class="cat" id="c-bordas" aria-labelledby="t-bor">
-      <h3 id="t-bor">Bordas recheadas</h3>
-      <p class="hint">Escolha a borda ao montar cada pizza.</p>
-      <div class="rows" id="gBor"></div>
+      <div class="chead"><div><h3 id="t-bor">Bordas recheadas</h3><p>Escolha a borda ao montar cada pizza</p></div></div>
+      <div class="bchips" id="gBor"></div>
     </section>
     <section class="cat" id="c-bebidas" aria-labelledby="t-beb">
-      <h3 id="t-beb">Bebidas</h3>
-      <p class="hint">Adicione direto ao pedido.</p>
-      <div class="rows" id="gBeb"></div>
+      <div class="chead"><div><h3 id="t-beb">Bebidas</h3><p>Adicione direto ao pedido</p></div></div>
+      <div id="gBeb"></div>
     </section>
     <p class="empty" id="empty">Nenhum sabor encontrado. Tente outra palavra.</p>
   </div>
@@ -576,13 +594,15 @@ $('#promoList').innerHTML=C.promo.sabores.map(n=>`<li><span>${esc(P['s'+n].nm)}<
 
 /* cards */
 const card=p=>{const pr=isPromo(p,C.promo.tamanho);
- return `<article class="pc np${pr?' promo-on':''}" data-s="${esc(norm(p.nm+' '+p.d))}"><div class="bd">${pr?`<span class="pbadge">Promoção ter a qui · ${TAM[C.promo.tamanho]} ${brl(C.promo.preco)}</span>`:''}<h4><span class="num">${p.n}</span>${esc(p.nm)}</h4><p class="ds">${esc(p.d)}</p><div class="prices">${TAM.map((t,i)=>`<span${isPromo(p,i)?' class="off"':''}>${t}<b>${priceHtml(p,i)}</b></span>`).join('')}</div><button class="add" type="button" data-open="${p.id}">${icon('plus')}Escolher</button></div></article>`};
+ return `<button type="button" class="it${pr?' pr':''}" data-open="${p.id}" data-s="${esc(norm(p.nm+' '+p.d))}" aria-label="${esc(p.nm)}: escolher tamanho e borda"><span class="n">${String(p.n).padStart(2,'0')}</span><span class="tx"><b>${esc(p.nm)}</b>${pr?`<span class="bdg">Promoção ter a qui</span>`:''}<small>${esc(p.d)}</small></span><span class="pp">${TAM.map((t,i)=>`<span${isPromo(p,i)?' class="off"':''}><i>${t}</i>${isPromo(p,i)?`<s>${brl(p.pr[i])}</s>`:''}${brl(price(p,i))}</span>`).join('')}</span><span class="go">${icon('plus')}</span></button>`};
 $('#gSal').innerHTML=SALGADAS.map(([n])=>card(P['s'+n])).join('');
 $('#gDoc').innerHTML=DOCES.map(([n])=>card(P['s'+n])).join('');
 $('#nSal').textContent=SALGADAS.length+' sabores'; $('#nDoc').textContent=DOCES.length+' sabores';
-$('#feat').innerHTML=[19,20,25].map(n=>{const p=P['s'+n];return `<button class="fc" type="button" data-open="${p.id}"><span><b>${esc(p.nm)}</b><small>a partir de ${brl(p.pr[0])}</small><i>${esc(p.d)}</i></span></button>`}).join('');
-$('#gBor').innerHTML=BORDAS.map(([nm,p])=>`<div class="row" data-s="${esc(norm('borda '+nm))}"><span>${esc(nm)}</span><b>+ ${brl(p)}</b></div>`).join('');
-$('#gBeb').innerHTML=BEBIDAS.map(([nm,p],i)=>`<div class="row" data-s="${esc(norm(nm))}" data-b="b${i}"><span>${esc(nm)}</span><b>${brl(p)}</b><button class="mini" type="button" data-addb="b${i}" aria-label="Adicionar ${esc(nm)}">${icon('plus')}</button><div class="qq"><button type="button" data-db="b${i}" aria-label="Menos ${esc(nm)}">${icon('minus')}</button><output></output><button type="button" data-addb="b${i}" aria-label="Mais ${esc(nm)}">${icon('plus')}</button></div></div>`).join('');
+$('#feat').innerHTML=[19,20,25].map(n=>{const p=P['s'+n];return `<button class="fc" type="button" data-open="${p.id}"><span class="top2"><b>${esc(p.nm)}</b><span class="go">${icon('plus')}</span></span><i>${esc(p.d)}</i><span class="pp">${TAM.map((t,i)=>`<span><em>${t}</em>${brl(p.pr[i])}</span>`).join('')}</span></button>`}).join('');
+$('#gBor').innerHTML=BORDAS.map(([nm,p])=>`<span class="bchip" data-s="${esc(norm('borda '+nm))}">${esc(nm)}<b>+ ${brl(p)}</b></span>`).join('');
+const bebRow=([nm,p],i)=>`<div class="row" data-s="${esc(norm(nm))}" data-b="b${i}"><span>${esc(nm)}</span><b>${brl(p)}</b><button class="mini" type="button" data-addb="b${i}" aria-label="Adicionar ${esc(nm)}">${icon('plus')}</button><div class="qq"><button type="button" data-db="b${i}" aria-label="Menos ${esc(nm)}">${icon('minus')}</button><output></output><button type="button" data-addb="b${i}" aria-label="Mais ${esc(nm)}">${icon('plus')}</button></div></div>`;
+const GB=[['Latas e águas',0,8],['2 litros',8,14],['Sucos e cervejas',14,16]];
+$('#gBeb').innerHTML=GB.map(([t,a,b])=>`<div class="bgp"><h4>${t}</h4><div class="rows">${BEBIDAS.slice(a,b).map((x,k)=>bebRow(x,a+k)).join('')}</div></div>`).join('');
 
 /* avaliações */
 $('#gNota').textContent=C.google.nota; $('#gTot').textContent=C.google.total+' avaliações no Google';
@@ -712,10 +732,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$$('.ov.ope
 /* busca */
 const sbox=$('#sbox');
 const doSearch=()=>{const v=norm($('#q').value.trim());sbox.classList.toggle('has',!!v);let any=false;
-  $$('#gSal .pc,#gDoc .pc,#gBor .row,#gBeb .row').forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.hidden=!ok;if(ok)any=true});
-  $$('.cat').forEach(s=>{if(s.id==='c-destaques'){s.hidden=!!v;return}s.hidden=!!v&&!s.querySelector('.pc:not([hidden]),.row:not([hidden])')});
+  $$('#gSal .it,#gDoc .it,#gBor .bchip,#gBeb .row').forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.hidden=!ok;if(ok)any=true});
+  $$('#gBeb .bgp').forEach(g=>g.hidden=!g.querySelector('.row:not([hidden])'));
+  $$('.cat').forEach(s=>{if(s.id==='c-destaques'){s.hidden=!!v;return}s.hidden=!!v&&!s.querySelector('.it:not([hidden]),.bchip:not([hidden]),.row:not([hidden])')});
   $('#empty').style.display=any?'none':'block'};
-$('#q').addEventListener('input',doSearch);
+$('#q').addEventListener('input',()=>{doSearch();const f=$$('.cat').find(x=>!x.hidden)||$('#empty');const y=f.getBoundingClientRect().top+scrollY-$('.top').offsetHeight-$('.tools').offsetHeight-8;if(scrollY>y)scrollTo(0,y)});
 $('#qx').onclick=()=>{$('#q').value='';doSearch();$('#q').focus()};
 
 /* categorias: rolagem e destaque */
