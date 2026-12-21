@@ -87,8 +87,12 @@ button{cursor:pointer}
 .hero h1{font-size:clamp(40px,6.6vw,80px);max-width:14ch;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero .sub{font-size:clamp(17px,2vw,20px);max-width:44ch;color:rgb(255 255 255/.86);margin:16px 0 28px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero .ctas .btn{min-height:58px;font-size:18px;padding:0 30px}
+.hrs{display:flex;width:fit-content;max-width:100%;align-items:center;gap:12px;margin:22px 0 6px;padding:12px 18px;border-radius:14px;background:rgb(0 0 0/.55);border:1.5px solid var(--gold);color:#fff;text-decoration:none;backdrop-filter:blur(6px)}
+.hrs .ico{color:var(--gold);width:26px;height:26px;flex:none}
+.hrs b{display:block;font:600 19px/1.2 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--gold)}
+.hrs small{display:block;font-size:14px;color:#ddd;margin-top:2px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
 .facts li{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgb(0 0 0/.45);border:1px solid rgb(255 255 255/.14);font-size:15px;backdrop-filter:blur(6px)}
 .facts .ico{color:var(--gold)}
@@ -337,6 +341,7 @@ details.mw summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--g
     <img class="logo" src="img/logo.webp" width="668" height="618" alt="Logotipo da Pizzaria Delícias da Jú">
     <h1 id="t-hero">O sabor que conquista na <em>primeira mordida!</em></h1>
     <p class="sub">Pizzas tradicionais, especiais, gourmet e doces, hambúrgueres e porções. Escolha no cardápio, monte seu pedido e envie pronto pelo WhatsApp.</p>
+    <a class="hrs" href="#informacoes" aria-label="Horário de funcionamento: terça a domingo, das 18h às 23h30. Segunda fechado. Ver todos os horários"><svg class="ico"><use href="#i-clock"/></svg><span><b>Terça a domingo · 18h às 23h30</b><small>Segunda-feira fechado</small></span></a>
     <div class="ctas">
       <a class="btn b-gold" href="#cardapio">Ver cardápio</a>
       <button class="btn b-ghost" type="button" id="heroOrder"><svg class="ico f"><use href="#i-wa"/></svg>Fazer pedido</button>
