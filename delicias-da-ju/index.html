@@ -328,7 +328,7 @@ details.mw summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--g
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Pizzaria Delícias da Jú, início"><img src="img/logo.webp" width="668" height="618" alt=""><b>Delícias <span>da Jú</span></b></a>
-    <nav aria-label="Seções"><a href="#categorias">Categorias</a><a href="#cardapio">Cardápio</a><a href="#informacoes">Horário e endereço</a></nav>
+    <nav aria-label="Seções"><a href="#informacoes">Horário e endereço</a><a href="#categorias">Categorias</a><a href="#cardapio">Cardápio</a></nav>
     <span class="st" id="stTop" role="status"></span>
     <button class="cartbtn" type="button" id="openCart" aria-label="Abrir pedido"><svg class="ico"><use href="#i-cart"/></svg><span>Pedido</span><span class="n" id="cartN">0</span></button>
   </div>
@@ -355,6 +355,20 @@ details.mw summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--g
   <span class="ill">Vídeo meramente ilustrativo</span>
 </section>
 
+<section class="info" id="informacoes" aria-labelledby="t-info">
+  <div class="wrap">
+    <span class="kick">Informações</span>
+    <h2 id="t-info">Horário e endereço</h2>
+    <div class="grid">
+      <div class="panelx">
+        <h3>Funcionamento</h3>
+        <ul class="hours" id="hours" aria-label="Horário de funcionamento"></ul>
+      </div>
+      <div class="links" id="links"></div>
+    </div>
+  </div>
+</section>
+</main>
 <section class="cats" id="categorias" aria-labelledby="t-cats">
   <div class="wrap">
     <span class="kick">Categorias</span>
@@ -395,20 +409,6 @@ details.mw summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--g
   </div>
 </section>
 
-<section class="info" id="informacoes" aria-labelledby="t-info">
-  <div class="wrap">
-    <span class="kick">Informações</span>
-    <h2 id="t-info">Horário e endereço</h2>
-    <div class="grid">
-      <div class="panelx">
-        <h3>Funcionamento</h3>
-        <ul class="hours" id="hours" aria-label="Horário de funcionamento"></ul>
-      </div>
-      <div class="links" id="links"></div>
-    </div>
-  </div>
-</section>
-</main>
 
 <footer>
   <div class="wrap">
