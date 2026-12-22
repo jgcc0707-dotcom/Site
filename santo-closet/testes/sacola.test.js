@@ -1,4 +1,4 @@
-// Teste do fluxo: rode com o site servido em http://localhost:8768 (ou URL=...)
+// Teste do fluxo (modelos exemplo): rode com o site servido em http://localhost:8768 (ou URL=...)
 const {chromium,devices}=require('playwright');
 const URL=(process.env.URL||'http://localhost:8768')+'/index.html';
 let fail=0;const ok=(c,m)=>{console.log((c?'OK   ':'FALHA ')+m);if(!c)fail++};
@@ -8,14 +8,14 @@ for(const [n,o] of [['celular',devices['iPhone 13']],['celular 360',{viewport:{w
  await p.goto(URL);await p.waitForTimeout(500);
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),n+': sem rolagem lateral');
  if(n!=='celular'){await c.close();continue}
- ok(await p.$$eval('#grid .card',x=>x.length)===8,'8 peças de exemplo');
- await p.click('#tabs [data-cat="vestidos"]');ok(await p.$$eval('#grid .card',x=>x.length)===3,'filtro Vestidos = 3');
+ ok(await p.$$eval('#grid .card',x=>x.length)===6,'6 modelos exemplo');
+ await p.click('#tabs [data-cat="vestidos"]');ok(await p.$$eval('#grid .card',x=>x.length)===2,'filtro Vestidos = 2');
  await p.click('#tabs [data-cat=""]');await p.click('[data-tam="44"]');ok(await p.$$eval('#grid .card',x=>x.length)===6,'filtro tamanho 44 = 6');
  await p.click('[data-tam=""]');await p.fill('#q','jaqueta');ok(await p.$$eval('#grid .card',x=>x.length)===1,'busca "jaqueta" = 1');await p.fill('#q','');
  await p.click('#grid .add[data-open="p0"]');await p.click('#pAdd');ok(await p.textContent('#pErr')==='Escolha o tamanho','exige tamanho');
  ok(await p.$eval('#pSz input[value="44"]',i=>!i.disabled)&&await p.$eval('#ovP',()=>true),'tamanhos da peça');
  await p.click('#pSz label:has(input[value="40"])');await p.click('#pPl');await p.click('#pAdd');
- await p.click('#grid .add[data-open="p6"]');ok(await p.$eval('#pSz input[value="38"]',i=>i.disabled),'tamanho indisponível bloqueado');
+ await p.click('#grid .add[data-open="p5"]');ok(await p.$$eval('#grid .tag.ex',x=>x.length)===6,'selo Modelo exemplo em todas as fotos');
  await p.click('#pSz label:has(input[value="42"])');await p.click('#pAdd');
  ok(await p.textContent('#bagN2')==='3','contador da sacola = 3');
  await p.click('.tabbar [data-bag]');await p.waitForTimeout(300);

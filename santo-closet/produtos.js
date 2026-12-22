@@ -17,7 +17,7 @@ const CONFIG = {
   regraReserva: 'Reserva somente mediante pagamento.',  // destaque "Compra online" do Instagram
 
   /* Enquanto as peças reais não forem cadastradas, o site mostra peças de EXEMPLO
-     (sem foto e sem preço) e um aviso de prévia. Ao cadastrar as peças reais,
+     (fotos ilustrativas de banco de imagens, sem preço) e um aviso de prévia. Ao cadastrar as peças reais,
      apague os exemplos e mude para false. */
   previa: true
 };
@@ -42,12 +42,10 @@ const CATEGORIAS = [
    novo      — true para aparecer com a etiqueta "Novo"
    exemplo   — true nas peças de demonstração (apagar ao cadastrar as reais) */
 const PRODUTOS = [
-  { nome: 'Vestido longo (exemplo)',     cat: 'vestidos',  preco: null, tamanhos: ['38','40','42','44'], foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: true,  exemplo: true },
-  { nome: 'Vestido midi (exemplo)',      cat: 'vestidos',  preco: null, tamanhos: ['38','40','42'],      foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: true,  exemplo: true },
-  { nome: 'Conjunto (exemplo)',          cat: 'conjuntos', preco: null, tamanhos: ['40','42','44'],      foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: false, exemplo: true },
-  { nome: 'Blusa (exemplo)',             cat: 'blusas',    preco: null, tamanhos: ['38','40','42','44'], foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: false, exemplo: true },
-  { nome: 'Calça (exemplo)',             cat: 'calcas',    preco: null, tamanhos: ['38','40','42','44'], foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: true,  exemplo: true },
-  { nome: 'Saia (exemplo)',              cat: 'saias',     preco: null, tamanhos: ['38','40','42'],      foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: false, exemplo: true },
-  { nome: 'Jaqueta (exemplo)',           cat: 'jaquetas',  preco: null, tamanhos: ['40','42','44'],      foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: false, exemplo: true },
-  { nome: 'Vestido curto (exemplo)',     cat: 'vestidos',  preco: null, tamanhos: ['38','40','42','44'], foto: null, desc: 'Cadastre aqui a foto, o tecido, a cor e o preço da peça.', novo: false, exemplo: true }
+  { nome: 'Vestido de festa em tule',  cat: 'vestidos',  preco: null, tamanhos: ['38','40','42','44'], foto: 'img/exemplos/vestido-tule.webp',   desc: 'Modelo exemplo: foto ilustrativa de banco de imagens (Pexels). Será trocada pelas peças reais da loja.', novo: true,  exemplo: true },
+  { nome: 'Conjunto jeans blazer e saia', cat: 'conjuntos', preco: null, tamanhos: ['38','40','42','44'], foto: 'img/exemplos/conjunto-jeans.webp', desc: 'Modelo exemplo: foto ilustrativa de banco de imagens (Pexels). Será trocada pelas peças reais da loja.', novo: true,  exemplo: true },
+  { nome: 'Blusa branca de babados',   cat: 'blusas',    preco: null, tamanhos: ['38','40','42','44'], foto: 'img/exemplos/blusa-babados.webp',  desc: 'Modelo exemplo: foto ilustrativa de banco de imagens (Pexels). Será trocada pelas peças reais da loja.', novo: false, exemplo: true },
+  { nome: 'Saia longa',                cat: 'saias',     preco: null, tamanhos: ['38','40','42','44'], foto: 'img/exemplos/saia-longa.webp',     desc: 'Modelo exemplo: foto ilustrativa de banco de imagens (Pexels). Será trocada pelas peças reais da loja.', novo: true,  exemplo: true },
+  { nome: 'Vestido de poá',            cat: 'vestidos',  preco: null, tamanhos: ['38','40','42','44'], foto: 'img/exemplos/vestido-poa.webp',    desc: 'Modelo exemplo: foto ilustrativa de banco de imagens (Pexels). Será trocada pelas peças reais da loja.', novo: false, exemplo: true },
+  { nome: 'Jaqueta jeans',             cat: 'jaquetas',  preco: null, tamanhos: ['38','40','42','44'], foto: 'img/exemplos/jaqueta-jeans.webp',  desc: 'Modelo exemplo: foto ilustrativa de banco de imagens (Pexels). Será trocada pelas peças reais da loja.', novo: false, exemplo: true }
 ];

@@ -28,7 +28,7 @@ Site estático (HTML, CSS e JS puros), feito primeiro para celular, no estilo de
 
 ## A confirmar com a loja
 1. **Autorização** para usar nome e logo antes de divulgar.
-2. **Fotos, nomes, preços e tamanhos** das peças. Hoje o site mostra só exemplos, com desenhos.
+2. **Fotos, nomes, preços e tamanhos** das peças. Hoje o site mostra 6 **modelos exemplo**, fotos de banco de imagens marcadas "Modelo exemplo".
 3. **Dias de funcionamento:** só se sabe "9h às 18h", sem os dias da semana, e não se sabe se abre no sábado.
 4. **Formas de pagamento e entrega:** se faz entrega, onde atende e qual a taxa.
 5. **Qual WhatsApp recebe os pedidos.** O site usa o (18) 99728-5887, o mesmo do link do Instagram. Os outros dois números aparecem como telefones.
@@ -39,3 +39,12 @@ Site estático (HTML, CSS e JS puros), feito primeiro para celular, no estilo de
 python3 -m http.server 8768   # dentro desta pasta
 node testes/sacola.test.js
 ```
+
+## Fotos de modelos exemplo
+Imagens gratuitas do Pexels (licença Pexels: uso comercial permitido, sem obrigação de crédito), em `img/exemplos/`. São meramente ilustrativas e devem ser trocadas pelas fotos reais da loja.
+- vestido-tule: pexels.com/photo/18079527 (Sergio Arreola)
+- vestido-poa: pexels.com/photo/3968443 (Anna Kanifatova)
+- conjunto-jeans: pexels.com/photo/27240490 (Jos Peñarán)
+- jaqueta-jeans: pexels.com/photo/1130625 (Vinicius Wiesehofer)
+- blusa-babados: pexels.com/photo/15134001
+- saia-longa: pexels.com/photo/12454040

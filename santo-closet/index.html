@@ -155,7 +155,7 @@ header.top{position:sticky;top:0;z-index:40;background:rgb(255 255 255/.96);back
 .ph .ill svg{width:42%;height:46%}
 .ph .ill i{font-style:normal;font-size:10px;letter-spacing:.16em;white-space:nowrap;text-transform:uppercase;color:#A39C90}
 .ph .tag{position:absolute;left:10px;top:10px;background:#fff;color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.16em;padding:5px 8px;text-transform:uppercase}
-.ph .tag.ex{display:none}
+.ph .tag.ex{top:auto;bottom:12px;left:8px;background:rgb(11 26 68/.82);color:#fff;letter-spacing:.06em;font-size:9px;padding:4px 6px;backdrop-filter:blur(4px)}
 .fav{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:rgb(255 255 255/.9);display:grid;place-items:center;transition:.2s}
 .fav:hover{background:#fff;transform:scale(1.06)}
 .fav .ico{width:17px;height:17px}
@@ -274,7 +274,7 @@ textarea:focus,.fld input:focus{outline:0;border-color:var(--navy);box-shadow:0 
 .li{display:grid;grid-template-columns:74px 1fr auto;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .li .ph{aspect-ratio:3/4}
 .li .ph .ill svg{width:62%;height:62%}
-.li .ph .ill i{display:none}
+.li .ph .ill i,.li .ph .tag{display:none}
 .li .nm{font-size:14px;line-height:1.35}
 .li .meta{font-size:12px;color:var(--mut);margin-top:3px;letter-spacing:.02em}
 .li .pr{font-weight:600;margin-top:5px}
@@ -369,7 +369,7 @@ textarea:focus,.fld input:focus{outline:0;border-color:var(--navy);box-shadow:0 
   </div>
 </header>
 
-<div class="prev" id="prev" hidden><div class="wrap"><b>Prévia do catálogo:</b> as peças abaixo são exemplos, sem foto e sem preço. Elas serão trocadas pelas peças reais da loja.</div></div>
+<div class="prev" id="prev" hidden><div class="wrap"><b>Prévia do catálogo:</b> as fotos são de modelos exemplo, imagens ilustrativas de banco de imagens. Serão trocadas pelas peças reais da loja.</div></div>
 
 <main>
 <section class="hero" aria-labelledby="t-hero">
@@ -440,7 +440,7 @@ textarea:focus,.fld input:focus{outline:0;border-color:var(--navy);box-shadow:0 
       <div><h4>Loja</h4><p id="fEnd"></p><p id="fHor"></p></div>
       <div><h4>Contato</h4><ul id="fCont"></ul></div>
     </div>
-    <div class="bot"><span>© <span id="yr"></span> Santo Closet · Presidente Prudente – SP</span><span>Desenhos meramente ilustrativos nas peças que ainda não têm foto.</span><button type="button" data-priv>Privacidade</button></div>
+    <div class="bot"><span>© <span id="yr"></span> Santo Closet · Presidente Prudente – SP</span><span>Fotos de modelos exemplo: meramente ilustrativas, banco de imagens Pexels (licença gratuita).</span><button type="button" data-priv>Privacidade</button></div>
   </div>
 </footer>
 
@@ -541,7 +541,7 @@ $('#tabWa').href=wa('Olá! Vim pelo site da Santo Closet.');
 /* faixa de avisos */
 {const ps=$$('.ann p');let k=0;if(ps.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{ps[k].classList.remove('on');ps[k].classList.add('out');const o=ps[k];setTimeout(()=>o.classList.remove('out'),500);k=(k+1)%ps.length;ps[k].classList.add('on')},3500)}
 
-const pic=(p,big)=>p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">`:`<div class="ill" style="background:${BG[p.ord%BG.length]}" role="img" aria-label="Sem foto: desenho de ${esc((CAT[p.cat]||{}).nome||'peça').toLowerCase()}"><svg><use href="#f-${(CAT[p.cat]||{forma:'vestido'}).forma}"/></svg><i>Foto em breve</i></div>`;
+const pic=(p,big)=>p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nome)}${p.exemplo?' (modelo exemplo, imagem ilustrativa)':''}" loading="lazy">${p.exemplo?'<span class="tag ex">Modelo exemplo</span>':''}`:`<div class="ill" style="background:${BG[p.ord%BG.length]}" role="img" aria-label="Sem foto: desenho de ${esc((CAT[p.cat]||{}).nome||'peça').toLowerCase()}"><svg><use href="#f-${(CAT[p.cat]||{forma:'vestido'}).forma}"/></svg><i>Foto em breve</i></div>`;
 
 /* estado */
 const st={cat:'',tam:'',q:'',ord:'n'};
@@ -602,7 +602,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.ov.open'))close
 let pq=1;
 function openP(id){
   const p=BYID[id];openId=id;pq=1;
-  $('#pPh').innerHTML=pic(p,1)+(p.exemplo?'<span class="tag ex">Exemplo</span>':'');
+  $('#pPh').innerHTML=pic(p,1);
   $('#pT').textContent=p.nome;$('#pC').textContent=(CAT[p.cat]||{}).nome||'';
   const pp=$('#pP');pp.textContent=p.preco!=null?brl(p.preco):'Consulte o preço';pp.className='pp'+(p.preco!=null?'':' q');
   $('#pD').textContent=p.desc||'';
