@@ -5,6 +5,14 @@ Arquivos:
 - `cardapio.js`: todos os produtos e preços (edite só aqui)
 - `img/`: símbolo da marca, extraído do perfil do WhatsApp Business
 
+## Pedido (sem entrega, retirada no balcão)
+- Cada item tem um botão **+**. Frappuccinos pedem "com café" ou "sem café". Soda Italiana e Shake Proteico pedem o sabor.
+- A sacola mostra itens, quantidades e total. O cliente informa o nome (obrigatório) e, se quiser, uma observação (ex.: qual Red Bull).
+- "Enviar pedido ao balcão" abre o WhatsApp do balcão, (81) 9533-1875, com a mensagem pronta: código do pedido, nome, itens, opções, total e "retirar no balcão (sem entrega)". O balcão recebe e já prepara.
+- Sucos Havaianos entram como "valor a confirmar", porque não têm preço no impresso.
+- Fora do horário (7h às 23h), a sacola avisa que a loja está fechada.
+- O WhatsApp precisa estar aberto no celular ou computador do balcão para ver os pedidos.
+
 ## Três versões em uma página
 - **Celular (vertical):** abre normalmente. Tem busca, categorias fixas no topo e o status "aberto/fechado" no horário de Recife.
 - **Tela horizontal (TV/monitor):** botão "Modo TV" no rodapé, ou o endereço com `?tv=1`. Alterna 2 telas a cada 15 s. Esc sai.

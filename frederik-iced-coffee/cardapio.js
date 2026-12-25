@@ -14,12 +14,15 @@ const CONFIG = {
   // WhatsApp Business: todos os dias, das 07:00 às 23:00
   horario: { dias: [0,1,2,3,4,5,6], abre: [7,0], fecha: [23,0] },
   horarioTexto: 'Todos os dias · 07h às 23h',
-  previa: true // mostra o aviso de prévia até o estabelecimento aprovar
+  previa: true, // mostra o aviso de prévia até o estabelecimento aprovar
+  // Pedidos: sem entrega. O pedido chega no WhatsApp do balcão para preparo e retirada.
+  entrega: false
 };
 
 const CATS = [
   {
     id: 'frappuccinos', nome: 'Frappuccinos', sub: 'Shakes', vol: '450 ml', nota: 'Com café ou sem café',
+    opcoes: ['Com café', 'Sem café'],
     intro: 'Um clássico das cafeterias thailandesas que você vai amar! Base de latte thailandesa gelada e café especial da casa: uma explosão de sabor.',
     itens: [
       { n: 'Frapê Chocolate Alpino Suíço', d: 'Base thailandesa gelada, café especial, finalizado com chantilly e chocolate alpino suíço.', p: 25.90 },
@@ -116,7 +119,8 @@ const CATS = [
   {id: 'proteico', nome: 'Shake Proteico', vol: '600 ml',
     intro: 'Rico em fibras e proteínas, para quem busca manter a dieta. 30 g de whey protein, chia, colágeno, aveia, creatina e banana.',
     itens: [
-      { n: 'Shake Proteico', d: 'Sabores: Frutas vermelhas · Passion Fruit · Pistache · Paçokita', p: 25.90 }
+      { n: 'Shake Proteico', d: 'Sabores: Frutas vermelhas · Passion Fruit · Pistache · Paçokita', p: 25.90,
+        opcoes: ['Frutas vermelhas', 'Passion Fruit', 'Pistache', 'Paçokita'] }
     ]
   },
   {id: 'salgados', nome: 'Salgados', consulte: true,
@@ -134,7 +138,8 @@ const CATS = [
   },
   {id: 'soda', nome: 'Soda Italiana',
     itens: [
-      { n: 'Soda Italiana',          d: 'Água com gás e xarope. Escolha o sabor: maçã verde, frutas vermelhas, limão siciliano, morango, tangerina ou menta.', p: 18.90 },
+      { n: 'Soda Italiana',          d: 'Água com gás e xarope. Escolha o sabor: maçã verde, frutas vermelhas, limão siciliano, morango, tangerina ou menta.', p: 18.90,
+        opcoes: ['Maçã verde', 'Frutas vermelhas', 'Limão siciliano', 'Morango', 'Tangerina', 'Menta'] },
       { n: 'Soda Italiana Frederik', d: 'Água com gás, tangerina, limão siciliano e gelo.', p: 19.90 }
     ]
   },
