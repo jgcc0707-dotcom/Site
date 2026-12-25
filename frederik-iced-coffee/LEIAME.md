@@ -23,5 +23,8 @@ Os 70 itens com preço foram conferidos um a um em recortes ampliados das fotos 
 7. **Endereço e Instagram:** não informados. Não foram colocados.
 8. "lacreme" foi mantido como está escrito no impresso.
 
-## Fotos
-Não há fotos de produto: nenhuma foto real das bebidas da casa foi enviada. Imagens de IA não são usadas, e foto de banco mostraria outra bebida, o que engana o cliente. Quando a casa mandar fotos reais, elas podem entrar no cardápio.
+## Fotos e ilustração
+Não há fotos de produto: nenhuma foto real das bebidas da casa foi enviada. Imagens de IA não são usadas, e foto de banco mostraria outra bebida, o que engana o cliente. A capa usa uma ilustração vetorial de um copo de iced coffee com o símbolo da marca, desenhada em código (SVG) e marcada como "Ilustração". Quando a casa mandar fotos reais, elas podem entrar no cardápio.
+
+## Visual
+Paleta espresso, latte e azul-gelo. Títulos em Anton, condensados como os do cardápio impresso, com subtítulos cursivos em Yellowtail (como o "Shakes" do impresso). Texto em Inter.
