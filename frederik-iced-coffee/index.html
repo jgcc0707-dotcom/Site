@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Frederik Iced Coffee · Cardápio</title>
-<meta name="claude:search" content="Cardápio digital com pedido para retirada no balcão da Frederik Iced Coffee, com frappuccinos, iced coffee artesanal, bebidas thailandesas, cold brew, cafés quentes, chá matte, sodas italianas e shake proteico, com preços. O cliente monta o pedido, informa o nome e envia ao balcão pelo WhatsApp, sem entrega. Tem busca, categorias fixas, status de aberto ou fechado, modo TV para tela horizontal e versão para impressão. Visual espresso, latte e azul-gelo, com ilustração de um copo de iced coffee e títulos condensados como o cardápio impresso.">
+<meta name="claude:search" content="Cardápio digital da Frederik Iced Coffee com frappuccinos, iced coffee artesanal, bebidas thailandesas, cold brew, cafés quentes, chá matte, sodas italianas e shake proteico, com preços. Tem busca, categorias fixas, status de aberto ou fechado, modo TV para tela horizontal e versão para impressão. Visual espresso, latte e azul-gelo, com ilustração de um copo de iced coffee e títulos condensados como o cardápio impresso.">
 <meta name="description" content="Cardápio digital da Frederik Iced Coffee. Frappuccinos, iced coffee artesanal, cold brew, cafés quentes, chá matte, sodas italianas e mais. Todos os dias, das 7h às 23h.">
 <meta name="theme-color" content="#1E130D">
 <meta name="referrer" content="no-referrer">
@@ -38,7 +38,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:132
 body{font:16px/1.55 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
-button,input,textarea{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -146,62 +146,6 @@ footer{background:var(--esp);color:#E3D3C3;padding-top:56px;padding-bottom:40px}
 .f-tools .btn{min-height:44px;font-size:14px;padding:0 18px}
 .fine{font-size:13px;color:#BFA894;max-width:62ch;line-height:1.6}
 
-/* ---------- pedido ---------- */
-.add{flex:none;align-self:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--esp);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;position:relative;transition:transform .15s,background .2s}
-.add:hover{background:var(--esp2)}
-.add:active{transform:scale(.92)}
-.add b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--ice);color:var(--esp);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
-.add b:empty{display:none}
-.opts{display:none;flex-wrap:wrap;gap:8px;margin-top:12px}
-.opts.show{display:flex}
-.opts{scroll-margin-bottom:100px}
-body.sheet-open .cartbar{display:none}
-.opts span{width:100%;font-size:13px;color:var(--mut)}
-.opt{min-height:40px;border:1.5px solid var(--esp);background:#fff;color:var(--esp);border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}
-.opt:hover{background:var(--esp);color:#fff}
-.feature .add-big{margin-top:16px}
-.nodel{margin-top:16px;font-size:14px;color:#E3D3C3}
-.nodel b{color:var(--ice);font-weight:600}
-.cartbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(560px,calc(100% - 24px));display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ice);color:var(--esp);border:0;border-radius:999px;padding:0 10px 0 20px;min-height:58px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -12px rgb(30 19 13/.55)}
-.cartbar.show{display:flex}
-.cartbar em{font-style:normal;background:var(--esp);color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;white-space:nowrap}
-body.has-cart main{padding-bottom:110px}
-.sheet{position:fixed;inset:0;z-index:40;display:none}
-.sheet.show{display:block}
-.sheet-bg{position:absolute;inset:0;background:rgb(30 19 13/.55)}
-.sheet-in{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:22px max(20px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-bottom));animation:up .25s ease both}
-@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-@media (min-width:700px){.sheet-in{left:50%;right:auto;bottom:auto;top:50%;width:560px;transform:translate(-50%,-50%);border-radius:26px;max-height:88vh;animation:none}}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sheet-head h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1}
-.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--latte-l);font-size:22px;cursor:pointer;color:var(--esp)}
-.pickup{margin-top:12px;background:var(--latte-l);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--esp2)}
-.pickup b{color:var(--esp)}
-.warn{margin-top:10px;background:#FBE6DF;color:#7A2E1B;border-radius:14px;padding:10px 14px;font-size:14px}
-.warn[hidden]{display:none}
-.lines{list-style:none;margin-top:14px}
-.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.lines .ln{font-weight:600}
-.lines .lo{display:block;font-size:13px;color:var(--mut);font-weight:500}
-.lines .lp{font-family:var(--disp);font-size:20px;text-align:right}
-.lines .lp.ask{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--mut)}
-.qty{grid-column:1/-1;display:flex;align-items:center;gap:6px}
-.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--esp)}
-.qty output{min-width:28px;text-align:center;font-weight:700}
-.qty .rm{margin-left:auto;width:auto;border:0;padding:0 6px;font-size:13px;color:var(--mut);text-decoration:underline;border-radius:8px}
-.tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-weight:700;font-size:17px}
-.tot b{font-family:var(--disp);font-weight:400;font-size:32px}
-.tot-note{font-size:13px;color:var(--mut)}
-.fld{display:grid;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
-.fld input,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-weight:400;outline:none;background:#fff;resize:vertical}
-.fld input:focus,.fld textarea:focus{border-color:var(--esp)}
-.fld input.err{border-color:#C0462A}
-.send{width:100%;margin-top:18px;min-height:56px;font-size:16px;background:#1F9D55;color:#fff}
-.send:hover{background:#178246}
-.send-note{margin-top:10px;font-size:13px;color:var(--mut);text-align:center}
-.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:35;background:var(--esp);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
-.toast.show{opacity:1}
-
 /* ---------- telas largas ---------- */
 @media (min-width:860px){
   .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px)}
@@ -258,7 +202,7 @@ body.tv #tv{display:flex;flex-direction:column;position:fixed;inset:0;background
   html{scroll-behavior:auto}
   body{background:#fff;color:#1d140e;font-size:9pt}
   .gut{padding-left:0;padding-right:0}
-  .previa,.bar,.ctas,.status,.f-tools,.none,#tv,.hours,.hero-art,.add,.opts,.cartbar,.sheet,.toast,.nodel,.add-big{display:none!important}
+  .previa,.bar,.ctas,.status,.f-tools,.none,#tv,.hours,.hero-art{display:none!important}
   .hero{display:block;background:#fff;color:var(--ink);border-bottom:1.2pt solid var(--ink)}
   .hero-txt{padding:0 0 4mm;flex-direction:row;align-items:flex-end;flex-wrap:wrap;gap:0 6mm}
   .brand{display:none}
@@ -316,13 +260,12 @@ body.tv #tv{display:flex;flex-direction:column;position:fixed;inset:0;background
     <p class="tagline">Uma experiência além do café.</p>
     <div class="status" id="status" role="status"><i></i><span>Todos os dias · 07h às 23h</span></div>
     <div class="ctas">
-      <a class="btn btn-ice" href="#cardapio">Fazer pedido</a>
+      <a class="btn btn-ice" href="#cardapio">Ver cardápio</a>
       <a class="btn btn-ghost" id="wa-hero" href="#" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
         WhatsApp
       </a>
     </div>
-    <p class="nodel">Não fazemos entrega. <b>Peça por aqui</b> e retire no balcão.</p>
   </div>
   <figure class="hero-art" aria-label="Ilustração de um copo de iced coffee com o símbolo da Frederik">
     <svg viewBox="0 0 400 540" aria-hidden="true">
@@ -411,31 +354,9 @@ body.tv #tv{display:flex;flex-direction:column;position:fixed;inset:0;background
       <button class="btn btn-ghost" type="button" id="btn-print">Imprimir / PDF</button>
     </div>
     <p class="fine">Valores em reais, conforme o cardápio da casa. Disponibilidade de sabores, salgados, sobremesas e bebidas: consulte nossos baristas.</p>
-    <p class="fine p-only">Cardápio digital: peça no balcão ou pelo WhatsApp.</p>
+    <p class="fine p-only">Faça seu pedido no balcão.</p>
   </div>
 </footer>
-
-<button class="cartbar" id="cartbar" type="button"><span id="cb-txt">Ver pedido</span><em id="cb-tot">R$ 0,00</em></button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
-  <div class="sheet-bg" data-close></div>
-  <div class="sheet-in">
-    <div class="sheet-head"><h2 id="sh-t">Seu pedido</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></div>
-    <p class="pickup"><b>Retirada no balcão.</b> Não fazemos entrega. O pedido chega no WhatsApp do balcão e já vai para o preparo.</p>
-    <p class="warn" id="warn" hidden></p>
-    <ul class="lines" id="lines"></ul>
-    <div class="tot"><span>Total</span><b id="tot">R$ 0,00</b></div>
-    <p class="tot-note" id="tot-note"></p>
-    <label class="fld" for="nome">Seu nome (para chamarmos no balcão)
-      <input id="nome" type="text" autocomplete="given-name" maxlength="40" placeholder="Ex.: Ana">
-    </label>
-    <label class="fld" for="obs">Observações (opcional)
-      <textarea id="obs" rows="2" maxlength="200" placeholder="Ex.: qual Red Bull você escolheu"></textarea>
-    </label>
-    <button class="btn send" type="button" id="send">Enviar pedido ao balcão</button>
-    <p class="send-note">Abre o WhatsApp com o pedido pronto. É só tocar em enviar.</p>
-  </div>
-</div>
 
 <div id="tv" aria-live="off"></div>
 
@@ -478,14 +399,11 @@ function precoHTML(it){
   if(it.p==null) return '<span class="pr ask">Consulte</span>';
   return '<span class="pr">'+(it.desde?'<span class="desde">a partir de</span>':'')+'<small>R$</small>'+brl(it.p)+'</span>';
 }
-var ITEMS={};
-function addBtn(k,nome){return '<button class="add" type="button" data-k="'+k+'" aria-label="Adicionar '+esc(nome)+' ao pedido">+<b></b></button>'}
-function optsHTML(k,ops){return ops?'<div class="opts" data-for="'+k+'"><span>Escolha uma opção:</span>'+ops.map(function(o,j){return '<button class="opt" type="button" data-k="'+k+'" data-o="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>':''}
-function itemHTML(it,k,ops){
+function itemHTML(it){
   return '<article class="it" data-s="'+esc(norm(it.n+' '+it.d))+'">'+
-    '<div class="row"><h3>'+esc(it.n)+'</h3><span class="lead" aria-hidden="true"></span>'+precoHTML(it)+addBtn(k,it.n)+'</div>'+
+    '<div class="row"><h3>'+esc(it.n)+'</h3><span class="lead" aria-hidden="true"></span>'+precoHTML(it)+'</div>'+
     (it.d?'<p>'+esc(it.d)+'</p>':'')+
-    (it.casa?'<span class="casa">'+esc(it.casa)+'</span>':'')+optsHTML(k,ops)+
+    (it.casa?'<span class="casa">'+esc(it.casa)+'</span>':'')+
   '</article>';
 }
 var menu=$('#menu'),chips=$('#chips'),html='',ch='';
@@ -498,13 +416,13 @@ CATS.forEach(function(c,i){
     (c.intro&&c.id!=='redbull'&&c.itens.length?'<p class="intro">'+esc(c.intro)+'</p>':'')+'</header>';
   var body;
   if(c.id==='redbull'){
-    var it=c.itens[0],rk=c.id+'-0';ITEMS[rk]={it:it,ops:null};
+    var it=c.itens[0];
     body='<div class="feature it" data-s="'+esc(norm(c.nome+' '+c.intro+' '+it.d))+'"><div><h3 class="sr">'+esc(it.n)+'</h3><p class="f-lead">'+esc(c.intro)+'</p></div>'+
-         '<div><span class="pr"><span class="desde" style="text-align:left">por apenas</span><small>R$</small>'+brl(it.p)+'</span><p style="margin-top:6px">'+esc(it.d)+'</p><button class="btn btn-ice add-big" type="button" data-k="'+rk+'">Adicionar ao pedido</button></div></div>';
+         '<div><span class="pr"><span class="desde" style="text-align:left">por apenas</span><small>R$</small>'+brl(it.p)+'</span><p style="margin-top:6px">'+esc(it.d)+'</p></div></div>';
   }else if(!c.itens.length){
     body='<div class="ask-card it" data-s="'+esc(norm(c.nome+' '+c.intro))+'">'+icoCup+'<p><strong>Consulte no balcão</strong>'+esc(c.intro)+'</p></div>';
   }else{
-    body='<div class="items">'+c.itens.map(function(it,j){var k=c.id+'-'+j,ops=it.opcoes||c.opcoes||null;ITEMS[k]={it:it,ops:ops};return itemHTML(it,k,ops)}).join('')+'</div>';
+    body='<div class="items">'+c.itens.map(itemHTML).join('')+'</div>';
   }
   html+='<section class="cat" id="'+c.id+'" data-n="'+esc(norm(c.nome+' '+(c.sub||'')))+'">'+head+body+'</section>';
   ch+='<a class="chip" href="#'+c.id+'" data-id="'+c.id+'">'+esc(c.nome)+'</a>';
@@ -545,77 +463,6 @@ $('.clear',sbox).addEventListener('click',function(){q.value='';filtra();q.focus
 
 /* ---------- impressão ---------- */
 $('#btn-print').addEventListener('click',function(){try{window.print()}catch(e){}});
-
-/* =========== PEDIDO (retirada no balcão, sem entrega) =========== */
-var cart=[];   // {k, o (opção ou ''), q}
-try{var sv=JSON.parse(localStorage.getItem('frederik-pedido')||'[]');if(Array.isArray(sv))cart=sv.filter(function(l){return ITEMS[l.k]&&l.q>0})}catch(e){}
-function salva(){try{localStorage.setItem('frederik-pedido',JSON.stringify(cart))}catch(e){}}
-function soma(){var t=0,ask=false,desde=false,n=0;cart.forEach(function(l){var it=ITEMS[l.k].it;n+=l.q;if(it.p==null)ask=true;else{t+=it.p*l.q;if(it.desde)desde=true}});return {t:t,ask:ask,desde:desde,n:n}}
-var toastT;function toast(m){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show')},1600)}
-function add(k,o){
-  var l=cart.filter(function(x){return x.k===k&&x.o===o})[0];
-  if(l)l.q++;else cart.push({k:k,o:o,q:1});
-  salva();pinta();toast(ITEMS[k].it.n+(o?' ('+o+')':'')+' adicionado');
-}
-function pinta(){
-  var s=soma(),bar=$('#cartbar');
-  bar.classList.toggle('show',s.n>0);document.body.classList.toggle('has-cart',s.n>0);
-  $('#cb-txt').textContent='Ver pedido · '+s.n+(s.n>1?' itens':' item');
-  $('#cb-tot').textContent=(s.desde?'a partir de ':'')+'R$ '+brl(s.t)+(s.ask?' +':'');
-  [].forEach.call(document.querySelectorAll('.add'),function(b){
-    var q=cart.filter(function(l){return l.k===b.dataset.k}).reduce(function(a,l){return a+l.q},0);
-    b.querySelector('b').textContent=q||'';
-  });
-  $('#lines').innerHTML=cart.map(function(l,i){
-    var it=ITEMS[l.k].it;
-    return '<li><span class="ln">'+esc(it.n)+(l.o?'<span class="lo">'+esc(l.o)+'</span>':'')+'</span>'+
-      (it.p==null?'<span class="lp ask">valor no balcão</span>':'<span class="lp">'+(it.desde?'<small style="font-family:var(--sans);font-size:11px">a partir de </small>':'')+'R$ '+brl(it.p*l.q)+'</span>')+
-      '<div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Diminuir">−</button><output>'+l.q+'</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Aumentar">+</button><button type="button" class="rm" data-i="'+i+'" data-d="x">Remover</button></div></li>';
-  }).join('');
-  $('#tot').textContent=(s.desde?'a partir de ':'')+'R$ '+brl(s.t);
-  $('#tot-note').textContent=s.ask?'Sucos Havaianos: valor confirmado no balcão.':'';
-  if(!s.n) fechaSheet();
-}
-menu.addEventListener('click',function(e){
-  var b=e.target.closest('.add,.add-big,.opt');if(!b)return;
-  var k=b.dataset.k,info=ITEMS[k];
-  if(b.classList.contains('opt')){add(k,info.ops[+b.dataset.o]);b.parentNode.classList.remove('show');return}
-  if(info.ops){var box=document.querySelector('.opts[data-for="'+k+'"]');box.classList.toggle('show');if(box.classList.contains('show'))box.scrollIntoView({block:'nearest',behavior:'smooth'});return}
-  add(k,'');
-});
-function abreSheet(){
-  var s=statusTxt(),w=$('#warn');
-  w.hidden=s.on;w.textContent=s.on?'':'Estamos fechados agora (abrimos todos os dias às 7h). O balcão verá o pedido quando abrir.';
-  $('#sheet').classList.add('show');document.body.classList.add('sheet-open');document.body.style.overflow='hidden';setTimeout(function(){$('.sheet-in .x').focus()},50);
-}
-function fechaSheet(){$('#sheet').classList.remove('show');document.body.classList.remove('sheet-open');document.body.style.overflow=''}
-$('#cartbar').addEventListener('click',abreSheet);
-$('#sheet').addEventListener('click',function(e){
-  if(e.target.closest('[data-close]')){fechaSheet();return}
-  var b=e.target.closest('.qty button');if(!b)return;
-  var i=+b.dataset.i;
-  if(b.dataset.d==='x')cart.splice(i,1);else{cart[i].q+=+b.dataset.d;if(cart[i].q<1)cart.splice(i,1)}
-  salva();pinta();
-});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')fechaSheet()});
-function codigo(){var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<3;i++)c+=a[Math.floor(Math.random()*a.length)];return c}
-function mensagem(nome,obs,cod){
-  var s=soma(),L=['Olá! Novo pedido para *retirar no balcão* (sem entrega).','','*Pedido #'+cod+'*','Nome: '+nome,''];
-  cart.forEach(function(l){var it=ITEMS[l.k].it;L.push('• '+l.q+'x '+it.n+(l.o?' ('+l.o+')':'')+' — '+(it.p==null?'valor a confirmar':(it.desde?'a partir de ':'')+'R$ '+brl(it.p*l.q)))});
-  L.push('','*Total: '+(s.desde?'a partir de ':'')+'R$ '+brl(s.t)+'*'+(s.ask?' + itens a confirmar':''));
-  if(obs)L.push('Obs.: '+obs);
-  return L.join('\n');
-}
-$('#send').addEventListener('click',function(){
-  var n=$('#nome'),nome=n.value.trim().replace(/\s+/g,' ');
-  if(!nome){n.classList.add('err');n.focus();toast('Informe seu nome para chamarmos no balcão');return}
-  n.classList.remove('err');
-  var obs=$('#obs').value.trim().replace(/\s+/g,' ');
-  var url='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(mensagem(nome,obs,codigo()));
-  window.open(url,'_blank','noopener');
-});
-$('#nome').addEventListener('input',function(){this.classList.remove('err')});
-pinta();
 
 /* =========== MODO TV =========== */
 var TV_PAGES=[

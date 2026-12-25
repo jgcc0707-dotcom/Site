@@ -5,14 +5,6 @@ Arquivos:
 - `cardapio.js`: todos os produtos e preços (edite só aqui)
 - `img/`: símbolo da marca, extraído do perfil do WhatsApp Business
 
-## Pedido (sem entrega, retirada no balcão)
-- Cada item tem um botão **+**. Frappuccinos pedem "com café" ou "sem café". Soda Italiana e Shake Proteico pedem o sabor.
-- A sacola mostra itens, quantidades e total. O cliente informa o nome (obrigatório) e, se quiser, uma observação (ex.: qual Red Bull).
-- "Enviar pedido ao balcão" abre o WhatsApp do balcão, (81) 9533-1875, com a mensagem pronta: código do pedido, nome, itens, opções, total e "retirar no balcão (sem entrega)". O balcão recebe e já prepara.
-- Sucos Havaianos entram como "valor a confirmar", porque não têm preço no impresso.
-- Fora do horário (7h às 23h), a sacola avisa que a loja está fechada.
-- O WhatsApp precisa estar aberto no celular ou computador do balcão para ver os pedidos.
-
 ## Três versões em uma página
 - **Celular (vertical):** abre normalmente. Tem busca, categorias fixas no topo e o status "aberto/fechado" no horário de Recife.
 - **Tela horizontal (TV/monitor):** botão "Modo TV" no rodapé, ou o endereço com `?tv=1`. Alterna 2 telas a cada 15 s. Esc sai.
@@ -36,3 +28,10 @@ Não há fotos de produto: nenhuma foto real das bebidas da casa foi enviada. Im
 
 ## Visual
 Paleta espresso, latte e azul-gelo. Títulos em Anton, condensados como os do cardápio impresso, com subtítulos cursivos em Yellowtail (como o "Shakes" do impresso). Texto em Inter.
+
+## QR Code (pasta `qrcode/`)
+- `qrcode-cardapio.png`: QR em alta resolução com o logo no centro (correção de erro alta; conferido por leitura automática).
+- `qrcode-cardapio.svg`: QR vetorial sem logo, para gráfica.
+- `cartao-mesa-A6.pdf`: cartão de mesa 10,5 × 14,8 cm, pronto para imprimir. `cartao-mesa.png` é a prévia.
+- `cardapio-impresso-A4.pdf`: cardápio físico em 4 páginas A4.
+- O QR aponta para https://claude.ai/artifact/UV51PJ1F5aWigV8AF7gCJF. **O artefato precisa estar compartilhado como público ("qualquer pessoa com o link")**, senão o cliente não consegue abrir. Se o link mudar (ex.: domínio próprio), gere o QR de novo.

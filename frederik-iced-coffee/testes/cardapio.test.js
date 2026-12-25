@@ -29,28 +29,6 @@ let falhas=0;const ok=(c,m)=>{if(!c){falhas++;console.log('FALHOU:',m)}};
  const vis=await p.$$eval('.it:has(h3)',e=>e.filter(x=>x.offsetParent).map(x=>x.querySelector('h3').textContent));
  ok(vis.length===4&&vis.every(t=>/pistache/i.test(t)||t==='Shake Proteico'),'busca "pistache" → '+vis.join(', '));
  await p.fill('#q','xyzabc');await p.waitForTimeout(200);ok(await p.isVisible('#none'),'mensagem de busca sem resultado');
-
- // ---- pedido (retirada no balcão) ----
- await p.fill('#q','');await p.waitForTimeout(150);
- ok(!(await p.isVisible('#cartbar')),'sacola escondida quando vazia');
- await p.evaluate(()=>{window.__abriu=null;window.open=u=>{window.__abriu=u}});
- await p.click('.add[data-k="iced-0"]');await p.click('.add[data-k="iced-0"]');           // 2x Iced Coffee Latte 18,90
- await p.click('.add[data-k="frappuccinos-7"]');                                         // Frapê Oreo → opções
- ok(await p.isVisible('.opts[data-for="frappuccinos-7"]'),'frappuccino pede com/sem café');
- await p.click('.opts[data-for="frappuccinos-7"] .opt[data-o="1"]');                     // Sem café 25,90
- await p.click('.add[data-k="sucos-1"]');                                                // Kailua sem preço
- ok((await p.textContent('#cb-tot')).includes('63,70'),'total na barra: '+await p.textContent('#cb-tot'));
- await p.click('#cartbar');ok(await p.isVisible('#sheet .sheet-in'),'abre a sacola');
- ok((await p.textContent('#tot')).includes('63,70'),'total na sacola');
- await p.click('#send');ok(!(await p.evaluate(()=>window.__abriu)),'exige nome antes de enviar');
- await p.fill('#nome','Ana');await p.fill('#obs','Red Bull tropical');await p.click('#send');
- const u=await p.evaluate(()=>window.__abriu)||'';const m=decodeURIComponent(u.split('text=')[1]||'');
- ok(u.startsWith('https://wa.me/558195331875?text='),'envia ao WhatsApp do balcão');
- ok(/retirar no balcão/.test(m)&&/sem entrega/.test(m),'mensagem diz retirada no balcão, sem entrega');
- ok(m.includes('2x Iced Coffee Latte — R$ 37,80')&&m.includes('1x Frapê Oreo (Sem café) — R$ 25,90')&&m.includes('1x Kailua — valor a confirmar'),'itens na mensagem:\n'+m);
- ok(m.includes('Total: R$ 63,70')&&m.includes('Nome: Ana')&&m.includes('Obs.: Red Bull tropical'),'total, nome e obs na mensagem');
- await p.click('#sheet .qty button[data-i="0"][data-d="-1"]');ok((await p.textContent('#tot')).includes('44,80'),'diminuir quantidade atualiza total');
- await p.click('.x');
  const c2=await b.newContext({viewport:{width:390,height:800}});const p2=await c2.newPage();
  await p2.clock.setFixedTime(new Date('2026-12-26T03:30:00Z')); // 00h30 em Recife
  await p2.goto(URL);ok((await p2.textContent('#status')).includes('Fechado'),'status fechado à 00h30');
