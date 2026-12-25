@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frederik Iced Coffee · Cardápio</title>
+<meta name="description" content="Cardápio digital da Frederik Iced Coffee. Frappuccinos, iced coffee artesanal, cold brew, cafés quentes, chá matte, sodas italianas e mais. Todos os dias, das 7h às 23h.">
+<meta name="theme-color" content="#16100C">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Frederik Iced Coffee · Cardápio">
+<meta property="og:description" content="Uma experiência além do café.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16100C;        /* preto café */
+  --espresso:#2A1C14;
+  --brown:#4B3427;
+  --mocha:#7A604E;
+  --beige:#D8C6AC;
+  --cream:#F3EBDD;
+  --paper:#FAF6EF;
+  --accent:#B9844E;     /* caramelo — acento discreto */
+  --line:rgb(42 28 20/.14);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--espresso);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- aviso de prévia ---------- */
+.previa{background:var(--accent);color:var(--ink);font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.02em}
+.previa[hidden]{display:none}
+
+/* ---------- capa ---------- */
+.hero{position:relative;background:var(--ink);color:var(--cream);text-align:center;padding:64px 24px 56px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(120% 70% at 50% 0%,rgb(185 132 78/.18),transparent 60%),
+    radial-gradient(90% 60% at 50% 110%,rgb(122 96 78/.22),transparent 70%)}
+.hero::after{content:"";position:absolute;left:50%;top:38px;width:min(520px,130vw);aspect-ratio:1;transform:translateX(-50%);border:1px solid rgb(243 235 221/.07);border-radius:50%;z-index:-1}
+.mark{width:132px;height:auto;margin:0 auto 22px}
+.kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--beige);opacity:.8}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,15vw,104px);line-height:.95;letter-spacing:-.02em;margin:10px 0 6px;font-variation-settings:"opsz" 144}
+.hero .sub{font-size:12px;letter-spacing:.62em;text-transform:uppercase;color:var(--beige);padding-left:.62em}
+.rule{width:56px;height:1px;background:var(--accent);margin:26px auto}
+.tagline{font-family:var(--serif);font-style:italic;font-size:clamp(19px,4.6vw,24px);color:var(--cream);font-weight:400}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;color:var(--beige);border:1px solid rgb(243 235 221/.16);border-radius:999px;padding:7px 14px}
+.status i{width:7px;height:7px;border-radius:50%;background:#7FB685;box-shadow:0 0 0 4px rgb(127 182 133/.16)}
+.status.fechado i{background:#C9876F;box-shadow:0 0 0 4px rgb(201 135 111/.16)}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;letter-spacing:.01em;border:1px solid transparent;cursor:pointer;background:none;transition:background .2s,color .2s,border-color .2s}
+.btn-light{background:var(--cream);color:var(--ink)}
+.btn-light:hover{background:#fff}
+.btn-ghost{border-color:rgb(243 235 221/.28);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream)}
+.btn svg{width:17px;height:17px;flex:none}
+.hours{margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--beige);opacity:.75}
+
+/* ---------- barra fixa: busca + categorias ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgb(250 246 239/.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:var(--wrap);margin:0 auto;padding:12px 20px 0}
+.search{position:relative}
+.search svg{position:absolute;left:15px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--mocha);pointer-events:none}
+.search input{width:100%;height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 42px 0 42px;font-size:15px;outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--accent)}
+.search input::placeholder{color:#9C8B7D}
+.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--mocha);display:none;font-size:18px;line-height:1}
+.search.has .clear{display:block}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer;color:var(--brown);transition:all .2s;text-decoration:none}
+.chip:hover{border-color:var(--mocha)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+
+/* ---------- cardápio ---------- */
+main{max-width:var(--wrap);margin:0 auto;padding:8px 20px 40px}
+.cat{padding:56px 0 8px;scroll-margin-top:118px}
+.cat+.cat{border-top:1px solid var(--line)}
+.cat-head{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;margin-bottom:26px}
+.num{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--accent);min-width:24px}
+.cat h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,8.4vw,46px);line-height:1.04;letter-spacing:-.015em;color:var(--ink);font-variation-settings:"opsz" 144}
+.cat h2 em{font-weight:400;color:var(--mocha)}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+.tag.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.intro{grid-column:2;margin-top:14px;color:var(--mocha);font-size:15px;max-width:58ch}
+
+.items{display:grid;grid-template-columns:1fr;column-gap:56px}
+.it{padding:16px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.row{display:flex;align-items:baseline;gap:10px}
+.it h3{font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.25;color:var(--ink);letter-spacing:-.005em}
+.lead{flex:1;min-width:16px;border-bottom:1px dotted rgb(42 28 20/.35);transform:translateY(-5px)}
+.pr{flex:none;font-family:var(--sans);font-weight:600;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr small{font-weight:500;font-size:12px;color:var(--mocha);margin-right:2px}
+.pr .desde{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha);font-weight:500;text-align:right;line-height:1}
+.pr.ask{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--mocha)}
+.it p{margin-top:5px;font-size:14px;color:var(--mocha);max-width:52ch}
+.casa{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.casa::before{content:"";width:14px;height:1px;background:var(--accent)}
+
+/* categorias "consulte" (sem itens no cardápio impresso) */
+.ask-card{background:var(--cream);border-radius:20px;padding:26px 24px;display:flex;gap:18px;align-items:flex-start}
+.ask-card svg{flex:none;width:34px;height:34px;color:var(--accent)}
+.ask-card p{color:var(--brown);font-size:15px;max-width:60ch}
+.ask-card strong{display:block;font-family:var(--serif);font-weight:500;font-size:18px;color:var(--ink);margin-bottom:4px}
+
+/* destaque Red Bull Coffee */
+.feature{background:var(--ink);color:var(--cream);border-radius:24px;padding:32px 26px;display:grid;gap:14px}
+.feature .pr{color:var(--cream);font-size:30px;font-family:var(--serif);font-weight:500}
+.feature .pr small{color:var(--beige)}
+.feature p{color:var(--beige);font-size:15px;max-width:52ch}
+.feature .row h3{color:var(--cream);font-size:24px}
+.feature .lead{border-color:rgb(243 235 221/.3)}
+
+.none{display:none;text-align:center;padding:72px 10px;color:var(--mocha)}
+.none.show{display:block}
+.none b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink);margin-bottom:6px}
+
+/* ---------- rodapé ---------- */
+footer{background:var(--ink);color:var(--beige);padding:56px 24px 40px;text-align:center}
+footer .mark{width:76px;margin-bottom:16px}
+footer .name{font-family:var(--serif);font-size:28px;color:var(--cream);font-weight:500}
+footer .name span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--beige);margin-top:4px;padding-left:.5em}
+.f-info{display:grid;gap:4px;margin:26px 0;font-size:14px}
+.f-info a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgb(243 235 221/.25)}
+.f-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.f-tools .btn{min-height:40px;font-size:13px;padding:0 16px}
+.fine{font-size:12px;opacity:.6;max-width:56ch;margin:0 auto;line-height:1.6}
+
+/* ---------- desktop ---------- */
+@media (min-width:860px){
+  .hero{padding:96px 24px 84px}
+  .mark{width:150px}
+  .items{grid-template-columns:1fr 1fr}
+  .items .it:nth-last-child(2):nth-child(odd){border-bottom:0}
+  .cat{padding:76px 0 12px}
+  .cat-head{margin-bottom:34px}
+  .feature{grid-template-columns:1.2fr 1fr;align-items:center;padding:40px 44px}
+}
+
+/* =====================================================================
+   MODO TELA HORIZONTAL (TV / monitor no balcão) — ?tv=1 ou botão
+   ===================================================================== */
+#tv{display:none}
+body.tv{overflow:hidden;background:var(--ink)}
+body.tv>*:not(#tv){display:none!important}
+body.tv #tv{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--ink);color:var(--cream);padding:3.2vh 3vw 2.6vh}
+.tv-top{display:flex;align-items:center;gap:1.6vw;padding-bottom:2.2vh;border-bottom:1px solid rgb(243 235 221/.14)}
+.tv-top img{width:7.4vh;height:auto}
+.tv-brand{font-family:var(--serif);font-size:4.6vh;font-weight:500;line-height:1}
+.tv-brand span{display:block;font-family:var(--sans);font-size:1.25vh;letter-spacing:.55em;color:var(--beige);margin-top:.7vh;text-transform:uppercase}
+.tv-tag{font-family:var(--serif);font-style:italic;font-size:2.3vh;color:var(--beige);margin-left:1.4vw;padding-left:1.6vw;border-left:1px solid rgb(243 235 221/.2)}
+.tv-right{margin-left:auto;text-align:right;font-size:1.6vh;color:var(--beige);display:grid;gap:.6vh;justify-items:end}
+.tv-right .status{margin:0;font-size:1.6vh;padding:.6vh 1.2vh}
+.tv-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:0 2.6vw;padding-top:2.8vh;min-height:0;animation:tvin .8s ease both}
+@keyframes tvin{from{opacity:0;transform:translateY(1vh)}to{opacity:1;transform:none}}
+.tv-col{min-height:0;display:flex;flex-direction:column;gap:2.4vh}
+.tv-cat h4{font-family:var(--serif);font-weight:500;font-size:3.5vh;line-height:1.1;color:var(--cream);display:flex;align-items:baseline;gap:.8vw;flex-wrap:wrap}
+.tv-cat h4 em{font-weight:400;color:var(--beige)}
+.tv-cat h4 small{font-family:var(--sans);font-size:1.15vh;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--beige);border-radius:99px;padding:.35vh .9vh;font-weight:600}
+.tv-cat ul{list-style:none;margin-top:1.1vh}
+.tv-cat li{display:flex;align-items:baseline;gap:.6vw;font-size:2.25vh;line-height:1.22;padding:.62vh 0;color:var(--cream)}
+.tv-cat li .lead{border-color:rgb(243 235 221/.22);transform:translateY(-.5vh)}
+.tv-cat li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tv-cat li b small{font-size:1.45vh;color:var(--beige);font-weight:500;margin-right:.2vw}
+.tv-cat p{font-size:1.9vh;color:var(--beige);line-height:1.4;margin-top:.8vh}
+.tv-cat .accent{color:var(--accent)}
+.tv-foot{display:flex;align-items:center;justify-content:space-between;padding-top:1.6vh;border-top:1px solid rgb(243 235 221/.14);font-size:1.5vh;color:var(--beige)}
+.tv-dots{display:flex;gap:.8vh}
+.tv-dots i{width:.9vh;height:.9vh;border-radius:50%;background:rgb(243 235 221/.25)}
+.tv-dots i.on{background:var(--accent)}
+.tv-exit{position:fixed;left:50%;top:1vh;transform:translateX(-50%);opacity:0;transition:opacity .3s;background:rgb(243 235 221/.1);border:1px solid rgb(243 235 221/.2);color:var(--cream);border-radius:99px;padding:.8vh 1.4vh;font-size:1.4vh;cursor:pointer}
+#tv:hover .tv-exit,.tv-exit:focus{opacity:1}
+
+/* =====================================================================
+   VERSÃO PARA IMPRESSÃO (Ctrl+P / Salvar como PDF) — A4
+   ===================================================================== */
+@page{size:A4;margin:12mm 12mm 14mm}
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#1d140e;font-size:9pt}
+  .previa,.bar,.ctas,.status,.f-tools,.none,#tv,.hours{display:none!important}
+  .hero{background:#fff;color:var(--ink);padding:0 0 4mm;border-bottom:.6pt solid var(--ink)}
+  .hero::before,.hero::after{display:none}
+  .hero .mark{content:url(img/mark-dark.webp);width:15mm;margin-bottom:2mm}
+  .hero h1{font-size:26pt;margin:.5mm 0}
+  .kicker,.hero .sub{font-size:7pt}
+  .kicker,.hero .sub{color:var(--mocha)}
+  .rule{margin:2mm auto;background:var(--accent)}
+  .tagline{color:var(--brown);font-size:12pt}
+  main{max-width:none;padding:0}
+  .cat{padding:4mm 0 .5mm;break-inside:auto}
+  .cat+.cat{border-top:.4pt solid #cbbba6}
+  .cat-head{margin-bottom:1.5mm;break-after:avoid}
+  .cat h2{font-size:15pt}
+  .meta{margin-top:1mm}
+  .num{font-size:9pt}
+  .tag{font-size:6.5pt;padding:.5mm 2mm}
+  .tag.dark{background:#fff;color:var(--ink);border-color:var(--ink)}
+  .intro{font-size:8.5pt;margin-top:1.5mm}
+  .items{grid-template-columns:1fr 1fr;column-gap:9mm}
+  .it{padding:1.3mm 0;break-inside:avoid}
+  .it h3{font-size:10pt}
+  .pr{font-size:9.5pt}
+  .pr small{font-size:7pt}
+  .it p{font-size:7.8pt;margin-top:.6mm}
+  .casa{font-size:6.5pt;margin-top:1mm}
+  .ask-card,.feature{background:#fff;border:.5pt solid #cbbba6;border-radius:3mm;padding:2.5mm 4mm;color:var(--espresso);break-inside:avoid;gap:3mm}
+  .feature{grid-template-columns:1.4fr 1fr;align-items:center}
+  .ask-card strong{display:inline;margin-right:2mm}
+  .ask-card p,.feature p{font-size:8.5pt;color:var(--brown)}
+  .ask-card strong{font-size:10.5pt}
+  .ask-card svg{width:7mm;height:7mm}
+  .feature .row h3{color:var(--ink);font-size:12pt}
+  .feature .pr{color:var(--ink);font-size:15pt}
+  .feature .pr small{color:var(--mocha)}
+  .feature .lead{border-color:rgb(42 28 20/.35)}
+  footer{background:#fff;color:var(--brown);padding:4mm 0 0;margin-top:4mm;border-top:.6pt solid var(--ink);break-inside:avoid}
+  footer .mark{display:none}
+  footer .name{color:var(--ink);font-size:13pt}
+  footer .name span{color:var(--mocha)}
+  .f-info{margin:2mm 0;font-size:8.5pt}
+  .f-info a{color:var(--ink);border:0}
+  .fine{opacity:1;color:var(--mocha);font-size:7pt}
+  .p-only{display:block!important}
+}
+.p-only{display:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="previa" id="previa" hidden>Prévia de demonstração · aguardando aprovação do estabelecimento</div>
+
+<header class="hero">
+  <img class="mark" src="img/mark-cream.webp" alt="Símbolo da Frederik Iced Coffee: cavalheiro de monóculo e bigode com uma xícara de café como chapéu" width="600" height="600">
+  <p class="kicker">Cardápio</p>
+  <h1>Frederik</h1>
+  <p class="sub">Iced Coffee</p>
+  <div class="rule"></div>
+  <p class="tagline">Uma experiência além do café.</p>
+  <div class="status" id="status" role="status"><i></i><span>Todos os dias · 07h às 23h</span></div>
+  <div class="ctas">
+    <a class="btn btn-light" href="#cardapio">Ver cardápio</a>
+    <a class="btn btn-ghost" id="wa-hero" href="#" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Fale no WhatsApp
+    </a>
+  </div>
+  <p class="hours">Aberto todos os dias · 07h às 23h</p>
+</header>
+
+<nav class="bar" aria-label="Categorias do cardápio">
+  <div class="bar-in">
+    <div class="search" id="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="q" class="sr">Buscar no cardápio</label>
+      <input id="q" type="search" placeholder="Buscar no cardápio" autocomplete="off" enterkeyhint="search">
+      <button class="clear" type="button" aria-label="Limpar busca">×</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</nav>
+
+<main id="cardapio">
+  <div id="menu"></div>
+  <div class="none" id="none"><b>Nada encontrado</b>Tente outro nome ou ingrediente.</div>
+</main>
+
+<footer>
+  <img class="mark" src="img/mark-cream.webp" alt="" width="600" height="600">
+  <p class="name">Frederik<span>Iced Coffee</span></p>
+  <div class="f-info">
+    <span id="f-hours">Todos os dias · 07h às 23h</span>
+    <span>WhatsApp <a id="wa-foot" href="#" target="_blank" rel="noopener noreferrer"></a></span>
+  </div>
+  <div class="f-tools">
+    <button class="btn btn-ghost" type="button" id="btn-tv">Modo TV (tela horizontal)</button>
+    <button class="btn btn-ghost" type="button" id="btn-print">Imprimir / salvar PDF</button>
+  </div>
+  <p class="fine">Valores em reais, conforme o cardápio da casa. Disponibilidade de sabores, salgados, sobremesas e bebidas: consulte nossos baristas.</p>
+  <p class="fine p-only">Cardápio digital: peça no balcão ou pelo WhatsApp.</p>
+</footer>
+
+<div id="tv" aria-live="off"></div>
+
+<script src="cardapio.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s,el){return (el||document).querySelector(s)};
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var brl=function(v){return v.toFixed(2).replace('.',',')};
+var norm=function(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+
+/* ---------- WhatsApp ---------- */
+var waURL='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Olá! Vim pelo cardápio digital da Frederik Iced Coffee.');
+['wa-hero','wa-foot'].forEach(function(id){$('#'+id).href=waURL});
+$('#wa-foot').textContent=CONFIG.whatsappTexto;
+if(CONFIG.previa) $('#previa').hidden=false;
+
+/* ---------- aberto / fechado (horário de Recife) ---------- */
+function agora(){
+  var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Recife',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  var o={};parts.forEach(function(p){o[p.type]=p.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);
+  return {d:d,m:(+o.hour)*60+(+o.minute)};
+}
+function statusTxt(){
+  var h=CONFIG.horario,n=agora(),ab=h.abre[0]*60+h.abre[1],fe=h.fecha[0]*60+h.fecha[1];
+  var aberto=h.dias.indexOf(n.d)>-1&&n.m>=ab&&n.m<fe;
+  return aberto?{on:true,t:'Aberto agora · até as '+String(h.fecha[0]).padStart(2,'0')+'h'}
+               :{on:false,t:'Fechado agora · abre às '+String(h.abre[0]).padStart(2,'0')+'h'};
+}
+function pintaStatus(el){var s=statusTxt();el.classList.toggle('fechado',!s.on);el.querySelector('span').textContent=s.t}
+pintaStatus($('#status'));
+
+/* ---------- ícones ---------- */
+var icoCup='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-7Z"/><path d="M23 14h2a3 3 0 0 1 0 6h-2.4"/><path d="M11 4c-1 1.5 1 2.5 0 4M15.5 4c-1 1.5 1 2.5 0 4"/></svg>';
+
+/* ---------- monta o cardápio ---------- */
+function precoHTML(it){
+  if(it.p==null) return '<span class="pr ask">Consulte</span>';
+  return '<span class="pr">'+(it.desde?'<span class="desde">a partir de</span>':'')+'<small>R$</small>'+brl(it.p)+'</span>';
+}
+function itemHTML(it){
+  return '<article class="it" data-s="'+esc(norm(it.n+' '+it.d))+'">'+
+    '<div class="row"><h3>'+esc(it.n)+'</h3><span class="lead" aria-hidden="true"></span>'+precoHTML(it)+'</div>'+
+    (it.d?'<p>'+esc(it.d)+'</p>':'')+
+    (it.casa?'<span class="casa">'+esc(it.casa)+'</span>':'')+
+  '</article>';
+}
+var menu=$('#menu'),chips=$('#chips'),html='',ch='';
+CATS.forEach(function(c,i){
+  var num=String(i+1).padStart(2,'0');
+  var meta='';
+  if(c.vol) meta+='<span class="tag dark">'+esc(c.vol)+'</span>';
+  if(c.nota) meta+='<span class="tag">'+esc(c.nota)+'</span>';
+  var head='<header class="cat-head"><span class="num">'+num+'</span><h2>'+esc(c.nome)+(c.sub?' <em>'+esc(c.sub)+'</em>':'')+'</h2>'+
+    (meta?'<div class="meta">'+meta+'</div>':'')+
+    (c.intro&&c.id!=='redbull'&&c.itens.length?'<p class="intro">'+esc(c.intro)+'</p>':'')+'</header>';
+  var body;
+  if(c.id==='redbull'){
+    var it=c.itens[0];
+    body='<div class="feature it" data-s="'+esc(norm(c.nome+' '+c.intro+' '+it.d))+'"><div><div class="row"><h3>'+esc(it.n)+'</h3></div><p style="margin-top:10px">'+esc(c.intro)+'</p></div>'+
+         '<div><span class="pr"><span class="desde" style="text-align:left">por apenas</span><small>R$</small>'+brl(it.p)+'</span><p style="margin-top:6px">'+esc(it.d)+'</p></div></div>';
+  }else if(!c.itens.length){
+    body='<div class="ask-card it" data-s="'+esc(norm(c.nome+' '+c.intro))+'">'+icoCup+'<p><strong>Consulte no balcão</strong>'+esc(c.intro)+'</p></div>';
+  }else{
+    body='<div class="items">'+c.itens.map(itemHTML).join('')+'</div>';
+  }
+  html+='<section class="cat" id="'+c.id+'" data-n="'+esc(norm(c.nome+' '+(c.sub||'')))+'">'+head+body+'</section>';
+  ch+='<a class="chip" href="#'+c.id+'" data-id="'+c.id+'">'+esc(c.nome)+'</a>';
+});
+menu.innerHTML=html;chips.innerHTML=ch;
+
+/* ---------- chip ativo conforme a rolagem ---------- */
+var chipEls=[].slice.call(chips.children),atual='';
+function ativa(id){
+  if(id===atual) return;atual=id;
+  chipEls.forEach(function(c){
+    var on=c.dataset.id===id;c.classList.toggle('on',on);
+    if(on){var l=c.offsetLeft-chips.clientWidth/2+c.clientWidth/2;chips.scrollTo({left:l,behavior:'smooth'})}
+  });
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting) ativa(e.target.id)});
+  },{rootMargin:'-130px 0px -60% 0px'});
+  [].forEach.call(document.querySelectorAll('.cat'),function(s){io.observe(s)});
+}
+
+/* ---------- busca ---------- */
+var q=$('#q'),sbox=$('#search');
+function filtra(){
+  var t=norm(q.value.trim());sbox.classList.toggle('has',!!t);var vis=0;
+  [].forEach.call(document.querySelectorAll('.cat'),function(sec){
+    var nomeOk=t&&sec.dataset.n.indexOf(t)>-1,n=0;
+    [].forEach.call(sec.querySelectorAll('.it'),function(it){
+      var ok=!t||nomeOk||it.dataset.s.indexOf(t)>-1;it.style.display=ok?'':'none';if(ok)n++;
+    });
+    sec.style.display=n?'':'none';vis+=n;
+  });
+  $('#none').classList.toggle('show',!vis);
+}
+q.addEventListener('input',filtra);
+$('.clear',sbox).addEventListener('click',function(){q.value='';filtra();q.focus()});
+
+/* ---------- impressão ---------- */
+$('#btn-print').addEventListener('click',function(){try{window.print()}catch(e){}});
+
+/* =========== MODO TV =========== */
+var TV_PAGES=[
+  [['frappuccinos'],['iced'],['thailand','coldbrew'],['redbull','proteico']],
+  [['quentes'],['matte'],['soda','sucos'],['salgados','sobremesas','bebidas']]
+];
+var byId={};CATS.forEach(function(c){byId[c.id]=c});
+var tv=$('#tv'),pg=0,timer=null;
+function tvCat(id){
+  var c=byId[id];
+  var h='<div class="tv-cat"><h4>'+esc(c.nome)+(c.sub?' <em>'+esc(c.sub)+'</em>':'')+(c.vol?' <small>'+esc(c.vol)+'</small>':'')+'</h4>';
+  if(id==='redbull'){
+    h+='<ul><li><span>'+esc(c.itens[0].n)+'</span><span class="lead"></span><b><small>R$</small>'+brl(c.itens[0].p)+'</b></li></ul><p>'+esc(c.intro)+' '+esc(c.itens[0].d)+'</p>';
+  }else if(id==='proteico'){
+    h+='<ul><li><span>'+esc(c.itens[0].n)+'</span><span class="lead"></span><b><small>R$</small>'+brl(c.itens[0].p)+'</b></li></ul><p>'+esc(c.itens[0].d)+'</p><p>'+esc(c.intro)+'</p>';
+  }else if(!c.itens.length){
+    h+='<p>'+esc(c.intro)+'</p>';
+  }else{
+    h+='<ul>'+c.itens.map(function(it){
+      var pr=it.p==null?'<b class="accent" style="font-weight:500">consulte</b>':'<b>'+(it.desde?'<small>a partir de</small> ':'')+'<small>R$</small>'+brl(it.p)+'</b>';
+      return '<li><span>'+esc(it.n)+'</span><span class="lead"></span>'+pr+'</li>';
+    }).join('')+'</ul>';
+    if(c.nota) h+='<p class="accent">'+esc(c.nota)+'</p>';
+  }
+  return h+'</div>';
+}
+function tvRender(){
+  var cols=TV_PAGES[pg].map(function(col){return '<div class="tv-col">'+col.map(tvCat).join('')+'</div>'}).join('');
+  tv.innerHTML=
+   '<div class="tv-top"><img src="img/mark-cream.webp" alt=""><div class="tv-brand">Frederik<span>Iced Coffee</span></div>'+
+   '<div class="tv-tag">Uma experiência além do café.</div>'+
+   '<div class="tv-right"><div class="status" id="tv-status"><i></i><span></span></div><span>'+esc(CONFIG.horarioTexto)+' · WhatsApp '+esc(CONFIG.whatsappTexto)+'</span></div></div>'+
+   '<div class="tv-grid">'+cols+'</div>'+
+   '<div class="tv-foot"><span>Peça no balcão</span><div class="tv-dots">'+TV_PAGES.map(function(_,i){return '<i class="'+(i===pg?'on':'')+'"></i>'}).join('')+'</div><span>Preços em reais (R$)</span></div>'+
+   '<button class="tv-exit" type="button">Sair do modo TV</button>';
+  pintaStatus($('#tv-status'));
+  $('.tv-exit',tv).addEventListener('click',tvOff);
+}
+function tvOn(){
+  document.body.classList.add('tv');pg=0;tvRender();
+  clearInterval(timer);timer=setInterval(function(){pg=(pg+1)%TV_PAGES.length;tvRender()},15000);
+  var el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement){el.requestFullscreen().catch(function(){})}
+}
+function tvOff(){
+  clearInterval(timer);document.body.classList.remove('tv');tv.innerHTML='';
+  if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(function(){});
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+}
+$('#btn-tv').addEventListener('click',tvOn);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('tv'))tvOff()});
+var qs=new URLSearchParams(location.search);
+if(qs.get('tv')==='1'||qs.get('modo')==='tv'){document.body.classList.add('tv');pg=0;tvRender();timer=setInterval(function(){pg=(pg+1)%TV_PAGES.length;tvRender()},15000)}
+setInterval(function(){pintaStatus($('#status'));var t=$('#tv-status');if(t)pintaStatus(t)},60000);
+})();
+</script>
+</body>
+</html>
