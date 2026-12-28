@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buona Notte Hostel · Mooca, São Paulo</title>
-<meta name="claude:search" content="Site de um hostel na Mooca, em São Paulo, com fotos reais do jardim florido, do terraço e dos quartos. O visitante conhece os quatro tipos de quarto, a estrutura, as avaliações e a localização, e monta um pedido de reserva com datas e hóspedes que abre no WhatsApp. Visual de pousada boutique em verde-oliva, bege e rosa de buganvília, com títulos serifados, faixa escura de avaliações e desenhos de ramos.">
+<meta name="claude:search" content="Site de um hostel na Mooca, em São Paulo, com fotos reais do jardim florido, do terraço e dos quartos. O visitante conhece os quatro tipos de quarto, a estrutura, as avaliações e a localização, e monta um pedido de reserva com datas e hóspedes que abre no WhatsApp. Visual de pousada boutique em verde-oliva, bege e rosa de buganvília, com títulos serifados, faixa escura de avaliações com comentários reais de hóspedes e desenhos de ramos.">
 <meta name="description" content="Hostel com quartos privativos na Mooca, São Paulo, a 900 m do metrô Belém. Jardim florido, terraço, cozinha compartilhada e Wi-Fi. Consulte datas e valores pelo WhatsApp.">
 <meta name="theme-color" content="#2F3A22">
 <meta property="og:type" content="website">
@@ -352,7 +352,7 @@ nav.main a.on{color:var(--ink);background:var(--sand)}
 /* avaliações em faixa escura */
 #avaliacoes{background:var(--olive);color:var(--cream);position:relative;overflow:hidden}
 #avaliacoes .sprig{left:-60px;bottom:-50px;width:340px;height:340px;color:var(--olive2);opacity:1}
-#avaliacoes .wrap{position:relative}
+#avaliacoes .wrap{position:relative;z-index:1}
 #avaliacoes .eyebrow{color:#F2B9CF}
 #avaliacoes .head p,#avaliacoes .note{color:var(--sage)}
 #avaliacoes .score,#avaliacoes .praise li{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.12);color:var(--cream)}
@@ -370,6 +370,21 @@ nav.main a.on{color:var(--ink);background:var(--sand)}
 /* rodapé com assinatura grande */
 .ft-big{font-family:var(--serif);font-style:italic;font-size:clamp(64px,14vw,190px);line-height:.9;color:var(--olive2);letter-spacing:-.03em;margin:0 0 40px;white-space:nowrap;overflow:hidden}
 .ft-big span{color:var(--sage)}
+
+/* comentários */
+.quotes-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:clamp(48px,7vw,72px) 0 20px}
+.quotes-h h3{font-size:clamp(24px,3vw,30px);color:var(--cream)}
+.quotes-h p{color:var(--sage);font-size:15px;margin-top:6px}
+.qnav{display:flex;gap:10px;flex:none}
+.qnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgb(255 255 255/.25);background:rgb(255 255 255/.06);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background-color .2s}
+.qnav button:hover{background:rgb(255 255 255/.16)}
+.quotes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--olive2) transparent;list-style:none;margin:0;padding-left:0}
+.quotes li{flex:0 0 min(86%,380px);scroll-snap-align:start;min-width:0;background:var(--cream);color:#22261B;border-radius:22px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:16px;position:relative}
+.quotes li::before{content:"\201C";position:absolute;right:20px;top:-6px;font-family:var(--serif);font-size:96px;line-height:1;color:#E7B4C7}
+.quotes .st{display:flex;gap:2px;color:#B8295F}.quotes .st svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.quotes blockquote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.45;flex:1}
+.quotes footer{all:unset;font-size:13.5px;color:#5C6150;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #E2DACA;padding-top:12px}
+@media (max-width:600px){.qnav{display:none}}
 
 /* revelação na rolagem */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -602,6 +617,11 @@ nav.main a.on{color:var(--ink);background:var(--sand)}
       <p>Notas públicas do Google e do Airbnb.</p>
     </div>
     <div class="rev" id="rev"></div>
+    <div class="quotes-h rv">
+      <div><h3>Nas palavras dos hóspedes</h3><p>Trechos de avaliações públicas do Airbnb. Nomes omitidos.</p></div>
+      <div class="qnav"><button type="button" id="qP" aria-label="Comentários anteriores"><svg class="i"><use href="#prev"/></svg></button><button type="button" id="qN" aria-label="Próximos comentários"><svg class="i"><use href="#next"/></svg></button></div>
+    </div>
+    <ul class="quotes rv" id="quotes" tabindex="0" aria-label="Comentários de hóspedes"></ul>
     <p class="note src-note">Consulta realizada em dezembro de 2026.</p>
   </div>
 </section>
@@ -744,6 +764,16 @@ const CONFIG = {
     { fonte:'Airbnb', nota:'4,92', total:169,
       categorias:[['Limpeza',5.0],['Exatidão do anúncio',4.9],['Check-in',4.9],['Comunicação',4.9],['Localização',4.9],['Custo-benefício',4.9]] }
   ],
+  // Trechos reais de avaliações públicas do Airbnb (sem nomes de hóspedes ou anfitriões).
+  comentarios: [
+    ['Local muito aconchegante e limpo, gostei muito da estadia, mesmo o banheiro sendo compartilhado eu achei o local bem privativo.','novembro de 2026'],
+    ['Adorei a hospedagem e o quarto. Tudo limpinho e muito confortável, inclusive uma das melhores camas que já dormi em viagens!','julho de 2026'],
+    ['Excelente espaço! Realmente corresponde ao que é anunciado. Muito bem localizado, organizado e com uma ótima estrutura. Voltaria mais vezes, sem dúvidas!','novembro de 2026'],
+    ['Atendimento ágil, vídeos instrutivos, acesso fácil, quarto limpo com disponibilidade de cobertas e toalha e valor justo, perfeito.','setembro de 2026'],
+    ['Ótima localização e bons restaurantes ao redor. Os anfitriões muito educados e proativos. Já é a segunda vez que me hospedo no Buona Notte e é sempre tranquilo!','setembro de 2026'],
+    ['Excelente estadia, muito confortável e com preço ótimo. Localização também muito boa sendo próxima do metrô. Indico muito para qualquer pessoa que goste de tranquilidade.','setembro de 2026'],
+    ['O ambiente é extremamente acolhedor, com espaços confortáveis e decorados com muito carinho. Dá para ver que cada detalhe foi pensado para criar uma atmosfera agradável.','outubro de 2024']
+  ],
   elogios: [['heart','Simpatia e receptividade dos proprietários'],['spark','Limpeza dos ambientes'],['calm','Tranquilidade da hospedagem']],
   distancias: [
     ['train','Metrô Belém','900','m'],
@@ -835,6 +865,14 @@ $('#rev').innerHTML = CONFIG.avaliacoes.map(a => `
     <h3>O que os hóspedes mais elogiam</h3>
     <ul>${CONFIG.elogios.map(([i, t]) => `<li>${ic(i)}<span>${esc(t)}</span></li>`).join('')}</ul>
   </div>`;
+
+/* Comentários */
+const qs = $('#quotes');
+qs.innerHTML = CONFIG.comentarios.map(([t, d]) => `<li><span class="st" aria-label="5 estrelas">${ic('star').repeat(5)}</span><blockquote>${esc(t)}</blockquote><footer><span>Hóspede no Airbnb</span><span>${esc(d)}</span></footer></li>`).join('');
+const qStep = d => { const w = qs.querySelector('li').getBoundingClientRect().width + 16; qs.scrollBy({ left: d * w, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+$('#qP').addEventListener('click', () => qStep(-1));
+$('#qN').addEventListener('click', () => qStep(1));
+qs.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); qStep(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); qStep(1); } });
 
 /* Localização */
 $('#dist').innerHTML = CONFIG.distancias.map(([i, t, v, u]) => `<li><span class="ic">${ic(i)}</span><span>${esc(t)}</span><span class="v">${esc(v)}<small>${esc(u)}</small></span></li>`).join('');

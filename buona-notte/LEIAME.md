@@ -22,7 +22,10 @@ Todas as fotos são reais, tiradas do anúncio oficial do hostel no Airbnb (prop
 - Tipos de quarto, camas, capacidade e banheiro compartilhado: anúncio do Airbnb.
 - Entrada a partir das 14h (até 21h), saída até 12h, self check-in, documentos, animais, fumantes, crianças, estacionamento e atendimento: texto do anúncio oficial.
 - Nota 4,92 e notas por categoria (limpeza 5,0; demais 4,9): página do Airbnb.
-- Google 5,0 (206 avaliações) e total de 169 avaliações no Airbnb: informados no briefing. Conferir antes de publicar.
+- Airbnb 4,92 com 169 avaliações: conferido no anúncio em dezembro de 2026.
+- Google 5,0: conferido no Google Maps. O total de 206 avaliações veio do briefing; o Google não mostra a contagem sem login.
+- Comentários de hóspedes: sete trechos reais de avaliações públicas do Airbnb (todas 5 estrelas), sem nomes de hóspedes ou anfitriões. Ficam em `CONFIG.comentarios`.
+- Telefone oficial no Google Maps e na fachada: +55 11 94455-1971 (confirmar se é WhatsApp).
 - Política de cancelamento: **pendente**, deixada para o proprietário preencher.
 - Nenhum preço, depoimento ou nome de hóspede foi inventado.
 
