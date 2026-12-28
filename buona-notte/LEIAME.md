@@ -24,7 +24,7 @@ Todas as fotos são reais, tiradas do anúncio oficial do hostel no Airbnb (prop
 - Nota 4,92 e notas por categoria (limpeza 5,0; demais 4,9): página do Airbnb.
 - Airbnb 4,92 com 169 avaliações: conferido no anúncio em dezembro de 2026.
 - Google 5,0: conferido no Google Maps. O total de 206 avaliações veio do briefing; o Google não mostra a contagem sem login.
-- Comentários de hóspedes: sete trechos reais de avaliações públicas do Airbnb (todas 5 estrelas), sem nomes de hóspedes ou anfitriões. Ficam em `CONFIG.comentarios`.
+- Comentários de hóspedes: 12 trechos reais de avaliações públicas de 5 estrelas, 6 do Google Maps (gravação de tela enviada em 28/12/2026) e 6 do Airbnb, sem nomes de hóspedes, anfitriões ou funcionários. Ficam em `CONFIG.comentarios` como [texto, data, fonte]. "(…)" marca trecho cortado.
 - Telefone oficial no Google Maps e na fachada: +55 11 94455-1971 (confirmar se é WhatsApp).
 - Política de cancelamento: **pendente**, deixada para o proprietário preencher.
 - Nenhum preço, depoimento ou nome de hóspede foi inventado.
