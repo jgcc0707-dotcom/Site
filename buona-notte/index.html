@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buona Notte Hostel · Mooca, São Paulo</title>
-<meta name="claude:search" content="Site de um hostel na Mooca, em São Paulo, com fotos reais do jardim florido, do terraço e dos quartos. O visitante conhece os quatro tipos de quarto, a estrutura, as avaliações e a localização, e monta um pedido de reserva com datas e hóspedes que abre no WhatsApp. Visual de pousada boutique em verde-oliva, bege e rosa de buganvília, com títulos serifados.">
+<meta name="claude:search" content="Site de um hostel na Mooca, em São Paulo, com fotos reais do jardim florido, do terraço e dos quartos. O visitante conhece os quatro tipos de quarto, a estrutura, as avaliações e a localização, e monta um pedido de reserva com datas e hóspedes que abre no WhatsApp. Visual de pousada boutique em verde-oliva, bege e rosa de buganvília, com títulos serifados, faixa escura de avaliações e desenhos de ramos.">
 <meta name="description" content="Hostel com quartos privativos na Mooca, São Paulo, a 900 m do metrô Belém. Jardim florido, terraço, cozinha compartilhada e Wi-Fi. Consulte datas e valores pelo WhatsApp.">
 <meta name="theme-color" content="#2F3A22">
 <meta property="og:type" content="website">
@@ -107,9 +107,9 @@ nav.main a:hover{color:var(--ink);background:var(--sand)}
 .facts span{display:flex;align-items:center;gap:8px}
 .facts b{color:var(--cream);font-weight:600}
 @media (min-width:960px){
-  .hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(86svh,820px)}
+  .hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(calc(100svh - 100px),820px)}
   .h-photo{order:2;height:auto;max-height:none}
-  .h-txt{display:flex;flex-direction:column;justify-content:center;padding:64px clamp(32px,4vw,64px) 64px max(40px,calc((100vw - var(--wrap))/2 + 40px))}
+  .h-txt{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(32px,4vw,64px) 64px max(40px,calc((100vw - var(--wrap))/2 + 40px))}
 }
 
 /* seções */
@@ -317,6 +317,60 @@ dialog.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animatio
 .lbb{width:50px;height:50px;border-radius:50%;border:1px solid rgb(255 255 255/.28);background:rgb(255 255 255/.06);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;transition:background-color .2s}
 .lbb:hover{background:rgb(255 255 255/.16)}
 
+/* ===== refinamentos ===== */
+.h-photo{isolation:isolate}
+.h-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgb(25 31 18/.45));z-index:0;pointer-events:none}
+.h-photo figcaption{z-index:1}
+.badge{position:absolute;z-index:1;right:14px;bottom:12px;display:flex;gap:16px;align-items:center;background:rgb(251 248 242/.94);color:#22261B;border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px -20px rgb(0 0 0/.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.badge div{display:grid;line-height:1.15}
+.badge b{font-family:var(--serif);font-size:26px;font-weight:500}
+.badge small{font-size:12.5px;color:#5C6150}
+.badge hr{width:1px;height:34px;border:0;background:#D9D2C2;margin:0}
+.badge .st{color:#B8295F;display:flex;gap:1px}.badge .st svg{width:11px;height:11px;fill:currentColor;stroke:none}
+@media (min-width:960px){.badge{right:28px;left:auto;top:28px;bottom:auto;padding:16px 22px}.badge b{font-size:32px}.h-photo figcaption{left:22px;bottom:20px}}
+@media (max-width:959px){.h-photo figcaption{display:none}}
+.btn svg{transition:transform .25s ease}.btn:hover svg{transform:translateX(3px)}
+nav.main a.on{color:var(--ink);background:var(--sand)}
+
+/* apresentação */
+.intro{background:var(--sand);position:relative;overflow:hidden}
+.intro .wrap{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);position:relative}
+.intro blockquote{margin:0;font-family:var(--serif);font-size:clamp(28px,4vw,44px);line-height:1.18;letter-spacing:-.01em;max-width:20ch}
+.intro blockquote em{color:var(--bloom)}
+.intro .sig{margin-top:18px;color:var(--soft);font-size:16px;max-width:44ch}
+.pill3{display:grid;gap:0;list-style:none;margin:0;padding:0;align-content:center}
+.pill3 li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.pill3 li:last-child{border-bottom:1px solid var(--line)}
+.pill3 .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--olive);color:var(--cream)}
+:root[data-theme=dark] .pill3 .ic{background:var(--sage);color:var(--olive)}
+.pill3 b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2}
+.pill3 p{color:var(--soft);font-size:15.5px}
+.sprig{position:absolute;pointer-events:none;color:var(--sage);opacity:.55}
+.intro .sprig{right:-40px;top:-30px;width:300px;height:300px}
+@media (min-width:900px){.intro .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:72px}}
+
+/* avaliações em faixa escura */
+#avaliacoes{background:var(--olive);color:var(--cream);position:relative;overflow:hidden}
+#avaliacoes .sprig{left:-60px;bottom:-50px;width:340px;height:340px;color:var(--olive2);opacity:1}
+#avaliacoes .wrap{position:relative}
+#avaliacoes .eyebrow{color:#F2B9CF}
+#avaliacoes .head p,#avaliacoes .note{color:var(--sage)}
+#avaliacoes .score,#avaliacoes .praise li{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.12);color:var(--cream)}
+#avaliacoes .score .src,#avaliacoes .score .c,#avaliacoes .n small{color:var(--sage)}
+#avaliacoes .stars,#avaliacoes .praise li svg{color:#F2B9CF}
+#avaliacoes .cat .t{background:rgb(255 255 255/.12)}
+#avaliacoes .cat .t i{background:#F2B9CF}
+#avaliacoes .praise h3{color:var(--cream)}
+
+/* quartos: capacidade sobre a foto */
+.r-ph .cap{position:absolute;right:14px;top:14px;background:var(--olive);color:var(--cream);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.r-ph .cap svg{width:16px;height:16px}
+.r-bd h3{font-size:27px}
+
+/* rodapé com assinatura grande */
+.ft-big{font-family:var(--serif);font-style:italic;font-size:clamp(64px,14vw,190px);line-height:.9;color:var(--olive2);letter-spacing:-.03em;margin:0 0 40px;white-space:nowrap;overflow:hidden}
+.ft-big span{color:var(--sage)}
+
 /* revelação na rolagem */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -374,6 +428,7 @@ dialog.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animatio
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.3-8 11-8 11z"/></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
   <symbol id="calm" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="sprig" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M30 190C70 140 110 90 175 20"/><path d="M58 156c-20-6-34-20-38-40 20 2 34 16 38 40zM82 128c-4-22 2-40 18-54 6 22 0 40-18 54zM98 108c-22-2-38-14-46-34 22 0 38 12 46 34zM120 82c-2-22 6-38 22-50 4 22-4 38-22 50zM136 64c-20-4-34-16-40-36 20 2 34 14 40 36zM156 42c2-14 10-24 22-30 0 14-8 24-22 30z"/><circle cx="178" cy="16" r="5"/><circle cx="168" cy="30" r="3.5"/></g></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 
@@ -406,6 +461,10 @@ dialog.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animatio
   <figure class="h-photo" style="margin:0">
     <img src="img/jardim-p.webp" srcset="img/jardim-p.webp 720w, img/jardim.webp 1440w" sizes="(min-width:960px) 60vw, 100vw" alt="Jardim do hostel com buganvília florida, plantas e a porta de entrada dos quartos" fetchpriority="high" width="1440" height="1080">
     <figcaption>O jardim do Buona Notte</figcaption>
+    <div class="badge" aria-label="Notas: 4,92 no Airbnb e 5,0 no Google">
+      <div><b>4,92</b><small>Airbnb</small></div><hr><div><b>5,0</b><small>Google</small></div><hr>
+      <div><span class="st"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><small>206 + 169<br>avaliações</small></div>
+    </div>
   </figure>
   <div class="h-txt">
     <p class="kick"><span>Hostel</span><i></i><span>Mooca</span><i></i><span>São Paulo</span></p>
@@ -417,10 +476,26 @@ dialog.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animatio
       <a class="btn b-line" href="#quartos">Conheça nossos quartos</a>
     </div>
     <div class="facts">
-      <span><svg class="i"><use href="#star"/></svg><b>4,92</b> no Airbnb</span>
-      <span><svg class="i"><use href="#star"/></svg><b>5,0</b> no Google</span>
+      <span><svg class="i"><use href="#train"/></svg><b>900 m</b> do metrô Belém</span>
+      <span><svg class="i"><use href="#key"/></svg>Self check-in</span>
       <span><svg class="i"><use href="#clock"/></svg>Entrada a partir das <b>14h</b></span>
     </div>
+  </div>
+</section>
+
+<section class="intro" id="casa">
+  <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">A casa</p>
+      <blockquote style="margin-top:16px">Buona notte quer dizer <em>boa noite</em>. É o que a casa oferece: sossego, cama arrumada e um jardim para começar o dia.</blockquote>
+      <p class="sig">Uma hospedagem independente na Mooca, com decoração simples e rústica e clima de casa de família.</p>
+    </div>
+    <ul class="pill3 rv">
+      <li><span class="ic"><svg class="i"><use href="#bed"/></svg></span><div><b>Quartos privativos</b><p>Quatro opções, de casal a grupo de quatro pessoas.</p></div></li>
+      <li><span class="ic"><svg class="i"><use href="#leaf"/></svg></span><div><b>Jardim e terraço</b><p>Buganvílias, plantas e cantos ao ar livre para relaxar.</p></div></li>
+      <li><span class="ic"><svg class="i"><use href="#train"/></svg></span><div><b>Perto do metrô</b><p>900 m da estação Belém e 1,8 km da Tatuapé.</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -519,6 +594,7 @@ dialog.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animatio
 </section>
 
 <section id="avaliacoes">
+  <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Avaliações dos hóspedes</p>
@@ -574,6 +650,7 @@ dialog.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animatio
 
 <footer>
   <div class="wrap">
+    <p class="ft-big" aria-hidden="true">Buona <span>notte</span></p>
     <div class="ft">
       <div>
         <a class="logo" href="#inicio" style="color:var(--cream)"><svg aria-hidden="true" style="color:var(--sage)"><use href="#moon"/></svg><span>Buona notte<small>Hostel na Mooca, São Paulo</small></span></a>
@@ -714,6 +791,7 @@ $('#rooms').innerHTML = CONFIG.quartos.map(q => `
     <button class="r-ph" type="button" data-room="${q.id}" aria-label="Ampliar fotos do ${esc(q.nome)}">
       ${pic(q.fotos[0][0], q.fotos[0][1], '(min-width:760px) 50vw, 100vw')}
       <span class="tag">Banheiro compartilhado</span>
+      <span class="cap">${ic('users')}Até ${q.cap}</span>
       ${q.fotos.length > 1 ? `<span class="cnt">${ic('photo')}${q.fotos.length} fotos</span>` : ''}
     </button>
     <div class="r-bd">
@@ -915,6 +993,10 @@ addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - ultimoY) 
 pintaWA();
 const ioRv = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); ioRv.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
 document.querySelectorAll('.rv').forEach(el => ioRv.observe(el));
+
+const links = [...document.querySelectorAll('nav.main a')];
+const ioNav = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec) ioNav.observe(sec); });
 
 atualizar();
 }
