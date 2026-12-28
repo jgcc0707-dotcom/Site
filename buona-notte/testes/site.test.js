@@ -54,7 +54,7 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FALHOU ') + m); if (!c) falha
   await p.click('#gal button >> nth=2'); await p.waitForTimeout(400);
   ok(await p.evaluate(() => document.getElementById('lb').open), 'galeria amplia a foto');
   await p.keyboard.press('ArrowRight');
-  ok((await p.textContent('#lbN')) === '4 de 18', 'seta avança a foto');
+  ok((await p.textContent('#lbN')) === '4 de 12', 'seta avança a foto');
   await p.keyboard.press('Escape');
   // menu
   await p.click('#menuB'); await p.waitForTimeout(600);
