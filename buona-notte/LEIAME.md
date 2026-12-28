@@ -5,7 +5,7 @@ Arquivo único `index.html` (HTML, CSS e JavaScript internos). As fotos ficam na
 ## Para editar
 Tudo fica no objeto `CONFIG`, no começo do `<script>`: WhatsApp, endereço, links, quartos, comodidades, galeria, avaliações, distâncias e informações.
 
-- **WhatsApp:** troque `'[NÚMERO DO WHATSAPP]'` pelo número com DDI e DDD, só números (ex.: `5511900000000`). Enquanto o placeholder estiver lá, os botões abrem o WhatsApp para a pessoa escolher o contato.
+- **WhatsApp:** já está com o número oficial (`'5511944551971'`). Para trocar, use só números com DDI e DDD.
 - A fachada do hostel mostra o telefone **(11) 94455-1971** na placa "Hospedagem". **Confirme com o proprietário** se esse é o WhatsApp antes de colocar.
 
 ## Fotos
@@ -25,7 +25,7 @@ Todas as fotos são reais, tiradas do anúncio oficial do hostel no Airbnb (prop
 - Airbnb 4,92 com 169 avaliações: conferido no anúncio em dezembro de 2026.
 - Google 5,0: conferido no Google Maps. O total de 206 avaliações veio do briefing; o Google não mostra a contagem sem login.
 - Comentários de hóspedes: 12 trechos reais de avaliações públicas de 5 estrelas, 6 do Google Maps (gravação de tela enviada em 28/12/2026) e 6 do Airbnb, sem nomes de hóspedes, anfitriões ou funcionários. Ficam em `CONFIG.comentarios` como [texto, data, fonte]. "(…)" marca trecho cortado.
-- Telefone oficial no Google Maps e na fachada: +55 11 94455-1971 (confirmar se é WhatsApp).
+- WhatsApp oficial: +55 11 94455-1971 (perfil WhatsApp Business "Buona Notte Hostel", também no Google Maps e na fachada). Já configurado em `CONFIG.whatsapp`.
 - Política de cancelamento: **pendente**, deixada para o proprietário preencher.
 - Nenhum preço, depoimento ou nome de hóspede foi inventado.
 

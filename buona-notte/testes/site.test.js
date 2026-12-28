@@ -41,7 +41,7 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FALHOU ') + m); if (!c) falha
   ok((await p.textContent('#sum')).includes('3 noites'), 'resumo mostra 3 noites');
   const href = await p.getAttribute('#enviar', 'href');
   const msg = decodeURIComponent(href.split('text=')[1]);
-  ok(href.startsWith('https://wa.me/?text='), 'link do WhatsApp gerado (placeholder sem número)');
+  ok(href.startsWith('https://wa.me/5511944551971?text='), 'link do WhatsApp com o número oficial');
   ok(msg === 'Olá! Gostaria de consultar a disponibilidade para uma reserva no Hostel Buona Notte.\n\nNome: Ana Teste\nEntrada: 10/01/2027\nSaída: 13/01/2027\nHóspedes: 4\nQuarto: Quarto Grupo\n\nPoderiam me informar a disponibilidade e os valores?', 'mensagem no formato pedido');
   // troca para casal: hóspedes caem para 2
   await p.check('#q-casal', { force: true });
