@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.pousadaondacarioca.com.br/sitemap.xml

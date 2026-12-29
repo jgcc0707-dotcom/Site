@@ -1,6 +1,6 @@
 # Pousada Onda Carioca · site institucional (modelo de demonstração)
 
-Arquivo único: `index.html` + pasta `img/`. Tudo o que muda (contatos, quartos, fotos, textos, perguntas) fica no objeto `CONFIG`, no fim do arquivo.
+Arquivos: `index.html`, `img/` (AVIF + WebP), `sitemap.xml`, `robots.txt`, `SEO.md`. Tudo o que muda (contatos, quartos, fotos, textos, perguntas) fica no objeto `CONFIG`, no fim do arquivo.
 
 ## O que tem
 - **Topo:** foto real em tela cheia, logotipo tipográfico original, menu com versão para celular e consulta rápida de datas.
@@ -25,6 +25,9 @@ Arquivo único: `index.html` + pasta `img/`. Tudo o que muda (contatos, quartos,
 5. **Instagram:** usuário oficial, para incluir no rodapé.
 6. **História da pousada:** o texto de "A casa" descreve só o que aparece no anúncio. Se o dono quiser, troque pela história real.
 7. **Nome do bairro:** o anúncio diz "Cancela 02"; usei Tamoios.
+
+## SEO
+Veja `SEO.md`. Antes de publicar, troque o domínio de exemplo pelo real e preencha o ID do GA4 em `CONFIG.ga4`.
 
 ## Observações técnicas
 - **Mapa:** é ilustrativo. A prévia não carrega mapas de outros sites. Na hospedagem final, dá para trocar por um iframe do Google Maps, se quiser.
