@@ -282,12 +282,6 @@ section{padding:clamp(80px,11vw,150px) 0}
 @media (max-width:900px){.intro{grid-template-columns:1fr}.tagline{left:12px}}
 
 /* reserva rápida */
-.quick{background:var(--deep);color:#fff;border-radius:calc(var(--r) + 6px);padding:clamp(22px,3vw,30px);display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end;margin-top:clamp(-70px,-6vw,-40px);position:relative;z-index:2;box-shadow:0 30px 60px -30px rgb(0 0 0/.5)}
-.quick label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75;display:block;margin-bottom:6px}
-.quick input,.quick select{width:100%;height:50px;border-radius:12px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.06);color:#fff;font:500 15px var(--sans);padding:0 14px;color-scheme:dark}
-.quick select option{color:var(--ink)}
-@media (max-width:980px){.quick{grid-template-columns:1fr 1fr}.quick .btn{grid-column:1/-1}}
-@media (max-width:480px){.quick{grid-template-columns:1fr}}
 
 /* quartos */
 #quartos{background:var(--foam)}
@@ -420,11 +414,11 @@ section{padding:clamp(80px,11vw,150px) 0}
 .form .btn{grid-column:1/-1;min-height:58px;font-size:16px}
 .disc{grid-column:1/-1;font-size:13px;color:var(--mute);display:flex;gap:8px}
 .disc .i{width:18px;height:18px;color:var(--sea);margin-top:1px}
-.bk aside{display:grid;gap:14px}
-.bk aside div{border:1px solid rgb(255 255 255/.16);border-radius:var(--r);padding:22px}
-.bk aside b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
-.bk aside p{color:#B9CFCB;font-size:14.5px;margin-top:6px}
-.bk aside ol{margin:12px 0 0;padding-left:20px;color:#D5E3E0;font-size:14.5px;display:grid;gap:6px}
+.bk .side{display:grid;gap:14px}
+.bk .side div{border:1px solid rgb(255 255 255/.16);border-radius:var(--r);padding:22px}
+.bk .side b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.bk .side p{color:#B9CFCB;font-size:14.5px;margin-top:6px}
+.bk .side ol{margin:12px 0 0;padding-left:20px;color:#D5E3E0;font-size:14.5px;display:grid;gap:6px}
 @media (max-width:920px){.bk{grid-template-columns:1fr}}
 @media (max-width:520px){.form{grid-template-columns:1fr}}
 
@@ -540,8 +534,6 @@ nav.main a{font-size:14.5px;font-weight:400;letter-spacing:.02em}
 .intro h2{font-size:clamp(44px,5.8vw,80px)}
 .intro .sig b{font-weight:500;font-size:40px}
 .tagline b{font-weight:600;font-size:24px}
-.quick{box-shadow:0 40px 80px -40px rgb(6 26 29/.7)}
-.quick label,.f label,.f .lb{font-weight:500;letter-spacing:.18em}
 .r-main,.mosaic button,.vrow button,.pair figure{box-shadow:0 34px 70px -42px rgb(15 58 64/.55)}
 .r-txt .n{font-size:18px;font-style:italic;font-weight:500}
 .r-txt h3{font-size:clamp(42px,4.6vw,62px)}
@@ -555,7 +547,7 @@ nav.main a{font-size:14.5px;font-weight:400;letter-spacing:.02em}
 .near .feat h3{font-size:clamp(46px,5.6vw,72px)}
 .near .d{font-weight:500;letter-spacing:.2em}
 .near article{box-shadow:0 20px 40px -34px rgb(15 58 64/.4)}
-.bk aside b{font-weight:600;font-size:28px}
+.bk .side b{font-weight:600;font-size:28px}
 .form{box-shadow:0 40px 80px -40px rgb(0 0 0/.5)}
 .addr h3{font-size:clamp(38px,4vw,52px)}
 .faq h2{font-size:clamp(46px,5.6vw,78px)}
@@ -574,7 +566,7 @@ nav.main a{font-size:14.5px;font-weight:400;letter-spacing:.02em}
 /* ===== Playfair Display (títulos 500/600) + Lato (corpo 400, menu, botões) ===== */
 body{font-size:17px;line-height:1.7;letter-spacing:0}
 h1,h2,h3{font-weight:500;letter-spacing:-.01em;line-height:1.08}
-h3,.r-txt h3,.near h3,.addr h3,.bk aside b,.hl b,.tagline b,.faq summary{font-weight:600}
+h3,.r-txt h3,.near h3,.addr h3,.bk .side b,.hl b,.tagline b,.faq summary{font-weight:600}
 h2 em,h3 em,.display em{font-weight:500}
 .logo b{font-weight:600;font-size:25px;letter-spacing:0}
 .logo small{font-weight:700;letter-spacing:.3em}
@@ -582,7 +574,7 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
 .mnav nav a{font-size:34px;font-weight:500}
 .btn{font:700 14px/1 var(--sans);letter-spacing:.08em}
 .hd .btn{font-size:13px}
-.eyebrow,.hero h1.eyebrow,.near .d,.quick label,.f label,.f .lb,.ft .fh{font-weight:700}
+.eyebrow,.hero h1.eyebrow,.near .d,.f label,.f .lb,.ft .fh{font-weight:700}
 .hero .display{font-size:clamp(50px,7.6vw,110px);line-height:1.02;max-width:12ch}
 .facts b{font-size:clamp(26px,3vw,36px)}
 .sh h2{font-size:clamp(40px,5.2vw,72px)}
@@ -598,7 +590,7 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
 .final h2{font-size:clamp(46px,6.4vw,94px);line-height:1.05}
 .score .big b{font-size:clamp(76px,9vw,116px)}
 .score .g b{font-size:42px}
-.bk aside b{font-size:23px}
+.bk .side b{font-size:23px}
 .hl b{font-size:21px}
 .tagline b{font-size:20px}
 .amen b,.r-specs span,.mosaic span,.step span,.dist b{font-weight:700}
@@ -612,11 +604,18 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
 }
 
 /* correções: cartão de datas não cobre os destaques · título com contorno e "água azul" em azul */
-.hero .wrap{padding-bottom:calc(clamp(28px,5vw,48px) + 72px)}
 .facts span{display:block;line-height:1.45;margin-top:6px}
 .hero .display{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 4px 24px rgb(0 0 0/.35)}
 .hero .display em{color:#3FB8EC}
 @media (max-width:600px){.hero .display{text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 -1.5px 0 #000,0 1.5px 0 #000,-1.5px 0 0 #000,1.5px 0 0 #000,0 4px 20px rgb(0 0 0/.35)}}
+
+.chk.f{flex-direction:row;align-items:center;gap:12px;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;min-height:52px;padding:0 16px}
+.chk.f input{flex:none;width:22px;height:22px;margin:0}
+.form .btn{line-height:1.25;text-align:center}
+.r-txt .n{color:var(--terra2)}
+.final{background:var(--terra2)}
+.final .btn-deep{color:var(--terra2)}
+.final p,.final .eyebrow{opacity:1}
 </style>
 <script type="application/ld+json" id="ld-faq"><!--pre:ldfaq-->{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual o horário de check-in e check-out?","acceptedAnswer":{"@type":"Answer","text":"O check-in é a partir das 14h e o check-out até as 11h, conforme o anúncio. Horários diferentes podem ser combinados com a equipe, sujeito à disponibilidade."}},{"@type":"Question","name":"Onde fica a Pousada Onda Carioca?","acceptedAnswer":{"@type":"Answer","text":"Na Rua das Bromélias, 141, no bairro de Tamoios, em Cabo Frio (RJ), na Região dos Lagos. O Aeroporto de Cabo Frio fica a cerca de 10 km e a Rodoviária de Arraial do Cabo a 6 km."}},{"@type":"Question","name":"A pousada fica perto da praia?","acceptedAnswer":{"@type":"Answer","text":"Sim. A Praia do Foguete fica a cerca de 450 metros, uns 4 minutos a pé. A Praia do Forte está a 2,2 km."}},{"@type":"Question","name":"Posso levar meu pet?","acceptedAnswer":{"@type":"Answer","text":"Sim, a pousada aceita animais de estimação. Pode haver custo adicional: avise no pedido de reserva para a equipe orientar."}},{"@type":"Question","name":"Tem estacionamento?","acceptedAnswer":{"@type":"Answer","text":"Há estacionamento público e gratuito nas proximidades, com vagas na rua, sem necessidade de reserva."}},{"@type":"Question","name":"Como funciona a reserva pelo site?","acceptedAnswer":{"@type":"Answer","text":"Você escolhe as datas, os hóspedes e o quarto, e envia a mensagem pronta pelo WhatsApp. A equipe responde com a disponibilidade, os valores e a forma de pagamento. A reserva só vale depois da confirmação da pousada."}},{"@type":"Question","name":"Tem Wi-Fi e ar-condicionado?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Wi-Fi é gratuito em todas as áreas e os quartos têm ar-condicionado."}},{"@type":"Question","name":"Há estadia mínima em feriados?","acceptedAnswer":{"@type":"Answer","text":"Em datas especiais, como o Réveillon, pode haver estadia mínima. Consulte a equipe para as suas datas."}}]}<!--/pre:ldfaq--></script>
 </head>
@@ -653,7 +652,7 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
   <symbol id="mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 27c4 0 5.5-3 9.5-3s5.5 3 9.5 3 5.5-3 9.5-3 3.5 1.2 1.5 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 32.5c3.5 0 5-2.4 8.5-2.4s5 2.4 8.5 2.4 5-2.4 8.5-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><path d="M18 20.5a6 6 0 0 1 12 0" fill="none" stroke="#E7A57C" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 
-<div class="demo" role="note">Modelo de demonstração<span class="lg"> · fotos e dados do anúncio público da pousada no Booking.com</span></div>
+<aside class="demo" aria-label="Aviso">Modelo de demonstração<span class="lg"> · fotos e dados do anúncio público da pousada no Booking.com</span></aside>
 
 <header class="top" id="top">
   <div class="wrap hd">
@@ -697,15 +696,38 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
   </div>
 </section>
 
-<div class="wrap">
-  <form class="quick rv" id="quick" aria-label="Consulta rápida de datas">
-    <div><label for="qIn">Entrada</label><input type="date" id="qIn" required></div>
-    <div><label for="qOut">Saída</label><input type="date" id="qOut" required></div>
-    <div><label for="qAd">Adultos</label><select id="qAd"></select></div>
-    <div><label for="qRoom">Quarto</label><select id="qRoom"></select></div>
-    <button class="btn btn-terra" type="submit">Ver disponibilidade <svg class="i arr"><use href="#arr"/></svg></button>
-  </form>
-</div>
+<section id="reserva">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Reserve <em>direto</em> com a pousada</h2>
+      <p>Escolha as datas, o número de hóspedes e o quarto. A mensagem chega pronta no WhatsApp da Onda Carioca, sem intermediários.</p>
+    </div>
+    <div class="bk">
+      <form class="form rv" id="form" novalidate>
+        <div class="f"><label for="in">Entrada</label><input type="date" id="in" name="in" required><span class="err" id="eIn"></span></div>
+        <div class="f"><label for="out">Saída</label><input type="date" id="out" name="out" required><span class="err" id="eOut"></span></div>
+        <div class="f"><span class="lb" id="lAd">Adultos</span><div class="step" role="group" aria-labelledby="lAd"><span>Adultos</span><div><button type="button" data-s="ad" data-d="-1" aria-label="Menos adultos">−</button><output id="ad" aria-live="polite">2</output><button type="button" data-s="ad" data-d="1" aria-label="Mais adultos">+</button></div></div></div>
+        <div class="f"><span class="lb" id="lCh">Crianças</span><div class="step" role="group" aria-labelledby="lCh"><span>Crianças</span><div><button type="button" data-s="ch" data-d="-1" aria-label="Menos crianças">−</button><output id="ch" aria-live="polite">0</output><button type="button" data-s="ch" data-d="1" aria-label="Mais crianças">+</button></div></div></div>
+        <div class="f full"><label for="room">Quarto</label><select id="room" name="room"></select></div>
+        <div class="f full"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required><span class="err" id="eNome"></span></div>
+        <div class="f full"><label for="obs">Observações (opcional)</label><textarea id="obs" name="obs" placeholder="Horário de chegada, ocasião especial, dúvidas…"></textarea></div>
+        <label class="chk f full"><input type="checkbox" id="pet"> Vou levar um pet</label>
+        <p class="sum" id="sum" aria-live="polite">Escolha as datas para ver o resumo da estadia.</p>
+        <a class="btn btn-terra" id="send" href="#" target="_blank" rel="noopener"><svg class="i" style="fill:currentColor;stroke:none"><use href="#wa"/></svg>Consultar no WhatsApp</a>
+        <p class="disc"><svg class="i"><use href="#info"/></svg><span>Este formulário não confirma a reserva nem mostra disponibilidade em tempo real. A equipe responde pelo WhatsApp com a disponibilidade e os valores para as suas datas.</span></p>
+      </form>
+      <div class="side rv">
+        <div><b>Como funciona</b>
+          <ol><li>Preencha datas, hóspedes e quarto.</li><li>Toque no botão e envie a mensagem pronta.</li><li>A pousada confirma disponibilidade, valores e forma de pagamento.</li></ol>
+        </div>
+        <div><b>Check-in 14h · Check-out 11h</b><p>Horários informados no anúncio. Chegadas fora do horário podem ser combinadas com a equipe.</p></div>
+        <div><b>Pets são bem-vindos</b><p>A pousada aceita animais de estimação. Pode haver custo adicional: avise no pedido.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 
 <section id="casa">
   <div class="wrap intro">
@@ -790,7 +812,7 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
       <h2>Tudo para o dia <em>render</em> mais</h2>
       <p>Piscina com cascata, deck, terraço, varanda de jogos e área gourmet. Espaços pensados para quem gosta de aproveitar a casa entre um mergulho e outro.</p>
     </div>
-    <div class="mosaic rv" id="mosaic"><!--pre:mosaic--><button type="button" class="m1" data-i="0" aria-label="Ampliar: Piscina com vista para o mar"><picture><source type="image/avif" srcset="img/piscina-mar-p.avif 720w, img/piscina-mar.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/piscina-mar-p.webp" srcset="img/piscina-mar-p.webp 720w, img/piscina-mar.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="Piscina com vista para o mar" width="1280" height="720" loading="lazy" decoding="async"></picture><span>Piscina com vista para o mar</span></button><button type="button" class="m2" data-i="1" aria-label="Ampliar: Deck e terraço"><picture><source type="image/avif" srcset="img/deck-terraco-p.avif 720w, img/deck-terraco.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/deck-terraco-p.webp" srcset="img/deck-terraco-p.webp 720w, img/deck-terraco.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="Deck e terraço" width="1280" height="720" loading="lazy" decoding="async"></picture><span>Deck e terraço</span></button><button type="button" class="m3" data-i="2" aria-label="Ampliar: Piscina iluminada à noite"><picture><source type="image/avif" srcset="img/piscina-noite-p.avif 720w, img/piscina-noite.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/piscina-noite-p.webp" srcset="img/piscina-noite-p.webp 720w, img/piscina-noite.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="Piscina iluminada à noite" width="1280" height="720" loading="lazy" decoding="async"></picture><span>Piscina iluminada à noite</span></button><button type="button" class="m4" data-i="3" aria-label="Ampliar: Área gourmet"><picture><source type="image/avif" srcset="img/cozinha-gourmet-p.avif 405w, img/cozinha-gourmet.avif 506w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/cozinha-gourmet-p.webp" srcset="img/cozinha-gourmet-p.webp 405w, img/cozinha-gourmet.webp 506w" sizes="(min-width:760px) 50vw, 100vw" alt="Área gourmet" width="506" height="900" loading="lazy" decoding="async"></picture><span>Área gourmet</span></button><button type="button" class="m5" data-i="4" aria-label="Ampliar: Churrasqueira e sinuca"><picture><source type="image/avif" srcset="img/churrasqueira-sinuca-p.avif 720w, img/churrasqueira-sinuca.avif 1200w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/churrasqueira-sinuca-p.webp" srcset="img/churrasqueira-sinuca-p.webp 720w, img/churrasqueira-sinuca.webp 1200w" sizes="(min-width:760px) 50vw, 100vw" alt="Churrasqueira e sinuca" width="1200" height="900" loading="lazy" decoding="async"></picture><span>Churrasqueira e sinuca</span></button><button type="button" class="m6" data-i="5" aria-label="Ampliar: Pátio com mural"><picture><source type="image/avif" srcset="img/patio-mural-p.avif 720w, img/patio-mural.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/patio-mural-p.webp" srcset="img/patio-mural-p.webp 720w, img/patio-mural.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="Pátio com mural" width="1280" height="720" loading="lazy" decoding="async"></picture><span>Pátio com mural</span></button><!--/pre:mosaic--></div>
+    <div class="mosaic rv" id="mosaic"><!--pre:mosaic--><button type="button" class="m1" data-i="0" aria-label="Ampliar: Piscina com vista para o mar"><picture><source type="image/avif" srcset="img/piscina-mar-p.avif 720w, img/piscina-mar.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/piscina-mar-p.webp" srcset="img/piscina-mar-p.webp 720w, img/piscina-mar.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><span aria-hidden="true">Piscina com vista para o mar</span></button><button type="button" class="m2" data-i="1" aria-label="Ampliar: Deck e terraço"><picture><source type="image/avif" srcset="img/deck-terraco-p.avif 720w, img/deck-terraco.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/deck-terraco-p.webp" srcset="img/deck-terraco-p.webp 720w, img/deck-terraco.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><span aria-hidden="true">Deck e terraço</span></button><button type="button" class="m3" data-i="2" aria-label="Ampliar: Piscina iluminada à noite"><picture><source type="image/avif" srcset="img/piscina-noite-p.avif 720w, img/piscina-noite.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/piscina-noite-p.webp" srcset="img/piscina-noite-p.webp 720w, img/piscina-noite.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><span aria-hidden="true">Piscina iluminada à noite</span></button><button type="button" class="m4" data-i="3" aria-label="Ampliar: Área gourmet"><picture><source type="image/avif" srcset="img/cozinha-gourmet-p.avif 405w, img/cozinha-gourmet.avif 506w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/cozinha-gourmet-p.webp" srcset="img/cozinha-gourmet-p.webp 405w, img/cozinha-gourmet.webp 506w" sizes="(min-width:760px) 50vw, 100vw" alt="" width="506" height="900" loading="lazy" decoding="async"></picture><span aria-hidden="true">Área gourmet</span></button><button type="button" class="m5" data-i="4" aria-label="Ampliar: Churrasqueira e sinuca"><picture><source type="image/avif" srcset="img/churrasqueira-sinuca-p.avif 720w, img/churrasqueira-sinuca.avif 1200w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/churrasqueira-sinuca-p.webp" srcset="img/churrasqueira-sinuca-p.webp 720w, img/churrasqueira-sinuca.webp 1200w" sizes="(min-width:760px) 50vw, 100vw" alt="" width="1200" height="900" loading="lazy" decoding="async"></picture><span aria-hidden="true">Churrasqueira e sinuca</span></button><button type="button" class="m6" data-i="5" aria-label="Ampliar: Pátio com mural"><picture><source type="image/avif" srcset="img/patio-mural-p.avif 720w, img/patio-mural.avif 1280w" sizes="(min-width:760px) 50vw, 100vw"><img src="img/patio-mural-p.webp" srcset="img/patio-mural-p.webp 720w, img/patio-mural.webp 1280w" sizes="(min-width:760px) 50vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><span aria-hidden="true">Pátio com mural</span></button><!--/pre:mosaic--></div>
     <ul class="amen" id="amen"><!--pre:amen--><li><svg class="i"><use href="#pool"></use></svg><span><b>Piscina ao ar livre</b><small>Com cascata, deck e espreguiçadeiras</small></span></li><li><svg class="i"><use href="#sun"></use></svg><span><b>Terraço e jardim</b><small>Áreas ao ar livre para relaxar</small></span></li><li><svg class="i"><use href="#fire"></use></svg><span><b>Churrasqueira</b><small>Área para refeições ao ar livre</small></span></li><li><svg class="i"><use href="#pot"></use></svg><span><b>Cozinha compartilhada</b><small>Para preparar o seu lanche</small></span></li><li><svg class="i"><use href="#glass"></use></svg><span><b>Bar</b><small>Bebidas na própria pousada</small></span></li><li><svg class="i"><use href="#cue"></use></svg><span><b>Salão de jogos</b><small>Mesa de sinuca na varanda</small></span></li><li><svg class="i"><use href="#wifi"></use></svg><span><b>Wi-Fi gratuito</b><small>Em todas as áreas</small></span></li><li><svg class="i"><use href="#shield"></use></svg><span><b>Segurança 24 horas</b><small>Mais tranquilidade na estadia</small></span></li><li><svg class="i"><use href="#car"></use></svg><span><b>Estacionamento</b><small>Público, gratuito e próximo, sem reserva</small></span></li><li><svg class="i"><use href="#paw"></use></svg><span><b>Aceita pets</b><small>Pode haver custo adicional</small></span></li><li><svg class="i"><use href="#family"></use></svg><span><b>Quartos para famílias</b><small>Configurações com beliche</small></span></li><li><svg class="i"><use href="#bag"></use></svg><span><b>Guarda-volumes</b><small>Serviço pago</small></span></li><!--/pre:amen--></ul>
   </div>
 </section>
@@ -851,36 +873,7 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
   </div>
 </section>
 
-<section id="reserva">
-  <div class="wrap">
-    <div class="sh rv">
-      <h2>Reserve <em>direto</em> com a pousada</h2>
-      <p>Escolha as datas, o número de hóspedes e o quarto. A mensagem chega pronta no WhatsApp da Onda Carioca, sem intermediários.</p>
-    </div>
-    <div class="bk">
-      <form class="form rv" id="form" novalidate>
-        <div class="f"><label for="in">Entrada</label><input type="date" id="in" name="in" required><span class="err" id="eIn"></span></div>
-        <div class="f"><label for="out">Saída</label><input type="date" id="out" name="out" required><span class="err" id="eOut"></span></div>
-        <div class="f"><span class="lb" id="lAd">Adultos</span><div class="step" role="group" aria-labelledby="lAd"><span>Adultos</span><div><button type="button" data-s="ad" data-d="-1" aria-label="Menos adultos">−</button><output id="ad" aria-live="polite">2</output><button type="button" data-s="ad" data-d="1" aria-label="Mais adultos">+</button></div></div></div>
-        <div class="f"><span class="lb" id="lCh">Crianças</span><div class="step" role="group" aria-labelledby="lCh"><span>Crianças</span><div><button type="button" data-s="ch" data-d="-1" aria-label="Menos crianças">−</button><output id="ch" aria-live="polite">0</output><button type="button" data-s="ch" data-d="1" aria-label="Mais crianças">+</button></div></div></div>
-        <div class="f full"><label for="room">Quarto</label><select id="room" name="room"></select></div>
-        <div class="f full"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required><span class="err" id="eNome"></span></div>
-        <div class="f full"><label for="obs">Observações (opcional)</label><textarea id="obs" name="obs" placeholder="Horário de chegada, ocasião especial, dúvidas…"></textarea></div>
-        <label class="chk f full"><input type="checkbox" id="pet"> Vou levar um pet</label>
-        <p class="sum" id="sum" aria-live="polite">Escolha as datas para ver o resumo da estadia.</p>
-        <a class="btn btn-terra" id="send" href="#" target="_blank" rel="noopener"><svg class="i" style="fill:currentColor;stroke:none"><use href="#wa"/></svg>Consultar disponibilidade no WhatsApp</a>
-        <p class="disc"><svg class="i"><use href="#info"/></svg><span>Este formulário não confirma a reserva nem mostra disponibilidade em tempo real. A equipe responde pelo WhatsApp com a disponibilidade e os valores para as suas datas.</span></p>
-      </form>
-      <aside class="rv">
-        <div><b>Como funciona</b>
-          <ol><li>Preencha datas, hóspedes e quarto.</li><li>Toque no botão e envie a mensagem pronta.</li><li>A pousada confirma disponibilidade, valores e forma de pagamento.</li></ol>
-        </div>
-        <div><b>Check-in 14h · Check-out 11h</b><p>Horários informados no anúncio. Chegadas fora do horário podem ser combinadas com a equipe.</p></div>
-        <div><b>Pets são bem-vindos</b><p>A pousada aceita animais de estimação. Pode haver custo adicional: avise no pedido.</p></div>
-      </aside>
-    </div>
-  </div>
-</section>
+
 
 <section id="localizacao">
   <div class="wrap">
@@ -889,8 +882,8 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
       <p>Em Tamoios, Cabo Frio, numa rua tranquila a 450 metros da Praia do Foguete.</p>
     </div>
     <div class="loc">
-      <div class="mapcard rv" role="img" aria-label="Mapa ilustrativo com a pousada perto da Praia do Foguete">
-        <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <div class="mapcard rv">
+        <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo: a pousada fica a cerca de 450 metros da Praia do Foguete">
           <rect width="600" height="460" fill="#EFE7D8"/>
           <path d="M0 330 C120 300 210 345 320 318 S520 300 600 280 V460 H0Z" fill="#9CC9C6"/>
           <path d="M0 352 C130 322 220 366 330 340 S520 322 600 304" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
@@ -957,9 +950,9 @@ nav.main a{font-weight:400;font-size:15px;letter-spacing:.01em}
     <div class="ftbig" aria-hidden="true">Onda Carioca</div>
     <div class="legal"><span>© <span id="yr"></span> Pousada Onda Carioca · Cabo Frio, RJ</span><span>Fotos: anúncio público da pousada no Booking.com</span></div>
   </div>
+  <a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar com a pousada no WhatsApp"><svg><use href="#wa"/></svg></a>
 </footer>
 
-<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar com a pousada no WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <dialog class="lb" id="lb" aria-label="Fotos ampliadas">
   <div class="lbin">
@@ -1102,7 +1095,7 @@ $('#rooms').innerHTML = CONFIG.quartos.map((q, k) => `
 document.querySelectorAll('.room').forEach((el, k) => bindLB(el, CONFIG.quartos[k].fotos));
 
 /* Estrutura */
-$('#mosaic').innerHTML = CONFIG.estrutura.map(([n, a, c], i) => `<button type="button" class="${c}" data-i="${i}" aria-label="Ampliar: ${esc(a)}">${pic(n, a, '(min-width:760px) 50vw, 100vw')}<span>${esc(a)}</span></button>`).join('');
+$('#mosaic').innerHTML = CONFIG.estrutura.map(([n, a, c], i) => `<button type="button" class="${c}" data-i="${i}" aria-label="Ampliar: ${esc(a)}">${pic(n, '', '(min-width:760px) 50vw, 100vw')}<span aria-hidden="true">${esc(a)}</span></button>`).join('');
 bindLB($('#mosaic'), CONFIG.estrutura);
 $('#amen').innerHTML = CONFIG.comodidades.map(([i, t, s]) => `<li>${ic(i)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`).join('');
 
@@ -1133,12 +1126,11 @@ const pairDates = (a, b) => {
   const sync = () => { if (a.value) { b.min = plus(a.value, 1); if (b.value && b.value <= a.value) b.value = plus(a.value, 1); } else b.min = plus(today, 1); };
   a.addEventListener('change', sync); sync();
 };
-pairDates($('#in'), $('#out')); pairDates($('#qIn'), $('#qOut'));
+pairDates($('#in'), $('#out'));
 
 /* Selects de quarto */
 const roomOpts = `<option value="">Sem preferência</option>` + CONFIG.quartos.map(q => `<option value="${q.id}">${esc(q.nome)} (até ${q.cap})</option>`).join('');
-$('#room').innerHTML = $('#qRoom').innerHTML = roomOpts;
-$('#qAd').innerHTML = [1,2,3,4].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('');
+$('#room').innerHTML = roomOpts;
 
 /* Hóspedes */
 const st = { ad: 2, ch: 0 };
@@ -1194,17 +1186,6 @@ $('#send').addEventListener('click', e => {
 });
 ['#in','#out','#nome'].forEach(s => $(s).addEventListener('input', () => { if (document.querySelector('.f.bad')) validate(); }));
 
-/* Reserva rápida → formulário */
-$('#quick').addEventListener('submit', e => {
-  e.preventDefault();
-  if ($('#qIn').value) $('#in').value = $('#qIn').value;
-  if ($('#qOut').value) $('#out').value = $('#qOut').value;
-  $('#in').dispatchEvent(new Event('change'));
-  if ($('#qOut').value && $('#qOut').value > $('#in').value) $('#out').value = $('#qOut').value;
-  $('#room').value = $('#qRoom').value; st.ad = +$('#qAd').value; st.ch = 0; renderSteps();
-  $('#reserva').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-  setTimeout(() => $('#nome').focus({ preventScroll: true }), 700);
-});
 renderSteps();
 
 /* Cabeçalho, menu e botão flutuante */
