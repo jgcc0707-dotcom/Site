@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://www.pousadaondacarioca.com.br/img/og-onda-carioca.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/piscina-cascata-p.avif 720w, img/piscina-cascata.avif 1280w" imagesizes="100vw">
 <script type="application/ld+json">
 {
@@ -178,9 +178,9 @@
 :root{
   --deep:#0F3A40; --deep2:#14474E; --sea:#2D7C80; --foam:#E7F0EC;
   --sand:#F4EEE3; --sand2:#E8DCC8; --terra:#B4562E; --terra2:#9C4523;
-  --ink:#132322; --mute:#56615C; --line:#DED3C0;
-  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ink:#132322; --mute:#4A5753; --line:#DED3C0;
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:22px; --wrap:1240px;
 }
 *{box-sizing:border-box}
@@ -505,6 +505,71 @@ dialog.lb::backdrop{background:rgb(10 22 22/.96)}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.hero picture img{animation:none;transform:none}*{transition-duration:.01ms!important}}
+
+/* ===== acabamento tipográfico e visual ===== */
+html{font-variant-numeric:lining-nums}
+.sh{grid-template-columns:1.3fr .7fr}
+@media (max-width:820px){.sh{grid-template-columns:1fr}}
+@media (max-width:600px){.hero h1.eyebrow::before{display:none}}
+body{font-size:17px;line-height:1.65;font-weight:400;letter-spacing:.005em;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-weight:500;letter-spacing:-.015em;line-height:1;font-variant-numeric:lining-nums}
+h2 em,h3 em,.display em{font-weight:500}
+b,strong{font-weight:600}
+.eyebrow{font-size:12px;letter-spacing:.28em;font-weight:500;display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.btn{font:500 14.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;min-height:52px;padding:0 28px}
+.hd .btn{font-size:13px;min-height:44px}
+.btn-terra{box-shadow:0 12px 28px -14px rgb(156 69 35/.7)}
+.logo b{font-weight:600;font-size:29px;letter-spacing:-.01em}
+.logo small{font-weight:500;letter-spacing:.36em}
+nav.main a{font-size:14.5px;font-weight:400;letter-spacing:.02em}
+.mnav nav a{font-size:42px;font-weight:500}
+/* hero */
+.hero::after{background:
+  linear-gradient(90deg,rgb(6 26 29/.62) 0%,rgb(6 26 29/.18) 55%,rgb(6 26 29/0) 100%),
+  linear-gradient(180deg,rgb(6 26 29/.55) 0%,rgb(6 26 29/0) 30%,rgb(6 26 29/.1) 55%,rgb(6 26 29/.85) 100%)}
+.hero h1.eyebrow{font-weight:500;letter-spacing:.28em}
+.hero .display{font-weight:500;font-size:clamp(56px,9vw,132px);line-height:.95;max-width:12ch;text-shadow:0 2px 30px rgb(0 0 0/.25)}
+.hero .lead{font-size:clamp(17px,1.5vw,19.5px);font-weight:400;line-height:1.6}
+.facts b{font-weight:500;font-size:clamp(30px,3.4vw,42px)}
+.facts span{font-size:13.5px;letter-spacing:.02em}
+/* seções */
+.sh h2{font-size:clamp(46px,6.2vw,88px)}
+.sh p,.intro .txt p{font-size:17.5px;line-height:1.7}
+.intro h2{font-size:clamp(44px,5.8vw,80px)}
+.intro .sig b{font-weight:500;font-size:40px}
+.tagline b{font-weight:600;font-size:24px}
+.quick{box-shadow:0 40px 80px -40px rgb(6 26 29/.7)}
+.quick label,.f label,.f .lb{font-weight:500;letter-spacing:.18em}
+.r-main,.mosaic button,.vrow button,.pair figure{box-shadow:0 34px 70px -42px rgb(15 58 64/.55)}
+.r-txt .n{font-size:18px;font-style:italic;font-weight:500}
+.r-txt h3{font-size:clamp(42px,4.6vw,62px)}
+.r-specs span{font-weight:500}
+.amen b{font-weight:500;font-size:17px}
+.mosaic span{font-weight:500;letter-spacing:.02em}
+.score .big b,.score .g b{font-weight:500}
+.hl b{font-weight:600;font-size:26px}
+.bar b{font-weight:600}
+.near h3{font-size:36px}
+.near .feat h3{font-size:clamp(46px,5.6vw,72px)}
+.near .d{font-weight:500;letter-spacing:.2em}
+.near article{box-shadow:0 20px 40px -34px rgb(15 58 64/.4)}
+.bk aside b{font-weight:600;font-size:28px}
+.form{box-shadow:0 40px 80px -40px rgb(0 0 0/.5)}
+.addr h3{font-size:clamp(38px,4vw,52px)}
+.faq h2{font-size:clamp(46px,5.6vw,78px)}
+.faq summary{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.25;padding:24px 0}
+.faq summary::after{font-family:var(--sans);font-weight:300;font-size:28px}
+.final h2{font-size:clamp(54px,7.6vw,112px);font-weight:500;line-height:.98}
+.ftbig{font-weight:500;letter-spacing:-.02em}
+.ft .fh{font-weight:500;letter-spacing:.24em}
+.score .big span,.score .src{letter-spacing:.02em}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .hero .display{font-size:clamp(50px,13.5vw,64px)}
+  .faq summary{font-size:21px}
+}
 </style>
 <script type="application/ld+json" id="ld-faq"><!--pre:ldfaq-->{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual o horário de check-in e check-out?","acceptedAnswer":{"@type":"Answer","text":"O check-in é a partir das 14h e o check-out até as 11h, conforme o anúncio. Horários diferentes podem ser combinados com a equipe, sujeito à disponibilidade."}},{"@type":"Question","name":"Onde fica a Pousada Onda Carioca?","acceptedAnswer":{"@type":"Answer","text":"Na Rua das Bromélias, 141, no bairro de Tamoios, em Cabo Frio (RJ), na Região dos Lagos. O Aeroporto de Cabo Frio fica a cerca de 10 km e a Rodoviária de Arraial do Cabo a 6 km."}},{"@type":"Question","name":"A pousada fica perto da praia?","acceptedAnswer":{"@type":"Answer","text":"Sim. A Praia do Foguete fica a cerca de 450 metros, uns 4 minutos a pé. A Praia do Forte está a 2,2 km."}},{"@type":"Question","name":"Posso levar meu pet?","acceptedAnswer":{"@type":"Answer","text":"Sim, a pousada aceita animais de estimação. Pode haver custo adicional: avise no pedido de reserva para a equipe orientar."}},{"@type":"Question","name":"Tem estacionamento?","acceptedAnswer":{"@type":"Answer","text":"Há estacionamento público e gratuito nas proximidades, com vagas na rua, sem necessidade de reserva."}},{"@type":"Question","name":"Como funciona a reserva pelo site?","acceptedAnswer":{"@type":"Answer","text":"Você escolhe as datas, os hóspedes e o quarto, e envia a mensagem pronta pelo WhatsApp. A equipe responde com a disponibilidade, os valores e a forma de pagamento. A reserva só vale depois da confirmação da pousada."}},{"@type":"Question","name":"Tem Wi-Fi e ar-condicionado?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Wi-Fi é gratuito em todas as áreas e os quartos têm ar-condicionado."}},{"@type":"Question","name":"Há estadia mínima em feriados?","acceptedAnswer":{"@type":"Answer","text":"Em datas especiais, como o Réveillon, pode haver estadia mínima. Consulte a equipe para as suas datas."}}]}<!--/pre:ldfaq--></script>
 </head>
