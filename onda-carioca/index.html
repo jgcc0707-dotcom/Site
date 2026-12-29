@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pousada Onda Carioca · Cabo Frio, a 450 m da Praia do Foguete</title>
+<meta name="description" content="Pousada Onda Carioca em Cabo Frio (RJ): piscina, deck, churrasqueira e quartos para casais, amigos e famílias, a 450 m da Praia do Foguete. Consulte datas e reserve direto pelo WhatsApp.">
+<meta name="theme-color" content="#0F3A40">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pousada Onda Carioca · Cabo Frio">
+<meta property="og:description" content="Piscina, deck ao sol e a Praia do Foguete a 4 minutos a pé. Reserve direto com a pousada.">
+<meta property="og:image" content="img/piscina-cascata.webp">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/piscina-cascata.webp" imagesrcset="img/piscina-cascata-p.webp 720w, img/piscina-cascata.webp 1280w" imagesizes="100vw">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Pousada Onda Carioca","description":"Pousada com piscina a 450 m da Praia do Foguete, em Cabo Frio (RJ).","image":"img/piscina-cascata.webp","telephone":"+55 22 99816-5037","address":{"@type":"PostalAddress","streetAddress":"Rua das Bromélias, 141","addressLocality":"Cabo Frio","addressRegion":"RJ","postalCode":"28908-570","addressCountry":"BR"},"checkinTime":"14:00","checkoutTime":"11:00","petsAllowed":true,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina ao ar livre","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi gratuito","value":true},{"@type":"LocationFeatureSpecification","name":"Ar-condicionado","value":true},{"@type":"LocationFeatureSpecification","name":"Churrasqueira","value":true},{"@type":"LocationFeatureSpecification","name":"Salão de jogos","value":true}]}
+</script>
+<style>
+:root{
+  --deep:#0F3A40; --deep2:#14474E; --sea:#2D7C80; --foam:#E7F0EC;
+  --sand:#F4EEE3; --sand2:#E8DCC8; --terra:#B4562E; --terra2:#9C4523;
+  --ink:#132322; --mute:#56615C; --line:#DED3C0;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px; --wrap:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--terra)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:6px}
+.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .25s,color .25s,transform .25s}
+.btn .i{transition:transform .25s}
+.btn:hover .i.arr{transform:translateX(3px)}
+.btn-terra{background:var(--terra);color:#fff}.btn-terra:hover{background:var(--terra2)}
+.btn-deep{background:var(--deep);color:#fff}.btn-deep:hover{background:var(--deep2)}
+.btn-ghost{background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgb(255 255 255/.22)}
+.btn-line{background:transparent;color:var(--deep);border:1px solid var(--deep)}
+.btn-line:hover{background:var(--deep);color:#fff}
+
+/* faixa demo */
+.demo{background:var(--ink);color:#D9E3DF;font-size:12.5px;text-align:center;padding:0 16px;height:31px;line-height:31px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.demo .lg{display:none}}
+
+/* cabeçalho */
+header.top{position:fixed;inset:auto 0 auto 0;top:31px;z-index:50;transition:background-color .35s,box-shadow .35s,top .35s,color .35s;color:#fff}
+header.top.solid{top:0;background:rgb(244 238 227/.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.hd{display:flex;align-items:center;gap:24px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;white-space:nowrap}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1}
+.logo small{display:block;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;opacity:.8;margin-top:4px}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{font-size:14px;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:999px;opacity:.88;transition:background-color .2s,opacity .2s}
+nav.main a:hover,nav.main a.on{opacity:1;background:rgb(127 127 127/.16)}
+.hd .btn{min-height:44px;padding:0 20px;font-size:14px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;place-items:center}
+@media (max-width:1060px){nav.main{display:none}.burger{display:grid}.hd>.btn{margin-left:0}}
+@media (max-width:520px){.hd>.btn{display:none}.logo b{font-size:24px}}
+
+/* menu mobile */
+.mnav{position:fixed;inset:0;z-index:80;background:var(--deep);color:#fff;display:flex;flex-direction:column;padding:22px 24px 32px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav .x{align-self:flex-end;width:46px;height:46px;border-radius:50%;border:1px solid rgb(255 255 255/.4);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.mnav nav{margin-top:28px;display:flex;flex-direction:column}
+.mnav nav a{font-family:var(--serif);font-size:38px;line-height:1.25;text-decoration:none;padding:4px 0;border-bottom:1px solid rgb(255 255 255/.12);transform:translateY(12px);opacity:0;transition:transform .5s,opacity .5s}
+.mnav.open nav a{transform:none;opacity:1}
+.mnav .btn{margin-top:auto}
+
+/* hero */
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.06);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 30 33/.55) 0%,rgb(8 30 33/0) 32%,rgb(8 30 33/.15) 55%,rgb(8 30 33/.82) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:150px;padding-bottom:clamp(28px,5vw,48px)}
+.hero h1{font-size:clamp(50px,8.4vw,118px);max-width:11ch}
+.hero h1 em{font-style:italic;color:#F6D7B8}
+.hero .lead{max-width:520px;font-size:clamp(16.5px,1.5vw,19px);margin-top:20px;opacity:.94}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{margin-top:clamp(36px,6vw,64px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgb(255 255 255/.3)}
+.facts div{padding:18px 18px 0 0}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1}
+.facts span{font-size:13px;opacity:.85}
+@media (max-width:720px){.facts{grid-template-columns:repeat(2,1fr)}.facts div{padding-top:14px}}
+.hcap{position:absolute;right:20px;bottom:14px;z-index:1;font-size:11px;opacity:.7}
+
+/* seções */
+section{padding:clamp(80px,11vw,150px) 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sh h2{font-size:clamp(42px,5.6vw,78px)}
+.sh h2 em{font-style:italic;color:var(--sea)}
+.sh p{color:var(--mute);max-width:480px;font-size:17px}
+@media (max-width:820px){.sh{grid-template-columns:1fr}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,100px);align-items:center}
+.intro h2{font-size:clamp(40px,5.2vw,72px)}
+.intro h2 em{font-style:italic;color:var(--terra)}
+.intro .txt p{color:var(--mute);font-size:17.5px;margin-top:22px;max-width:520px}
+.intro .sig{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.intro .sig div{border-left:1px solid var(--line);padding-left:16px}
+.intro .sig b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.intro .sig span{font-size:13px;color:var(--mute)}
+.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pair figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:9/15;background:var(--sand2)}
+.pair figure:nth-child(2){margin-top:90px}
+.pair img{width:100%;height:100%;object-fit:cover}
+.pair figcaption{position:absolute}
+.tagline{position:absolute;left:-28px;bottom:36px;background:var(--sand);padding:14px 18px;border-radius:14px;box-shadow:0 18px 40px -20px rgb(0 0 0/.35);font-size:13px;max-width:220px}
+.tagline b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;color:var(--deep)}
+@media (max-width:900px){.intro{grid-template-columns:1fr}.tagline{left:12px}}
+
+/* reserva rápida */
+.quick{background:var(--deep);color:#fff;border-radius:calc(var(--r) + 6px);padding:clamp(22px,3vw,30px);display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end;margin-top:clamp(-70px,-6vw,-40px);position:relative;z-index:2;box-shadow:0 30px 60px -30px rgb(0 0 0/.5)}
+.quick label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75;display:block;margin-bottom:6px}
+.quick input,.quick select{width:100%;height:50px;border-radius:12px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.06);color:#fff;font:500 15px var(--sans);padding:0 14px;color-scheme:dark}
+.quick select option{color:var(--ink)}
+@media (max-width:980px){.quick{grid-template-columns:1fr 1fr}.quick .btn{grid-column:1/-1}}
+@media (max-width:480px){.quick{grid-template-columns:1fr}}
+
+/* quartos */
+#quartos{background:var(--foam)}
+.rooms{display:grid;gap:clamp(56px,8vw,110px)}
+.room{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,72px);align-items:center}
+.room:nth-child(even){grid-template-columns:.75fr 1.25fr}
+.room:nth-child(even) .r-media{order:2}
+.r-media{position:relative}
+.r-main{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sand2);cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.r-main img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.r-main:hover img{transform:scale(1.04)}
+.thumbs{display:flex;gap:10px;margin-top:10px}
+.thumbs button{flex:1;aspect-ratio:1;border-radius:12px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--sand2);position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .more{position:absolute;inset:0;display:grid;place-items:center;background:rgb(15 58 64/.62);color:#fff;font-weight:700;font-size:15px}
+.r-txt .n{font-family:var(--serif);font-size:15px;color:var(--terra)}
+.r-txt h3{font-size:clamp(36px,4vw,54px);margin-top:6px}
+.r-txt p{color:var(--mute);margin-top:16px}
+.r-specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.r-specs span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.r-specs .i{width:17px;height:17px;color:var(--sea)}
+.r-txt .btn{margin-top:26px}
+.r-note{margin-top:clamp(48px,6vw,72px);font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px;display:flex;gap:10px}
+.r-note .i{color:var(--sea);margin-top:2px}
+.inroom{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:6px}
+.inroom span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px}
+.inroom .i{color:var(--sea)}
+@media (max-width:860px){.room,.room:nth-child(even){grid-template-columns:1fr}.room:nth-child(even) .r-media{order:0}}
+
+/* estrutura */
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,13vw,190px);gap:14px}
+.mosaic button{position:relative;border:0;padding:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--sand2)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mosaic button:hover img{transform:scale(1.04)}
+.mosaic span{position:absolute;left:14px;bottom:14px;background:rgb(244 238 227/.94);color:var(--ink);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px}
+.m1{grid-column:1/8;grid-row:span 3}.m2{grid-column:8/13;grid-row:span 2}.m3{grid-column:8/13;grid-row:span 2}
+.m4{grid-column:1/5;grid-row:span 2}.m5{grid-column:5/8;grid-row:span 2}.m6{grid-column:1/8;grid-row:span 2}
+@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.m1{grid-column:1/-1;grid-row:span 2}.m2,.m3,.m4,.m5{grid-column:span 1;grid-row:span 1}.m6{grid-column:1/-1;grid-row:span 2}}
+.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--line)}
+.amen li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.amen .i{color:var(--terra);width:22px;height:22px;margin-top:1px}
+.amen b{display:block;font-weight:600}
+.amen small{color:var(--mute);font-size:13.5px}
+.amen{padding:0;margin-bottom:0}
+@media (max-width:900px){.amen{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.amen{grid-template-columns:1fr}}
+
+/* vistas */
+.views{background:var(--deep);color:#fff;overflow:hidden}
+.views .sh p{color:#B9CFCB}
+.views .sh h2 em{color:#F6D7B8}
+.vrow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vrow button{border:0;padding:0;border-radius:var(--r);overflow:hidden;aspect-ratio:9/14;cursor:zoom-in;background:var(--deep2)}
+.vrow button:nth-child(even){transform:translateY(46px)}
+.vrow img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vrow button:hover img{transform:scale(1.04)}
+.vnote{margin-top:80px;font-size:13px;color:#9DB8B3}
+@media (max-width:760px){.vrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px}.vrow button{flex:0 0 62%;scroll-snap-align:start}.vrow button:nth-child(even){transform:none}.vnote{margin-top:24px}}
+
+/* galeria */
+.gal{columns:3 300px;column-gap:14px}
+.gal button{display:block;width:100%;margin:0 0 14px;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--sand2);break-inside:avoid}
+.gal img{width:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gal button:hover img{transform:scale(1.04)}
+
+/* avaliações */
+#avaliacoes{background:var(--sand2)}
+.revs{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.score{background:var(--deep);color:#fff;border-radius:calc(var(--r) + 6px);padding:clamp(28px,4vw,44px)}
+.score .big{display:flex;align-items:baseline;gap:14px}
+.score .big b{font-family:var(--serif);font-weight:400;font-size:clamp(84px,10vw,128px);line-height:.9}
+.score .big span{font-size:15px;opacity:.85}
+.score .src{margin-top:10px;font-size:14px;opacity:.85}
+.score hr{border:0;border-top:1px solid rgb(255 255 255/.18);margin:26px 0}
+.score .g{display:flex;align-items:center;gap:14px}
+.score .g b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1}
+.bars{display:grid;gap:18px}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:16px;align-items:center;font-size:15px}
+.bar i{height:6px;border-radius:9px;background:rgb(15 58 64/.14);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--sea);border-radius:9px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.bars.in .bar i::before{transform:scaleX(1)}
+.bar b{text-align:right;font-weight:700}
+.revnote{margin-top:24px;font-size:13.5px;color:var(--mute)}
+.hl{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hl div{background:var(--sand);border-radius:16px;padding:18px}
+.hl b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;color:var(--deep)}
+.hl span{font-size:14px;color:var(--mute)}
+@media (max-width:860px){.revs{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 40px}}
+
+/* arredores */
+.near{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.near article{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .35s,box-shadow .35s}
+.near article:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgb(15 58 64/.45)}
+.near .d{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--terra)}
+.near h3{font-size:32px}
+.near p{color:var(--mute);font-size:15px}
+.near .feat{grid-column:span 2;background:var(--deep);color:#fff;border:0;justify-content:flex-end;min-height:280px;position:relative;overflow:hidden}
+.near .feat p{color:#C6D9D5}
+.near .feat .d{color:#F6D7B8}
+.near .feat h3{font-size:clamp(40px,5vw,64px)}
+.near .feat svg.wave{position:absolute;right:-40px;top:-20px;width:420px;opacity:.18;color:#fff}
+@media (max-width:900px){.near{grid-template-columns:1fr 1fr}.near .feat{grid-column:1/-1}}
+@media (max-width:560px){.near{grid-template-columns:1fr}}
+
+/* reserva */
+#reserva{background:var(--deep);color:#fff}
+#reserva .sh p{color:#B9CFCB}
+#reserva .sh h2 em{color:#F6D7B8}
+.bk{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
+.form{background:var(--sand);color:var(--ink);border-radius:calc(var(--r) + 6px);padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label,.f .lb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.f input,.f select,.f textarea{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;font:500 16px var(--sans);color:var(--ink);padding:0 14px}
+.f textarea{min-height:90px;padding:12px 14px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgb(45 124 128/.18)}
+.f .err{font-size:13px;color:#B3261E;min-height:0}
+.f.bad input,.f.bad select{border-color:#B3261E}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:14px;min-height:52px;padding:0 6px 0 14px}
+.step span{font-weight:600}
+.step div{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sand);font-size:20px;line-height:1;cursor:pointer;color:var(--deep)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:26px;text-align:center;font-weight:700}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--terra)}
+.sum{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px 18px;font-size:14.5px;color:var(--mute)}
+.sum b{color:var(--ink)}
+.form .btn{grid-column:1/-1;min-height:58px;font-size:16px}
+.disc{grid-column:1/-1;font-size:13px;color:var(--mute);display:flex;gap:8px}
+.disc .i{width:18px;height:18px;color:var(--sea);margin-top:1px}
+.bk aside{display:grid;gap:14px}
+.bk aside div{border:1px solid rgb(255 255 255/.16);border-radius:var(--r);padding:22px}
+.bk aside b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.bk aside p{color:#B9CFCB;font-size:14.5px;margin-top:6px}
+.bk aside ol{margin:12px 0 0;padding-left:20px;color:#D5E3E0;font-size:14.5px;display:grid;gap:6px}
+@media (max-width:920px){.bk{grid-template-columns:1fr}}
+@media (max-width:520px){.form{grid-template-columns:1fr}}
+
+/* localização */
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+.mapcard{position:relative;border-radius:calc(var(--r) + 6px);overflow:hidden;background:#CFE3DF;min-height:420px}
+.mapcard>svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .lbl{position:absolute;font-weight:700;font-size:12.5px;letter-spacing:.2em;color:var(--deep)}
+.mapcard .lbl.sea{right:18px;bottom:78px}
+.mapcard .lbl.walk{left:calc(50% + 14px);top:60%;letter-spacing:0;color:var(--terra)}
+.mapcard .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.mapcard .pin b{background:var(--deep);color:#fff;font-weight:600;font-size:13px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.mapcard .pin i{width:14px;height:14px;background:var(--terra);border:3px solid #fff;border-radius:50%;margin-top:6px;box-shadow:0 0 0 8px rgb(180 86 46/.22)}
+.mapcard .legend{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+.mapcard .legend a{background:rgb(255 255 255/.94);text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+.mapnote{position:absolute;top:14px;left:16px;font-size:11.5px;color:var(--deep);opacity:.7}
+.addr h3{font-size:clamp(34px,3.6vw,46px)}
+.addr address{font-style:normal;color:var(--mute);margin-top:12px;font-size:17px}
+.dist{margin-top:28px;border-top:1px solid var(--line)}
+.dist div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dist b{font-weight:600}
+.dist span{color:var(--mute);white-space:nowrap}
+@media (max-width:860px){.loc{grid-template-columns:1fr}.mapcard{min-height:340px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+.faq h2{font-size:clamp(42px,5vw,70px)}
+.faq h2 em{font-style:italic;color:var(--sea)}
+.faq>div>p{color:var(--mute);margin-top:16px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:18px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--serif);font-size:30px;line-height:.8;color:var(--terra);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 22px;max-width:640px}
+@media (max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* chamada final */
+.final{background:var(--terra);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(48px,7vw,104px);max-width:12ch;margin:0 auto}
+.final h2 em{font-style:italic}
+.final p{max-width:520px;margin:20px auto 0;opacity:.92;font-size:17.5px}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.final .btn-deep{background:#fff;color:var(--terra2)}.final .btn-deep:hover{background:var(--sand)}
+.final svg.wave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:120px;color:rgb(255 255 255/.12)}
+
+/* rodapé */
+footer{background:var(--ink);color:#C9D4D1;padding:clamp(64px,8vw,100px) 0 32px;font-size:15px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.ft h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+.ft a{text-decoration:none;display:block;padding:3px 0;opacity:.85}.ft a:hover{opacity:1;color:#fff}
+.ft .logo{color:#fff}
+.ft p{margin-top:16px;max-width:320px;opacity:.8}
+.ftbig{font-family:var(--serif);font-size:clamp(64px,13vw,190px);line-height:.9;color:rgb(255 255 255/.07);margin-top:56px;white-space:nowrap;overflow:hidden}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgb(255 255 255/.1);padding-top:22px;margin-top:22px;font-size:13px;opacity:.7}
+@media (max-width:860px){.ft{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ft{grid-template-columns:1fr}}
+
+/* WhatsApp flutuante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#1F8F4E;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgb(0 0 0/.45);transition:transform .35s,opacity .35s}
+.wa svg{width:30px;height:30px;fill:#fff}
+.wa.hide{transform:translateY(120px);opacity:0;pointer-events:none}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgb(10 22 22/.96);color:#fff}
+dialog.lb::backdrop{background:rgb(10 22 22/.96)}
+.lbin{position:relative;width:100%;height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-size:14px}
+.lbimg{display:grid;place-items:center;padding:0 70px;min-height:0}
+.lbimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.lbcap{text-align:center;padding:14px 18px 22px;font-size:14px;opacity:.85}
+.lb button{background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.25);color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.lb .pv,.lb .nx{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .pv{left:14px}.lb .nx{right:14px}
+@media (max-width:600px){.lbimg{padding:0 8px}.lb .pv,.lb .nx{top:auto;bottom:16px;transform:none}}
+
+/* revelar */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.hero>img{animation:none;transform:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="bed" viewBox="0 0 24 24"><path d="M3 18V7M3 13h18v5M21 13v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM21 19v-1a4 4 0 0 0-3-3.8M15.5 4.2a3 3 0 0 1 0 5.6"/></symbol>
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 15.9a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+  <symbol id="towel" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM6 8h12M10 13h4"/></symbol>
+  <symbol id="plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/></symbol>
+  <symbol id="pool" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="fire" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="cue" viewBox="0 0 24 24"><circle cx="9" cy="15" r="5"/><path d="M13 11l8-8M9 13v4"/></symbol>
+  <symbol id="pot" viewBox="0 0 24 24"><path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></symbol>
+  <symbol id="glass" viewBox="0 0 24 24"><path d="M6 3h12l-1 8a5 5 0 0 1-10 0zM12 16v5M8 21h8"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15zM5 19l8-8"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M5 16h14M5 16v3M19 16v3M4 16l1.5-6a2 2 0 0 1 2-1.5h9a2 2 0 0 1 2 1.5L20 16M7.5 13h.01M16.5 13h.01"/></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2 2c1 0 2-.6 3-.6s2 .6 3 .6a2 2 0 0 0 2-2c0-2-2-5-5-5z"/></symbol>
+  <symbol id="family" viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M3 20v-4a4 4 0 0 1 8 0M13 16a4 4 0 0 1 8 0v4M9 20v-2a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M6 7h12v13H6zM9 7V4h6v3"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/></symbol>
+  <symbol id="wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></symbol>
+  <symbol id="mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 27c4 0 5.5-3 9.5-3s5.5 3 9.5 3 5.5-3 9.5-3 3.5 1.2 1.5 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 32.5c3.5 0 5-2.4 8.5-2.4s5 2.4 8.5 2.4 5-2.4 8.5-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><path d="M18 20.5a6 6 0 0 1 12 0" fill="none" stroke="#E7A57C" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="demo" role="note">Modelo de demonstração<span class="lg"> · fotos e dados do anúncio público da pousada no Booking.com</span></div>
+
+<header class="top" id="top">
+  <div class="wrap hd">
+    <a class="logo" href="#inicio" aria-label="Pousada Onda Carioca, início">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span><b>Onda Carioca</b><small>Pousada · Cabo Frio</small></span>
+    </a>
+    <nav class="main" aria-label="Seções">
+      <a href="#casa">A casa</a><a href="#quartos">Quartos</a><a href="#estrutura">Estrutura</a><a href="#galeria">Galeria</a><a href="#arredores">Arredores</a><a href="#localizacao">Localização</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-terra" href="#reserva">Reservar</a>
+    <button class="burger" type="button" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><svg class="i"><use href="#menu"/></svg></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <button class="x" type="button" id="mclose" aria-label="Fechar menu"><svg class="i"><use href="#x"/></svg></button>
+  <nav aria-label="Menu">
+    <a href="#casa">A casa</a><a href="#quartos">Quartos</a><a href="#estrutura">Estrutura</a><a href="#galeria">Galeria</a><a href="#arredores">Arredores</a><a href="#localizacao">Localização</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn btn-terra" href="#reserva">Consultar datas <svg class="i arr"><use href="#arr"/></svg></a>
+</div>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+  <img src="img/piscina-cascata.webp" srcset="img/piscina-cascata-p.webp 720w, img/piscina-cascata.webp 1280w" sizes="100vw" alt="Piscina com cascata e deck de madeira da Pousada Onda Carioca" width="1280" height="720" fetchpriority="high">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#F6D7B8">Praia do Foguete · Cabo Frio · RJ</p>
+    <h1>Onde o dia termina em <em>água azul</em>.</h1>
+    <p class="lead">Uma pousada com piscina, deck ao sol e a Praia do Foguete a quatro minutos a pé. Para casais, amigos e famílias que querem viver Cabo Frio sem pressa.</p>
+    <div class="ctas">
+      <a class="btn btn-terra" href="#reserva">Consultar datas <svg class="i arr"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="#quartos">Conhecer os quartos</a>
+    </div>
+    <div class="facts">
+      <div><b>450 m</b><span>da Praia do Foguete</span></div>
+      <div><b>8,2</b><span>no Booking · 436 avaliações</span></div>
+      <div><b>Piscina</b><span>deck, cascata e espreguiçadeiras</span></div>
+      <div><b>Pet friendly</b><span>seu pet também é hóspede</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quick rv" id="quick" aria-label="Consulta rápida de datas">
+    <div><label for="qIn">Entrada</label><input type="date" id="qIn" required></div>
+    <div><label for="qOut">Saída</label><input type="date" id="qOut" required></div>
+    <div><label for="qAd">Adultos</label><select id="qAd"></select></div>
+    <div><label for="qRoom">Quarto</label><select id="qRoom"></select></div>
+    <button class="btn btn-terra" type="submit">Ver disponibilidade <svg class="i arr"><use href="#arr"/></svg></button>
+  </form>
+</div>
+
+<section id="casa">
+  <div class="wrap intro">
+    <div class="txt rv">
+      <p class="eyebrow">A casa</p>
+      <h2 style="margin-top:14px">Uma casa de praia com <em>alma carioca</em>, a poucos passos do mar.</h2>
+      <p>No bairro de Tamoios, em Cabo Frio, a Onda Carioca reúne quartos aconchegantes, piscina com deck de madeira, varanda com mesa de sinuca e uma área gourmet com churrasqueira para os dias longos de sol.</p>
+      <p>Do alto da casa já se vê o mar. Daqui até a areia da Praia do Foguete são cerca de 450 metros, e o Centro, a Praia do Forte e a Ilha do Japonês ficam a poucos minutos de carro.</p>
+      <div class="sig">
+        <div><b>4 min</b><span>a pé até a praia</span></div>
+        <div><b>14h</b><span>check-in a partir de</span></div>
+        <div><b>Wi-Fi</b><span>grátis em toda a casa</span></div>
+      </div>
+    </div>
+    <div class="pair rv">
+      <figure><img src="img/aerea-casa-p.webp" srcset="img/aerea-casa-p.webp 405w, img/aerea-casa.webp 506w" sizes="(min-width:900px) 22vw, 45vw" alt="Vista aérea da pousada com placas solares e piscina" width="506" height="900" loading="lazy"></figure>
+      <figure><img src="img/aerea-praia-p.webp" srcset="img/aerea-praia-p.webp 405w, img/aerea-praia.webp 506w" sizes="(min-width:900px) 22vw, 45vw" alt="Vista aérea da pousada com o mar ao fundo" width="506" height="900" loading="lazy"></figure>
+      <p class="tagline"><b>O mar no horizonte</b>Vista aérea da casa, com a Praia do Foguete ao fundo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quartos">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Quartos para cada <em>tipo de viagem</em></h2>
+      <p>Configurações para casais, trios e famílias, todas com ar-condicionado, Wi-Fi e enxoval. Toque nas fotos para ver cada ambiente em tela cheia.</p>
+    </div>
+    <div class="inroom rv" aria-label="Em todos os quartos">
+      <span><svg class="i"><use href="#snow"/></svg>Ar-condicionado</span>
+      <span><svg class="i"><use href="#wifi"/></svg>Wi-Fi grátis</span>
+      <span><svg class="i"><use href="#towel"/></svg>Toalhas</span>
+      <span><svg class="i"><use href="#plug"/></svg>Tomada junto à cama</span>
+    </div>
+    <div class="rooms" id="rooms" style="margin-top:clamp(48px,6vw,80px)"></div>
+    <p class="r-note"><svg class="i"><use href="#info"/></svg><span>As configurações acima seguem as fotos do anúncio. O tipo de quarto, a capacidade exata e os valores são confirmados pela equipe no WhatsApp, de acordo com as datas.</span></p>
+  </div>
+</section>
+
+<section id="estrutura">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Tudo para o dia <em>render</em> mais</h2>
+      <p>Piscina com cascata, deck, terraço, varanda de jogos e área gourmet. Espaços pensados para quem gosta de aproveitar a casa entre um mergulho e outro.</p>
+    </div>
+    <div class="mosaic rv" id="mosaic"></div>
+    <ul class="amen" id="amen"></ul>
+  </div>
+</section>
+
+<section class="views">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Janelas que <em>dão para o mar</em></h2>
+      <p>De vários pontos da casa o horizonte aparece: nas janelas dos quartos, na rede da varanda e no alto do terraço.</p>
+    </div>
+    <div class="vrow rv" id="vrow"></div>
+    <p class="vnote">Vistas de alguns quartos e áreas da pousada. A vista varia conforme o quarto.</p>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Galeria</h2>
+      <p>Fotografias reais da pousada, publicadas no anúncio do Booking.com. Toque para ampliar e navegar.</p>
+    </div>
+    <div class="gal rv" id="gal"></div>
+  </div>
+</section>
+
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>O que dizem os <em>hóspedes</em></h2>
+      <p>Notas públicas dadas por quem já se hospedou, no Booking.com e no Google.</p>
+    </div>
+    <div class="revs">
+      <div class="score rv">
+        <div class="big"><b>8,2</b><span>de 10<br>“Muito bom”</span></div>
+        <p class="src">Booking.com · 436 avaliações</p>
+        <hr>
+        <div class="g"><b>4,4</b><span>de 5 no Google<br>104 avaliações</span></div>
+      </div>
+      <div>
+        <div class="bars rv" id="bars"></div>
+        <div class="hl rv">
+          <div><b>Localização 8,7</b><span>a nota mais alta da pousada no Booking</span></div>
+          <div><b>Custo-benefício 8,4</b><span>segunda nota mais alta entre os hóspedes</span></div>
+        </div>
+        <p class="revnote">Consulta realizada em dezembro de 2026. As notas podem mudar com novas avaliações.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="arredores">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Cabo Frio <em>ao redor</em></h2>
+      <p>Praias de água clara, mirantes e o centro histórico. Distâncias aproximadas a partir da pousada.</p>
+    </div>
+    <div class="near" id="near"></div>
+  </div>
+</section>
+
+<section id="reserva">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Reserve <em>direto</em> com a pousada</h2>
+      <p>Escolha as datas, o número de hóspedes e o quarto. A mensagem chega pronta no WhatsApp da Onda Carioca, sem intermediários.</p>
+    </div>
+    <div class="bk">
+      <form class="form rv" id="form" novalidate>
+        <div class="f"><label for="in">Entrada</label><input type="date" id="in" name="in" required><span class="err" id="eIn"></span></div>
+        <div class="f"><label for="out">Saída</label><input type="date" id="out" name="out" required><span class="err" id="eOut"></span></div>
+        <div class="f"><span class="lb" id="lAd">Adultos</span><div class="step" role="group" aria-labelledby="lAd"><span>Adultos</span><div><button type="button" data-s="ad" data-d="-1" aria-label="Menos adultos">−</button><output id="ad" aria-live="polite">2</output><button type="button" data-s="ad" data-d="1" aria-label="Mais adultos">+</button></div></div></div>
+        <div class="f"><span class="lb" id="lCh">Crianças</span><div class="step" role="group" aria-labelledby="lCh"><span>Crianças</span><div><button type="button" data-s="ch" data-d="-1" aria-label="Menos crianças">−</button><output id="ch" aria-live="polite">0</output><button type="button" data-s="ch" data-d="1" aria-label="Mais crianças">+</button></div></div></div>
+        <div class="f full"><label for="room">Quarto</label><select id="room" name="room"></select></div>
+        <div class="f full"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required><span class="err" id="eNome"></span></div>
+        <div class="f full"><label for="obs">Observações (opcional)</label><textarea id="obs" name="obs" placeholder="Horário de chegada, ocasião especial, dúvidas…"></textarea></div>
+        <label class="chk f full"><input type="checkbox" id="pet"> Vou levar um pet</label>
+        <p class="sum" id="sum" aria-live="polite">Escolha as datas para ver o resumo da estadia.</p>
+        <a class="btn btn-terra" id="send" href="#" target="_blank" rel="noopener"><svg class="i" style="fill:currentColor;stroke:none"><use href="#wa"/></svg>Consultar disponibilidade no WhatsApp</a>
+        <p class="disc"><svg class="i"><use href="#info"/></svg><span>Este formulário não confirma a reserva nem mostra disponibilidade em tempo real. A equipe responde pelo WhatsApp com a disponibilidade e os valores para as suas datas.</span></p>
+      </form>
+      <aside class="rv">
+        <div><b>Como funciona</b>
+          <ol><li>Preencha datas, hóspedes e quarto.</li><li>Toque no botão e envie a mensagem pronta.</li><li>A pousada confirma disponibilidade, valores e forma de pagamento.</li></ol>
+        </div>
+        <div><b>Check-in 14h · Check-out 11h</b><p>Horários informados no anúncio. Chegadas fora do horário podem ser combinadas com a equipe.</p></div>
+        <div><b>Pets são bem-vindos</b><p>A pousada aceita animais de estimação. Pode haver custo adicional: avise no pedido.</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="localizacao">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Como <em>chegar</em></h2>
+      <p>Em Tamoios, Cabo Frio, numa rua tranquila a 450 metros da Praia do Foguete.</p>
+    </div>
+    <div class="loc">
+      <div class="mapcard rv" role="img" aria-label="Mapa ilustrativo com a pousada perto da Praia do Foguete">
+        <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="460" fill="#EFE7D8"/>
+          <path d="M0 330 C120 300 210 345 320 318 S520 300 600 280 V460 H0Z" fill="#9CC9C6"/>
+          <path d="M0 352 C130 322 220 366 330 340 S520 322 600 304" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+          <path d="M0 378 C140 350 230 390 340 366 S520 350 600 332" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>
+          <g stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"><path d="M40 90 L560 150"/><path d="M80 210 L540 250"/><path d="M200 40 L260 300"/><path d="M420 50 L380 290"/></g>
+          <g stroke="#E2D6C2" stroke-width="5" stroke-linecap="round"><path d="M40 150 L300 180"/><path d="M330 120 L560 200"/><path d="M120 40 L150 280"/></g>
+          <path d="M300 222 C305 255 312 285 318 316" fill="none" stroke="#B4562E" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+        </svg>
+        <span class="mapnote">Mapa ilustrativo</span>
+        <span class="lbl sea">PRAIA DO FOGUETE</span>
+        <span class="lbl walk">450 m · 4 min a pé</span>
+        <div class="pin"><b>Onda Carioca</b><i></i></div>
+        <div class="legend">
+          <a id="gmaps" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#pin"/></svg>Abrir no Google Maps</a>
+          <a id="waze" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#car"/></svg>Ir com o Waze</a>
+        </div>
+      </div>
+      <div class="addr rv">
+        <h3>Rua das Bromélias, 141</h3>
+        <address id="addr">Tamoios · Cabo Frio · RJ · CEP 28908-570</address>
+        <div class="dist" id="dist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap faq">
+    <div class="rv">
+      <p class="eyebrow">Dúvidas</p>
+      <h2 style="margin-top:14px">Perguntas <em>frequentes</em></h2>
+      <p>Não encontrou o que procura? Fale com a equipe pelo WhatsApp.</p>
+      <a class="btn btn-line" style="margin-top:26px" id="faqWa" href="#" target="_blank" rel="noopener">Falar com a pousada</a>
+    </div>
+    <div class="rv" id="faq"></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#FBE1CD">Cabo Frio te espera</p>
+    <h2 style="margin-top:16px">Sua próxima <em>onda</em> começa aqui.</h2>
+    <p>Escolha as datas e fale direto com a Onda Carioca. Resposta rápida e sem intermediários.</p>
+    <div class="ctas">
+      <a class="btn btn-deep" href="#reserva">Consultar datas <svg class="i arr"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" id="finalWa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 60c120 0 180-40 300-40s180 40 300 40 180-40 300-40 180 40 300 40 180-40 240-40v100H0z"/></svg>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Onda Carioca</b><small>Pousada · Cabo Frio</small></span></a>
+        <p>Piscina, deck e a Praia do Foguete a quatro minutos a pé. Reserve direto com a pousada.</p>
+      </div>
+      <div><h4>Navegar</h4><a href="#casa">A casa</a><a href="#quartos">Quartos</a><a href="#estrutura">Estrutura</a><a href="#galeria">Galeria</a><a href="#duvidas">Dúvidas</a></div>
+      <div><h4>Contato</h4><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp (22) 99816-5037</a><a id="ftTel" href="tel:+5522998165037">Ligar para a pousada</a><a id="ftBk" href="#" target="_blank" rel="noopener">Anúncio no Booking.com</a></div>
+      <div><h4>Endereço</h4><a id="ftMap" href="#" target="_blank" rel="noopener">Rua das Bromélias, 141<br>Tamoios, Cabo Frio · RJ<br>CEP 28908-570</a><p style="margin-top:10px;font-size:13.5px">Check-in 14h · Check-out 11h</p></div>
+    </div>
+    <div class="ftbig" aria-hidden="true">Onda Carioca</div>
+    <div class="legal"><span>© <span id="yr"></span> Pousada Onda Carioca · Cabo Frio, RJ</span><span>Fotos: anúncio público da pousada no Booking.com</span></div>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar com a pousada no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<dialog class="lb" id="lb" aria-label="Fotos ampliadas">
+  <div class="lbin">
+    <div class="lbtop"><span id="lbCount"></span><button type="button" id="lbX" aria-label="Fechar"><svg class="i"><use href="#x"/></svg></button></div>
+    <div class="lbimg"><img id="lbImg" alt=""></div>
+    <p class="lbcap" id="lbCap"></p>
+    <button type="button" class="pv" id="lbP" aria-label="Foto anterior"><svg class="i"><use href="#prev"/></svg></button>
+    <button type="button" class="nx" id="lbN" aria-label="Próxima foto"><svg class="i"><use href="#next"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO · edite aqui textos, contatos, quartos e fotos
+   ===================================================================== */
+const CONFIG = {
+  nome: 'Pousada Onda Carioca',
+  whatsapp: '5522998165037', // WhatsApp Business oficial da pousada
+  endereco: 'Rua das Bromélias, 141, Tamoios, Cabo Frio - RJ, 28908-570',
+  links: {
+    booking: 'https://www.booking.com/hotel/br/pousada-onda-carioca.pt-br.html',
+    maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Pousada Onda Carioca, Rua das Bromélias 141, Cabo Frio RJ'),
+    waze: 'https://waze.com/ul?q=' + encodeURIComponent('Rua das Bromélias 141, Cabo Frio RJ') + '&navigate=yes'
+  },
+  quartos: [
+    { id:'casal', nome:'Quarto Casal', cap:2,
+      desc:'Cama de casal, ventilador de teto e ar-condicionado. O refúgio ideal para dois, perto da piscina e a poucos minutos da praia.',
+      specs:[['bed','1 cama de casal'],['users','Até 2 pessoas'],['snow','Ar-condicionado']],
+      fotos:[['casal-1','Quarto casal com enxoval e toalhas'],['casal-2','Quarto casal com TV e cabeceira estofada'],['casal-3','Quarto casal com janela e ventilador de teto'],['casal-4','Quarto casal com porta em arco'],['casal-5','Quarto casal com cortinas'],['casal-6','Quarto casal com cabeceira de madeira']] },
+    { id:'triplo', nome:'Quarto Triplo', cap:3,
+      desc:'Cama de casal e cama de solteiro no mesmo ambiente. Boa opção para trios de amigos ou casais com um filho.',
+      specs:[['bed','Casal + solteiro'],['users','Até 3 pessoas'],['snow','Ar-condicionado']],
+      fotos:[['triplo-2','Quarto com cama de casal, solteiro e beliche'],['triplo-1','Quarto com cama de casal e cama de solteiro'],['triplo-3','Quarto com duas camas e parede decorada']] },
+    { id:'familia', nome:'Quarto Família', cap:4,
+      desc:'Cama de casal e beliche para quem viaja em grupo ou com crianças. Espaço amplo, ar-condicionado e TV.',
+      specs:[['bed','Casal + beliche'],['family','Até 4 pessoas'],['snow','Ar-condicionado']],
+      fotos:[['familia-4','Quarto família com cama de casal, beliche e ar-condicionado'],['familia-1','Quarto família com beliche e cama de casal'],['familia-2','Quarto família com janela azul'],['familia-3','Quarto família com beliche de madeira'],['familia-5','Quarto família com teto de madeira']] }
+  ],
+  estrutura: [
+    ['piscina-mar','Piscina com vista para o mar','m1'],['deck-terraco','Deck e terraço','m2'],['piscina-noite','Piscina iluminada à noite','m3'],
+    ['cozinha-gourmet','Área gourmet','m4'],['churrasqueira-sinuca','Churrasqueira e sinuca','m5'],['patio-mural','Pátio com mural','m6']
+  ],
+  comodidades: [
+    ['pool','Piscina ao ar livre','Com cascata, deck e espreguiçadeiras'],
+    ['sun','Terraço e jardim','Áreas ao ar livre para relaxar'],
+    ['fire','Churrasqueira','Área para refeições ao ar livre'],
+    ['pot','Cozinha compartilhada','Para preparar o seu lanche'],
+    ['glass','Bar','Bebidas na própria pousada'],
+    ['cue','Salão de jogos','Mesa de sinuca na varanda'],
+    ['wifi','Wi-Fi gratuito','Em todas as áreas'],
+    ['shield','Segurança 24 horas','Mais tranquilidade na estadia'],
+    ['car','Estacionamento','Público, gratuito e próximo, sem reserva'],
+    ['paw','Aceita pets','Pode haver custo adicional'],
+    ['family','Quartos para famílias','Configurações com beliche'],
+    ['bag','Guarda-volumes','Serviço pago']
+  ],
+  vistas: [['vista-mar','Vista do mar entre as casas'],['vista-janela-1','Janela de quarto com vista para o mar'],['vista-rede','Rede na varanda com vista'],['vista-janela-2','Janela com vista para o mar e o jardim']],
+  galeria: [['piscina-alto','Piscina vista do alto'],['jardim-lateral','Jardim lateral e deck'],['sinuca-varanda','Varanda com mesa de sinuca'],['quarto-luz','Quarto com iluminação embutida'],['banheiro-1','Banheiro com box de vidro'],['quarto-teto','Quarto com teto de madeira'],['banheiro-2','Banheiro revestido em madeira']],
+  notas: [['Localização',8.7],['Custo-benefício',8.4],['Limpeza',8.0],['Conforto',7.9],['Comodidades',7.9],['Wi-Fi',7.5]],
+  arredores: [
+    ['450 m · 4 min a pé','Praia do Foguete','Mar aberto, areia extensa e ondas para quem gosta de surfe e de longas caminhadas.', true],
+    ['2,2 km · 4 min de carro','Praia do Forte','O cartão-postal de Cabo Frio, com águas claras e o forte histórico.'],
+    ['4,5 km · 11 min','Morro da Guia','Mirante com vista panorâmica da cidade e das praias.'],
+    ['5 km · 25 min','Ilha do Japonês','Águas calmas e rasas, ótima para famílias e passeios de caiaque.'],
+    ['5 km · 8 min','Museu do Surf','A história do surfe na Região dos Lagos.'],
+    ['7 km · 12 min','Forte São Mateus','Forte do século XVII na entrada do canal.'],
+    ['20 min de carro','Praia do Peró','Areia branca e mar azul-turquesa, ao norte da cidade.'],
+    ['22 min de carro','Praia das Conchas','Pequena enseada de águas calmas e transparentes.']
+  ],
+  distancias: [['Praia do Foguete','450 m · 4 min a pé'],['Praia do Forte','2,2 km'],['Praça das Águas','5 km'],['Rodoviária de Arraial do Cabo','6 km'],['Aeroporto de Cabo Frio','10 km']],
+  faq: [
+    ['Qual o horário de check-in e check-out?','O check-in é a partir das 14h e o check-out até as 11h, conforme o anúncio. Horários diferentes podem ser combinados com a equipe, sujeito à disponibilidade.'],
+    ['A pousada fica perto da praia?','Sim. A Praia do Foguete fica a cerca de 450 metros, uns 4 minutos a pé. A Praia do Forte está a 2,2 km.'],
+    ['Posso levar meu pet?','Sim, a pousada aceita animais de estimação. Pode haver custo adicional: avise no pedido de reserva para a equipe orientar.'],
+    ['Tem estacionamento?','Há estacionamento público e gratuito nas proximidades, com vagas na rua, sem necessidade de reserva.'],
+    ['Como funciona a reserva pelo site?','Você escolhe as datas, os hóspedes e o quarto, e envia a mensagem pronta pelo WhatsApp. A equipe responde com a disponibilidade, os valores e a forma de pagamento. A reserva só vale depois da confirmação da pousada.'],
+    ['Tem Wi-Fi e ar-condicionado?','Sim. O Wi-Fi é gratuito em todas as áreas e os quartos têm ar-condicionado.'],
+    ['Há estadia mínima em feriados?','Em datas especiais, como o Réveillon, pode haver estadia mínima. Consulte a equipe para as suas datas.']
+  ]
+};
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = id => `<svg class="i"><use href="#${id}"/></svg>`;
+const big = n => `img/${n}.webp`, small = n => `img/${n}-p.webp`;
+const pic = (n, alt, sizes) => `<img src="${small(n)}" srcset="${small(n)} 720w, ${big(n)} 1280w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+document.documentElement.classList.add('js');
+
+/* WhatsApp */
+const waURL = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const ola = `Olá! Vi o site da ${CONFIG.nome} e gostaria de consultar a disponibilidade.`;
+['#waFloat','#finalWa','#faqWa','#ftWa'].forEach(s => $(s).href = waURL(ola));
+$('#gmaps').href = $('#ftMap').href = CONFIG.links.maps;
+$('#waze').href = CONFIG.links.waze;
+$('#ftBk').href = CONFIG.links.booking;
+$('#yr').textContent = new Date().getFullYear();
+
+/* Lightbox */
+const lb = $('#lb'); let set = [], cur = 0;
+const show = () => { const [n, a] = set[cur]; $('#lbImg').src = big(n); $('#lbImg').alt = a; $('#lbCap').textContent = a; $('#lbCount').textContent = `${cur + 1} de ${set.length}`; };
+const openLB = (s, i) => { set = s; cur = i; show(); lb.showModal(); };
+const step = d => { cur = (cur + d + set.length) % set.length; show(); };
+$('#lbP').onclick = () => step(-1); $('#lbN').onclick = () => step(1); $('#lbX').onclick = () => lb.close();
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+lb.addEventListener('click', e => { if (e.target.classList.contains('lbimg')) lb.close(); });
+let tx = 0; lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1); });
+const bindLB = (root, s) => root.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => openLB(s, +b.dataset.i)));
+
+/* Quartos */
+$('#rooms').innerHTML = CONFIG.quartos.map((q, k) => `
+  <article class="room rv" data-room="${q.id}">
+    <div class="r-media">
+      <button class="r-main" type="button" data-i="0" aria-label="Ampliar fotos do ${esc(q.nome)}">${pic(q.fotos[0][0], q.fotos[0][1], '(min-width:860px) 58vw, 100vw')}</button>
+      <div class="thumbs">${q.fotos.slice(1, 4).map((f, j) => `<button type="button" data-i="${j + 1}" aria-label="Ver foto: ${esc(f[1])}">${pic(f[0], f[1], '120px')}${j === 2 && q.fotos.length > 4 ? `<span class="more">+${q.fotos.length - 4}</span>` : ''}</button>`).join('')}</div>
+    </div>
+    <div class="r-txt">
+      <span class="n">0${k + 1}</span>
+      <h3>${esc(q.nome)}</h3>
+      <p>${esc(q.desc)}</p>
+      <div class="r-specs">${q.specs.map(([i, t]) => `<span>${ic(i)}${esc(t)}</span>`).join('')}</div>
+      <a class="btn btn-deep" href="#reserva" data-pick="${q.id}">Consultar este quarto ${ic('arr').replace('class="i"','class="i arr"')}</a>
+    </div>
+  </article>`).join('');
+document.querySelectorAll('.room').forEach((el, k) => bindLB(el, CONFIG.quartos[k].fotos));
+
+/* Estrutura */
+$('#mosaic').innerHTML = CONFIG.estrutura.map(([n, a, c], i) => `<button type="button" class="${c}" data-i="${i}" aria-label="Ampliar: ${esc(a)}">${pic(n, a, '(min-width:760px) 50vw, 100vw')}<span>${esc(a)}</span></button>`).join('');
+bindLB($('#mosaic'), CONFIG.estrutura);
+$('#amen').innerHTML = CONFIG.comodidades.map(([i, t, s]) => `<li>${ic(i)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`).join('');
+
+/* Vistas e galeria */
+$('#vrow').innerHTML = CONFIG.vistas.map(([n, a], i) => `<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(a)}">${pic(n, a, '(min-width:760px) 25vw, 62vw')}</button>`).join('');
+bindLB($('#vrow'), CONFIG.vistas);
+$('#gal').innerHTML = CONFIG.galeria.map(([n, a], i) => `<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(a)}">${pic(n, a, '(min-width:900px) 33vw, 100vw')}</button>`).join('');
+bindLB($('#gal'), CONFIG.galeria);
+
+/* Notas */
+$('#bars').innerHTML = CONFIG.notas.map(([t, v]) => `<div class="bar"><span>${esc(t)}</span><i style="--w:${v * 10}%"></i><b>${v.toFixed(1).replace('.', ',')}</b></div>`).join('');
+
+/* Arredores e distâncias */
+$('#near').innerHTML = CONFIG.arredores.map(([d, t, p, f]) => `<article class="rv${f ? ' feat' : ''}">${f ? '<svg class="wave" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>' : ''}<span class="d">${esc(d)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></article>`).join('');
+$('#dist').innerHTML = CONFIG.distancias.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+
+/* FAQ */
+$('#faq').innerHTML = CONFIG.faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+/* Datas */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const br = s => s.split('-').reverse().join('/');
+const plus = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const today = iso(new Date());
+const pairDates = (a, b) => {
+  a.min = today;
+  const sync = () => { if (a.value) { b.min = plus(a.value, 1); if (b.value && b.value <= a.value) b.value = plus(a.value, 1); } else b.min = plus(today, 1); };
+  a.addEventListener('change', sync); sync();
+};
+pairDates($('#in'), $('#out')); pairDates($('#qIn'), $('#qOut'));
+
+/* Selects de quarto */
+const roomOpts = `<option value="">Sem preferência</option>` + CONFIG.quartos.map(q => `<option value="${q.id}">${esc(q.nome)} (até ${q.cap})</option>`).join('');
+$('#room').innerHTML = $('#qRoom').innerHTML = roomOpts;
+$('#qAd').innerHTML = [1,2,3,4].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('');
+
+/* Hóspedes */
+const st = { ad: 2, ch: 0 };
+const capOf = () => { const q = CONFIG.quartos.find(q => q.id === $('#room').value); return q ? q.cap : 4; };
+const renderSteps = () => {
+  const cap = capOf();
+  while (st.ad + st.ch > cap && st.ch > 0) st.ch--;
+  while (st.ad + st.ch > cap && st.ad > 1) st.ad--;
+  $('#ad').textContent = st.ad; $('#ch').textContent = st.ch;
+  document.querySelectorAll('[data-s]').forEach(b => {
+    const k = b.dataset.s, d = +b.dataset.d, min = k === 'ad' ? 1 : 0;
+    b.disabled = d < 0 ? st[k] <= min : st.ad + st.ch >= cap;
+  });
+  summary();
+};
+document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { st[b.dataset.s] += +b.dataset.d; renderSteps(); }));
+$('#room').addEventListener('change', renderSteps);
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { $('#room').value = a.dataset.pick; renderSteps(); }));
+
+/* Resumo e mensagem */
+const nights = () => { const a = $('#in').value, b = $('#out').value; return a && b && b > a ? Math.round((parse(b) - parse(a)) / 864e5) : 0; };
+const roomName = () => { const q = CONFIG.quartos.find(q => q.id === $('#room').value); return q ? q.nome : 'Sem preferência'; };
+const guests = () => `${st.ad} adulto${st.ad > 1 ? 's' : ''}` + (st.ch ? ` e ${st.ch} criança${st.ch > 1 ? 's' : ''}` : '');
+function summary() {
+  const n = nights();
+  $('#sum').innerHTML = n ? `<b>${n} noite${n > 1 ? 's' : ''}</b> · ${br($('#in').value)} a ${br($('#out').value)} · ${esc(guests())} · ${esc(roomName())}${$('#pet').checked ? ' · com pet' : ''}` : 'Escolha as datas para ver o resumo da estadia.';
+}
+['#in','#out','#pet','#room'].forEach(s => $(s).addEventListener('change', summary));
+const message = () => [
+  `Olá! Gostaria de consultar a disponibilidade na ${CONFIG.nome}.`, '',
+  `Nome: ${$('#nome').value.trim()}`,
+  `Entrada: ${br($('#in').value)}`,
+  `Saída: ${br($('#out').value)} (${nights()} noite${nights() > 1 ? 's' : ''})`,
+  `Hóspedes: ${guests()}`,
+  `Quarto: ${roomName()}`,
+  `Pet: ${$('#pet').checked ? 'sim' : 'não'}`,
+  ...($('#obs').value.trim() ? [`Observações: ${$('#obs').value.trim()}`] : []),
+  '', 'Poderiam me informar a disponibilidade e os valores?'
+].join('\n');
+
+const setErr = (id, f, msg) => { $(id).textContent = msg; f.closest('.f').classList.toggle('bad', !!msg); };
+function validate() {
+  let ok = true;
+  const a = $('#in'), b = $('#out'), n = $('#nome');
+  if (!a.value || a.value < today) { setErr('#eIn', a, 'Escolha a data de entrada.'); ok = false; } else setErr('#eIn', a, '');
+  if (!b.value || b.value <= a.value) { setErr('#eOut', b, 'A saída deve ser depois da entrada.'); ok = false; } else setErr('#eOut', b, '');
+  if (n.value.trim().length < 2) { setErr('#eNome', n, 'Informe seu nome.'); ok = false; } else setErr('#eNome', n, '');
+  return ok;
+}
+$('#send').addEventListener('click', e => {
+  if (!validate()) { e.preventDefault(); const bad = document.querySelector('.f.bad input'); if (bad) bad.focus(); return; }
+  $('#send').href = waURL(message());
+});
+['#in','#out','#nome'].forEach(s => $(s).addEventListener('input', () => { if (document.querySelector('.f.bad')) validate(); }));
+
+/* Reserva rápida → formulário */
+$('#quick').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('#qIn').value) $('#in').value = $('#qIn').value;
+  if ($('#qOut').value) $('#out').value = $('#qOut').value;
+  $('#in').dispatchEvent(new Event('change'));
+  if ($('#qOut').value && $('#qOut').value > $('#in').value) $('#out').value = $('#qOut').value;
+  $('#room').value = $('#qRoom').value; st.ad = +$('#qAd').value; st.ch = 0; renderSteps();
+  $('#reserva').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  setTimeout(() => $('#nome').focus({ preventScroll: true }), 700);
+});
+renderSteps();
+
+/* Cabeçalho, menu e botão flutuante */
+const hdr = $('#top'), wa = $('#waFloat');
+let lastY = 0;
+const onScroll = () => {
+  const y = scrollY;
+  hdr.classList.toggle('solid', y > 40);
+  const hideZones = ['#reserva', '.final', 'footer'].some(s => { const r = $(s).getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > 80; });
+  wa.classList.toggle('hide', hideZones || (innerWidth < 700 && y > lastY && y > 300));
+  lastY = y;
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const mnav = $('#mnav'), burger = $('#burger');
+const setMenu = o => { mnav.classList.toggle('open', o); mnav.setAttribute('aria-hidden', !o); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) $('#mclose').focus(); };
+burger.onclick = () => setMenu(true); $('#mclose').onclick = () => setMenu(false);
+mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && mnav.classList.contains('open')) setMenu(false); });
+
+
+</script>
+<script>
+/* revelar na rolagem e navegação ativa */
+(() => {
+  const links = [...document.querySelectorAll('nav.main a')];
+  const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(l => { const s = document.querySelector(l.hash); if (s) nio.observe(s); });
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) { document.querySelectorAll('.rv,.bars').forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv,.bars').forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
