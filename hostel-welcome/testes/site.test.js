@@ -11,20 +11,19 @@ t(await p.evaluate(()=>[...document.images].every(i=>i.complete&&(i.naturalWidth
 t((await p.textContent('.top')).includes('15:00')&&(await p.textContent('.top')).includes('12:00'),'barra superior com check-in/out');
 t(await p.$$eval('[data-wa]',a=>a.every(x=>x.href.startsWith('https://wa.me/5511910907060'))),'botões de WhatsApp com número oficial');
 // form validation
-await p.click('#rf button[type=submit]');t((await p.textContent('#f-err')).includes('datas'),'validação de datas');
+await p.click('#send');t((await p.textContent('#f-err')).includes('datas'),'validação de datas');
 await p.fill('#f-in','2027-01-10');await p.dispatchEvent('#f-in','change');
 t(await p.inputValue('#f-out')==='2027-01-11','saída sugerida automaticamente');
 await p.fill('#f-out','2027-01-13');
 await p.selectOption('#f-tipo','Suíte Dupla Standard');
 await p.click('[data-st=ad][data-d="1"]');
 t(await p.isDisabled('[data-st=ad][data-d="1"]')&&await p.isDisabled('[data-st=cr][data-d="1"]'),'capacidade da suíte limita a 2 hóspedes');
-await p.click('#rf button[type=submit]');t((await p.textContent('#f-err')).includes('nome'),'validação do nome');
+await p.click('#send');t((await p.textContent('#f-err')).includes('nome'),'validação do nome');
 await p.fill('#f-nome','Ana');await p.check('#f-pet');
-const [pop]=await Promise.all([ctx.waitForEvent('page'),p.click('#rf button[type=submit]')]);
+await p.click('#send');
 await p.waitForTimeout(500);const h=decodeURIComponent(waUrl);
 t(h.startsWith('https://wa.me/5511910907060?text='),'abre WhatsApp oficial');
 t(h.includes('Acomodação: Suíte Dupla Standard')&&h.includes('Entrada: 10/01/2027')&&h.includes('Saída: 13/01/2027 (3 noites)')&&h.includes('Hóspedes: 2 adultos')&&h.includes('pet')&&h.includes('Nome: Ana'),'mensagem completa');
-await pop.close();
 // lightbox
 await p.click('.room .ph[data-set=familia]');t(await p.$eval('#lbx',d=>d.open),'lightbox abre');
 t((await p.textContent('#lb-cp')).includes('1 de 9'),'conjunto do quarto família');

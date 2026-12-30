@@ -461,7 +461,7 @@ dialog.lbx::backdrop{background:rgba(6,14,28,.94)}
     <div class="fl span2"><span class="lb">Pet</span><label class="chk"><input type="checkbox" id="f-pet" name="pet"> Vou levar meu pet (cão ou gato)</label></div>
     <p class="err span4" id="f-err" role="alert"></p>
     <div class="acts">
-     <button class="btn btn-wa" type="submit"><svg class="i f"><use href="#i-wa"/></svg>Consultar no WhatsApp</button>
+     <a class="btn btn-wa" id="send" href="https://wa.me/5511910907060" target="_blank" rel="noopener"><svg class="i f"><use href="#i-wa"/></svg>Consultar no WhatsApp</a>
      <p class="note"><svg class="i"><use href="#i-info"/></svg><span>O envio <strong>não confirma a reserva</strong>. Disponibilidade, valores e condições são confirmados pelo hostel no WhatsApp.</span></p>
     </div>
    </form>
@@ -807,19 +807,21 @@ f.addEventListener("click",function(e){var b=e.target.closest("[data-st]");if(!b
 tipo.addEventListener("change",upd);upd();
 document.querySelectorAll("[data-room]").forEach(function(a){a.addEventListener("click",function(){var v=a.getAttribute("data-room");for(var i=0;i<tipo.options.length;i++)if(tipo.options[i].value===v)tipo.selectedIndex=i;upd();setTimeout(function(){fin.focus({preventScroll:true})},450)})});
 function br(v){var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
-f.addEventListener("submit",function(e){e.preventDefault();err.textContent="";
+var send=document.getElementById("send");
+f.addEventListener("submit",function(e){e.preventDefault();send.click()});
+send.addEventListener("click",function(e){err.textContent="";
  var nome=document.getElementById("f-nome").value.trim(),obs=document.getElementById("f-obs").value.trim(),pet=document.getElementById("f-pet").checked;
- if(!fin.value||!fout.value){err.textContent="Informe as datas de entrada e saída.";(fin.value?fout:fin).focus();return}
- if(fout.value<=fin.value){err.textContent="A data de saída precisa ser depois da entrada.";fout.focus();return}
- if(nome.length<2){err.textContent="Informe seu nome.";document.getElementById("f-nome").focus();return}
+ if(!fin.value||!fout.value){err.textContent="Informe as datas de entrada e saída.";(fin.value?fout:fin).focus();e.preventDefault();return}
+ if(fout.value<=fin.value){err.textContent="A data de saída precisa ser depois da entrada.";fout.focus();e.preventDefault();return}
+ if(nome.length<2){err.textContent="Informe seu nome.";document.getElementById("f-nome").focus();e.preventDefault();return}
  var noites=Math.round((new Date(fout.value+"T12:00")-new Date(fin.value+"T12:00"))/864e5);
  var t=["Olá! Vim pelo site do Hostel Welcome SP e gostaria de consultar disponibilidade.","",
   "• Acomodação: "+(tipo.value||"Quero uma sugestão"),
   "• Entrada: "+br(fin.value),"• Saída: "+br(fout.value)+" ("+noites+(noites>1?" noites)":" noite)"),
   "• Hóspedes: "+st.ad+(st.ad>1?" adultos":" adulto")+(st.cr?", "+st.cr+(st.cr>1?" crianças":" criança"):""),
   pet?"• Vou levar pet (cão ou gato)":"","• Nome: "+nome,obs?"• Observações: "+obs:""].filter(function(x,i){return x!==""||i===1}).join("\n");
+ send.href="https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent(t);
  track("generate_lead",{method:"whatsapp_form"});
- window.open("https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent(t),"_blank","noopener");
 });
 document.querySelectorAll("[data-wa]").forEach(function(a){a.addEventListener("click",function(){track("generate_lead",{method:"whatsapp_button"})})});
 
